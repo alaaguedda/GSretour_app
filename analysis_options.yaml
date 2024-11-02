@@ -1,0 +1,35 @@
+# include: package:flutter_lints/flutter.yaml
+# analyzer:
+#   errors:
+#     # تعطيل التحذيرات البرتقالية (التنبيهات)
+#     missing_required_param: ignore
+#     non_constant_identifier_names: ignore
+# linter:
+#   rules:
+    
+
+   
+analyzer:
+  errors:
+    # Ignore common lints that produce warnings (yellow lines)
+    unused_import: ignore
+    unnecessary_const: ignore
+    unnecessary_new: ignore
+    non_constant_identifier_names: ignore
+    prefer_const_constructors: ignore
+    prefer_const_literals_to_create_immutables: ignore
+    avoid_print: ignore
+    # Add more lints to ignore if needed
+  strong-mode:
+    implicit-casts: false
+    implicit-dynamic: false
+linter:
+  rules:
+    # Disable lint rules that produce warnings
+    camel_case_types: false
+    constant_identifier_names: false
+    non_constant_identifier_names: false
+    library_prefixes: false
+    avoid_as: false
+    annotate_overrides: false
+    prefer_final_fields: false

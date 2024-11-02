@@ -1,0 +1,101 @@
+name: raynaa_app
+version: 1.0.0+4
+publish_to: none
+description: A new Flutter project.
+environment: 
+  sdk: '>=2.19.4 <3.0.0'
+  # sdk: '>=3.2.3 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.6
+  get: ^4.6.6
+  flutter_screenutil: ^5.7.0
+  flutter_svg: ^2.0.4
+  image_picker: ^1.1.2
+  shimmer: ^3.0.0
+  google_maps_flutter: ^2.5.0
+  flutter_secure_storage: ^9.0.0
+  http: ^1.2.1
+  google_sign_in: ^6.2.1  
+  firebase_auth: ^5.0.0  
+  firebase_core: ^3.0.0
+  flutter_floating_bottom_bar: ^1.2.0
+  lottie: ^3.1.2
+  change_app_package_name: ^1.3.0
+  shared_preferences: ^2.2.2
+  dio: ^5.5.0
+  cached_network_image: ^3.3.1
+  url_launcher: ^6.2.5
+  firebase_messaging: ^15.1.0
+  flutter_local_notifications: ^16.3.0
+  flutter_native_splash: ^2.4.0
+  intl: ^0.19.0
+flutter_native_splash:
+  android: true
+  ios: false
+  web: false
+  color: "#ffffff"
+  image: "assets/logos/splash_secreen.png"
+dependency_overrides:
+  leak_tracker_flutter_testing: 3.0.3
+  leak_tracker_testing: 3.0.1  
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # activated in the `analysis_options.yaml` file located at the root of your
+  # package. See that file for information about deactivating specific lint
+  # rules and activating additional ones.
+  flutter_lints: ^3.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/translation/language_ar.json
+    - assets/translation/language_en.json
+    - assets/translation/language_fr.json
+
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+    - assets/fonts/
+
+  
+  fonts:
+    - family: Almarai-Light
+      fonts:
+        - asset: assets/fonts/Almarai-Light.ttf
+
+
+    - family: Almarai-Regular
+      fonts:
+        - asset: assets/fonts/Almarai-Regular.ttf
+
+
+    - family: Almarai-Bold
+      fonts:
+        - asset: assets/fonts/Almarai-Bold.ttf
+        
+
+    - family: Almarai-ExtraBold
+      fonts:
+        - asset: assets/fonts/Almarai-ExtraBold.ttf
+

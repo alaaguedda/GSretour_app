@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/modules/profile/controllers/share_company_controller.dart';
+import 'package:raynaa_app/app/modules/profile/controllers/update_company_controller.dart';
+
+class CategoryDropdown extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final ShareCompanyController shareCompanyController =
+        Get.put(ShareCompanyController());
+    final UpdateCompanyController updateCompanyController =
+        Get.put(UpdateCompanyController());
+
+    return Obx(() {
+      if (shareCompanyController.isLoadingCategories.value) {
+        return CircularProgressIndicator();
+      }
+
+      if (shareCompanyController.availableCategories.isEmpty) {
+        return Text(StringAssetsConstants.noCategoriesAvailable);
+      }
+      return Container(
+        width: 298.w,
+        padding: EdgeInsets.symmetric(horizontal: 10.0),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(25.0).r,
+          border: Border.all(color: Colors.black, width: 0.4.w),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<int>(
+            value: shareCompanyController.selectedCategoryId.value,
+            isExpanded: true,
+            icon: Icon(Icons.arrow_drop_down, color: Colors.black),
+            onChanged: (int? newValue) {
+              if (newValue != null) {
+                shareCompanyController.updateCategory(newValue);
+              }
+            },
+            hint: Row(
+              children: [
+                Icon(Icons.category, color: Colors.black),
+                SizedBox(width: 8.0),
+                Text(StringAssetsConstants.selectCategory),
+              ],
+            ),
+            items: shareCompanyController.availableCategories
+                .map(
+                  (category) => DropdownMenuItem<int>(
+                    value: category.id,
+                    child: Row(
+                      children: [
+                        SvgPicture.network(category.image,
+                            width: 24.w, height: 24.h),
+                        SizedBox(width: 8.0),
+                        Text(category.name),
+                      ],
+                    ),
+                  ),
+                )
+                .toList(),
+            menuMaxHeight: 300.h,
+            selectedItemBuilder: (BuildContext context) =>
+                shareCompanyController.availableCategories
+                    .map((category) => Row(
+                          children: [
+                            SvgPicture.network(category.image,
+                                width: 24.w, height: 24.h),
+                            SizedBox(width: 8.0),
+                            Text(category.name),
+                          ],
+                        ))
+                    .toList(),
+          ),
+        ),
+      );
+    });
+  }
+}

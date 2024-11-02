@@ -1,0 +1,154 @@
+import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:firebase_core/firebase_core.dart'; // Import Firebase Core
+import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
+import 'package:raynaa_app/app/core/services/local_notification_service.dart';
+import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
+import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/core/utils/translation_util.dart';
+import 'package:raynaa_app/app/core/utils/translations/translation.dart';
+import 'package:raynaa_app/app/core/utils/translations/translations_assets_reader';
+import 'package:raynaa_app/app/models/push_notification_model.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
+import 'package:raynaa_app/app/routes/app_pages.dart';
+import 'package:raynaa_app/main_page.dart';
+
+/////////////////
+
+late final FirebaseMessaging _messaging;
+Future _firebaseMessagingBackgroundHandler(RemoteMessage message) async {}
+
+Future<void> requestAndRegisterNotification() async {
+  await Firebase.initializeApp();
+
+  FirebaseMessaging messaging = FirebaseMessaging.instance;
+  messaging.getToken().then((token) async {
+    print('firebase token: ${token}');
+
+    if (await LocalStorageService.loadData(
+            key: StorageKeysConstants.fcmToken, type: DataTypes.string) ==
+        null) {
+      LocalStorageService.saveData(
+          key: StorageKeysConstants.fcmToken,
+          type: DataTypes.string,
+          value: token);
+    }
+    print(
+        'device token is::::::: ${await LocalStorageService.loadData(key: StorageKeysConstants.fcmToken, type: DataTypes.string)}');
+  });
+
+  // 2. Instantiate Firebase Messaging
+  _messaging = FirebaseMessaging.instance;
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+  // 3. On iOS, this helps to take the user permissions
+  NotificationSettings settings = await _messaging.requestPermission(
+    alert: true,
+    badge: true,
+    provisional: false,
+    sound: true,
+  );
+
+  if (settings.authorizationStatus == AuthorizationStatus.authorized) {
+    String? token = await _messaging.getToken();
+    print("The token is " + token!);
+    // For handling the received notifications
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      print(message.notification?.body);
+      // Parse the message received
+      PushNotificationModel notification = PushNotificationModel(
+        title: message.notification?.title,
+        body: message.notification?.body,
+      );
+      LocalNotificationService.showNotification(
+          title: notification.title, body: notification.body);
+    });
+  }
+}
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // await requestAndRegisterNotification();
+  // LocalNotificationService.initialize();
+  // Initialize Firebase
+  await Firebase.initializeApp(
+    options: const FirebaseOptions(
+      apiKey: "AIzaSyC1BR8xyBsMoulnSUj6KEIZmzrYpPZ79pA", // Your API Key
+      appId: "1:554085680275:android:0bf52885e7d27bf21d3966", // Your App ID
+      messagingSenderId: "554085680275", // Your Messaging Sender ID
+      projectId: "raynna-53fa3", // Your Project ID
+    ),
+  ); // Add this line
+
+  // Perform initialization
+  await TranslationsAssetsReader.initialize();
+  await TranslationUtil.initialize(); // Load the saved language from storage
+  // String? savedLanguage = await LocalStorageService.loadData(
+  //   key: StorageKeysConstants.localeLang,
+  //   type: DataTypes.string,
+  // );
+
+  // Set the locale based on saved language or device language
+  // Locale initialLocale;
+  // if (savedLanguage != null) {
+  //   // If the user has selected a language, use it
+  //   initialLocale = Locale(savedLanguage);
+  // } else {
+  //   // Default to device language or French
+  //   final deviceLocale = Get.deviceLocale?.languageCode;
+  //   initialLocale = (deviceLocale == 'ar') ? Locale('ar') : Locale('fr');
+  // }
+
+  // Set the initial language in TranslationUtil
+  // TranslationUtil.currentLang = initialLocale;
+  // TranslationUtil.changeLang(
+  //   lang: initialLocale.languageCode == 'ar'
+  //       ? TranslationLanguages.arabic
+  //       : TranslationLanguages.french,
+  // );
+  await initializeDateFormatting();
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ScreenUtilInit(
+      designSize: const Size(428, 926),
+      minTextAdapt: true,
+      builder: (context, child) {
+        return GetMaterialApp(
+          onInit: () async {
+            print('this is current lang ::::::::::::::::::::::::::::::::');
+            print(await LocalStorageService.loadData(
+                key: StorageKeysConstants.localeLang, type: DataTypes.string));
+            print('this is current lang ::::::::::::::::::::::::::::::::');
+          },
+          getPages: AppPages.routes,
+          initialRoute: AppPages.INIITAL,
+          locale: TranslationUtil.currentLang,
+          translations: Translation(),
+          debugShowCheckedModeBanner: false,
+          fallbackLocale: Locale('ar'),
+          title: 'Flutter Demo',
+          theme: ThemeData(
+            colorScheme:
+                ColorScheme.fromSeed(seedColor: MainColors.primaryColor),
+            useMaterial3: true,
+          ),
+          defaultTransition: Transition.leftToRight, // Set a global transition
+          transitionDuration: Duration(milliseconds: 250),
+          home: child,
+        );
+      },
+      child: SplashView(), // Set the initial view
+    );
+  }
+}

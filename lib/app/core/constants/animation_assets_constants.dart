@@ -1,0 +1,8 @@
+class AnimationAssetsConstants{
+  static String ManWonder = 'assets/animations/man_wonder_animation.json';
+  static String ManThinking = 'assets/animations/man_thinking.json';
+  static String thinking = 'assets/animations/thinking.json';
+  static String womanSmile = 'assets/animations/woman_smile.json';
+  static String manSmile = 'assets/animations/man_smile.json';
+  static String robot = 'assets/animations/robot_happy.json';
+}
