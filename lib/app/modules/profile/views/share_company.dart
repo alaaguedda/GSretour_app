@@ -142,7 +142,32 @@ class _ShareCompanyViewState extends State<ShareCompanyView> {
                                                   .pleaseSelectCategory)
                                           .show();
                                       return;
-                                    }
+                                    } else if (_currentStep == 5 &&
+                                        controller
+                                                .mobileText.value?.isNotEmpty ==
+                                            true &&
+                                        (!controller.mobileText.value!
+                                                .isNumericOnly ||
+                                            controller
+                                                    .mobileText.value!.length !=
+                                                10)) {
+                                      SnackBarCustom(
+                                              title: StringAssetsConstants
+                                                  .missingInformation,
+                                              message:
+                                                  'Please add a correct 10-digit phone number.')
+                                          .show();
+                                      return;
+                                    } else if (_currentStep == 5 && 
+         controller.domainText.value?.isNotEmpty == true && 
+         !controller.domainText.value!.startsWith('http')) {
+  SnackBarCustom(
+    title: StringAssetsConstants.missingInformation,
+    message: 'Please add a correct Domain starting with http or https.'
+  ).show();
+  return;
+}
+
 
                                     // Increment step if validation passes
                                     if (_currentStep < 6) {

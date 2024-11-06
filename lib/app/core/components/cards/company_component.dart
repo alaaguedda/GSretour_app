@@ -6,6 +6,7 @@ import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/shimmers/company_component_shimmer.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/company_details/controllers/company_detailed_controller.dart';
 import 'package:raynaa_app/app/modules/company_details/controllers/percentage_rate_controller.dart';
@@ -65,14 +66,13 @@ class _CompanyComponentState extends State<CompanyComponent> {
           print(
               'max perstar from the company is :::::::::::::: ${widget.maxPerStar}');
               companyDetailedController.getCompanyDetails(
-              widget.CompanyId, widget.maxPerStar);
+              widget.CompanyId);
           Get.to(CompanyDetailedView(
             companyId: widget.CompanyId,
-            maxRating: widget.maxPerStar,
+            
           ));
-          final PercentageRateController percentageRateController =
-              Get.put(PercentageRateController());
-          percentageRateController.updateMaxRating(widget.maxPerStar);
+          
+          
           
         },
         child: Container(
@@ -220,7 +220,7 @@ class _CompanyComponentState extends State<CompanyComponent> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Container(
-                              padding: EdgeInsets.symmetric(horizontal: 16.w),
+                              padding: EdgeInsets.symmetric(horizontal: 8.w),
                               child: Row(
                                 textDirection: Get.locale?.languageCode == 'ar'
                                     ? TextDirection.ltr
@@ -242,10 +242,10 @@ class _CompanyComponentState extends State<CompanyComponent> {
                                       ),
                                     ),
                                     height: 23.h,
-                                    width: 60.w,
+                                    width: Get.locale?.languageCode == 'ar'? 60.w:75.w,
                                     child: Center(
                                       child: Text(
-                                        'مميزة',
+                                        StringAssetsConstants.featured,
                                         style: TextStyle(
                                             color: MainColors.whiteColor,
                                             fontFamily:

@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/animated_button.dart';
 import 'package:raynaa_app/app/core/components/buttons/image_picker_example.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -214,14 +215,16 @@ class _RateMyExperienceViewState extends State<RateMyExperienceView>
                     onPressed: () {
                       // Validation logic
                       if (ratingController.selectedStarIndex.value == null) {
-                        _showCustomTopSnackbar(
-                            'validation ERROR', 'please add a rating');
+                        SnackBarCustom(
+                            title: 'validation ERROR',
+                            message: 'please add a rating').show();
                         return;
                       }
 
                       if (ratingController.reviewText.value == null) {
-                        _showCustomTopSnackbar(
-                            'validation ERROR', 'please write a review');
+                        SnackBarCustom(
+                            title: 'validation ERROR',
+                            message: 'please write a review').show();
 
                         return;
                       }
@@ -264,8 +267,8 @@ class _RateMyExperienceViewState extends State<RateMyExperienceView>
       title: title,
       message: message,
       snackPosition: SnackPosition.TOP, // Position the Snackbar at the top
-      backgroundColor:
-          Color.fromARGB(190, 232, 95, 95), // Set to transparent for custom design
+      backgroundColor: Color.fromARGB(
+          190, 232, 95, 95), // Set to transparent for custom design
       margin: EdgeInsets.all(16),
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
       borderRadius: 10,
@@ -295,7 +298,10 @@ class _RateMyExperienceViewState extends State<RateMyExperienceView>
         ),
       ),
       backgroundGradient: LinearGradient(
-        colors: [const Color.fromARGB(255, 237, 36, 36), const Color.fromARGB(255, 246, 168, 163)], // Gradient colors
+        colors: [
+          Color.fromARGB(255, 244, 102, 92),
+          Color.fromARGB(255, 255, 27, 27),
+        ], // Gradient colors
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ),

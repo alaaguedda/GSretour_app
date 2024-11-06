@@ -46,8 +46,8 @@ class RateMyExperienceControllers extends GetxController {
           ? {
               print('Review submitted successfully'),
               showSuccessDialog(),
-              companyDetailedController.getCompanyDetails(
-                  companyId, selectedStarIndex.value!)
+              companyDetailedController.getCompanyDetails(companyId),
+              companyDetailedController.getReviewsByRating(companyId, 0)
             }
           : print('Review submission failed');
     });

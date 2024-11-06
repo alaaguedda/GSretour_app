@@ -22,6 +22,14 @@ class PercentageRateController extends GetxController {
     super.onInit();
 
     }
+    void resetMaxFlags() {
+  isFiveMax.value = false;
+  isFourMax.value = false;
+  isThreeMax.value = false;
+  isTwoMax.value = false;
+  isOneMax.value = false;
+}
+
 
   void updateMaxRating(int maxStarRating) {
     print('Updating max rating to: $maxStarRating');

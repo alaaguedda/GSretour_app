@@ -52,7 +52,7 @@ class CompanyModel {
       description: json['description'],
       address: json['address'] ?? '',
       maxPerStar: (json['MaxPercStar'] == null || json['MaxPercStar'] == 0)
-          ? 5
+          ? 2
           : json['MaxPercStar'],
       avgRating: json['avg_rating'].toString() ?? '0.0',
       categoryId: json['category_id'] ?? 0,

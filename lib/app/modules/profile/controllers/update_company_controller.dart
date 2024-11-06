@@ -64,7 +64,7 @@ class UpdateCompanyController extends GetxController {
     CompanyDetailedProvider()
         .fetchCompanyDetailedList(
       companyId: companyId,
-      rating: rating,
+      
       onLoading: () => onLoadingUpdateCompany(true),
       onFinal: () => onLoadingUpdateCompany(false),
     )

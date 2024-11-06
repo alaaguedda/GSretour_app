@@ -20,6 +20,7 @@ class RobotLottieCompoenet extends StatelessWidget {
         children: [
           LottieBuilder.asset(AnimationAssetsConstants.robot),
           placeHolderText(
+            
               text: text!,
               fontSize: fontsize!,
               fontFamily: FontsFamilyAssetsConstants.bold)

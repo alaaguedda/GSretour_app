@@ -252,15 +252,15 @@ class ProfileView extends StatelessWidget {
                         child: buildProfileButton(
                             StringAssetsConstants.aboutApp, Icons.help, () {})),
                     Divider(color: Colors.black26),
-                    AnimationAllDirection(
-                        delay: 500,
-                        direction: Get.locale?.languageCode == 'ar'
-                            ? Direction.right
-                            : Direction.left,
-                        howFar: 300,
-                        child: buildProfileButton(
-                            StringAssetsConstants.callUs, Icons.call, () {})),
-                    Divider(color: Colors.black26),
+                    // AnimationAllDirection(
+                    //     delay: 500,
+                    //     direction: Get.locale?.languageCode == 'ar'
+                    //         ? Direction.right
+                    //         : Direction.left,
+                    //     howFar: 300,
+                    //     child: buildProfileButton(
+                    //         StringAssetsConstants.callUs, Icons.call, () {})),
+                    // Divider(color: Colors.black26),
                     AnimationAllDirection(
                       delay: 550,
                       direction: Get.locale?.languageCode == 'ar'
@@ -281,7 +281,7 @@ class ProfileView extends StatelessWidget {
                             buttonBackgroundColor1: Colors.red,
                             buttonText2: StringAssetsConstants.cancel,
                             buttonTextColor2:
-                                const Color.fromARGB(255, 209, 104, 104),
+                                Color.fromARGB(255, 0, 0, 0),
                             onPressedButton1: () async {
                           try {
                             await _googleSignInService.signOut();

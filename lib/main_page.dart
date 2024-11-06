@@ -33,8 +33,8 @@ class MainPage extends StatelessWidget {
         floatingActionButton: Container(
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(20).r),
           child: SizedBox(
-            height: 90.h,
-            width: 90.w,
+            height: 80.h,
+            width: 80.w,
             child: RawMaterialButton(
               highlightColor: Colors.transparent, // Remove the highlight color
               splashColor: Colors.transparent, // Remove the splash color
@@ -49,8 +49,8 @@ class MainPage extends StatelessWidget {
                     const EdgeInsets.all(0.0), // Adjust the padding as needed
                 child: SvgPicture.asset(
                   IconsConstatns.raynaaLik,
-                  height: 95.h,
-                  width: 95.w, // Replace with your SVG asset path
+                  height: 80.h,
+                  width: 80.w, // Replace with your SVG asset path
                   // Change the color if needed
                 ),
               ),

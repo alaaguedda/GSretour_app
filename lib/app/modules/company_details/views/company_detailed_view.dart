@@ -14,6 +14,7 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/services/deep_link_service.dart';
 import 'package:raynaa_app/app/core/services/url_launching_service.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/company_detailed_model.dart';
@@ -24,18 +25,25 @@ import 'package:raynaa_app/app/core/components/cards/review_component.dart';
 import 'package:raynaa_app/app/modules/company_details/views/company_detailed_shimmer.dart';
 import 'package:raynaa_app/app/modules/rating/views/rate_my_experience_view.dart';
 import 'package:raynaa_app/app/modules/review_page/view/all_reviews_view.dart';
+import 'package:shimmer/shimmer.dart';
+import 'package:html/parser.dart';
+import 'package:flutter_html/flutter_html.dart';
+
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 
 class CompanyDetailedView extends StatelessWidget {
+  final ShareService _shareService = ShareService();
+
   final PercentageRateController percentageRateController =
       Get.put(PercentageRateController());
 
   final int companyId;
-  final int maxRating;
+  // final int maxRating;
   final CompanyDetailedController controller =
       Get.put(CompanyDetailedController());
   CompanyDetailedView({
     required this.companyId,
-    required this.maxRating,
+    // required this.maxRating,
   });
 
   @override
@@ -43,21 +51,20 @@ class CompanyDetailedView extends StatelessWidget {
     controller.allReviews.clear();
     controller.reviews.clear();
     controller.selectedRating.value = 0;
-    percentageRateController.updateMaxRating(maxRating);
-    controller.getReviewsByRating(companyId, maxRating);
+
+    controller.getReviewsByRating(companyId, 0);
     controller.avielableCompanyDetailed.value = CompanyDetailedModel();
     if (controller.onLoadingCompanyDetailed.value &&
         controller.avielableCompanyDetailed.value == null) {
       return CompanyDetailedModelShimmer();
     }
-    controller.getReviewsByRating(companyId, maxRating);
-    controller.getCompanyDetails(companyId, maxRating);
+    controller.getReviewsByRating(companyId, 0);
+    controller.getCompanyDetails(companyId);
 
     return RefreshIndicator(
       onRefresh: () async {
-        percentageRateController.updateMaxRating(maxRating);
-        await controller.getCompanyDetails(companyId, maxRating);
-        await controller.getReviewsByRating(companyId, maxRating);
+        await controller.getCompanyDetails(companyId);
+        await controller.getReviewsByRating(companyId, 0);
       },
       child: Scaffold(
         body: Obx(() {
@@ -100,29 +107,74 @@ class CompanyDetailedView extends StatelessWidget {
                     children: [
                       SizedBox(
                         height:
-                            0.37.sh, // Set the height for the scrollable area
+                            0.32.sh, // Set the height for the scrollable area
                         child: GestureDetector(
                           child: Directionality(
                             textDirection: TextDirection.ltr,
                             child: PageView.builder(
                               scrollDirection: Axis.horizontal,
-                              reverse: false,
                               controller: controller.pageController,
-                              itemCount: companyDetailedData.pictures!.length +
-                                  1, // Number of images to scroll through
+                              itemCount:
+                                  companyDetailedData.pictures!.length + 1,
                               itemBuilder: (context, index) {
                                 return Container(
-                                  width: MediaQuery.of(context)
-                                      .size
-                                      .width, // Set width to full screen width
-                                  decoration: BoxDecoration(
-                                    image: DecorationImage(
-                                      image: NetworkImage((index == 0)
-                                          ? companyDetailedData.logoPath!
-                                          : companyDetailedData.pictures![
-                                              index - 1]), // Placeholder images
-                                      fit: BoxFit.cover,
-                                    ),
+                                  width: MediaQuery.of(context).size.width,
+                                  child: Stack(
+                                    children: [
+                                      // Shimmer placeholder
+                                      Shimmer.fromColors(
+                                        baseColor: Colors.grey[300]!,
+                                        highlightColor:
+                                            Colors.white.withOpacity(0.5),
+                                        period: Duration(
+                                            seconds:
+                                                2), // Adjust speed of shimmer
+                                        child: Container(
+                                          width:
+                                              MediaQuery.of(context).size.width,
+                                          height: double
+                                              .infinity, // Cover full height of the page
+                                          decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              colors: [
+                                                Colors.grey[300]!,
+                                                Colors.grey[100]!,
+                                                Colors.grey[300]!
+                                              ],
+                                              begin: Alignment.centerLeft,
+                                              end: Alignment.centerRight,
+                                              stops: [
+                                                0.1,
+                                                0.3,
+                                                0.4
+                                              ], // Creates a more realistic shine effect
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                                8), // Optional: rounded edges
+                                          ),
+                                        ),
+                                      ),
+                                      // Network Image with loading builder
+                                      Image.network(
+                                        (index == 0)
+                                            ? companyDetailedData.logoPath!
+                                            : companyDetailedData
+                                                .pictures![index - 1],
+                                        fit: BoxFit.cover,
+                                        width:
+                                            MediaQuery.of(context).size.width,
+                                        loadingBuilder:
+                                            (context, child, loadingProgress) {
+                                          if (loadingProgress == null) {
+                                            // Image has loaded, so we display it
+                                            return child;
+                                          } else {
+                                            // Image is still loading, show shimmer
+                                            return SizedBox.shrink();
+                                          }
+                                        },
+                                      ),
+                                    ],
                                   ),
                                 );
                               },
@@ -211,10 +263,13 @@ class CompanyDetailedView extends StatelessWidget {
                         top: 39.h,
                         left: 60.w,
                         child: IconButton(
-                          icon: SvgPicture.asset(IconsConstatns.share,
-                              color: Colors.white),
-                          onPressed: () {},
-                        ),
+                            icon: SvgPicture.asset(IconsConstatns.share,
+                                color: Colors.white),
+                            onPressed: () {
+                              _shareService.shareCompanyInSocial(
+                                companyId: companyDetailedData.companyId!,
+                              );
+                            }),
                       ),
                       Positioned(
                         top: 39.h,
@@ -402,19 +457,33 @@ class CompanyDetailedView extends StatelessWidget {
                                             title: Padding(
                                               padding:
                                                   const EdgeInsets.all(8.0),
-                                              child: Text(
-                                                companyDetailedData
-                                                    .description!,
-                                                style: TextStyle(
-                                                  fontFamily:
-                                                      FontsFamilyAssetsConstants
-                                                          .light,
-                                                  fontSize: 24
-                                                      .sp, // Adjust the font size
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Colors.black,
-                                                ),
-                                                textAlign: TextAlign.center,
+                                              // child: Text(
+                                              //   companyDetailedData
+                                              //       .description!,
+                                              //   style: TextStyle(
+                                              //     fontFamily:
+                                              //         FontsFamilyAssetsConstants
+                                              //             .light,
+                                              //     fontSize: 24
+                                              //         .sp, // Adjust the font size
+                                              //     fontWeight: FontWeight.bold,
+                                              //     color: Colors.black,
+                                              //   ),
+                                              //   textAlign: TextAlign.center,
+                                              // ),
+                                              child: Html(
+                                                data: companyDetailedData
+                                                    .description,
+                                                style: {
+                                                  '*': Style(
+                                                      fontSize: FontSize(20.sp),
+                                                      fontFamily:
+                                                          FontsFamilyAssetsConstants
+                                                              .bold,
+                                                      color: Colors
+                                                          .black // White color (opaque)
+                                                      ),
+                                                },
                                               ),
                                             ),
                                             contentPadding: EdgeInsets
@@ -866,7 +935,7 @@ class CompanyDetailedView extends StatelessWidget {
                                               // Limit the reviews to two at most
                                               final reviewsToShow =
                                                   filteredReviews
-                                                      .take(2)
+                                                      .take(8)
                                                       .toList();
 
                                               return ListView.builder(
@@ -905,13 +974,20 @@ class CompanyDetailedView extends StatelessWidget {
                 left: 50.w,
                 right: 50.w,
                 bottom: 10.h,
-                child: AnimatedButton(
-                    buttonText: StringAssetsConstants.myrating,
-                    onPressed: () {
-                      Get.to(RateMyExperienceView(
-                        companyId: companyDetailedData!.companyId,
-                      ));
-                    }),
+                child: companyDetailedData.ownerId != controller.userId.value
+    ? AnimatedButton(
+        buttonText: StringAssetsConstants.myrating,
+        onPressed: () {
+          // Print userId and ownerId values for debugging
+          print("Owner ID: ${companyDetailedData.ownerId}, User ID: ${controller.userId.value}");
+
+          Get.to(RateMyExperienceView(
+            companyId: companyDetailedData!.companyId,
+          ));
+        },
+      )
+    : Container(), // Or SizedBox.shrink() to render nothing if IDs match
+
               )
             ],
           );

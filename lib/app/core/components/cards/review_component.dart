@@ -6,18 +6,21 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/company_detailed_model.dart';
+import 'package:raynaa_app/app/modules/home_page/controllers/company_controller.dart';
 
 import 'package:raynaa_app/app/modules/review_page/view/review_detailed_view.dart';
 
 class ReviewComponent extends StatelessWidget {
   // Accept the review data as a parameter
   final ReviewModel review; 
+  final CompanyController companyController = Get.put(CompanyController());
 final int ownerId;
-  const ReviewComponent({
+   ReviewComponent({
     Key? key,
     required this.review, // Required review object
     required this.ownerId// Required review object
   }) : super(key: key);
+  
 
   @override
   Widget build(BuildContext context) {
@@ -50,55 +53,64 @@ final int ownerId;
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
+                  height: 25.h,
+                  width: 55.w,
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                          blurRadius: 5,
+                          spreadRadius: 0.5,
+                          color: Color.fromARGB(86, 48, 48, 48),
+                          offset: Offset(0, 1)),
+                    ],
+                    borderRadius: BorderRadius.circular(5).r,
+                    color: MainColors.whiteColor,
+                  ),
+                  child: Stack(
+                    children: [
+                      // Positioning the star square on the left half
+                      Positioned(
+                        left: 0,
+                        child: Container(
+                          width: 25.w,
                           height: 25.h,
-                          width: 60.w,
-                          decoration: BoxDecoration(
-                            boxShadow: [
-                              BoxShadow(
-                                blurRadius: 5,
-                                spreadRadius: 0.5,
-                                color: Color.fromARGB(32, 48, 48, 48),
-                                offset: Offset(0, 1),
-                              ),
-                            ],
-                            borderRadius: BorderRadius.circular(5).r,
-                            color: MainColors.whiteColor,
-                          ),
-                          child: Stack(
-                            children: [
-                              Positioned(
-                                left: 0,
-                                child: Container(
-                                  height: 25.h,
-                                  width: 30.w,
-                                  child: SvgPicture.asset(
-                                    IconsConstatns.starSquar,
-                                    fit: BoxFit.cover,
-                                  ),
+                          color:
+                              companyController.getRatingColor(review.rating!.toDouble()),
+                          child: Padding(
+                            padding: const EdgeInsets.all(1.0).h,
+                            child: Center(
+                              child: Container(
+                                height: 20.h,
+                                width: 20
+                                    .w, // Half of the parent container's width
+                                child: SvgPicture.asset(
+                                  IconsConstatns.star,
+                                  fit: BoxFit
+                                      .cover, // Ensures the image covers the left half
                                 ),
                               ),
-                              Row(
-                                textDirection: TextDirection.ltr,
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Container(
-                                    width: 30.w,
-                                    child: Center(
-                                      child: Text(
-                                        review.rating.toString(), // Display rating
-                                        style: TextStyle(
-                                          fontSize: 15.sp,
-                                          fontFamily:
-                                              FontsFamilyAssetsConstants.bold,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
+                            ),
                           ),
                         ),
+                      ),
+                      // Centering the rating number on the right half
+                      Positioned(
+                        right: 10.w,
+                        top: 0,
+                        bottom: 0,
+                        child: Center(
+                          child: Text(
+                            review.rating.toString(),
+                            style: TextStyle(
+                                fontSize:
+                                    15.sp, // Adjust the font size as needed
+                                fontFamily: FontsFamilyAssetsConstants.bold),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),////////////////
                         Text(
                           review.user!.username!, // Display username
                           textDirection: TextDirection.rtl,

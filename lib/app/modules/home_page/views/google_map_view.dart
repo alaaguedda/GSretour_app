@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
+import 'package:geolocator/geolocator.dart';
+import 'package:geocoding/geocoding.dart';
+
 
 class GoogleMapView extends StatefulWidget {
   @override
@@ -12,58 +15,95 @@ class GoogleMapView extends StatefulWidget {
 class _GoogleMapViewState extends State<GoogleMapView> {
   GoogleMapController? _mapController;
   LatLng? _selectedLocation;
-  String? _selectedAddress; // To store the readable address
-  bool _isLoading = false; // To handle loading state
+  String? _selectedAddress;
+  bool _isLoading = false;
+  LatLng? _initialPosition;
+  bool _isFetchingLocation = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _determinePosition();
+  }
+
+  // Fetch user's current location
+  Future<void> _determinePosition() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      setState(() => _isFetchingLocation = false);
+      return;
+    }
+
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        setState(() => _isFetchingLocation = false);
+        return;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      setState(() => _isFetchingLocation = false);
+      return;
+    }
+
+    Position position = await Geolocator.getCurrentPosition();
+    _initialPosition = LatLng(position.latitude, position.longitude);
+
+    // Center map on initial position and stop loading
+    setState(() {
+      _isFetchingLocation = false;
+      _selectedLocation = _initialPosition;
+    });
+
+    _mapController?.animateCamera(CameraUpdate.newLatLng(_initialPosition!));
+    _fetchAddress(_initialPosition!);
+  }
 
   // Function to fetch address using Nominatim API
   Future<void> _fetchAddress(LatLng location) async {
-    setState(() {
-      _isLoading = true; // Start loading when fetching the address
-    });
+    setState(() => _isLoading = true);
 
     final String url =
-        'https://nominatim.openstreetmap.org/reverse?format=json&lat=${location.latitude}&lon=${location.longitude}&accept-language=ar'; // Added accept-language parameter for Arabic
+        'https://nominatim.openstreetmap.org/reverse?format=json&lat=${location.latitude}&lon=${location.longitude}&accept-language=ar';
 
     try {
       final response = await http.get(Uri.parse(url));
       if (response.statusCode == 200) {
         final Map<String, dynamic> data = json.decode(response.body);
 
-        // Extract useful parts from the address
-        String? baladia = data['address']['suburb'] ??
-            data['address']['neighbourhood']; // Get baladia or neighborhood
-        String? city = data['address']['city'] ??
-            data['address']['town'] ??
-            data['address']['village']; // Get city, town, or village
-        String? country = data['address']['country']; // Get country
+        String? baladia = data['address']['suburb'] ?? data['address']['neighbourhood'];
+        String? city = data['address']['city'] ?? data['address']['town'] ?? data['address']['village'];
+        String? country = data['address']['country'];
 
-        // Combine to create a concise address
         setState(() {
-          _selectedAddress =
-              _formatAddress(baladia, city, country); // Format the address
-          _isLoading = false; // Stop loading when address is fetched
+          _selectedAddress = _formatAddress(baladia, city, country);
+          _isLoading = false;
         });
       } else {
         setState(() {
           _selectedAddress = 'Address not found';
-          _isLoading = false; // Stop loading on error
+          _isLoading = false;
         });
       }
     } catch (e) {
       setState(() {
         _selectedAddress = 'Failed to fetch address';
-        _isLoading = false; // Stop loading on failure
+        _isLoading = false;
       });
     }
   }
 
-  // Format the address to display only relevant information
   String _formatAddress(String? baladia, String? city, String? country) {
     List<String> parts = [];
     if (baladia != null) parts.add(baladia);
     if (city != null) parts.add(city);
     if (country != null) parts.add(country);
-    return parts.join(', '); // Join the parts with a comma
+    return parts.join(', ');
   }
 
   @override
@@ -75,14 +115,12 @@ class _GoogleMapViewState extends State<GoogleMapView> {
           IconButton(
             icon: Icon(Icons.check),
             onPressed: () {
-              // Return the selected location and formatted address
               if (_selectedLocation != null && _selectedAddress != null) {
                 Navigator.pop(context, {
                   'location': _selectedLocation,
                   'address': _selectedAddress,
                 });
               } else {
-                // Handle case when no location is selected
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('Please select a location')),
                 );
@@ -94,33 +132,68 @@ class _GoogleMapViewState extends State<GoogleMapView> {
       body: Column(
         children: [
           Expanded(
-            child: GoogleMap(
-              initialCameraPosition: CameraPosition(
-                target: LatLng(37.7749, -122.4194), // Default coordinates
-                zoom: 10,
-              ),
-              onMapCreated: (controller) {
-                _mapController = controller;
-              },
-              onTap: (location) {
-                setState(() {
-                  _selectedLocation = location; // Update selected location
-                  _selectedAddress = null; // Clear previous address
-                });
-                _fetchAddress(location); // Fetch the address
-              },
-              markers: _selectedLocation != null
-                  ? {
-                      Marker(
-                        markerId: MarkerId('selected-location'),
-                        position: _selectedLocation!,
-                      ),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                GoogleMap(
+                  initialCameraPosition: CameraPosition(
+                    target: LatLng(28.0339, 1.6596),
+                    zoom: 17,
+                  ),
+                  onMapCreated: (controller) {
+                    _mapController = controller;
+                    if (_initialPosition != null) {
+                      _mapController!.animateCamera(
+                        CameraUpdate.newLatLng(_initialPosition!),
+                      );
                     }
-                  : {},
+                  },
+                  onTap: (location) {
+                    setState(() {
+                      _selectedLocation = location;
+                      _selectedAddress = null;
+                    });
+                    _fetchAddress(location);
+                  },
+                  markers: _selectedLocation != null
+                      ? {
+                          Marker(
+                            markerId: MarkerId('selected-location'),
+                            position: _selectedLocation!,
+                          ),
+                        }
+                      : {},
+                ),
+                if (_isFetchingLocation)
+  Center(
+    child: Container(
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 40),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.8),
+        borderRadius: BorderRadius.circular(10),
+        boxShadow: [
+          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4)),
+        ],
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CircularProgressIndicator(),
+          SizedBox(height: 10),
+          Text(
+            'Fetching your current location...',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+          ),
+        ],
+      ),
+    ),
+  ),
+ // Show loading while fetching location
+              ],
             ),
           ),
           if (_isLoading)
-            CircularProgressIndicator() // Show loading indicator while fetching address
+            CircularProgressIndicator()
           else if (_selectedAddress != null)
             Padding(
               padding: const EdgeInsets.all(8.0),

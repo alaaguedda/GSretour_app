@@ -58,7 +58,7 @@ class HomeView extends GetView<HomeController> {
                 padding: const EdgeInsets.symmetric(horizontal: 8).r,
                 child: GestureDetector(
                   child: Container(
-                    height: 120.h,
+                    height: 105.h,
                     width: 400.w,
                     alignment: Alignment.center,
                     child: Text(
@@ -74,7 +74,7 @@ class HomeView extends GetView<HomeController> {
                 ),
               ),
               SizedBox(
-                height: 30.h,
+                height: 0.h,
               ),
               TextFieldNavigator(
                 prefixIconSvg: IconsConstatns.search,
@@ -195,7 +195,7 @@ class HomeView extends GetView<HomeController> {
                                           return Padding(
                                             padding: EdgeInsets.symmetric(
                                                     horizontal: 8.0.w,
-                                                    vertical: 8)
+                                                    vertical: 8.h)
                                                 .r,
                                             child: AnimationAllDirection(
                                               delay: index * 10 + 200,
@@ -278,60 +278,55 @@ class HomeView extends GetView<HomeController> {
                         ),
                         // Placeholder for four white squares aligned horizontally
                         Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Expanded(
-                                child: Obx(() {
-                                  // Loading indicator while fetching categories
-                                  if (categoryController
-                                      .isLoadingCategories.value) {
-                                    return Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
-                                      children: List.generate(
-                                          4,
-                                          (index) =>
-                                              CategoryComponentShimmer()), // Show 4 shimmers
-                                    );
-                                  }
+  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  children: [
+    Expanded(
+      child: Obx(() {
+        if (categoryController.isLoadingCategories.value) {
+          return SizedBox(
+            height: 120.h, // Adjust to reduce shimmer height
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: List.generate(4, (index) => CategoryComponentShimmer()),
+            ),
+          );
+        }
 
-                                  // If no categories are available, display a message
-                                  if (categoryController
-                                      .availableCategories.isEmpty) {
-                                    return Center(
-                                        child: Text(StringAssetsConstants
-                                            .noCategoriesAvailable));
-                                  }
+        if (categoryController.availableCategories.isEmpty) {
+          return Center(
+              child: Text(StringAssetsConstants.noCategoriesAvailable));
+        }
 
-                                  // Get the first four categories or all if less than four
-                                  final categoriesToShow = categoryController
-                                      .availableCategories
-                                      .take(4)
-                                      .toList();
+        final categoriesToShow =
+            categoryController.availableCategories.take(4).toList();
 
-                                  return Row(
-                                    mainAxisAlignment: MainAxisAlignment
-                                        .spaceEvenly, // Adjust as needed
-                                    children: List.generate(
-                                        categoriesToShow.length, (index) {
-                                      final category = categoriesToShow[index];
+        return SizedBox(
+          height: 120.h, // Adjust to reduce overall row height
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: List.generate(categoriesToShow.length, (index) {
+              final category = categoriesToShow[index];
 
-                                      return Padding(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 8.0
-                                                .w), // Adjust padding as needed
-                                        child: CategoryComponent(
-                                          svgAssetPath: category.image,
-                                          name: category.name,
-                                          categoryId: category.id,
-                                        ),
-                                      );
-                                    }),
-                                  );
-                                }),
-                              ),
-                            ]),
-                        SizedBox(height: 10.h),
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8.0.w),
+                child: SizedBox(
+                  height: 120.h, // Adjust the individual category height
+                  child: CategoryComponent(
+                    svgAssetPath: category.image,
+                    name: category.name,
+                    categoryId: category.id,
+                  ),
+                ),
+              );
+            }),
+          ),
+        );
+      }),
+    ),
+  ],
+),
+
+                        SizedBox(height: 0.h),
                         Row(
                           children: [
                             Padding(

@@ -9,11 +9,11 @@ class CompanyDetailedProvider {
   // Fetch company details, reviews, and star counts in one request
   Future<CompanyDetailedList?> fetchCompanyDetailedList({
     required int companyId,
-    required int rating,
+    
     required Function onLoading,
     required Function onFinal,
   }) async {
-    print('this is the rating ::::::::::::::::::::: $rating');
+    
     ApiResponse? response = await HttpClientService.sendRequest(
       endPoint: '/company/reviews',
       requestType: HttpRequestTypes.post,
@@ -21,7 +21,7 @@ class CompanyDetailedProvider {
       onFinal: () => onFinal(),
       data: {
         'company_id': companyId,
-        'rating': rating,
+        
       },
     );
 

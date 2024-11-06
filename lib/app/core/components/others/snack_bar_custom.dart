@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 
 class SnackBarCustom extends StatelessWidget {
   final String title;
@@ -27,6 +28,7 @@ class SnackBarCustom extends StatelessWidget {
           Text(
             title,
             style: TextStyle(
+              fontFamily: FontsFamilyAssetsConstants.extraBold,
               color: Colors.white,
               fontWeight: FontWeight.bold,
               fontSize: 16,
@@ -37,18 +39,25 @@ class SnackBarCustom extends StatelessWidget {
       messageText: Text(
         message,
         style: TextStyle(
+          fontFamily: FontsFamilyAssetsConstants.bold,
           color: Colors.white,
           fontSize: 14,
         ),
       ),
       backgroundGradient: LinearGradient(
-        colors: [
-          Color.fromARGB(255, 237, 36, 36),
-          Color.fromARGB(255, 246, 168, 163),
+  colors: Get.locale?.languageCode == 'ar'
+      ? [
+          Color.fromARGB(255, 244, 102, 92),
+          Color.fromARGB(255, 255, 27, 27),
+        ]
+      : [
+          Color.fromARGB(255, 255, 27, 27),
+          Color.fromARGB(255, 244, 102, 92),
         ],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ),
+  begin: Alignment.topLeft,
+  end: Alignment.bottomRight,
+),
+
     );
   }
 

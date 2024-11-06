@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:firebase_core/firebase_core.dart'; // Import Firebase Core
+import 'package:firebase_core/firebase_core.dart'; 
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/services/local_notification_service.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
@@ -73,9 +74,10 @@ Future<void> requestAndRegisterNotification() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // await requestAndRegisterNotification();
-  // LocalNotificationService.initialize();
+   await requestAndRegisterNotification();
+   LocalNotificationService.initialize();
   // Initialize Firebase
+  
   await Firebase.initializeApp(
     options: const FirebaseOptions(
       apiKey: "AIzaSyC1BR8xyBsMoulnSUj6KEIZmzrYpPZ79pA", // Your API Key
@@ -84,6 +86,12 @@ void main() async {
       projectId: "raynna-53fa3", // Your Project ID
     ),
   ); // Add this line
+  await Geolocator.requestPermission()
+      .then((value) {})
+      .onError((error, stackTrace) async {
+    await Geolocator.requestPermission();
+    print("ERROR" + error.toString());
+});
 
   // Perform initialization
   await TranslationsAssetsReader.initialize();

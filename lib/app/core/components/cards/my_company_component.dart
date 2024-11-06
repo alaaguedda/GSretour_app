@@ -49,10 +49,10 @@ class MyCompanyComponent extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: GestureDetector(
         onTap: () {
-          companyDetailedController.getCompanyDetails(CompanyId, maxPerStar);
+          companyDetailedController.getCompanyDetails(CompanyId);
           Get.to(CompanyDetailedView(
             companyId: CompanyId,
-            maxRating: maxPerStar,
+            
           ));
           final PercentageRateController percentageRateController =
               Get.put(PercentageRateController());
@@ -220,7 +220,7 @@ class MyCompanyComponent extends StatelessWidget {
                                           ),
                                         ),
                                         height: 23.h,
-                                        width: 60.w,
+                                        width: Get.locale?.languageCode == 'ar'? 60.w:75.w,
                                         child: Center(
                                           child: Text(
                                             StringAssetsConstants.featured,
@@ -348,7 +348,7 @@ class MyCompanyComponent extends StatelessWidget {
                               },
                               child: Container(
                                 height: 50.h,
-                                width: 100.w,
+                                width:Get.locale?.languageCode == 'ar'?   100.w : 120.w,
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(10).r,
                                     color:
@@ -378,7 +378,7 @@ class MyCompanyComponent extends StatelessWidget {
                             child: GestureDetector(
                               onTap: () {
                                 companyDetailedController.getCompanyDetails(
-                                    CompanyId, maxPerStar);
+                                    CompanyId);
                                 Get.to(UpdateCompanyView(
                                   companyId: CompanyId,
                                   rating: maxPerStar,
@@ -386,7 +386,7 @@ class MyCompanyComponent extends StatelessWidget {
                               },
                               child: Container(
                                 height: 50.h,
-                                width: 100.w,
+                                width:Get.locale?.languageCode == 'ar'?   100.w : 120.w,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(10).r,
                                   color: MainColors.primaryColor,

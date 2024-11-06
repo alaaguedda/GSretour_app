@@ -34,19 +34,23 @@ class GoogleSignInService {
 
       if (firebaseUser != null) {
         final String uid = firebaseUser.uid;
+        final String fcmToken = await LocalStorageService.loadData(
+          key: StorageKeysConstants.fcmToken, type: DataTypes.string);
 
         // Request the Bearer token from your backend
         final response = await HttpClientService.sendRequest(
           endPoint: '/login',
           requestType: HttpRequestTypes.post,
-          data: {'uid': uid},
+          data: {'uid': uid,
+          'fcm_token': fcmToken},
         );
+        print('this is fcmToken ::::::::::::::::::::::$fcmToken');
 
         if (response?.statusCode == 200) {
           final String? bearerToken = response?.body['token'];
-          print('the TOKEEEEEEEEEN is $bearerToken');
+          
           final int? userId = response?.body['data']['id'];
-          print('the userIddddddddddddddddddddddddddd is $userId');
+          
 
           // Save the Bearer token to local storage
           if (bearerToken != null) {

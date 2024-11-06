@@ -44,7 +44,8 @@ class PercentageRateComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     
-    percentageRateController.maxRating.value = maxPercStar;
+    percentageRateController.maxRating.value = 0;
+    percentageRateController.resetMaxFlags();
     
 
     return Obx(() {

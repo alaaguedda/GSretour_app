@@ -86,7 +86,7 @@ class ReviewProvider {
 
   Future<List<ReviewModel>?> fetchReviewsByRating({
     required int companyId,
-    required int rating,
+     int? rating,
     required Function onLoading,
     required Function onFinal,
   }) async {

@@ -91,9 +91,13 @@ class BookmarkView extends StatelessWidget {
                         physics: const AlwaysScrollableScrollPhysics(),
                         children: [
                           Center(
-                            child: RobotLottieCompoenet(
-                              text: StringAssetsConstants.noBookmarkedCompanies,
-                              fontsize: 22,
+                            child: Container(
+                              height: 450.h,
+                              width: 320.w,
+                              child: RobotLottieCompoenet(
+                                text: StringAssetsConstants.noBookmarkedCompanies,
+                                fontsize: 21.sp,
+                              ),
                             ),
                           ),
                         ],
@@ -124,9 +128,13 @@ class BookmarkView extends StatelessWidget {
                               name: company.name,
                               location: company.address,
                               avatars: company.avatars,
-                              rating:
-                                  double.tryParse(company.avgRating ?? '0') ??
-                                      0.0,
+                              rating: double.tryParse(
+                                                    company!.avgRating!) !=
+                                                null
+                                            ? double.parse(double.tryParse(
+                                                    company!.avgRating!)!
+                                                .toStringAsFixed(1))
+                                            : 0.0,
                               height: 290.h,
                               width: 468.w,
                             ),

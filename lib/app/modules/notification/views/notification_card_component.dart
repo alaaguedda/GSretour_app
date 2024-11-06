@@ -8,13 +8,16 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:intl/intl.dart';
 
 import 'package:raynaa_app/app/models/notification_model.dart';
+import 'package:raynaa_app/app/modules/company_details/controllers/company_detailed_controller.dart';
+import 'package:raynaa_app/app/modules/company_details/views/company_detailed_view.dart';
 
 class NotificationCardComponent extends StatelessWidget {
-  const NotificationCardComponent(
+   NotificationCardComponent(
       {super.key,
       required this.notification,
       required this.deleteNotification,
       required this.isRead});
+      final CompanyDetailedController companyDetailedController = Get.put(CompanyDetailedController());
   final NotificationModel notification;
   final bool isRead;
   final Function(int notificationId) deleteNotification;
@@ -25,6 +28,11 @@ class NotificationCardComponent extends StatelessWidget {
       onTap: () {
         print(
             'this is urllllllllllllllllllllllllllllllllllllllllllllll ${notification.imagePath}');
+            companyDetailedController.getCompanyDetails(notification.companyId!);
+            Get.to(CompanyDetailedView(
+            companyId: notification.companyId!,
+            
+          ));
       },
       child: Padding(
         padding: const EdgeInsets.all(8.0),

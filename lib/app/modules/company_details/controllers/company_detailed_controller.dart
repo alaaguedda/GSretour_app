@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
+import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'dart:io';
 import 'package:raynaa_app/app/models/company_detailed_model.dart';
@@ -25,6 +27,11 @@ class CompanyDetailedController extends GetxController {
   final PageController pageController = PageController();
   RxInt currentIndex = 0.obs;
   RxBool isBookmarked = false.obs;
+  var userId = RxnInt();
+  Future<void> inituserId() async {
+    userId.value = await LocalStorageService.loadData(
+        key: StorageKeysConstants.userId, type: DataTypes.int);
+  }
 
 
   void updateCurrentIndex(int index) {
@@ -44,6 +51,7 @@ class CompanyDetailedController extends GetxController {
   void onInit() {
     super.onInit();
     initPageController();
+    inituserId();
   }
 
   @override
@@ -95,14 +103,14 @@ class CompanyDetailedController extends GetxController {
 }
 
   // Fetch company details, reviews, and star counts
-  Future<void> getCompanyDetails(int companyId, int rating) async {
+  Future<void> getCompanyDetails(int companyId ) async {
   reviews.clear();
   
   onLoadingCompanyDetailed(true);
   CompanyDetailedProvider()
       .fetchCompanyDetailedList(
     companyId: companyId,
-    rating: rating,
+    
     onLoading: () => onLoadingCompanyDetailed(true),
     onFinal: () => onLoadingCompanyDetailed(false),
   )

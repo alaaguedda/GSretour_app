@@ -54,7 +54,7 @@ class _ImagePickerExampleState extends State<ImagePickerExample> {
             child: Container(
               decoration: BoxDecoration(color: Colors.white),
               height: 120.h,
-              width: 300.w,
+              width: 345.w,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

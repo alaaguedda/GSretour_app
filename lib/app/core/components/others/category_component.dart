@@ -65,24 +65,47 @@ class CategoryComponent extends StatelessWidget {
                 padding:
                     EdgeInsets.only(left: 8.0, bottom: 7, right: 8.0, top: 8.r)
                         .r,
-                child: SvgPicture.network(
-                  svgAssetPath, // Unique SVG URL for each component
-                  height: 40.0.h,
-                  width: 40.0.w,
-                  placeholderBuilder: (context) => Shimmer.fromColors(
-                    baseColor: Colors.grey[300]!,
-                    highlightColor: Colors.grey[100]!,
-                    child: Container(
-                      height: 40.0.h, // Same height as the SVG
-                      width: 40.0.w, // Same width as the SVG
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.rectangle,
-                      ),
-                    ),
-                  ),
-                  fit: BoxFit.cover,
-                ),
+                child: (svgAssetPath.endsWith('.svg'))
+    ? SvgPicture.network(
+        svgAssetPath, // Unique SVG URL for each component
+        height: 40.0.h,
+        width: 40.0.w,
+        placeholderBuilder: (context) => Shimmer.fromColors(
+          baseColor: Colors.grey[300]!,
+          highlightColor: Colors.grey[100]!,
+          child: Container(
+            height: 40.0.h, // Same height as the SVG
+            width: 40.0.w, // Same width as the SVG
+            decoration: BoxDecoration(
+              color: Colors.white,
+              shape: BoxShape.rectangle,
+            ),
+          ),
+        ),
+        fit: BoxFit.cover,
+      )
+    : Image.network(
+        svgAssetPath,
+        height: 40.0.h,
+        width: 40.0.w,
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return Shimmer.fromColors(
+            baseColor: Colors.grey[300]!,
+            highlightColor: Colors.grey[100]!,
+            child: Container(
+              height: 40.0.h,
+              width: 40.0.w,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.rectangle,
+              ),
+            ),
+          );
+        },
+        fit: BoxFit.cover,
+      ),
+
               ),
               SizedBox(height: 5.h),
               Flexible(

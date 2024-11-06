@@ -51,7 +51,7 @@ class UpdateCompanyView extends StatelessWidget {
     return RefreshIndicator(
       onRefresh: () async {
         percentageRateController.updateMaxRating(rating);
-        await companyDetailedController.getCompanyDetails(companyId, rating);
+        await companyDetailedController.getCompanyDetails(companyId);
         await companyDetailedController.getReviewsByRating(companyId, rating);
       },
       child: Scaffold(
