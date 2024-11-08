@@ -70,7 +70,7 @@ class HomeSearchView extends StatelessWidget {
                   color: MainColors.greyColor,
                 ),
               ),
-              SizedBox(height: 20.h),
+              SizedBox(height: 0.h),
               // Scrollable Content for search results
               Expanded(
   child: Obx(() {
@@ -152,8 +152,8 @@ class HomeSearchView extends StatelessWidget {
                 physics: NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 4, // Four items per row
-                  crossAxisSpacing: 8.w,
-                  mainAxisSpacing: 4.h,
+                  crossAxisSpacing: 0.w,
+                  mainAxisSpacing: 0.h,
                   childAspectRatio: 1.1, // Adjust as needed for layout
                 ),
                 itemCount: filteredCategories.length,

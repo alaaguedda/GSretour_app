@@ -320,14 +320,10 @@ class ReviewDetailedView extends StatelessWidget {
                             ),
                             Obx(() {
                               if (!companyDetailedController
-                                      .onLoadingCompanyDetailed.value &&
-                                  reviewDetailed.value.reply == null &&
-                                  rateMyExperienceControllers.userId.value ==
-                                      ownerId) {
+                                  .onLoadingCompanyDetailed.value) {
                                 return Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(horizontal: 20)
-                                          .w,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20).w,
                                   child: Container(
                                     child: TextField(
                                       onChanged: (value) {
@@ -338,33 +334,41 @@ class ReviewDetailedView extends StatelessWidget {
                                         hintText: StringAssetsConstants
                                             .replytoComment,
                                         hintStyle: TextStyle(
-                                            fontFamily:
-                                                FontsFamilyAssetsConstants
-                                                    .light,
-                                            color: const Color.fromARGB(
-                                                255, 0, 0, 0)),
+                                          fontFamily: FontsFamilyAssetsConstants
+                                              .light,
+                                          color: const Color.fromARGB(
+                                              255, 0, 0, 0),
+                                        ),
                                         border: UnderlineInputBorder(
                                           borderSide: BorderSide(
-                                              strokeAlign: 0,
-                                              color: Colors
-                                                  .black), // Black underline
+                                            strokeAlign: 0,
+                                            color: Colors.black,
+                                          ),
                                         ),
                                         suffixIcon: IconButton(
-                                          icon: Icon(Icons.send,
-                                              color: Colors.black), // Send icon
+                                          icon: rateMyExperienceControllers
+                                                  .onLoadingSubmitReply.value
+                                              ? CircularProgressIndicator(
+                                                  color: Colors.black,
+                                                )
+                                              : Icon(
+                                                  Icons.send,
+                                                  color: Colors.black,
+                                                ),
                                           onPressed: () {
                                             rateMyExperienceControllers
                                                 .submitReply(
-                                                    companyId: reviewDetailed
-                                                        .value.companyId!,
-                                                    reviewId: reviewDetailed
-                                                        .value.id!)
-                                                .then((value) {
-                                              value == true
-                                                  ? reviewDetailed.value.reply =
-                                                      rateMyExperienceControllers
-                                                          .replyText.value
-                                                  : {};
+                                              companyId: reviewDetailed
+                                                  .value.companyId!,
+                                              reviewId: reviewDetailed.value.id!,
+                                            )
+                                            .then((value) {
+                                              if (value == true) {
+                                                // Update the reviewDetailed.value.reply directly
+                                                reviewDetailed.value.reply =
+                                                    rateMyExperienceControllers
+                                                        .replyText.value;
+                                              }
                                             });
                                           },
                                         ),
@@ -376,74 +380,61 @@ class ReviewDetailedView extends StatelessWidget {
                                 return Container();
                               }
                             }),
-                            SizedBox(
-                              height: 50.h,
-                            ),
+                            SizedBox(height: 50.h),
+                            // Display the reply component immediately after the user submits a reply
                             Obx(() {
-                              if (!companyDetailedController
-                                      .onLoadingCompanyDetailed.value &&
-                                  reviewDetailed.value.reply != null) {
+                              if (reviewDetailed.value.reply != null) {
                                 return Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: Container(
                                     width: 400.w,
-                                    height: 100.h,
+                                    padding: EdgeInsets.all(8.0),
                                     decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(20.r),
-                                        color: MainColors.whiteColor
-                                            .withOpacity(0.5)),
+                                      borderRadius: BorderRadius.circular(20.r),
+                                      color: MainColors.whiteColor
+                                          .withOpacity(0.5),
+                                    ),
                                     child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        SizedBox(
-                                          height: 5.w,
-                                          width: 3.w,
-                                        ),
                                         Row(
                                           children: [
-                                            SizedBox(
-                                              width: 3.w,
-                                            ),
-                                            SizedBox(
-                                              height: 45.h,
-                                              width: 45.w,
-                                              child: ClipOval(
-                                                child: NetworkImageComponent(
-                                                  imageLink:
-                                                      "${companyDetailedController.avielableCompanyDetailed()!.logoPath}",
-                                                ),
+                                            SizedBox(width: 3.w),
+                                            CircleAvatar(
+                                              radius: 30.r,
+                                              backgroundImage: NetworkImage(
+                                                "${companyDetailedController.avielableCompanyDetailed()!.logoPath}",
                                               ),
                                             ),
-                                            SizedBox(
-                                              width: 5.w,
-                                            ),
-                                            Center(
+                                            SizedBox(width: 10.w),
+                                            Expanded(
                                               child: placeHolderText(
-                                                  text:
-                                                      "${companyDetailedController.avielableCompanyDetailed()!.name}",
-                                                  fontSize: 18.sp,
-                                                  fontFamily:
-                                                      FontsFamilyAssetsConstants
-                                                          .bold),
+                                                text:
+                                                    "${companyDetailedController.avielableCompanyDetailed()!.name}",
+                                                fontSize: 18.sp,
+                                                fontFamily:
+                                                    FontsFamilyAssetsConstants
+                                                        .bold,
+                                              ),
                                             ),
                                           ],
                                         ),
-                                        Row(
-                                          children: [
-                                            Padding(
-                                              padding: EdgeInsets.only(
-                                                  left: 55.h,
-                                                  right: 55.h,
-                                                  top: 10.r),
-                                              child: placeHolderText(
-                                                  text: reviewDetailed
-                                                      .value.reply!,
-                                                  fontSize: 14.sp,
-                                                  fontFamily:
-                                                      FontsFamilyAssetsConstants
-                                                          .bold),
+                                        SizedBox(height: 8.h),
+                                        Padding(
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 10.w),
+                                          child: Text(
+                                            reviewDetailed.value.reply!,
+                                            style: TextStyle(
+                                              fontSize: 16.sp,
+                                              fontFamily:
+                                                  FontsFamilyAssetsConstants
+                                                      .bold,
                                             ),
-                                          ],
+                                            softWrap: true,
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -452,12 +443,10 @@ class ReviewDetailedView extends StatelessWidget {
                               } else {
                                 return Container();
                               }
-                            })
+                            }),
                           ],
                         ),
-                        SizedBox(
-                          height: 70.h,
-                        )
+                        SizedBox(height: 70.h),
                       ],
                     ),
                   ),

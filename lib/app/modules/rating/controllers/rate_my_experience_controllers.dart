@@ -72,6 +72,7 @@ class RateMyExperienceControllers extends GetxController {
         print('reply submitted successfully');
         Get.put(CompanyDetailedController());
         Get.find<CompanyDetailedController>().refresh();
+        showSuccessDialog();
         
         return true;
       }
@@ -85,7 +86,7 @@ class RateMyExperienceControllers extends GetxController {
   void showSuccessDialog() {
     Get.dialog(
       SubmitSuccessDialog(
-        successText: 'Review Submitted successfully',
+        successText: 'reply Submitted successfully',
       ),
       barrierDismissible: false,
     );

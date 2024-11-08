@@ -222,6 +222,7 @@ class CompanyController extends GetxController {
       if (value) {
         // Update local bookmark status
         print('company deleted successfully');
+        Get.back();
       } else {
         print('bookmark deletion failed');
       }

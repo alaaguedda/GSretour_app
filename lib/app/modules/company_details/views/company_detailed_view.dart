@@ -367,12 +367,7 @@ class CompanyDetailedView extends StatelessWidget {
                                                   .isNotEmpty)
                                                 GestureDetector(
                                                   onTap: () {
-                                                    SnackBarCustom(
-                                                            title:
-                                                                'Missing Data',
-                                                            message:
-                                                                'No Instagram entered')
-                                                        .show();
+                                                    launchInstagram(companyDetailedData.instagramUsername!);
                                                   },
                                                   child: Padding(
                                                     padding: const EdgeInsets.all(8.0),
