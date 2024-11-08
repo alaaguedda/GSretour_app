@@ -146,7 +146,7 @@ class HomeView extends GetView<HomeController> {
                                     Obx(
                                       () => placeHolderText(
                                           text:
-                                              "(${companyController.availableCompanies.value.length})",
+                                              "(${companyController.availableSpiecialCompany.value.length})",
                                           fontSize: 18.sp,
                                           fontFamily:
                                               FontsFamilyAssetsConstants.light),
@@ -278,53 +278,68 @@ class HomeView extends GetView<HomeController> {
                         ),
                         // Placeholder for four white squares aligned horizontally
                         Row(
-  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-  children: [
-    Expanded(
-      child: Obx(() {
-        if (categoryController.isLoadingCategories.value) {
-          return SizedBox(
-            height: 120.h, // Adjust to reduce shimmer height
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: List.generate(4, (index) => CategoryComponentShimmer()),
-            ),
-          );
-        }
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Expanded(
+                              child: Obx(() {
+                                if (categoryController
+                                    .isLoadingCategories.value) {
+                                  return SizedBox(
+                                    height: 120
+                                        .h, // Adjust to reduce shimmer height
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceEvenly,
+                                      children: List.generate(
+                                          4,
+                                          (index) =>
+                                              CategoryComponentShimmer()),
+                                    ),
+                                  );
+                                }
 
-        if (categoryController.availableCategories.isEmpty) {
-          return Center(
-              child: Text(StringAssetsConstants.noCategoriesAvailable));
-        }
+                                if (categoryController
+                                    .availableCategories.isEmpty) {
+                                  return Center(
+                                      child: Text(StringAssetsConstants
+                                          .noCategoriesAvailable));
+                                }
 
-        final categoriesToShow =
-            categoryController.availableCategories.take(4).toList();
+                                final categoriesToShow = categoryController
+                                    .availableCategories
+                                    .take(4)
+                                    .toList();
 
-        return SizedBox(
-          height: 120.h, // Adjust to reduce overall row height
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: List.generate(categoriesToShow.length, (index) {
-              final category = categoriesToShow[index];
+                                return SizedBox(
+                                  height: 120
+                                      .h, // Adjust to reduce overall row height
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    children: List.generate(
+                                        categoriesToShow.length, (index) {
+                                      final category = categoriesToShow[index];
 
-              return Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8.0.w),
-                child: SizedBox(
-                  height: 120.h, // Adjust the individual category height
-                  child: CategoryComponent(
-                    svgAssetPath: category.image,
-                    name: category.name,
-                    categoryId: category.id,
-                  ),
-                ),
-              );
-            }),
-          ),
-        );
-      }),
-    ),
-  ],
-),
+                                      return Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 8.0.w),
+                                        child: SizedBox(
+                                          height: 120
+                                              .h, // Adjust the individual category height
+                                          child: CategoryComponent(
+                                            svgAssetPath: category.image,
+                                            name: category.name,
+                                            categoryId: category.id,
+                                          ),
+                                        ),
+                                      );
+                                    }),
+                                  ),
+                                );
+                              }),
+                            ),
+                          ],
+                        ),
 
                         SizedBox(height: 0.h),
                         Row(

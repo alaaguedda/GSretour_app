@@ -75,10 +75,20 @@ class NotificationsView extends GetView<NotificationsController> {
                           itemCount: 8,
                         )
                       : (controller.notificationsData()?.data ?? []).isEmpty
-                          ? RobotLottieCompoenet(
-                              text: StringAssetsConstants.noNotificationsForNow,
-                              fontsize: 18,
-                            )
+                          ? Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                  height: 450.h,
+                                  width: 320.w,
+                                  child: RobotLottieCompoenet(
+                                    text: StringAssetsConstants.noNotificationsForNow,
+                                    fontsize: 21.sp,
+                                  ),
+                                ),
+                                SizedBox(height: 100.h,)
+                            ],
+                          )
                           : ListView.builder(
                               padding: EdgeInsets.only(bottom: 30.h),
                               controller:

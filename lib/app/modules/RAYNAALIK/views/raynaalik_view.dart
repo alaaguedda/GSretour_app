@@ -82,8 +82,8 @@ class RaynaalikView extends GetView<HomeController> {
                       padding: const EdgeInsets.all(16.0).r,
                       child: placeHolderText(
                           text: StringAssetsConstants.tryItAndReview,
-                          fontSize: 18.sp,
-                          fontFamily: FontsFamilyAssetsConstants.light),
+                          fontSize: 20.sp,
+                          fontFamily: FontsFamilyAssetsConstants.bold),
                     ),
                   ],
                 ),

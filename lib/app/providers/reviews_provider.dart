@@ -65,7 +65,7 @@ class ReviewProvider {
     required Function onFinal,
   }) async {
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/company/review/replay',
+      endPoint: '/company/review/reply',
       requestType: HttpRequestTypes.post,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),

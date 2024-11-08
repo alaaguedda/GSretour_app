@@ -60,3 +60,24 @@ void launchFacebook(String userName) async {
       }
     }
   }
+
+
+void launchDomain(String domain) async {
+  // Ensure the URL starts with 'http' or 'https' for a valid launch
+  
+    domain = '$domain';
+  
+
+  if (!await launchUrl(Uri.parse(domain),
+      mode: LaunchMode.externalApplication)) {
+    String googlePlayUrl =
+        'https://play.google.com/store/apps/details?id=com.android.chrome';
+
+    if (await canLaunch(googlePlayUrl)) {
+      await launch(googlePlayUrl);
+    } else {
+      // In case Google Play Store cannot be opened
+      print('Could not launch $googlePlayUrl');
+    }
+  }
+}

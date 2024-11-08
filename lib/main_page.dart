@@ -8,12 +8,14 @@ import 'package:raynaa_app/app/modules/bookmark/views/bookmark_view.dart';
 import 'package:raynaa_app/app/modules/home_page/views/home_page_view.dart';
 import 'package:raynaa_app/app/modules/notification/views/notification_view.dart';
 import 'package:raynaa_app/app/modules/notification/views/notification_yacine_view.dart.dart';
+import 'package:raynaa_app/app/modules/profile/controllers/user_controller.dart';
 import 'package:raynaa_app/app/modules/profile/views/profile_view.dart';
 import 'package:raynaa_app/app/modules/raynaalik/views/raynaalik_view.dart';
 import 'package:raynaa_app/main_page_controller.dart';
 
 class MainPage extends StatelessWidget {
   final BottomNavController _controller = Get.put(BottomNavController());
+  final UserController userController = Get.put(UserController());
 
   final List<Widget> _pages = [
     HomeView(),

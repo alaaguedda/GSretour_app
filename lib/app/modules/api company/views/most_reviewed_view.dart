@@ -42,24 +42,11 @@ class MostReviewedView extends GetView<HomeController> {
                 child: Padding(
                   padding: const EdgeInsets.all(0.0),
                   child: Row(
-                    textDirection: TextDirection.ltr,
+                    
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       // SizedBox(width: 68.w,),
-                      SizedBox(
-                        width: 60.w,
-                      ),
-                      Container(
-                        child: Text(
-                          StringAssetsConstants.mostRated,
-                          style: TextStyle(
-                            fontSize: 25.sp,
-                            fontFamily: FontsFamilyAssetsConstants.extraBold,
-                            color: Colors.black,
-                          ),
-                        ),
-                      ),
-                      GestureDetector(
+                       GestureDetector(
                         onTap: () {
                           Get.back();
                         },
@@ -72,6 +59,17 @@ class MostReviewedView extends GetView<HomeController> {
                           ),
                         ),
                       ),
+                      Container(
+                        child: Text(
+                          StringAssetsConstants.mostRated,
+                          style: TextStyle(
+                            fontSize: 25.sp,
+                            fontFamily: FontsFamilyAssetsConstants.extraBold,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                     SizedBox(width: 60.w,),
                     ],
                   ),
                 ),

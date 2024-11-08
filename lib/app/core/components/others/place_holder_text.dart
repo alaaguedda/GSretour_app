@@ -6,27 +6,26 @@ class placeHolderText extends StatelessWidget {
   final double fontSize;
   final Color color;
   final FontWeight fontWeight;
-  
   final String fontFamily;
+  final TextAlign textAlign; // Add this line
 
   const placeHolderText({
     Key? key,
     required this.text,
-    required this.fontSize, // Font size is now required
-    required this.fontFamily, // Font family is now required
-    this.color = Colors.black, // Default text color
-    this.fontWeight = FontWeight.normal, // Default font weight
-     // Default text alignment
+    required this.fontSize,
+    required this.fontFamily,
+    this.color = Colors.black,
+    this.fontWeight = FontWeight.normal,
+    this.textAlign = TextAlign.start, // Default alignment
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Text(
-      
       text,
-      
+      textAlign: textAlign, // Apply text alignment
       style: TextStyle(
-        fontSize: fontSize.sp, // Responsive font size
+        fontSize: fontSize.sp,
         color: color,
         fontWeight: fontWeight,
         fontFamily: fontFamily,

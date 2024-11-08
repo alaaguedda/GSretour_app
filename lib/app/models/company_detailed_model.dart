@@ -104,7 +104,7 @@ class ReviewModel {
   final int? companyId;
   final int? rating;
   final String? review;
-  final String? reply;
+   String? reply;
   final String? createdAt;
   final UserModel? user;
   final List<String>? pictures;

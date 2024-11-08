@@ -90,16 +90,21 @@ class BookmarkView extends StatelessWidget {
                       return ListView(
                         physics: const AlwaysScrollableScrollPhysics(),
                         children: [
-                          Center(
-                            child: Container(
-                              height: 450.h,
-                              width: 320.w,
-                              child: RobotLottieCompoenet(
-                                text: StringAssetsConstants.noBookmarkedCompanies,
-                                fontsize: 21.sp,
-                              ),
-                            ),
-                          ),
+                           Column(
+                             mainAxisAlignment: MainAxisAlignment.center,
+                             children: [
+                              SizedBox(height: 77.h,),
+                               Container(
+                                   height: 450.h,
+                                   width: 320.w,
+                                   child: RobotLottieCompoenet(
+                                     text: StringAssetsConstants.noBookmarkedCompanies,
+                                     fontsize: 20.sp,
+                                   ),
+                                 ),
+                                 SizedBox(height: 0.h,)
+                             ],
+                           )
                         ],
                       );
                     }

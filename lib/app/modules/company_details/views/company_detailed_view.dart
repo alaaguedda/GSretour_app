@@ -25,13 +25,15 @@ import 'package:raynaa_app/app/core/components/cards/review_component.dart';
 import 'package:raynaa_app/app/modules/company_details/views/company_detailed_shimmer.dart';
 import 'package:raynaa_app/app/modules/rating/views/rate_my_experience_view.dart';
 import 'package:raynaa_app/app/modules/review_page/view/all_reviews_view.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:html/parser.dart';
 import 'package:flutter_html/flutter_html.dart';
-
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 
 class CompanyDetailedView extends StatelessWidget {
+  User? user = FirebaseAuth.instance.currentUser;
   final ShareService _shareService = ShareService();
 
   final PercentageRateController percentageRateController =
@@ -62,6 +64,7 @@ class CompanyDetailedView extends StatelessWidget {
     controller.getCompanyDetails(companyId);
 
     return RefreshIndicator(
+      color: MainColors.primaryColor,
       onRefresh: () async {
         await controller.getCompanyDetails(companyId);
         await controller.getReviewsByRating(companyId, 0);
@@ -245,13 +248,17 @@ class CompanyDetailedView extends StatelessWidget {
                               if (!controller.onLoadingAddBookmark.value &&
                                   !controller.onLoadingRemoveBookmark.value) {
                                 if (controller.isBookmarked.value) {
-                                  controller.removeBookmark(
-                                      companyId:
-                                          companyDetailedData.companyId!);
+                                  user == null
+                                      ? Get.to(SignInView())
+                                      : controller.removeBookmark(
+                                          companyId:
+                                              companyDetailedData.companyId!);
                                 } else {
-                                  controller.addBookmark(
-                                      companyId:
-                                          companyDetailedData.companyId!);
+                                  user == null
+                                      ? Get.to(SignInView())
+                                      : controller.addBookmark(
+                                          companyId:
+                                              companyDetailedData.companyId!);
                                 }
                               }
                             },
@@ -322,133 +329,136 @@ class CompanyDetailedView extends StatelessWidget {
                                         children: [
                                           Row(
                                             mainAxisAlignment:
-                                                MainAxisAlignment.spaceEvenly,
+                                                MainAxisAlignment.center,
                                             children: [
-                                              GestureDetector(
-                                                onTap: () {
-                                                  SnackBarCustom(
-                                                          title: 'Missing Data',
-                                                          message:
-                                                              'No Facebook entred')
-                                                      .show();
-                                                  // launchFacebook(
-                                                  //     companyDetailedData!
-                                                  //         .facebookUsername!);
-                                                },
-                                                child: Container(
-                                                  width: 60,
-                                                  height: 60,
-                                                  decoration: BoxDecoration(
-                                                    gradient: LinearGradient(
-                                                      colors: [
-                                                        Color.fromARGB(
-                                                            255, 96, 129, 197),
-                                                        Color(0xFF3B5998)
-                                                      ], // Facebook gradient
+                                              if (companyDetailedData
+                                                  .facebookUsername!.isNotEmpty)
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    launchFacebook(
+                                                        companyDetailedData
+                                                            .facebookUsername!);
+                                                  },
+                                                  child: Padding(
+                                                    padding: const EdgeInsets.all(8.0),
+                                                    child: Container(
+                                                      width: 60,
+                                                      height: 60,
+                                                      decoration: BoxDecoration(
+                                                        gradient: LinearGradient(
+                                                          colors: [
+                                                            Color.fromARGB(255,
+                                                                96, 129, 197),
+                                                            Color(0xFF3B5998)
+                                                          ],
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                8),
+                                                      ),
+                                                      alignment: Alignment.center,
+                                                      child: Icon(Icons.facebook,
+                                                          color: Colors.white),
                                                     ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
                                                   ),
-                                                  alignment: Alignment.center,
-                                                  child: Icon(Icons.facebook,
-                                                      color: Colors.white),
                                                 ),
-                                              ),
-
-                                              // Instagram button
-                                              GestureDetector(
-                                                onTap: () {
-                                                  SnackBarCustom(
-                                                          title: 'Missing Data',
-                                                          message:
-                                                              'No instagram entred')
-                                                      .show();
-                                                },
-                                                child: Container(
-                                                  width: 60,
-                                                  height: 60,
-                                                  decoration: BoxDecoration(
-                                                    gradient: LinearGradient(
-                                                      colors: [
-                                                        Color(0xFFFEDA77),
-                                                        Color(0xFFD62976),
-                                                        Color(0xFF4F5BD5)
-                                                      ], // Instagram gradient
-                                                      begin: Alignment.topLeft,
-                                                      end:
-                                                          Alignment.bottomRight,
+                                              if (companyDetailedData
+                                                  .instagramUsername!
+                                                  .isNotEmpty)
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    SnackBarCustom(
+                                                            title:
+                                                                'Missing Data',
+                                                            message:
+                                                                'No Instagram entered')
+                                                        .show();
+                                                  },
+                                                  child: Padding(
+                                                    padding: const EdgeInsets.all(8.0),
+                                                    child: Container(
+                                                      width: 60,
+                                                      height: 60,
+                                                      decoration: BoxDecoration(
+                                                        gradient: LinearGradient(
+                                                          colors: [
+                                                            Color(0xFFFEDA77),
+                                                            Color(0xFFD62976),
+                                                            Color(0xFF4F5BD5)
+                                                          ],
+                                                          begin:
+                                                              Alignment.topLeft,
+                                                          end: Alignment
+                                                              .bottomRight,
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                8),
+                                                      ),
+                                                      alignment: Alignment.center,
+                                                      child: Icon(
+                                                          Icons.camera_alt,
+                                                          color: Colors.white),
                                                     ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
                                                   ),
-                                                  alignment: Alignment.center,
-                                                  child: Icon(Icons.camera_alt,
-                                                      color: Colors
-                                                          .white), // Instagram icon
                                                 ),
-                                              ),
-
-                                              // Chrome button
-                                              GestureDetector(
-                                                onTap: () {
-                                                  SnackBarCustom(
-                                                          title: 'Missing Data',
-                                                          message:
-                                                              'No Url entred')
-                                                      .show();
-                                                },
-                                                child: Container(
-                                                  width: 60,
-                                                  height: 60,
-                                                  decoration: BoxDecoration(
-                                                    gradient: LinearGradient(
-                                                      colors: [
-                                                        Color(0xFF34A853),
-                                                        Color(0xFFFBBC05),
-                                                        Color(0xFFEA4335)
-                                                      ], // Chrome colors
+                                              if (companyDetailedData
+                                                  .domain!.isNotEmpty)
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    launchDomain(companyDetailedData.domain!);
+                                                  },
+                                                  child: Padding(
+                                                    padding: const EdgeInsets.all(8.0),
+                                                    child: Container(
+                                                      width: 60,
+                                                      height: 60,
+                                                      decoration: BoxDecoration(
+                                                        gradient: LinearGradient(
+                                                          colors: [
+                                                            Color(0xFF34A853),
+                                                            Color(0xFFFBBC05),
+                                                            Color(0xFFEA4335)
+                                                          ],
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                8),
+                                                      ),
+                                                      alignment: Alignment.center,
+                                                      child: Icon(Icons.language,
+                                                          color: Colors.white),
                                                     ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
                                                   ),
-                                                  alignment: Alignment.center,
-                                                  child: Icon(Icons.language,
-                                                      color: Colors
-                                                          .white), // Chrome icon
                                                 ),
-                                              ),
-
-                                              // WhatsApp button
-                                              GestureDetector(
-                                                onTap: () {
-                                                  SnackBarCustom(
-                                                          title: 'Missing Data',
-                                                          message:
-                                                              'No Phone Number entred')
-                                                      .show();
-                                                },
-                                                child: Container(
-                                                  width: 60,
-                                                  height: 60,
-                                                  decoration: BoxDecoration(
-                                                    gradient: LinearGradient(
-                                                      colors: [
-                                                        Color(0xFF25D366),
-                                                        Color(0xFF128C7E)
-                                                      ], // WhatsApp gradient
+                                              if (companyDetailedData
+                                                  .mobile!.isNotEmpty)
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    launchAnotherApp(companyDetailedData.mobile!);
+                                                  },
+                                                  child: Padding(
+                                                    padding: const EdgeInsets.all(8.0),
+                                                    child: Container(
+                                                      width: 60,
+                                                      height: 60,
+                                                      decoration: BoxDecoration(
+                                                        gradient: LinearGradient(
+                                                          colors: [
+                                                            Color(0xFF25D366),
+                                                            Color(0xFF128C7E)
+                                                          ],
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                8),
+                                                      ),
+                                                      alignment: Alignment.center,
+                                                      child: Icon(Icons.call,
+                                                          color: Colors.white),
                                                     ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
                                                   ),
-                                                  alignment: Alignment.center,
-                                                  child: Icon(Icons.call,
-                                                      color: Colors.white),
                                                 ),
-                                              ),
                                             ],
                                           ),
 
@@ -945,9 +955,10 @@ class CompanyDetailedView extends StatelessWidget {
                                                 itemCount: reviewsToShow
                                                     .length, // Limit to 2 or fewer reviews
                                                 itemBuilder: (context, index) {
-                                                  final review =
-                                                      reviewsToShow[index];
+                                                  final Rx<ReviewModel> review =
+                                                      reviewsToShow[index].obs;
                                                   return ReviewComponent(
+                                                    index: index,
                                                     review: review,
                                                     ownerId: companyDetailedData
                                                         .ownerId!,
@@ -975,19 +986,27 @@ class CompanyDetailedView extends StatelessWidget {
                 right: 50.w,
                 bottom: 10.h,
                 child: companyDetailedData.ownerId != controller.userId.value
-    ? AnimatedButton(
-        buttonText: StringAssetsConstants.myrating,
-        onPressed: () {
-          // Print userId and ownerId values for debugging
-          print("Owner ID: ${companyDetailedData.ownerId}, User ID: ${controller.userId.value}");
+                    ? AnimatedButton(
+                        buttonText: StringAssetsConstants.myrating,
+                        onPressed: () {
+                          User? user = FirebaseAuth.instance.currentUser;
 
-          Get.to(RateMyExperienceView(
-            companyId: companyDetailedData!.companyId,
-          ));
-        },
-      )
-    : Container(), // Or SizedBox.shrink() to render nothing if IDs match
+                          if (user == null) {
+                            // If user is signed in, navigate to MainPage
+                            Get.to(() => SignInView());
+                          } else {
+                            // If user is not signed in, navigate to SignInView
+                            print(
+                                "Owner ID: ${companyDetailedData.ownerId}, User ID: ${controller.userId.value}");
 
+                            Get.to(RateMyExperienceView(
+                              companyId: companyDetailedData!.companyId,
+                            ));
+                          }
+                          // Print userId and ownerId values for debugging
+                        },
+                      )
+                    : Container(), // Or SizedBox.shrink() to render nothing if IDs match
               )
             ],
           );

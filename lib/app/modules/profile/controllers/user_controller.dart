@@ -22,7 +22,7 @@ class UserController extends GetxController {
         type: DataTypes.string); // Load token from local storage
 
     try {
-      UserModel? fetchedUser = await UserProvider().fetchUser(token);
+      UserModel? fetchedUser = await UserProvider().fetchUser();
       if (fetchedUser != null) {
         currentUser.value = fetchedUser; // Update the current user
       } else {

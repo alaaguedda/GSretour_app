@@ -1,3 +1,5 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -23,8 +25,10 @@ import 'package:raynaa_app/app/modules/profile/views/language_selector.dart';
 import 'package:raynaa_app/app/modules/profile/views/my_company_view.dart';
 import 'package:raynaa_app/app/modules/profile/views/share_company.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
+import 'package:raynaa_app/main_page.dart';
 
 class ProfileView extends StatelessWidget {
+  User? user = FirebaseAuth.instance.currentUser;
   final GoogleSignInService _googleSignInService = GoogleSignInService();
 
   final CompanyController companyController = Get.put(CompanyController());
@@ -38,6 +42,7 @@ class ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
@@ -97,6 +102,8 @@ class ProfileView extends StatelessWidget {
                             bottom: 0.h,
                             child: GestureDetector(
                                 onTap: () {
+                                  user == null?
+                                  Get.to(SignInView()):
                                   Get.to(AccountInfoPage());
                                 },
                                 child: Container(
@@ -135,7 +142,16 @@ class ProfileView extends StatelessWidget {
                 duration: 500,
                 child: GestureDetector(
                   onTap: () {
-                    Get.to(ShareCompanyView());
+                    User? user = FirebaseAuth.instance.currentUser;
+
+                    if (user == null) {
+                      // If user is signed in, navigate to MainPage
+                      Get.to(() => SignInView());
+                    } else {
+                      // If user is not signed in, navigate to SignInView
+
+                      Get.to(ShareCompanyView());
+                    }
                   },
                   child: Container(
                     padding:
@@ -198,7 +214,16 @@ class ProfileView extends StatelessWidget {
                       child: buildProfileButton(
                           StringAssetsConstants.accountInformation,
                           Icons.person, () {
-                        Get.to(AccountInfoPage());
+                        User? user = FirebaseAuth.instance.currentUser;
+
+                        if (user == null) {
+                          // If user is signed in, navigate to MainPage
+                          Get.to(() => SignInView());
+                        } else {
+                          // If user is not signed in, navigate to SignInView
+
+                          Get.to(AccountInfoPage());
+                        }
                       }),
                     ),
                     Divider(color: Colors.grey.shade400),
@@ -251,6 +276,9 @@ class ProfileView extends StatelessWidget {
                         howFar: 300,
                         child: buildProfileButton(
                             StringAssetsConstants.aboutApp, Icons.help, () {})),
+                     user == null
+                        ? Container()
+                        :
                     Divider(color: Colors.black26),
                     // AnimationAllDirection(
                     //     delay: 500,
@@ -261,37 +289,42 @@ class ProfileView extends StatelessWidget {
                     //     child: buildProfileButton(
                     //         StringAssetsConstants.callUs, Icons.call, () {})),
                     // Divider(color: Colors.black26),
-                    AnimationAllDirection(
-                      delay: 550,
-                      direction: Get.locale?.languageCode == 'ar'
-                          ? Direction.right
-                          : Direction.left,
-                      howFar: 300,
-                      child: buildProfileButton(
-                          StringAssetsConstants.signout, Icons.logout, () {
-                        showCustomDialog(context,
-                            dialogText: StringAssetsConstants.areYouSureLogOut,
-                            dialogTextColor: MainColors.blackColor,
-                            dialogBackgroundColor:
-                                Color.fromARGB(255, 255, 255, 255),
-                            dialogBorderColor:
-                                const Color.fromARGB(255, 255, 255, 255),
-                            buttonText1: StringAssetsConstants.confirm,
-                            buttonTextColor1: MainColors.whiteColor,
-                            buttonBackgroundColor1: Colors.red,
-                            buttonText2: StringAssetsConstants.cancel,
-                            buttonTextColor2:
-                                Color.fromARGB(255, 0, 0, 0),
-                            onPressedButton1: () async {
-                          try {
-                            await _googleSignInService.signOut();
-                            Get.offAll(SignInView());
-                          } catch (e) {
-                            print('Error during login');
-                          }
-                        }, onPressedButton2: () {});
-                      }, isLogout: true),
-                    ),
+
+                    user == null
+                        ? Container()
+                        : AnimationAllDirection(
+                            delay: 550,
+                            direction: Get.locale?.languageCode == 'ar'
+                                ? Direction.right
+                                : Direction.left,
+                            howFar: 300,
+                            child: buildProfileButton(
+                                StringAssetsConstants.signout, Icons.logout,
+                                () {
+                              showCustomDialog(context,
+                                  dialogText:
+                                      StringAssetsConstants.areYouSureLogOut,
+                                  dialogTextColor: MainColors.blackColor,
+                                  dialogBackgroundColor:
+                                      Color.fromARGB(255, 255, 255, 255),
+                                  dialogBorderColor:
+                                      const Color.fromARGB(255, 255, 255, 255),
+                                  buttonText1: StringAssetsConstants.confirm,
+                                  buttonTextColor1: MainColors.whiteColor,
+                                  buttonBackgroundColor1: Colors.red,
+                                  buttonText2: StringAssetsConstants.cancel,
+                                  buttonTextColor2:
+                                      Color.fromARGB(255, 0, 0, 0),
+                                  onPressedButton1: () async {
+                                try {
+                                  await _googleSignInService.signOut();
+                                  Get.offAll(MainPage());
+                                } catch (e) {
+                                  print('Error during login');
+                                }
+                              }, onPressedButton2: () {});
+                            }, isLogout: true),
+                          ),
                   ],
                 ),
               ),

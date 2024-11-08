@@ -54,11 +54,11 @@ class RateMyExperienceControllers extends GetxController {
   }
 
   RxBool onLoadingSubmitReply = false.obs;
-  void submitReply({
+  Future<bool> submitReply({
     required int companyId,
     required int reviewId,
     String reply = '',
-  }) {
+  }) async {
     ReviewProvider()
         .submitReviewReply(
       onLoading: () => onLoadingSubmitReply(true),
@@ -68,20 +68,18 @@ class RateMyExperienceControllers extends GetxController {
       reply: replyText.value,
     )
         .then((value) {
-      value
-          ? {
-              print('reply submitted successfully'),
-              Get.put(CompanyDetailedController()),
-              Get.find<CompanyDetailedController>().refresh(),
-              Get.back(),
-              SnackBarCustom(
-                      title: 'successfully',
-                      message: 'reply submitted successfully')
-                  .show(),
-            }
-          : print(
-              'reply submission failed :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::');
-    });
+      if (value) {
+        print('reply submitted successfully');
+        Get.put(CompanyDetailedController());
+        Get.find<CompanyDetailedController>().refresh();
+        
+        return true;
+      }
+
+      print(
+          'reply submission failed :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+          return false;
+    });return false;
   }
 
   void showSuccessDialog() {

@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/bookmarked_company_model.dart';
+import 'package:raynaa_app/app/models/category_model.dart';
 import 'package:raynaa_app/app/models/company_model.dart';
 import 'package:raynaa_app/app/modules/home_page/company_model_fake.dart';
 import 'package:raynaa_app/app/modules/home_page/company_data.dart';
@@ -36,6 +38,8 @@ class CompanyController extends GetxController {
     searchController.clear();
     super.onClose();
   }
+
+
 
   Future<void> fetchCompanies() async {
     onLoadingCompanies(true);

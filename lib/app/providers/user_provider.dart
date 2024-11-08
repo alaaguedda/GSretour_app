@@ -4,11 +4,11 @@ import 'package:raynaa_app/app/models/user_model.dart';
 // Update the path according to your project structure
 
 class UserProvider {
-  Future<UserModel?> fetchUser(String token) async {
+  Future<UserModel?> fetchUser() async {
     final response = await HttpClientService.sendRequest(
       endPoint: '/me', // Replace with your actual user API endpoint
       requestType: HttpRequestTypes.get,
-      header: {'Authorization': 'Bearer $token'},
+      // header: {'Authorization': 'Bearer $token'},
     );
 
     if (response != null && response.body != null) {

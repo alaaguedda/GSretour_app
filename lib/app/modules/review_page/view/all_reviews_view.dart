@@ -10,6 +10,7 @@ import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/components/cards/review_component.dart';
+import 'package:raynaa_app/app/models/company_detailed_model.dart';
 import 'package:raynaa_app/app/modules/company_details/controllers/company_detailed_controller.dart';
 import 'package:raynaa_app/app/modules/company_details/controllers/percentage_rate_controller.dart';
 import 'package:raynaa_app/app/modules/review_page/controllers/review_controller.dart';
@@ -185,8 +186,9 @@ class AllReviewsView extends StatelessWidget {
                         physics: NeverScrollableScrollPhysics(),
                         itemCount: reviewsToShow.length,
                         itemBuilder: (context, index) {
-                          final review = reviewsToShow[index];
+                          final Rx<ReviewModel> review = reviewsToShow[index].obs;
                           return ReviewComponent(
+                            index: index,
                             review: review,
                             ownerId: companyDetailedData!.ownerId!,
                           );

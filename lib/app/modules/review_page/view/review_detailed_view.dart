@@ -23,7 +23,7 @@ class ReviewDetailedView extends StatelessWidget {
   final RateMyExperienceControllers rateMyExperienceControllers =
       Get.put(RateMyExperienceControllers());
   // Accept the review data as a parameter
-  final ReviewModel reviewDetailed;
+  final Rx<ReviewModel> reviewDetailed;
   final bool? isVerified;
   final int? ownerId;
 
@@ -40,7 +40,7 @@ class ReviewDetailedView extends StatelessWidget {
 
     print(
         'this is user is :::::::::::::::::: ${rateMyExperienceControllers.userId.value}');
-    double avgRating = (reviewDetailed.rating!).toDouble();
+    double avgRating = (reviewDetailed.value.rating!).toDouble();
     return Scaffold(
       body: Stack(
         children: [
@@ -111,7 +111,7 @@ class ReviewDetailedView extends StatelessWidget {
                           children: [
                             CircleAvatar(
                               radius: 40.r, // Adjust radius as needed
-                              backgroundImage: AssetImage(reviewDetailed
+                              backgroundImage: NetworkImage(reviewDetailed.value
                                   .user!.image), // Replace with your image
                             ),
                             SizedBox(width: 16.w),
@@ -119,7 +119,7 @@ class ReviewDetailedView extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  reviewDetailed.user!.username,
+                                  reviewDetailed.value.user!.username,
                                   style: TextStyle(
                                     fontSize:
                                         24.sp, // Adjust font size as needed
@@ -211,7 +211,7 @@ class ReviewDetailedView extends StatelessWidget {
                               16.0.r), // Adjust padding as needed
                           color: Colors.transparent, // Background color
                           child: Text(
-                            reviewDetailed.review!,
+                            reviewDetailed.value.review!,
                             style: TextStyle(
                               fontFamily: FontsFamilyAssetsConstants.bold,
                               fontSize: 20.sp, // Adjust font size as needed
@@ -223,63 +223,91 @@ class ReviewDetailedView extends StatelessWidget {
 
                         // Horizontal Scrollable Images
                         // Displaying the pictures of the review
-                        reviewDetailed.pictures!.isEmpty
+                        reviewDetailed.value.pictures!.isEmpty
                             ? SizedBox()
                             : Column(
                                 children: [
                                   Text(
                                     StringAssetsConstants.textBelowImages,
                                     style: TextStyle(
-                                      fontSize:
-                                          16.sp, // Adjust font size as needed
-                                      color: Colors.black,
-                                    ),
+                                        fontSize:
+                                            16.sp, // Adjust font size as needed
+                                        color: Colors.black,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold),
                                   ),
                                   SizedBox(
                                     height: 25.h,
                                   ),
                                 ],
                               ),
-                        reviewDetailed.pictures!.isEmpty
+                        reviewDetailed.value.pictures!.isEmpty
                             ? SizedBox()
                             : SizedBox(
                                 height:
                                     150.h, // Set a height for the image list
                                 child: ListView.builder(
                                   scrollDirection: Axis.horizontal,
-                                  itemCount: reviewDetailed.pictures!
+                                  itemCount: reviewDetailed.value.pictures!
                                       .length, // Get the length of pictures
                                   itemBuilder: (context, index) {
                                     return Padding(
-                                      padding: const EdgeInsets.all(5.0),
-                                      child: Container(
-                                        height: 150.h,
-                                        width: 150.w, // Adjust width as needed
-                                        margin: EdgeInsets.only(right: 16.w),
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(8.r),
-                                          image: DecorationImage(
-                                            image: (() {
-                                              // Get the image URL
-                                              final imageUrl = reviewDetailed
-                                                  .pictures![index];
-                                              // Print the image URL for debugging
-                                              print(
-                                                  'Loading image from: $imageUrl');
-                                              // Return the NetworkImage
-                                              return NetworkImage(imageUrl);
-                                            })(),
-                                            fit: BoxFit.cover,
+                                        padding: const EdgeInsets.all(5.0),
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            showDialog(
+                                              context: context,
+                                              builder: (BuildContext context) {
+                                                return Dialog(
+                                                  backgroundColor: Colors
+                                                      .transparent, // Makes the dialog background transparent
+                                                  child: GestureDetector(
+                                                    onTap: () => Navigator.of(
+                                                            context)
+                                                        .pop(), // Close dialog on tap
+                                                    child: Container(
+                                                      decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(12.r),
+                                                        image: DecorationImage(
+                                                          image: NetworkImage(
+                                                              reviewDetailed
+                                                                      .value
+                                                                      .pictures![
+                                                                  index]),
+                                                          fit: BoxFit
+                                                              .contain, // Display the full image
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                            );
+                                          },
+                                          child: Container(
+                                            height: 150.h,
+                                            width: 150.w,
+                                            margin:
+                                                EdgeInsets.only(right: 16.w),
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(8.r),
+                                              image: DecorationImage(
+                                                image: NetworkImage(
+                                                    reviewDetailed.value
+                                                        .pictures![index]),
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
                                           ),
-                                        ),
-                                      ),
-                                    );
+                                        ));
                                   },
                                 ),
                               ),
 
-                        reviewDetailed.pictures!.isEmpty
+                        reviewDetailed.value.pictures!.isEmpty
                             ? SizedBox()
                             : SizedBox(height: 20.h),
 
@@ -293,7 +321,7 @@ class ReviewDetailedView extends StatelessWidget {
                             Obx(() {
                               if (!companyDetailedController
                                       .onLoadingCompanyDetailed.value &&
-                                  reviewDetailed.reply == null &&
+                                  reviewDetailed.value.reply == null &&
                                   rateMyExperienceControllers.userId.value ==
                                       ownerId) {
                                 return Padding(
@@ -328,9 +356,16 @@ class ReviewDetailedView extends StatelessWidget {
                                             rateMyExperienceControllers
                                                 .submitReply(
                                                     companyId: reviewDetailed
-                                                        .companyId!,
-                                                    reviewId:
-                                                        reviewDetailed.id!);
+                                                        .value.companyId!,
+                                                    reviewId: reviewDetailed
+                                                        .value.id!)
+                                                .then((value) {
+                                              value == true
+                                                  ? reviewDetailed.value.reply =
+                                                      rateMyExperienceControllers
+                                                          .replyText.value
+                                                  : {};
+                                            });
                                           },
                                         ),
                                       ),
@@ -347,7 +382,7 @@ class ReviewDetailedView extends StatelessWidget {
                             Obx(() {
                               if (!companyDetailedController
                                       .onLoadingCompanyDetailed.value &&
-                                  reviewDetailed.reply != null) {
+                                  reviewDetailed.value.reply != null) {
                                 return Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: Container(
@@ -401,7 +436,8 @@ class ReviewDetailedView extends StatelessWidget {
                                                   right: 55.h,
                                                   top: 10.r),
                                               child: placeHolderText(
-                                                  text: reviewDetailed.reply!,
+                                                  text: reviewDetailed
+                                                      .value.reply!,
                                                   fontSize: 14.sp,
                                                   fontFamily:
                                                       FontsFamilyAssetsConstants

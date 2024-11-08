@@ -32,9 +32,11 @@ class CategoryDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     companyController.categoryId.value = categoryId; // Set the categoryId
-    companyController
-        .fetchCompaniesByCategory(); // Fetch companies based on category
-    // Mark first load as complete
+
+    // Use an initState equivalent in GetX to load data on page load
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      companyController.fetchCompaniesByCategory(); // Fetch companies based on category
+    });
 
     return Scaffold(
       body: Stack(
@@ -47,7 +49,7 @@ class CategoryDetailPage extends StatelessWidget {
           ),
           Column(
             children: [
-              SizedBox(height: 90.h),
+              SizedBox(height: 70.h),
               Container(
                 height: 70.h,
                 color: Colors.transparent, // Background color
@@ -56,12 +58,7 @@ class CategoryDetailPage extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Container(
-                        height: 50.h,
-                        width: 50.w,
-                        // Add any widget or icon if needed
-                      ),
-                      // Title
+                      IconButton(onPressed: (){Get.back();}, icon: Icon(Icons.arrow_back)),
                       Text(
                         categoryName,
                         style: TextStyle(
@@ -70,11 +67,9 @@ class CategoryDetailPage extends StatelessWidget {
                           color: Colors.black,
                         ),
                       ),
-                      // Placeholder for additional action (if needed)
                       Container(
                         height: 50.h,
                         width: 50.w,
-                        // Add any widget or icon if needed
                       ),
                     ],
                   ),
@@ -84,7 +79,7 @@ class CategoryDetailPage extends StatelessWidget {
                 controller: companyController.searchController,
                 onChanged: (value) {
                   companyController.fetchCompaniesByCategory();
-                }, // Call the setSearchQuery method
+                },
                 hintText: StringAssetsConstants.search,
                 prefixIcon: SvgPicture.asset(
                   IconsConstatns.search,
@@ -93,8 +88,8 @@ class CategoryDetailPage extends StatelessWidget {
               ),
               Expanded(
                 child: Obx(() {
-                  if (companyController.onLoadingCompaniesByCategory.value &&
-                      companyController.availableCompaniesBycategory.isEmpty) {
+                  // Check for loading state and display shimmer or empty state
+                  if (companyController.onLoadingCompaniesByCategory.value) {
                     return ListView.builder(
                       itemCount: 4, // Display 4 shimmer components
                       itemBuilder: (context, index) {
@@ -102,6 +97,7 @@ class CategoryDetailPage extends StatelessWidget {
                       },
                     );
                   }
+
                   if (!companyController.onLoadingCompaniesByCategory.value &&
                       companyController.availableCompaniesBycategory.isEmpty) {
                     return Center(
@@ -113,14 +109,14 @@ class CategoryDetailPage extends StatelessWidget {
                             Icon(
                               Icons.info_outline,
                               color: Colors.grey,
-                              size: 50.sp, // Adjust size as needed
+                              size: 50.sp,
                             ),
                             SizedBox(height: 10.h),
                             Text(
                               StringAssetsConstants.noCompaniesInCategory,
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontSize: 18.sp, // Adjust font size as needed
+                                fontSize: 18.sp,
                                 fontFamily: FontsFamilyAssetsConstants.bold,
                                 color: Colors.grey[700],
                               ),
@@ -130,7 +126,7 @@ class CategoryDetailPage extends StatelessWidget {
                               StringAssetsConstants.tryAnotherCategory,
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                fontSize: 14.sp, // Adjust font size as needed
+                                fontSize: 14.sp,
                                 color: Colors.grey[600],
                               ),
                             ),
@@ -140,12 +136,10 @@ class CategoryDetailPage extends StatelessWidget {
                     );
                   }
 
-                  final filteredCompanies =
-                      companyController.availableCompaniesBycategory;
+                  final filteredCompanies = companyController.availableCompaniesBycategory;
 
                   return ListView.builder(
-                    padding:
-                        EdgeInsets.symmetric(vertical: 8.h, horizontal: 4.w),
+                    padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 4.w),
                     itemCount: filteredCompanies.length,
                     itemBuilder: (context, index) {
                       final company = filteredCompanies[index];
@@ -160,9 +154,7 @@ class CategoryDetailPage extends StatelessWidget {
                           location: company.address,
                           avatars: company.avatars,
                           rating: double.tryParse(company.avgRating!) != null
-                              ? double.parse(
-                                  (double.tryParse(company.avgRating!)!)
-                                      .toStringAsFixed(1))
+                              ? double.parse((double.tryParse(company.avgRating!)!).toStringAsFixed(1))
                               : 0.0,
                           imageUrl: company.logoPath,
                           width: MediaQuery.of(context).size.width,

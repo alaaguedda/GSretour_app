@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:raynaa_app/app/core/components/buttons/sign_in_button_component.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
 
@@ -100,7 +101,7 @@ class SignInView extends StatelessWidget {
 
                       if (user != null) {
                         // Successful sign-in, redirect to Main Page or Splash Screen
-                        Get.off(() =>
+                        Get.offAll(() =>
                             MainPage()); // Adjust to your splash screen widget
                       } else {
                         // Handle sign-in failure
@@ -111,6 +112,24 @@ class SignInView extends StatelessWidget {
                       }
                     },
                   ),
+                  SizedBox(
+                    height: 40.h,
+                  ),
+                  GestureDetector(
+                    onTap: (){
+                      Get.back();
+                    },
+                    child: Container(
+                      child: Text(
+                        'واصل كضيف',
+                        style: TextStyle(
+                          fontSize: 18.sp,
+                          fontFamily: FontsFamilyAssetsConstants.bold,
+                          decoration: TextDecoration.underline,
+                        ),
+                      ),
+                    ),
+                  )
                 ],
               ),
             ),

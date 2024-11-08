@@ -19,6 +19,16 @@ class CategoryController extends GetxController {
     super.onInit();
   }
 
+  RxList<CategoryModel> localCategoryForSearch = <CategoryModel>[].obs;
+
+// Update this function to filter local categories
+  void filterLocalCategories(String searchInput) {
+    localCategoryForSearch.value = availableCategories
+        .where((category) =>
+            category.name.toLowerCase().contains(searchInput.toLowerCase()))
+        .toList();
+  }
+
   void fetchCategories() async {
     isLoadingCategories(true);
     try {

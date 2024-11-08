@@ -12,11 +12,13 @@ import 'package:raynaa_app/app/modules/review_page/view/review_detailed_view.dar
 
 class ReviewComponent extends StatelessWidget {
   // Accept the review data as a parameter
-  final ReviewModel review; 
+  final Rx<ReviewModel> review; 
   final CompanyController companyController = Get.put(CompanyController());
 final int ownerId;
+final int index;
    ReviewComponent({
     Key? key,
+    required this.index,
     required this.review, // Required review object
     required this.ownerId// Required review object
   }) : super(key: key);
@@ -26,7 +28,7 @@ final int ownerId;
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        // Navigate to detailed review view when tapped
+        
         Get.to(() => ReviewDetailedView(reviewDetailed: review,ownerId: ownerId,));
       },
       child: Padding(
@@ -75,7 +77,7 @@ final int ownerId;
                           width: 25.w,
                           height: 25.h,
                           color:
-                              companyController.getRatingColor(review.rating!.toDouble()),
+                              companyController.getRatingColor(review.value.rating!.toDouble()),
                           child: Padding(
                             padding: const EdgeInsets.all(1.0).h,
                             child: Center(
@@ -100,7 +102,7 @@ final int ownerId;
                         bottom: 0,
                         child: Center(
                           child: Text(
-                            review.rating.toString(),
+                            review.value.rating.toString(),
                             style: TextStyle(
                                 fontSize:
                                     15.sp, // Adjust the font size as needed
@@ -112,7 +114,7 @@ final int ownerId;
                   ),
                 ),////////////////
                         Text(
-                          review.user!.username!, // Display username
+                          review.value.user!.username!, // Display username
                           textDirection: TextDirection.rtl,
                           style: TextStyle(
                             fontSize: 18.sp,
@@ -131,7 +133,7 @@ final int ownerId;
                             maxWidth: 0.67.sw,
                           ),
                           child: Text(
-                            review.review!, // Display comment
+                            review.value.review!, // Display comment
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis, // Ensure long comments don't overflow
                             textDirection: TextDirection.rtl,
@@ -149,7 +151,7 @@ final int ownerId;
               SizedBox(width: 10.w),
               CircleAvatar(
                 radius: 30.r,
-                backgroundImage: NetworkImage(review.user!.image!), // Display avatar
+                backgroundImage: NetworkImage(review.value.user!.image!), // Display avatar
               ),
             ],
           ),
