@@ -32,11 +32,13 @@ class CategoryDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     companyController.categoryId.value = categoryId; // Set the categoryId
-
+companyController.searchController.clear();
     // Use an initState equivalent in GetX to load data on page load
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      companyController.fetchCompaniesByCategory(); // Fetch companies based on category
-    });
+   
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+    Future.microtask(() => companyController.fetchCompaniesByCategory());
+  }); // Fetch companies based on category
+    
 
     return Scaffold(
       body: Stack(

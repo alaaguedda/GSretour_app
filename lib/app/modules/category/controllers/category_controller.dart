@@ -3,9 +3,7 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/models/category_model.dart';
 import 'package:raynaa_app/app/providers/categories_provider.dart';
 
-class CategoryState {
-  static bool hasFetchedCategories = false; // Static state
-}
+
 
 class CategoryController extends GetxController {
   RxBool isLoadingCategories = false.obs;
@@ -13,10 +11,9 @@ class CategoryController extends GetxController {
 
   @override
   void onInit() {
-    if (!CategoryState.hasFetchedCategories) {
-      fetchCategories(); // Fetch categories on initialization
-    }
+    
     super.onInit();
+    fetchCategories();
   }
 
   RxList<CategoryModel> localCategoryForSearch = <CategoryModel>[].obs;
@@ -40,8 +37,8 @@ class CategoryController extends GetxController {
       if (fetchedCategoryList != null &&
           fetchedCategoryList.categoryItems != null) {
         availableCategories.assignAll(fetchedCategoryList.categoryItems!);
-        CategoryState.hasFetchedCategories =
-            true; // Set flag to true after fetching
+
+         // Set flag to true after fetching
       } else {
         print(StringAssetsConstants.noCompaniesAvailable);
       }

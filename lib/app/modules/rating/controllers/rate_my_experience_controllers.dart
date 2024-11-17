@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/modules/company_details/controllers/company_detailed_controller.dart';
 import 'dart:io';
@@ -45,7 +46,7 @@ class RateMyExperienceControllers extends GetxController {
       value
           ? {
               print('Review submitted successfully'),
-              showSuccessDialog(),
+              showSuccessDialog(StringAssetsConstants.reviewSubmitted),
               companyDetailedController.getCompanyDetails(companyId),
               companyDetailedController.getReviewsByRating(companyId, 0)
             }
@@ -70,10 +71,10 @@ class RateMyExperienceControllers extends GetxController {
         .then((value) {
       if (value) {
         print('reply submitted successfully');
-        Get.put(CompanyDetailedController());
-        Get.find<CompanyDetailedController>().refresh();
-        showSuccessDialog();
         
+        showSuccessDialog(StringAssetsConstants.replySubmitted);
+        companyDetailedController.getCompanyDetails(companyId);
+              companyDetailedController.getReviewsByRating(companyId, 0);
         return true;
       }
 
@@ -83,10 +84,10 @@ class RateMyExperienceControllers extends GetxController {
     });return false;
   }
 
-  void showSuccessDialog() {
+  void showSuccessDialog(String text) {
     Get.dialog(
       SubmitSuccessDialog(
-        successText: 'reply Submitted successfully',
+        successText: text,
       ),
       barrierDismissible: false,
     );

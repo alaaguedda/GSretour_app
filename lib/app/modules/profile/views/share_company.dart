@@ -143,14 +143,17 @@ class _ShareCompanyViewState extends State<ShareCompanyView> {
                                           .show();
                                       return;
                                     } else if (_currentStep == 5 &&
-                                        controller
-                                                .mobileText.value?.isNotEmpty ==
-                                            true &&
-                                        (!controller.mobileText.value!
-                                                .isNumericOnly ||
+                                        (controller.mobileText.value?.isEmpty ==
+                                                true || // Check if empty
+                                            controller.mobileText.value ==
+                                                null || // Ensure it's not null
+                                            !controller.mobileText.value!
+                                                .isNumericOnly || // Check if not numeric
                                             controller
                                                     .mobileText.value!.length !=
-                                                10)) {
+                                                10)) // Check if length is not 10
+                                    // Check if length is not 10
+                                    {
                                       SnackBarCustom(
                                               title: StringAssetsConstants
                                                   .missingInformation,
@@ -158,16 +161,7 @@ class _ShareCompanyViewState extends State<ShareCompanyView> {
                                                   'Please add a correct 10-digit phone number.')
                                           .show();
                                       return;
-                                    } else if (_currentStep == 5 && 
-         controller.domainText.value?.isNotEmpty == true && 
-         !controller.domainText.value!.startsWith('http')) {
-  SnackBarCustom(
-    title: StringAssetsConstants.missingInformation,
-    message: 'Please add a correct Domain starting with http or https.'
-  ).show();
-  return;
-}
-
+                                    }
 
                                     // Increment step if validation passes
                                     if (_currentStep < 6) {
@@ -420,6 +414,13 @@ class _ShareCompanyViewState extends State<ShareCompanyView> {
                                         ),
                                       ),
                                       content: TextField(
+                                        style: TextStyle(
+                                          fontFamily: FontsFamilyAssetsConstants
+                                              .bold, // Font for entered text
+                                          color: Colors
+                                              .black, // Set text color if needed
+                                          fontSize: 16, // Adjust size as needed
+                                        ),
                                         onChanged: (value) {
                                           controller.companyName.value = value;
                                         },
@@ -550,6 +551,7 @@ class _ShareCompanyViewState extends State<ShareCompanyView> {
                                                               StringAssetsConstants
                                                                   .facebook,
                                                           hintStyle: TextStyle(
+                                                            fontSize: 17.sp,
                                                             fontFamily:
                                                                 FontsFamilyAssetsConstants
                                                                     .bold,
@@ -601,6 +603,7 @@ class _ShareCompanyViewState extends State<ShareCompanyView> {
                                                               StringAssetsConstants
                                                                   .instagram,
                                                           hintStyle: TextStyle(
+                                                            fontSize: 17.sp,
                                                             fontFamily:
                                                                 FontsFamilyAssetsConstants
                                                                     .bold,
@@ -651,6 +654,7 @@ class _ShareCompanyViewState extends State<ShareCompanyView> {
                                                               StringAssetsConstants
                                                                   .phoneNumber,
                                                           hintStyle: TextStyle(
+                                                            fontSize: 17.sp,
                                                             fontFamily:
                                                                 FontsFamilyAssetsConstants
                                                                     .bold,
@@ -701,6 +705,7 @@ class _ShareCompanyViewState extends State<ShareCompanyView> {
                                                               StringAssetsConstants
                                                                   .domain,
                                                           hintStyle: TextStyle(
+                                                            fontSize: 17.sp,
                                                             fontFamily:
                                                                 FontsFamilyAssetsConstants
                                                                     .bold,

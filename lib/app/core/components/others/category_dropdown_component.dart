@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/modules/profile/controllers/share_company_controller.dart';
 import 'package:raynaa_app/app/modules/profile/controllers/update_company_controller.dart';
@@ -47,21 +48,38 @@ class CategoryDropdown extends StatelessWidget {
                 Text(StringAssetsConstants.selectCategory),
               ],
             ),
-            items: shareCompanyController.availableCategories
-                .map(
-                  (category) => DropdownMenuItem<int>(
-                    value: category.id,
-                    child: Row(
-                      children: [
-                        SvgPicture.network(category.image,
-                            width: 24.w, height: 24.h),
-                        SizedBox(width: 8.0),
-                        Text(category.name),
-                      ],
-                    ),
+            items: shareCompanyController.availableCategories.map(
+              (category) {
+                // Check if the image URL ends with .svg
+                bool isSvg = category.image.toLowerCase().endsWith('.svg');
+
+                return DropdownMenuItem<int>(
+                  value: category.id,
+                  child: Row(
+                    children: [
+                      // Conditionally display Svg or Network Image
+                      isSvg
+                          ? SvgPicture.network(
+                              category.image,
+                              width: 24.w,
+                              height: 24.h,
+                            )
+                          : Image.network(
+                              category.image,
+                              width: 24.w,
+                              height: 24.h,
+                            ),
+                      SizedBox(width: 8.0),
+                      Text(
+                        category.name,
+                        style: TextStyle(
+                            fontFamily: FontsFamilyAssetsConstants.bold,fontSize: 18.sp),
+                      ),
+                    ],
                   ),
-                )
-                .toList(),
+                );
+              },
+            ).toList(),
             menuMaxHeight: 300.h,
             selectedItemBuilder: (BuildContext context) =>
                 shareCompanyController.availableCategories

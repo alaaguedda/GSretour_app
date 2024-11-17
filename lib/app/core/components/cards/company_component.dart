@@ -191,7 +191,7 @@ class _CompanyComponentState extends State<CompanyComponent> {
                   textDirection: TextDirection.ltr,
                   children: [
                     placeHolderText(
-                      text: 'موثق',
+                      text: StringAssetsConstants.verified,
                       fontSize: 17.sp,
                       fontFamily: FontsFamilyAssetsConstants.light,
                       color: MainColors.whiteColor,

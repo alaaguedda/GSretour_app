@@ -340,26 +340,41 @@ class CompanyDetailedView extends StatelessWidget {
                                                             .facebookUsername!);
                                                   },
                                                   child: Padding(
-                                                    padding: const EdgeInsets.all(8.0),
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            8.0),
                                                     child: Container(
-                                                      width: 60,
-                                                      height: 60,
-                                                      decoration: BoxDecoration(
-                                                        gradient: LinearGradient(
-                                                          colors: [
-                                                            Color.fromARGB(255,
-                                                                96, 129, 197),
-                                                            Color(0xFF3B5998)
-                                                          ],
+                                                        width: 60,
+                                                        height: 60,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          gradient:
+                                                              LinearGradient(
+                                                            colors: [
+                                                              Color.fromARGB(
+                                                                  255,
+                                                                  96,
+                                                                  129,
+                                                                  197),
+                                                              Color(0xFF3B5998)
+                                                            ],
+                                                          ),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
                                                         ),
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                                8),
-                                                      ),
-                                                      alignment: Alignment.center,
-                                                      child: Icon(Icons.facebook,
-                                                          color: Colors.white),
-                                                    ),
+                                                        alignment:
+                                                            Alignment.center,
+                                                        child: Container(
+                                                          height: 30.h,
+                                                          child:
+                                                              SvgPicture.asset(
+                                                            IconsConstatns
+                                                                .Facebook,
+                                                            color: MainColors
+                                                                .whiteColor,
+                                                          ),
+                                                        )),
                                                   ),
                                                 ),
                                               if (companyDetailedData
@@ -367,49 +382,63 @@ class CompanyDetailedView extends StatelessWidget {
                                                   .isNotEmpty)
                                                 GestureDetector(
                                                   onTap: () {
-                                                    launchInstagram(companyDetailedData.instagramUsername!);
+                                                    launchInstagram(
+                                                        companyDetailedData
+                                                            .instagramUsername!);
                                                   },
                                                   child: Padding(
-                                                    padding: const EdgeInsets.all(8.0),
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            8.0),
                                                     child: Container(
-                                                      width: 60,
-                                                      height: 60,
-                                                      decoration: BoxDecoration(
-                                                        gradient: LinearGradient(
-                                                          colors: [
-                                                            Color(0xFFFEDA77),
-                                                            Color(0xFFD62976),
-                                                            Color(0xFF4F5BD5)
-                                                          ],
-                                                          begin:
-                                                              Alignment.topLeft,
-                                                          end: Alignment
-                                                              .bottomRight,
+                                                        width: 60,
+                                                        height: 60,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          gradient:
+                                                              LinearGradient(
+                                                            colors: [
+                                                              Color(0xFFFEDA77),
+                                                              Color(0xFFD62976),
+                                                              Color(0xFF4F5BD5)
+                                                            ],
+                                                            begin: Alignment
+                                                                .topLeft,
+                                                            end: Alignment
+                                                                .bottomRight,
+                                                          ),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
                                                         ),
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                                8),
-                                                      ),
-                                                      alignment: Alignment.center,
-                                                      child: Icon(
-                                                          Icons.camera_alt,
-                                                          color: Colors.white),
-                                                    ),
+                                                        alignment:
+                                                            Alignment.center,
+                                                        child: SvgPicture.asset(
+                                                          IconsConstatns
+                                                              .instagram,
+                                                          color: MainColors
+                                                              .whiteColor,
+                                                        )),
                                                   ),
                                                 ),
                                               if (companyDetailedData
                                                   .domain!.isNotEmpty)
                                                 GestureDetector(
                                                   onTap: () {
-                                                    launchDomain(companyDetailedData.domain!);
+                                                    launchDomain(
+                                                        companyDetailedData
+                                                            .domain!);
                                                   },
                                                   child: Padding(
-                                                    padding: const EdgeInsets.all(8.0),
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            8.0),
                                                     child: Container(
                                                       width: 60,
                                                       height: 60,
                                                       decoration: BoxDecoration(
-                                                        gradient: LinearGradient(
+                                                        gradient:
+                                                            LinearGradient(
                                                           colors: [
                                                             Color(0xFF34A853),
                                                             Color(0xFFFBBC05),
@@ -417,11 +446,13 @@ class CompanyDetailedView extends StatelessWidget {
                                                           ],
                                                         ),
                                                         borderRadius:
-                                                            BorderRadius.circular(
-                                                                8),
+                                                            BorderRadius
+                                                                .circular(8),
                                                       ),
-                                                      alignment: Alignment.center,
-                                                      child: Icon(Icons.language,
+                                                      alignment:
+                                                          Alignment.center,
+                                                      child: Icon(
+                                                          Icons.language,
                                                           color: Colors.white),
                                                     ),
                                                   ),
@@ -430,25 +461,31 @@ class CompanyDetailedView extends StatelessWidget {
                                                   .mobile!.isNotEmpty)
                                                 GestureDetector(
                                                   onTap: () {
-                                                    launchAnotherApp(companyDetailedData.mobile!);
+                                                    launchPhoneApp(
+                                                        companyDetailedData
+                                                            .mobile!);
                                                   },
                                                   child: Padding(
-                                                    padding: const EdgeInsets.all(8.0),
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            8.0),
                                                     child: Container(
                                                       width: 60,
                                                       height: 60,
                                                       decoration: BoxDecoration(
-                                                        gradient: LinearGradient(
+                                                        gradient:
+                                                            LinearGradient(
                                                           colors: [
                                                             Color(0xFF25D366),
                                                             Color(0xFF128C7E)
                                                           ],
                                                         ),
                                                         borderRadius:
-                                                            BorderRadius.circular(
-                                                                8),
+                                                            BorderRadius
+                                                                .circular(8),
                                                       ),
-                                                      alignment: Alignment.center,
+                                                      alignment:
+                                                          Alignment.center,
                                                       child: Icon(Icons.call,
                                                           color: Colors.white),
                                                     ),
@@ -807,6 +844,7 @@ class CompanyDetailedView extends StatelessWidget {
                                         SizedBox(height: 20.h),
                                         // Second Part: Percentage Rate Component
                                         PercentageRateComponent(
+                                          
                                           companyId: companyId!,
                                           maxPercStar:
                                               companyDetailedData!.maxPerStar!,
@@ -849,20 +887,7 @@ class CompanyDetailedView extends StatelessWidget {
                                                       width: 60.w,
                                                       child: Row(
                                                         children: [
-                                                          placeHolderText(
-                                                              color: const Color
-                                                                  .fromARGB(
-                                                                  255,
-                                                                  116,
-                                                                  115,
-                                                                  115),
-                                                              text: companyDetailedData!
-                                                                  .reviewCount
-                                                                  .toString(),
-                                                              fontSize: 16.sp,
-                                                              fontFamily:
-                                                                  FontsFamilyAssetsConstants
-                                                                      .light),
+                                                         
                                                           placeHolderText(
                                                               text:
                                                                   StringAssetsConstants
@@ -870,7 +895,19 @@ class CompanyDetailedView extends StatelessWidget {
                                                               fontSize: 16.sp,
                                                               fontFamily:
                                                                   FontsFamilyAssetsConstants
-                                                                      .light)
+                                                                      .light),
+                                                                       Padding(
+                                                            padding: const EdgeInsets.symmetric(horizontal: 3),
+                                                            child: placeHolderText(
+                                                                color: Color.fromARGB(255, 0, 0, 0),
+                                                                text: '(${companyDetailedData
+                                                                    .reviewCount})'
+                                                                    ,
+                                                                fontSize: 16.sp,
+                                                                fontFamily:
+                                                                    FontsFamilyAssetsConstants
+                                                                        .light),
+                                                          ),
                                                         ],
                                                       ),
                                                     ),
@@ -940,7 +977,7 @@ class CompanyDetailedView extends StatelessWidget {
                                               // Limit the reviews to two at most
                                               final reviewsToShow =
                                                   filteredReviews
-                                                      .take(8)
+                                                      .take(10)
                                                       .toList();
 
                                               return ListView.builder(
@@ -957,6 +994,12 @@ class CompanyDetailedView extends StatelessWidget {
                                                     review: review,
                                                     ownerId: companyDetailedData
                                                         .ownerId!,
+                                                    userId: controller
+                                                                .userId.value !=
+                                                            null
+                                                        ? controller
+                                                            .userId.value!
+                                                        : -1,
                                                   ); // Pass each review to the component
                                                 },
                                               );

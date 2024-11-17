@@ -12,6 +12,7 @@ import 'package:raynaa_app/app/core/styles/http_client_service.dart';
 import 'package:raynaa_app/app/models/api_respoces.dart';
 import 'package:raynaa_app/app/models/category_model.dart';
 import 'package:raynaa_app/app/models/company_model.dart';
+import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
 
 class CompanyProvider {
@@ -148,9 +149,11 @@ class CompanyProvider {
   }
 
 //////////////////////////////////
-  Future<CompanyList?> fetchCompanyList({
+  Future<PaginationModel<CompanyModel>?> fetchCompanyList({
+    int? page,
     int? categoryId,
     String? searchText,
+    String? companyType,
     required Function onLoading,
     required Function onFinal,
   }) async {
@@ -162,18 +165,25 @@ class CompanyProvider {
     //     ? {print('this is search  ::::::::: $searchText')}
     //     : {print('no seach :::::::::::')};
     ApiResponse? response = await HttpClientService.sendRequest(
-        endPoint: '/company/get',
+        endPoint: '/company/get?page=$page',
         requestType: HttpRequestTypes.post,
         onLoading: () => onLoading(),
         onFinal: () => onFinal(),
         data: dio.FormData.fromMap({
           if (categoryId != 0) 'category_id': categoryId,
-          if (searchText != '') 'search': searchText
+          if (searchText != '') 'search': searchText,
+          if (companyType != null && companyType.isNotEmpty)
+            'type': companyType, // Improved condition
         }));
     print('API Response: ${response?.body}');
     if (response != null && response.body['data'] != null) {
-      return CompanyList.fromJson(response.body);
+      print(
+          'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: fetchCompanyList :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+      return PaginationModel.fromJson(
+          response.body['data'], CompanyModel.fromJson);
     } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+
       return null;
     }
   }

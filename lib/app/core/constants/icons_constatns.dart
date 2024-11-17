@@ -49,5 +49,6 @@ class IconsConstatns {
   static String verified = 'assets/icons/verified.svg';
   static String whatsapp = 'assets/icons/whatsapp.png';
   static String whatsappLogo = 'assets/icons/whatsapp_logo.png';
-  static String Facebook= 'assets/icons/facebook.png';
+  static String Facebook= 'assets/icons/facebook-svgrepo-com.svg';
+  static String instagram= 'assets/icons/instagram.svg';
 }

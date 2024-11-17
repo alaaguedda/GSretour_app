@@ -85,6 +85,7 @@ class GoogleSignInService {
 
     // Optionally, delete the Bearer token from local storage on sign-out
     await LocalStorageService.deleteData(key: StorageKeysConstants.userToken);
+    await LocalStorageService.deleteData(key: StorageKeysConstants.userId);
     // Optionally, remove the Bearer token from HttpClientService headers
   }
 }

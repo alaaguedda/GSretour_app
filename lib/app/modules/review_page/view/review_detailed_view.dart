@@ -26,18 +26,20 @@ class ReviewDetailedView extends StatelessWidget {
   final Rx<ReviewModel> reviewDetailed;
   final bool? isVerified;
   final int? ownerId;
+  final int? userId;
 
   ReviewDetailedView({
     Key? key,
     required this.reviewDetailed,
     required this.ownerId,
+    required this.userId,
     this.isVerified,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     print('this is owner is :::::::::::::::::: $ownerId');
-
+print('this is user from the last page :::::::::::::: $userId');
     print(
         'this is user is :::::::::::::::::: ${rateMyExperienceControllers.userId.value}');
     double avgRating = (reviewDetailed.value.rating!).toDouble();
@@ -210,7 +212,7 @@ class ReviewDetailedView extends StatelessWidget {
                           padding: EdgeInsets.all(
                               16.0.r), // Adjust padding as needed
                           color: Colors.transparent, // Background color
-                          child: Text(
+                          child: Text(textDirection: TextDirection.rtl,
                             reviewDetailed.value.review!,
                             style: TextStyle(
                               fontFamily: FontsFamilyAssetsConstants.bold,
@@ -320,22 +322,30 @@ class ReviewDetailedView extends StatelessWidget {
                             ),
                             Obx(() {
                               if (!companyDetailedController
-                                  .onLoadingCompanyDetailed.value) {
+                                      .onLoadingCompanyDetailed.value &&
+                                  reviewDetailed.value.reply == null && userId == ownerId) {
                                 return Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 20).w,
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 20)
+                                          .w,
                                   child: Container(
                                     child: TextField(
+                                      style: TextStyle(
+    fontFamily: FontsFamilyAssetsConstants.light, // Font for entered text
+    color: Colors.black, // Set text color if needed
+    fontSize: 16, // Adjust size as needed
+  ),
                                       onChanged: (value) {
                                         rateMyExperienceControllers
                                             .replyText.value = value;
                                       },
                                       decoration: InputDecoration(
+                                        
                                         hintText: StringAssetsConstants
                                             .replytoComment,
                                         hintStyle: TextStyle(
-                                          fontFamily: FontsFamilyAssetsConstants
-                                              .light,
+                                          fontFamily:
+                                              FontsFamilyAssetsConstants.bold,
                                           color: const Color.fromARGB(
                                               255, 0, 0, 0),
                                         ),
@@ -360,9 +370,10 @@ class ReviewDetailedView extends StatelessWidget {
                                                 .submitReply(
                                               companyId: reviewDetailed
                                                   .value.companyId!,
-                                              reviewId: reviewDetailed.value.id!,
+                                              reviewId:
+                                                  reviewDetailed.value.id!,
                                             )
-                                            .then((value) {
+                                                .then((value) {
                                               if (value == true) {
                                                 // Update the reviewDetailed.value.reply directly
                                                 reviewDetailed.value.reply =

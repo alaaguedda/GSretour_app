@@ -32,6 +32,11 @@ class CustomTextField extends StatelessWidget {
       width: 400.w,
       margin: EdgeInsets.symmetric(horizontal: 8.0.w, vertical: 16.h),
       child: TextField(
+        style: TextStyle(
+    fontFamily: FontsFamilyAssetsConstants.light, // Font for entered text
+    color: Colors.black, // Set text color if needed
+    fontSize: 16, // Adjust size as needed
+  ),
         controller: controller,
         onChanged: onChanged,
         cursorColor: MainColors.selectedcolor,

@@ -126,8 +126,9 @@
      "pleaseAddLogo": "Please add a logo",
      "updating": "Updating ...",
      "areYouSureLogOut": "Are you sure you want to log out?",
-     "areYouSureDeleteAccount": "Are you sure you want to delete your account?"
-     
+     "areYouSureDeleteAccount": "Are you sure you want to delete your account?",
+     "replied": "replied",
+  "SearchPage": "Search page"
       
 
 }

@@ -7,4 +7,6 @@ class StorageKeysConstants {
   static const String localeLang = 'local_lang';
   static const String localeTheme = 'local_theme';
   static const String userLanguage = 'user_language';
+  static const String userGender = 'user_language';
+  static const String userBirthday = 'user_language';
 }

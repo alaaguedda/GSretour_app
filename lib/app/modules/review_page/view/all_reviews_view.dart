@@ -84,36 +84,39 @@ class AllReviewsView extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 20.h),
+                      SizedBox(height: 10.h),
                     ],
                   ),
                 ),
 
                 // Rating Filters Row
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: List.generate(5, (index) {
-                    return Obx(() {
-                      int rating = index + 1;
-                      // Determine selected state based on preChooseRating for the first load
-                      bool isSelected =
-                          percentageRateController.maxRating.value == rating;
-                      return GestureDetector(
-                        onTap: () {
-                          companyDetailedController.getAllReviewsByRating(
-                              companyId, rating);
-                          companyDetailedController
-                              .updateSelectedRating(rating);
-                          percentageRateController.maxRating.value = rating;
-                        },
-                        child: reviewRatingFilter(
-                          rating:
-                              rating, // Use the actual rating value for display
-                          isSelected: isSelected,
-                        ),
-                      );
-                    });
-                  }),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10).r,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: List.generate(5, (index) {
+                      return Obx(() {
+                        int rating = index + 1;
+                        // Determine selected state based on preChooseRating for the first load
+                        bool isSelected =
+                            percentageRateController.maxRating.value == rating;
+                        return GestureDetector(
+                          onTap: () {
+                            companyDetailedController.getAllReviewsByRating(
+                                companyId, rating);
+                            companyDetailedController
+                                .updateSelectedRating(rating);
+                            percentageRateController.maxRating.value = rating;
+                          },
+                          child: reviewRatingFilter(
+                            rating:
+                                rating, // Use the actual rating value for display
+                            isSelected: isSelected,
+                          ),
+                        );
+                      });
+                    }),
+                  ),
                 ),
 
                 // Reviews List
@@ -191,6 +194,7 @@ class AllReviewsView extends StatelessWidget {
                             index: index,
                             review: review,
                             ownerId: companyDetailedData!.ownerId!,
+                            userId: companyDetailedController.userId.value!,
                           );
                         },
                       );
@@ -207,15 +211,27 @@ class AllReviewsView extends StatelessWidget {
 }
 
 Widget reviewRatingFilter({required int rating, required bool isSelected}) {
+  Color getColorForRating(int rating) {
+    if (rating == 1) {
+      return Colors.red;
+    } else if (rating == 2 || rating == 3) {
+      return Colors.orange;
+    } else {
+      return MainColors.primaryColor;
+    }
+  }
+
+  Color borderColor = getColorForRating(rating);
+  Color backgroundColor = isSelected ? borderColor : Color.fromARGB(190, 255, 255, 255);
+  Color textColor = isSelected ? MainColors.whiteColor : borderColor;
+
   return Container(
     width: 78.w,
     height: 60.h,
     decoration: BoxDecoration(
-      border: Border.all(color: MainColors.primaryColor, width: 2.8.w),
+      border: Border.all(color: borderColor, width: 2.8.w),
       borderRadius: BorderRadius.circular(20).r,
-      color: isSelected
-          ? MainColors.primaryColor
-          : const Color.fromARGB(190, 255, 255, 255),
+      color: backgroundColor,
     ),
     child: Padding(
       padding: const EdgeInsets.all(10.0).r,
@@ -223,21 +239,20 @@ Widget reviewRatingFilter({required int rating, required bool isSelected}) {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           placeHolderText(
-              color:
-                  isSelected ? MainColors.whiteColor : MainColors.primaryColor,
-              text: rating.toString(),
-              fontSize: 25.sp,
-              fontFamily: FontsFamilyAssetsConstants.extraBold),
-          SizedBox(
-            width: 5.w,
+            color: textColor,
+            text: rating.toString(),
+            fontSize: 25.sp,
+            fontFamily: FontsFamilyAssetsConstants.extraBold,
           ),
+          SizedBox(width: 5.w),
           SvgPicture.asset(
             IconsConstatns.raynaaLikStar,
             height: 25.h,
-            color: isSelected ? MainColors.whiteColor : MainColors.primaryColor,
-          )
+            color: textColor,
+          ),
         ],
       ),
     ),
   );
 }
+

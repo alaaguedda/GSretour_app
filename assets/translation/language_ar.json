@@ -6,7 +6,7 @@
     "welcome": "مرحبا بك",
     "see": "شاهد",
     "watchReviewsAndShare": "شاهد",
-    "seeReviews": "شاهد تجارب و تقــــييمات الآخــرين وقم بالمــشاركة معهــم",
+    "seeReviews": "استكشف وشارك واتخذ قرارك بثقة",
     "chooseLogin": "اختر طريقة لتسجيل الدخول",
     "pickLogo": "اختر الشعار",
     "next": "التالي",
@@ -123,10 +123,15 @@
   "domain": "المجال",
   "submitting": "جارٍ الإرسال...",
   "verified": "موثق",
-   "pleaseAddLogo": "يرجى إضافة شعار",
-   "updating": "جارٍ التحديث ...",
-    "areYouSureLogOut": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
-       "areYouSureDeleteAccount": "هل أنت متأكد أنك تريد حذف الحساب؟"
+  "pleaseAddLogo": "يرجى إضافة شعار",
+  "updating": "جارٍ التحديث ...",
+  "areYouSureLogOut": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+  "areYouSureDeleteAccount": "هل أنت متأكد أنك تريد حذف الحساب؟",
+  "replied": "تم الرد",
+  "SearchPage": "صفحة البحث",
+  "reviewSubmitted": "تم ارسال المراجعة",
+  "replySubmitted": "تم ارسال الرد",
+  "noCompaniesMatchSearch": "لا يوجد شركات موافقة لهذا البحث"
 
 }
   

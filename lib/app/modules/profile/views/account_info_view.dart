@@ -17,11 +17,13 @@ import 'package:raynaa_app/app/modules/profile/controllers/date_picker_controlle
 import 'package:raynaa_app/app/modules/profile/controllers/gender_selection_controler.dart';
 import 'package:raynaa_app/app/core/components/others/gender_selection_component.dart';
 import 'package:raynaa_app/app/modules/profile/controllers/account_info_controller.dart';
+import 'package:raynaa_app/app/modules/profile/controllers/user_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
 
 class AccountInfoPage extends StatelessWidget {
   final GoogleSignInService _googleSignInService = GoogleSignInService();
   final GenderController genderController = Get.put(GenderController());
+  final UserController userController = Get.put(UserController());
   final AccountInfoController accountInfoController =
       Get.put(AccountInfoController());
   final ImagePicker _picker = ImagePicker();
@@ -157,7 +159,7 @@ class AccountInfoPage extends StatelessWidget {
                       child: Obx(() {
                         return placeHolderText(
                             color: MainColors.primaryColor,
-                            text: accountInfoController.username.value,
+                            text: '${userController.currentUser.value?.username ?? 'Guest'}',
                             fontSize: 20.sp,
                             fontFamily: FontsFamilyAssetsConstants.bold);
                       }),
@@ -224,7 +226,7 @@ class AccountInfoPage extends StatelessWidget {
                                   },
                                   decoration: InputDecoration(
                                     hintText:
-                                        accountInfoController.username.value,
+                                        '${userController.currentUser.value?.username ?? 'Guest'}',
                                     hintStyle: TextStyle(
                                         fontFamily:
                                             FontsFamilyAssetsConstants.bold,

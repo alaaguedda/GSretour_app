@@ -77,9 +77,9 @@ class CategoryView extends StatelessWidget {
                       child: GridView.count(
                         crossAxisCount: 4, // 4 items horizontally
                         crossAxisSpacing: 0.w,
-                        mainAxisSpacing: 50.h,
+                        mainAxisSpacing: 40.h,
                         children: List.generate(
-                            8,
+                            16,
                             (index) =>
                                 CategoryComponentShimmer()), // Display 8 shimmer placeholders
                       ),
@@ -98,7 +98,7 @@ class CategoryView extends StatelessWidget {
                     child: GridView.count(
                       crossAxisCount: 4, // 4 items horizontally
                       crossAxisSpacing: 0.w,
-                      mainAxisSpacing: 45.h,
+                      mainAxisSpacing: 40.h,
                       children: categoryController.availableCategories
                           .map((category) => CategoryComponent(
                                 svgAssetPath: category.image,

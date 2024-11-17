@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:io';
 
-void launchAnotherApp(String? userPhoneNumber) async {
+void launchWhatsApp(String? userPhoneNumber) async {
   var phoneNumber = userPhoneNumber!.substring(1);
   var url = 'https://wa.me/+213$phoneNumber';
   if (!await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication)) {
@@ -19,6 +19,23 @@ void launchAnotherApp(String? userPhoneNumber) async {
 
   
 }
+
+
+void launchPhoneApp(String? userPhoneNumber) async {
+  if (userPhoneNumber != null && userPhoneNumber.isNotEmpty) {
+    var phoneNumber = userPhoneNumber.startsWith('+')
+        ? userPhoneNumber
+        : '+213${userPhoneNumber.substring(1)}'; // Add country code if necessary
+
+    var url = 'tel:$phoneNumber';
+    if (!await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication)) {
+      print('Could not launch $url');
+    }
+  } else {
+    print('Invalid phone number');
+  }
+}
+
 void launchFacebook(String userName) async {
     if (userName.startsWith('http')) {
       // Extract the username from the URL by splitting on '/'

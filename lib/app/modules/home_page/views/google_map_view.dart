@@ -6,7 +6,6 @@ import 'package:http/http.dart' as http;
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 
-
 class GoogleMapView extends StatefulWidget {
   @override
   _GoogleMapViewState createState() => _GoogleMapViewState();
@@ -76,8 +75,11 @@ class _GoogleMapViewState extends State<GoogleMapView> {
       if (response.statusCode == 200) {
         final Map<String, dynamic> data = json.decode(response.body);
 
-        String? baladia = data['address']['suburb'] ?? data['address']['neighbourhood'];
-        String? city = data['address']['city'] ?? data['address']['town'] ?? data['address']['village'];
+        String? baladia =
+            data['address']['suburb'] ?? data['address']['neighbourhood'];
+        String? city = data['address']['city'] ??
+            data['address']['town'] ??
+            data['address']['village'];
         String? country = data['address']['country'];
 
         setState(() {
@@ -137,8 +139,8 @@ class _GoogleMapViewState extends State<GoogleMapView> {
               children: [
                 GoogleMap(
                   initialCameraPosition: CameraPosition(
-                    target: LatLng(28.0339, 1.6596),
-                    zoom: 17,
+                    target: LatLng(36.7372, 3.0866),
+                    zoom: 14,
                   ),
                   onMapCreated: (controller) {
                     _mapController = controller;
@@ -165,30 +167,35 @@ class _GoogleMapViewState extends State<GoogleMapView> {
                       : {},
                 ),
                 if (_isFetchingLocation)
-  Center(
-    child: Container(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 40),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.8),
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4)),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CircularProgressIndicator(),
-          SizedBox(height: 10),
-          Text(
-            'Fetching your current location...',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-          ),
-        ],
-      ),
-    ),
-  ),
- // Show loading while fetching location
+                  Center(
+                    child: Container(
+                      padding:
+                          EdgeInsets.symmetric(vertical: 20, horizontal: 40),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.8),
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: [
+                          BoxShadow(
+                              color: Colors.black26,
+                              blurRadius: 8,
+                              offset: Offset(0, 4)),
+                        ],
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          CircularProgressIndicator(),
+                          SizedBox(height: 10),
+                          Text(
+                            'Fetching your current location...',
+                            style: TextStyle(
+                                fontSize: 16, fontWeight: FontWeight.w500),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                // Show loading while fetching location
               ],
             ),
           ),

@@ -11,8 +11,8 @@ class UserProvider {
       // header: {'Authorization': 'Bearer $token'},
     );
 
-    if (response != null && response.body != null) {
-      return UserModel.fromJson(response.body);
+    if (response != null && response.body['data'] != null) {
+      return UserModel.fromJson(response.body['data']);
     } else {
       return null; // Handle the case where user data is not fetched
     }

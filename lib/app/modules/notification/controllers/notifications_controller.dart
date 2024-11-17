@@ -23,36 +23,6 @@ class NotificationsController extends GetxController {
     getNotifications();
   }
 
-  // Future<void> getNotifications() async {
-  //   await AutheProvider()
-  //       .getNotifications(
-  //     page: notificationsCurrentPage,
-  //     onLoading: () => isLoadingGetNotifications(true),
-  //     onFinal: () => isLoadingGetNotifications(false),
-  //   )
-  //       .then((notifications) {
-  //     if (notifications != null) {
-  //       if (notificationsCurrentPage == 1) {
-  //         notificationsData(notifications);
-
-  //         notificationsData.refresh();
-  //         print("start notitis:");
-  //         notificationsData()?.data?.forEach((element) {
-  //           print(element.toJson());
-  //         });
-  //       } else {
-  //         notificationsData()?.data?.addAll(notifications.data ?? []);
-
-  //         notificationsData.refresh();
-
-  //         print("notitis:");
-  //         notificationsData()?.data?.forEach((element) {
-  //           print(element.toJson());
-  //         });
-  //       }
-  //     }
-  //   });
-  // }
   Future<void> getNotifications() async {
     await NotificationProvider()
         .getNotifications(
@@ -140,27 +110,11 @@ class NotificationsController extends GetxController {
       return 0;
     });
 
-    // يتم طباعة العناصر بعد الترتيب
-    // notifications.forEach((element) {
-    //   print(element.toJson());
-    // });
-    // notificationsData(notifications as PaginationModel<NotificationModel>?);
+    
   }
 
   void deleteNotification(int notificationId) async {
-    // print('deleteNotification');
-    //
-    // await NotificationsProvider()
-    //     .deleteNotification(
-    //   notificationId: notificationId,
-    //   onLoading: () => isLoadingGetNotifications(true),
-    //   onFinal: () => isLoadingGetNotifications(false),
-    // )
-    //     .then((value) {
-    //   if (value != null) {
-    //     notificationsData()?.data?.removeWhere((element) => element.id == notificationId);
-    //   }
-    // });
+   
   }
 
   void onInit() {
@@ -176,16 +130,7 @@ class NotificationsController extends GetxController {
 
   @override
   void onClose() {
-    // notificationsData()
-    //     ?.data
-    //     ?.where((element) => element.readAt == null)
-    //     .forEach((element) async {
-    //   await NotificationsProvider().readNotification(
-    //     notificationId: element.id ?? 0,
-    //     onLoading: () => isLoadingGetNotifications(true),
-    //     onFinal: () => isLoadingGetNotifications(false),
-    //   );
-    // });
+   
     super.onClose();
   }
 }

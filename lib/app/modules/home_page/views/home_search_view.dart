@@ -25,8 +25,10 @@ class HomeSearchView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    companyController.categoryId.value = 0;
+    companyController.availableCompaniesBySearch.clear();
     companyController.searchController.clear(); // Set the categoryId
-    companyController.fetchCompaniesByCategory();
+    companyController.fetchCompaniesBySearch();
     return Scaffold(
       body: Stack(
         children: [
@@ -50,7 +52,7 @@ class HomeSearchView extends StatelessWidget {
                     icon: Icon(Icons.arrow_back),
                   ),
                   placeHolderText(
-                    text: 'Search Page',
+                    text: StringAssetsConstants.searchPage,
                     fontSize: 30.sp,
                     fontFamily: FontsFamilyAssetsConstants.extraBold,
                   ),
@@ -76,32 +78,35 @@ class HomeSearchView extends StatelessWidget {
   child: Obx(() {
     final searchQuery = companyController.searchController.text.trim();
 
-    // Filter categories based on search input
-    final filteredCategories = searchQuery.isNotEmpty
+    // Limit categories to 8 for both filtered and unfiltered cases
+    var filteredCategories = searchQuery.isNotEmpty
         ? categoryController.availableCategories
-            .where((category) =>
-                category.name.toLowerCase().contains(searchQuery.toLowerCase()))
+            .where((category) => category.name
+                .toLowerCase()
+                .contains(searchQuery.toLowerCase()))
             .toList()
-        : categoryController.availableCategories; // Show all categories if search is empty
+        : categoryController.availableCategories.toList();
+    
+    // Ensure we only take the first 8 categories
+    filteredCategories = filteredCategories.take(8).toList();
 
-    // Filter companies based on search input (only if the search query matches the company name)
-    final filteredCompanies = companyController.availableCompaniesBycategory
-        .where((company) =>
-            company.name.toLowerCase().contains(searchQuery.toLowerCase()))
+    final filteredCompanies = companyController
+        .availableCompaniesBySearch
+        .where((company) => company.name
+            .toLowerCase()
+            .contains(searchQuery.toLowerCase()))
         .toList();
 
-    // Show shimmer if loading and no companies are available yet
-    if (companyController.onLoadingCompaniesByCategory.value &&
-        companyController.availableCompaniesBycategory.isEmpty) {
+    // Show shimmer loading state if either categories or companies are loading
+    if (companyController.onLoadingCompaniesByCategory.value ||
+        companyController.onLoadingCompaniesBySearch.value) {
       return ListView.builder(
         itemCount: 4,
-        itemBuilder: (context, index) {
-          return ShimmerCompanyComponent();
-        },
+        itemBuilder: (context, index) => ShimmerCompanyComponent(),
       );
     }
 
-    // If no companies and categories are available after filtering
+    // Show empty state if no categories and companies are found
     if (filteredCategories.isEmpty && filteredCompanies.isEmpty) {
       return Center(
         child: Padding(
@@ -109,11 +114,7 @@ class HomeSearchView extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.info_outline,
-                color: Colors.grey,
-                size: 50.sp,
-              ),
+              Icon(Icons.info_outline, color: Colors.grey, size: 50.sp),
               SizedBox(height: 10.h),
               Text(
                 StringAssetsConstants.noCompaniesInCategory,
@@ -143,7 +144,7 @@ class HomeSearchView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Display categories
+          // Categories grid
           if (filteredCategories.isNotEmpty)
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 0.h),
@@ -151,12 +152,12 @@ class HomeSearchView extends StatelessWidget {
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 4, // Four items per row
+                  crossAxisCount: 4,
                   crossAxisSpacing: 0.w,
-                  mainAxisSpacing: 0.h,
-                  childAspectRatio: 1.1, // Adjust as needed for layout
+                  mainAxisSpacing: 40.h,
+                  childAspectRatio: 0.9,
                 ),
-                itemCount: filteredCategories.length,
+                itemCount: filteredCategories.length, // This will never exceed 8
                 itemBuilder: (context, index) {
                   final category = filteredCategories[index];
                   return CategoryComponent(
@@ -188,9 +189,7 @@ class HomeSearchView extends StatelessWidget {
                     location: company.address,
                     avatars: company.avatars,
                     rating: double.tryParse(company.avgRating!) != null
-                        ? double.parse(
-                            (double.tryParse(company.avgRating!)!)
-                                .toStringAsFixed(1))
+                        ? double.parse((double.tryParse(company.avgRating!)!).toStringAsFixed(1))
                         : 0.0,
                     imageUrl: company.logoPath,
                     width: MediaQuery.of(context).size.width,
@@ -205,7 +204,7 @@ class HomeSearchView extends StatelessWidget {
             Padding(
               padding: EdgeInsets.all(16),
               child: Text(
-                'No companies found matching your search.',
+                StringAssetsConstants.noCompaniesMatchSearch,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 16.sp, color: Colors.grey),
               ),

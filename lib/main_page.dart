@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:intl/number_symbols_data.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/bookmark/views/bookmark_view.dart';
+import 'package:raynaa_app/app/modules/category/controllers/category_controller.dart';
+import 'package:raynaa_app/app/modules/home_page/controllers/company_controller.dart';
 import 'package:raynaa_app/app/modules/home_page/views/home_page_view.dart';
 import 'package:raynaa_app/app/modules/notification/views/notification_view.dart';
 import 'package:raynaa_app/app/modules/notification/views/notification_yacine_view.dart.dart';
@@ -16,6 +19,8 @@ import 'package:raynaa_app/main_page_controller.dart';
 class MainPage extends StatelessWidget {
   final BottomNavController _controller = Get.put(BottomNavController());
   final UserController userController = Get.put(UserController());
+  final CategoryController categoryController = Get.put(CategoryController());
+  final CompanyController companyController = Get.put(CompanyController());
 
   final List<Widget> _pages = [
     HomeView(),
@@ -27,6 +32,7 @@ class MainPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    categoryController.fetchCategories();
     return Obx(() {
       return Scaffold(
         resizeToAvoidBottomInset:
@@ -45,6 +51,7 @@ class MainPage extends StatelessWidget {
 
               onPressed: () {
                 _controller.changePage(4);
+                companyController.fetchCompaniesRaynaaLik();
               },
               child: Padding(
                 padding:
@@ -110,6 +117,7 @@ class MainPage extends StatelessWidget {
                       GestureDetector(
                         onTap: () {
                           _controller.changePage(1);
+                          
                         },
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -226,6 +234,7 @@ class MainPage extends StatelessWidget {
                           child: GestureDetector(
                             onTap: () {
                               _controller.changePage(1);
+                              companyController.fetchCompaniesBookmarks();
                             },
                             child: Container(
                               color: Colors

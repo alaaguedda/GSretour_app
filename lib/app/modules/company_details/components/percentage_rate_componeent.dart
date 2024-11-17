@@ -6,24 +6,31 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/models/company_detailed_model.dart';
 import 'package:raynaa_app/app/modules/company_details/controllers/company_detailed_controller.dart';
-
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/company_details/controllers/percentage_rate_controller.dart';
 
-class PercentageRateComponent extends StatelessWidget {
-  final PercentageRateController percentageRateController =
-      Get.put(PercentageRateController());
-  final CompanyDetailedController companyDetailedController =
-      Get.put(CompanyDetailedController());
+class PercentageRateComponent extends StatefulWidget {
+  final int companyId;
+  final int maxPercStar;
   final StarCounts starCountsList;
-  int maxPercStar;
-  int companyId;
 
   PercentageRateComponent({
     required this.companyId,
     required this.maxPercStar,
     required this.starCountsList,
   });
+
+  @override
+  _PercentageRateComponentState createState() => _PercentageRateComponentState();
+}
+
+class _PercentageRateComponentState extends State<PercentageRateComponent>
+    with AutomaticKeepAliveClientMixin {
+  final PercentageRateController percentageRateController = Get.put(PercentageRateController());
+  final CompanyDetailedController companyDetailedController = Get.put(CompanyDetailedController());
+
+  @override
+  bool get wantKeepAlive => true; // Ensures the widget stays alive
 
   Color _getBarColor(int starCount) {
     if (percentageRateController.isFiveMax.value && starCount == 5) {
@@ -43,20 +50,17 @@ class PercentageRateComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
+    super.build(context); // Call super.build to apply AutomaticKeepAliveClientMixin
+
+    // Reset flags and values if necessary
     percentageRateController.maxRating.value = 0;
     percentageRateController.resetMaxFlags();
-    
 
     return Obx(() {
-      if (starCountsList == []) {
-        print('Star counts not available, showing loading indicator');
+      if (widget.starCountsList == []) {
         return Center(child: CircularProgressIndicator());
       }
-      print(
-          'Star counts available: ${starCountsList}');
-      // Safely access availableCompanyDetailed's properties
-      
+
       return Container(
         height: 175.h,
         decoration: BoxDecoration(
@@ -67,21 +71,15 @@ class PercentageRateComponent extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildRatingRow(
-                5,
-                starCountsList.fiveStar,
-                percentageRateController.isFiveMax.value,
-                MainColors.primaryColor),
-            _buildRatingRow(
-                4,
-                starCountsList.fourStar,
-                percentageRateController.isFourMax.value,
-                MainColors.primaryColor),
-            _buildRatingRow(3, starCountsList.threeStar,
+            _buildRatingRow(5, widget.starCountsList.fiveStar,
+                percentageRateController.isFiveMax.value, MainColors.primaryColor),
+            _buildRatingRow(4, widget.starCountsList.fourStar,
+                percentageRateController.isFourMax.value, MainColors.primaryColor),
+            _buildRatingRow(3, widget.starCountsList.threeStar,
                 percentageRateController.isThreeMax.value, Colors.orange),
-            _buildRatingRow(2, starCountsList.twoStar,
+            _buildRatingRow(2, widget.starCountsList.twoStar,
                 percentageRateController.isTwoMax.value, Colors.orange),
-            _buildRatingRow(1, starCountsList.oneStar,
+            _buildRatingRow(1, widget.starCountsList.oneStar,
                 percentageRateController.isOneMax.value, Colors.red),
           ],
         ),
@@ -89,7 +87,7 @@ class PercentageRateComponent extends StatelessWidget {
     });
   }
 
-  Widget _buildRatingRow(
+Widget _buildRatingRow(
       int starCount, int percentage, bool isMax, Color maxColor) {
     // Determine the color based on the star count and max values
     Color barColor = _getBarColor(starCount);
@@ -99,7 +97,7 @@ class PercentageRateComponent extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: () {
-            companyDetailedController.getReviewsByRating(companyId , starCount);
+            companyDetailedController.getReviewsByRating(widget.companyId , starCount);
             percentageRateController.updateMaxRating(starCount);
             // Reset all to false
           },

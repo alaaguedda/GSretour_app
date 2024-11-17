@@ -72,7 +72,7 @@ class _SplashComponentState extends State<SplashComponent>
     //   // If user is not signed in, navigate to SignInView
     //   Get.offAll(() => SignInView());
     // }
-    Get.to(MainPage());
+    Get.offAll(MainPage());
   }
 
   @override

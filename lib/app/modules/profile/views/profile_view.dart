@@ -14,6 +14,7 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/animation_boom.dart';
 import 'package:raynaa_app/app/core/styles/animation_left.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/category/controllers/category_controller.dart';
 import 'package:raynaa_app/app/modules/company_details/controllers/company_detailed_controller.dart';
 import 'package:raynaa_app/app/modules/home_page/controllers/company_controller.dart';
 import 'package:raynaa_app/app/modules/home_page/views/home_page_view.dart';
@@ -25,12 +26,14 @@ import 'package:raynaa_app/app/modules/profile/views/language_selector.dart';
 import 'package:raynaa_app/app/modules/profile/views/my_company_view.dart';
 import 'package:raynaa_app/app/modules/profile/views/share_company.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
+import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
 import 'package:raynaa_app/main_page.dart';
 
 class ProfileView extends StatelessWidget {
   User? user = FirebaseAuth.instance.currentUser;
   final GoogleSignInService _googleSignInService = GoogleSignInService();
 
+  
   final CompanyController companyController = Get.put(CompanyController());
   final CompanyDetailedController companyDetailedController =
       Get.put(CompanyDetailedController());
@@ -275,7 +278,7 @@ class ProfileView extends StatelessWidget {
                             : Direction.left,
                         howFar: 300,
                         child: buildProfileButton(
-                            StringAssetsConstants.aboutApp, Icons.help, () {})),
+                            StringAssetsConstants.aboutApp, Icons.help, () {Get.to(PrivacyPolicyHtmlView());})),
                      user == null
                         ? Container()
                         :
@@ -318,7 +321,8 @@ class ProfileView extends StatelessWidget {
                                   onPressedButton1: () async {
                                 try {
                                   await _googleSignInService.signOut();
-                                  Get.offAll(MainPage());
+                                  
+                                  Get.offAll(SplashView());
                                 } catch (e) {
                                   print('Error during login');
                                 }

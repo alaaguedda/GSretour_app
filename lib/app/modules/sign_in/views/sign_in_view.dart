@@ -101,8 +101,7 @@ class SignInView extends StatelessWidget {
 
                       if (user != null) {
                         // Successful sign-in, redirect to Main Page or Splash Screen
-                        Get.offAll(() =>
-                            MainPage()); // Adjust to your splash screen widget
+                        Get.offAll(SplashView()); // Adjust to your splash screen widget
                       } else {
                         // Handle sign-in failure
                         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -116,7 +115,7 @@ class SignInView extends StatelessWidget {
                     height: 40.h,
                   ),
                   GestureDetector(
-                    onTap: (){
+                    onTap: () {
                       Get.back();
                     },
                     child: Container(
