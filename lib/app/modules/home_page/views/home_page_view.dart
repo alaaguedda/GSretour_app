@@ -109,7 +109,7 @@ class HomeView extends GetView<HomeController> {
                         PaginationModel<CompanyModel>(data: []));
                     companyController.currentPage =
                         1; // Reset to the first page if needed
-companyController.fetchedCompanyListMostReviewed(
+                    companyController.fetchedCompanyListMostReviewed(
                         PaginationModel<CompanyModel>(data: []));
                     // Call the fetch function to load new data
                     companyController.fetchCompanies();
@@ -131,58 +131,63 @@ companyController.fetchedCompanyListMostReviewed(
                         ),
                         SizedBox(height: 16.h),
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Padding(
-                              padding: EdgeInsets.all(20.r).r,
-                              child: placeHolderText(
-                                  text: StringAssetsConstants.mostRated,
-                                  fontSize: 20.sp,
-                                  fontFamily:
-                                      FontsFamilyAssetsConstants.extraBold),
-                            ),
-                            GestureDetector(
-                              onTap: () {
-                                Get.to(() => MostReviewedView());
-                              },
-                              child: Container(
-                                width: 90.w,
-                                child: Row(
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.all(4.0).w,
-                                      child: placeHolderText(
-                                          text: StringAssetsConstants.more,
-                                          fontSize: 20.sp,
-                                          fontFamily:
-                                              FontsFamilyAssetsConstants.light),
-                                    ),
-                                    Obx(
-                                      () => placeHolderText(
-                                          text:
-                                              "(${companyController.availableSpiecialCompany.value.length})",
-                                          fontSize: 18.sp,
-                                          fontFamily:
-                                              FontsFamilyAssetsConstants.light),
-                                    )
-                                  ],
-                                ),
-                              ),
-                            )
-                          ],
-                        ),
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  children: [
+    Padding(
+      padding: EdgeInsets.all(20.r).r,
+      child: placeHolderText(
+        text: StringAssetsConstants.mostRated,
+        fontSize: 20.sp,
+        fontFamily: FontsFamilyAssetsConstants.extraBold,
+      ),
+    ),
+    GestureDetector(
+      onTap: () {
+        Get.to(() => MostReviewedView());
+      },
+      child: Container(
+        width: 90.w,
+        child: Row(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(4.0).w,
+              child: placeHolderText(
+                text: StringAssetsConstants.more,
+                fontSize: 20.sp,
+                fontFamily: FontsFamilyAssetsConstants.light,
+              ),
+            ),
+            Obx(
+              () {
+                final length = companyController
+                        .fetchedCompanyListMostReviewed()
+                        ?.data
+                        ?.length ??
+                    0; // Use null-aware operator to safely access the length.
+                return placeHolderText(
+                  text: "($length)", // Show the length or fallback to 0.
+                  fontSize: 18.sp,
+                  fontFamily: FontsFamilyAssetsConstants.light,
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    )
+  ],
+),
+
                         // Horizontal scroll view with company models
                         Obx(
                           () {
-                            final isLoading =
-                                companyController.onLoadingCompanies.value;
-                            final mostReviewedCompanies = companyController
-                                    .fetchedCompanyListMostReviewed()
-                                    ?.data ??
-                                [];
-
-                            // Show shimmer placeholders if loading
-                            if (isLoading && mostReviewedCompanies.isEmpty) {
+                            // Show shimmer placeholders if loading and no data
+                            if (companyController.onLoadingCompanies.value &&
+                                (companyController
+                                        .fetchedCompanyListMostReviewed()
+                                        ?.data
+                                        ?.isEmpty ??
+                                    true)) {
                               return SizedBox(
                                 height: 270.h,
                                 child: ListView.builder(
@@ -205,14 +210,19 @@ companyController.fetchedCompanyListMostReviewed(
                             }
 
                             // Show "No Companies Available" message if the list is empty
-                            if (mostReviewedCompanies.isEmpty) {
+                            if (companyController
+                                    .fetchedCompanyListMostReviewed()
+                                    ?.data
+                                    ?.isEmpty ??
+                                true) {
                               return Container(
                                 height: 260.h,
                                 width: 210.w,
                                 child: RobotLottieCompoenet(
-                                    text: StringAssetsConstants
-                                        .noCompaniesAvailable,
-                                    fontsize: 16.sp),
+                                  text: StringAssetsConstants
+                                      .noCompaniesAvailable,
+                                  fontsize: 16.sp,
+                                ),
                               );
                             }
 
@@ -221,7 +231,11 @@ companyController.fetchedCompanyListMostReviewed(
                               height: 270.h,
                               child: ListView.builder(
                                 scrollDirection: Axis.horizontal,
-                                itemCount: mostReviewedCompanies.length,
+                                itemCount: companyController
+                                        .fetchedCompanyListMostReviewed()
+                                        ?.data
+                                        ?.length ??
+                                    0,
                                 itemBuilder: (context, index) {
                                   return Padding(
                                     padding: EdgeInsets.symmetric(
@@ -232,54 +246,63 @@ companyController.fetchedCompanyListMostReviewed(
                                       howFar: 500,
                                       direction: Direction.left,
                                       child: CompanyComponent(
-                                          isSpeicial: companyController
-                                              .fetchedCompanyList()!
-                                              .data![index]
-                                              .isSpiecial,
-                                          companyStatus: companyController
-                                              .fetchedCompanyList()!
-                                              .data![index]
-                                              .companyStatus,
-                                          maxPerStar: companyController
-                                              .fetchedCompanyList()!
-                                              .data![index]
-                                              .maxPerStar,
-                                          CompanyId: companyController
-                                              .fetchedCompanyList()!
-                                              .data![index]
-                                              .companyId,
-                                          imageUrl: companyController
-                                              .fetchedCompanyList()!
-                                              .data![index]
-                                              .logoPath,
-                                          name: companyController
-                                              .fetchedCompanyList()!
-                                              .data![index]
-                                              .name,
-                                          location: companyController
-                                              .fetchedCompanyList()!
-                                              .data![index]
-                                              .address,
-                                          avatars: companyController
-                                              .fetchedCompanyList()!
-                                              .data![index]
-                                              .avatars,
-                                          rating: double.tryParse(
-                                                      companyController
-                                                          .fetchedCompanyList()!
-                                                          .data![index]
-                                                          .avgRating!) !=
-                                                  null
-                                              ? double.parse(double.tryParse(
-                                                      companyController
-                                                          .fetchedCompanyList()!
-                                                          .data![index]
-                                                          .avgRating!)!
-                                                  .toStringAsFixed(1))
-                                              : 0.0, // Safely parse avgRating
-                                          height: 270.h,
-                                          width: 370.w,
-                                        ),
+                                        isSpeicial: companyController
+                                                .fetchedCompanyListMostReviewed()
+                                                ?.data?[index]
+                                                ?.isSpiecial ??
+                                            false,
+                                        companyStatus: companyController
+                                                .fetchedCompanyListMostReviewed()
+                                                ?.data?[index]
+                                                ?.companyStatus ??
+                                            0,
+                                        maxPerStar: companyController
+                                                .fetchedCompanyListMostReviewed()
+                                                ?.data?[index]
+                                                ?.maxPerStar ??
+                                            0,
+                                        CompanyId: companyController
+                                                .fetchedCompanyListMostReviewed()
+                                                ?.data?[index]
+                                                ?.companyId ??
+                                            0,
+                                        imageUrl: companyController
+                                                .fetchedCompanyListMostReviewed()
+                                                ?.data?[index]
+                                                ?.logoPath ??
+                                            '',
+                                        name: companyController
+                                                .fetchedCompanyListMostReviewed()
+                                                ?.data?[index]
+                                                ?.name ??
+                                            '',
+                                        location: companyController
+                                                .fetchedCompanyListMostReviewed()
+                                                ?.data?[index]
+                                                ?.address ??
+                                            '',
+                                        avatars: companyController
+                                                .fetchedCompanyListMostReviewed()
+                                                ?.data?[index]
+                                                ?.avatars ??
+                                            [],
+                                        rating: double.tryParse(companyController
+                                                        .fetchedCompanyListMostReviewed()
+                                                        ?.data?[index]
+                                                        ?.avgRating ??
+                                                    '') !=
+                                                null
+                                            ? double.parse(double.tryParse(
+                                                    companyController
+                                                            .fetchedCompanyListMostReviewed()
+                                                            ?.data?[index]
+                                                            ?.avgRating ??
+                                                        '')!
+                                                .toStringAsFixed(1))
+                                            : 0.0, // Safely parse avgRating
+                                        height: 270.h,
+                                        width: 370.w,
+                                      ),
                                     ),
                                   );
                                 },
@@ -421,7 +444,7 @@ companyController.fetchedCompanyListMostReviewed(
                                   companyController.currentPage == 1) {
                                 return Column(
                                   children: List.generate(
-                                    8, // Display 8 shimmer placeholders
+                                    4, // Display 8 shimmer placeholders
                                     (index) => Padding(
                                       padding: EdgeInsets.only(bottom: 8.h),
                                       child: ShimmerCompanyComponent(
@@ -439,8 +462,13 @@ companyController.fetchedCompanyListMostReviewed(
                                   .data!
                                   .isEmpty) {
                                 return Center(
-                                    child: Text(StringAssetsConstants
-                                        .noCompaniesAvailable));
+                                    child: Text(
+                                        style: TextStyle(
+                                            fontFamily:
+                                                FontsFamilyAssetsConstants
+                                                    .bold),
+                                        StringAssetsConstants
+                                            .noCompaniesAvailable));
                               }
 
                               // Display the list of companies once loaded

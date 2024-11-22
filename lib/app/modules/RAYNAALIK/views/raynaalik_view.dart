@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/components/cards/company_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/components/shimmers/company_component_shimmer.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
@@ -26,6 +27,8 @@ class RaynaalikView extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
+    companyController
+        .fetchedCompanyListRaynaaLik(PaginationModel<CompanyModel>(data: []));
     return Scaffold(
       body: RefreshIndicator(
         color: MainColors.primaryColor,
@@ -111,7 +114,7 @@ class RaynaalikView extends GetView<HomeController> {
                                   companyController.currentPageRaynaaLik == 1) {
                                 return Column(
                                   children: List.generate(
-                                    8, // Display 8 shimmer placeholders
+                                    4, // Display 8 shimmer placeholders
                                     (index) => Padding(
                                       padding: EdgeInsets.only(bottom: 8.h),
                                       child: ShimmerCompanyComponent(
@@ -128,9 +131,25 @@ class RaynaalikView extends GetView<HomeController> {
                                   .fetchedCompanyListRaynaaLik()!
                                   .data!
                                   .isEmpty) {
-                                return Center(
-                                    child: Text(StringAssetsConstants
-                                        .noCompaniesAvailable));
+                                return Column(
+                                children: [
+                                  SizedBox(height: 50.h,),
+                                  Container(
+                                    height: 450.h,
+                                    width: 320.w,
+                                    child: Center(
+                                      child: RobotLottieCompoenet(
+                                        text: StringAssetsConstants
+                                            .noCompaniesAvailable,
+                                        fontsize: 21.sp,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 0.h,
+                                  )
+                                ],
+                              );
                               }
 
                               // Display the list of companies once loaded

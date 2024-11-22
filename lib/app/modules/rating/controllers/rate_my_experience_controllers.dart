@@ -50,7 +50,8 @@ class RateMyExperienceControllers extends GetxController {
               companyDetailedController.getCompanyDetails(companyId),
               companyDetailedController.getReviewsByRating(companyId, 0)
             }
-          : print('Review submission failed');
+          : {print('Review submission failed'),
+          SnackBarCustom(title: StringAssetsConstants.notAllowed, message: StringAssetsConstants.notAllowedReview).show(),};
     });
   }
 

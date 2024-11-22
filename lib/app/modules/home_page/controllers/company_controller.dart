@@ -27,12 +27,14 @@ class CompanyController extends GetxController {
   RxInt categoryId = 0.obs;
   var currentPage = 1;
   var currentPageMostReviewd = 1;
+  var currentPageSearch = 1;
   var currentPageRaynaaLik = 1;
   var currentPageBookmarks = 1;
   TextEditingController searchController = TextEditingController();
 
   RxBool onLoadingCompanies = false.obs;
   RxBool onLoadingCompaniesMostReviewd = false.obs;
+  RxBool onLoadingCompaniesSearch = false.obs;
   RxBool onLoadingCompaniesRaynaaLik = false.obs;
   RxBool onLoadingMyCompanies = false.obs;
   RxBool onLoadingCompaniesByCategory = false.obs;
@@ -49,6 +51,7 @@ class CompanyController extends GetxController {
     fetchCompaniesBookmarks();
     infinityScrollEvent();
     infinityScrollEventMsotReviewd();
+    infinityScrollEventSearch();
     infinityScrollEventRaynaaLik();
     infinityScrollEventBookmarks();
     searchController.clear();
@@ -56,6 +59,62 @@ class CompanyController extends GetxController {
   }
 ////////////////////
 
+
+
+
+ScrollController companiesSearchScrollController = ScrollController();
+
+void infinityScrollEventSearch() {
+  companiesSearchScrollController.addListener(() {
+    double maxScroll = companiesSearchScrollController.position.maxScrollExtent;
+    if (companiesSearchScrollController.offset > maxScroll * 0.99) {
+      if (!onLoadingCompaniesSearch.value) {
+        if (currentPageSearch < (fetchedCompanyListSearch.value?.meta?.lastPage ?? 0)) {
+          print('this is current page: $currentPageSearch');
+          currentPageSearch++;
+          fetchCompaniesSearch(); // Calling the correct function
+        }
+      }
+    }
+  });
+}
+
+///
+
+Rx<PaginationModel<CompanyModel>?> fetchedCompanyListSearch =
+    PaginationModel<CompanyModel>().obs;
+
+Future<void> fetchCompaniesSearch() async {
+  print(
+      'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading companies :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+  await CompanyProvider()
+      .fetchCompanyList(
+    page: currentPageSearch,
+    onLoading: () => onLoadingCompaniesSearch(true),
+    onFinal: () => onLoadingCompaniesSearch(false),
+    categoryId: 0,
+    searchText: searchController.text,
+    // Adjusted for search functionality
+  )
+      .then((home) {
+    if (home != null) {
+      if (currentPageSearch == 1) {
+        // Reset the list when refreshing (only the first time)
+        fetchedCompanyListSearch(home);
+        print(
+            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes  :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+      } else {
+        // Append the new data for pagination
+        fetchedCompanyListSearch()?.data?.addAll(home.data ?? []);
+        fetchedCompanyListSearch.refresh();
+      }
+    } else {
+      print(
+          'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+    }
+  });
+}
 
 
 //////////////////////////////

@@ -131,7 +131,10 @@
   "SearchPage": "صفحة البحث",
   "reviewSubmitted": "تم ارسال المراجعة",
   "replySubmitted": "تم ارسال الرد",
-  "noCompaniesMatchSearch": "لا يوجد شركات موافقة لهذا البحث"
-
+  "noCompaniesMatchSearch": "لا يوجد شركات موافقة لهذا البحث",
+  "notAllowed": "غير مسموح",
+  "notAllowedReview": "غير مسموح بإرسال أكثر من تقييم واحد يوميًا لكل شركة"
+  
+  
 }
   

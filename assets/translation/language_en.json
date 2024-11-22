@@ -128,7 +128,9 @@
      "areYouSureLogOut": "Are you sure you want to log out?",
      "areYouSureDeleteAccount": "Are you sure you want to delete your account?",
      "replied": "replied",
-  "SearchPage": "Search page"
+  "SearchPage": "Search page",
+  "notAllowed": "Not Allowed",
+  "notAllowedReview": "not allowed to send more then one review each day for each company"
       
 
 }

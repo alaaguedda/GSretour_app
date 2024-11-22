@@ -189,12 +189,14 @@ class AllReviewsView extends StatelessWidget {
                         physics: NeverScrollableScrollPhysics(),
                         itemCount: reviewsToShow.length,
                         itemBuilder: (context, index) {
-                          final Rx<ReviewModel> review = reviewsToShow[index].obs;
+                          final Rx<ReviewModel> review =
+                              reviewsToShow[index].obs;
                           return ReviewComponent(
                             index: index,
                             review: review,
                             ownerId: companyDetailedData!.ownerId!,
-                            userId: companyDetailedController.userId.value!,
+                            userId: companyDetailedController.userId.value ??
+                                -1, // Replace 0 with an appropriate default
                           );
                         },
                       );
@@ -222,7 +224,8 @@ Widget reviewRatingFilter({required int rating, required bool isSelected}) {
   }
 
   Color borderColor = getColorForRating(rating);
-  Color backgroundColor = isSelected ? borderColor : Color.fromARGB(190, 255, 255, 255);
+  Color backgroundColor =
+      isSelected ? borderColor : Color.fromARGB(190, 255, 255, 255);
   Color textColor = isSelected ? MainColors.whiteColor : borderColor;
 
   return Container(
@@ -255,4 +258,3 @@ Widget reviewRatingFilter({required int rating, required bool isSelected}) {
     ),
   );
 }
-

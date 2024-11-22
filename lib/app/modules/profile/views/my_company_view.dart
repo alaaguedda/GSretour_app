@@ -111,12 +111,23 @@ class MyCompanyView extends GetView<HomeController> {
                             // If no companies are available, display a message
                             if (companyController
                                 .MyavailableCompanies.isEmpty) {
-                              return Center(
-                                child: RobotLottieCompoenet(
-                                  text: StringAssetsConstants
-                                      .noCompaniesAvailable,
-                                  fontsize: 22,
-                                ),
+                              return Column(
+                                children: [
+                                  SizedBox(height: 110.h,),
+                                  Center(
+                                    child: Container(
+                                        height: 450.h,
+                                        width: 320.w,
+                                        child: Center(
+                                          child: RobotLottieCompoenet(
+                                            text: StringAssetsConstants
+                                                .noCompaniesAvailable,
+                                            fontsize: 21.sp,
+                                          ),
+                                        ),
+                                      ),
+                                  ),
+                                ],
                               );
                               // return Center(
                               //     child: Text(StringAssetsConstants

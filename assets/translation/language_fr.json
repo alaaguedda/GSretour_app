@@ -132,7 +132,8 @@
   "SearchPage": "Recherche",
   "reviewSubmitted": "La revue a été envoyée",
   "replySubmitted": "La réponse a été envoyée",
-  "noCompaniesMatchSearch": "Aucune entreprise ne correspond à cette recherche"
-
+  "noCompaniesMatchSearch": "Aucune entreprise ne correspond à cette recherche",
+  "notAllowed": "Non autorisé",
+  "notAllowedReview": "Pas autorisé à envoyer plus d'une évaluation par jour pour chaque entreprise"
 
 }

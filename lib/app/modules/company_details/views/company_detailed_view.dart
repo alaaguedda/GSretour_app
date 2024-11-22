@@ -332,6 +332,48 @@ class CompanyDetailedView extends StatelessWidget {
                                                 MainAxisAlignment.center,
                                             children: [
                                               if (companyDetailedData
+                                                  .mobile!.isNotEmpty)
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    launchWhatsApp(
+                                                        companyDetailedData
+                                                            .mobile!);
+                                                  },
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            8.0),
+                                                    child: Container(
+                                                      width: 58.w,
+                                                      height: 58.h,
+                                                      decoration: BoxDecoration(
+                                                        gradient:
+                                                            LinearGradient(
+                                                          colors: [
+                                                            Color(0xFF25D366),
+                                                            Color.fromARGB(255, 46, 168, 125)
+                                                          ],
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8),
+                                                      ),
+                                                      alignment:
+                                                          Alignment.center,
+                                                      child:  Container(
+                                                          height: 30.h,
+                                                          child:
+                                                              Image.asset(
+                                                            IconsConstatns
+                                                                .whatsappLogo,
+                                                            color: MainColors
+                                                                .whiteColor,
+                                                          ),
+                                                        ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              if (companyDetailedData
                                                   .facebookUsername!.isNotEmpty)
                                                 GestureDetector(
                                                   onTap: () {
@@ -344,8 +386,8 @@ class CompanyDetailedView extends StatelessWidget {
                                                         const EdgeInsets.all(
                                                             8.0),
                                                     child: Container(
-                                                        width: 60,
-                                                        height: 60,
+                                                        width: 58.w,
+                                                        height: 58.h,
                                                         decoration:
                                                             BoxDecoration(
                                                           gradient:
@@ -391,8 +433,8 @@ class CompanyDetailedView extends StatelessWidget {
                                                         const EdgeInsets.all(
                                                             8.0),
                                                     child: Container(
-                                                        width: 60,
-                                                        height: 60,
+                                                        width: 58.w,
+                                                        height: 58.h,
                                                         decoration:
                                                             BoxDecoration(
                                                           gradient:
@@ -434,8 +476,8 @@ class CompanyDetailedView extends StatelessWidget {
                                                         const EdgeInsets.all(
                                                             8.0),
                                                     child: Container(
-                                                      width: 60,
-                                                      height: 60,
+                                                      width: 58.w,
+                                                      height: 58.h,
                                                       decoration: BoxDecoration(
                                                         gradient:
                                                             LinearGradient(
@@ -470,8 +512,8 @@ class CompanyDetailedView extends StatelessWidget {
                                                         const EdgeInsets.all(
                                                             8.0),
                                                     child: Container(
-                                                      width: 60,
-                                                      height: 60,
+                                                      width: 58.w,
+                                                      height: 58.h,
                                                       decoration: BoxDecoration(
                                                         gradient:
                                                             LinearGradient(
@@ -844,7 +886,6 @@ class CompanyDetailedView extends StatelessWidget {
                                         SizedBox(height: 20.h),
                                         // Second Part: Percentage Rate Component
                                         PercentageRateComponent(
-                                          
                                           companyId: companyId!,
                                           maxPercStar:
                                               companyDetailedData!.maxPerStar!,
@@ -887,7 +928,6 @@ class CompanyDetailedView extends StatelessWidget {
                                                       width: 60.w,
                                                       child: Row(
                                                         children: [
-                                                         
                                                           placeHolderText(
                                                               text:
                                                                   StringAssetsConstants
@@ -896,13 +936,21 @@ class CompanyDetailedView extends StatelessWidget {
                                                               fontFamily:
                                                                   FontsFamilyAssetsConstants
                                                                       .light),
-                                                                       Padding(
-                                                            padding: const EdgeInsets.symmetric(horizontal: 3),
+                                                          Padding(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .symmetric(
+                                                                    horizontal:
+                                                                        3),
                                                             child: placeHolderText(
-                                                                color: Color.fromARGB(255, 0, 0, 0),
-                                                                text: '(${companyDetailedData
-                                                                    .reviewCount})'
-                                                                    ,
+                                                                color: Color
+                                                                    .fromARGB(
+                                                                        255,
+                                                                        0,
+                                                                        0,
+                                                                        0),
+                                                                text:
+                                                                    '(${companyDetailedData.reviewCount})',
                                                                 fontSize: 16.sp,
                                                                 fontFamily:
                                                                     FontsFamilyAssetsConstants

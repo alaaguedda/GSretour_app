@@ -38,10 +38,17 @@ class ShimmerCompanyComponent extends StatelessWidget {
           child: Column(
             children: [
               Container(
-                height: height * 0.72.h,
-                width: double.infinity,
-                color: Colors.white,
-              ),
+  height: height * 0.72.h,
+  width: double.infinity,
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.only(
+      topLeft: Radius.circular(15.r),
+      topRight: Radius.circular(15.r),
+    ),
+  ),
+),
+
               SizedBox(height: 8.h),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

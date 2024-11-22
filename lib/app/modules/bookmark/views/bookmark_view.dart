@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/components/cards/company_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/components/shimmers/company_component_shimmer.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
@@ -24,6 +25,8 @@ class BookmarkView extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
+    companyController
+        .fetchedCompanyListBookmarks(PaginationModel<CompanyModel>(data: []));
     return Scaffold(
       body: RefreshIndicator(
         color: MainColors.primaryColor,
@@ -81,136 +84,138 @@ class BookmarkView extends GetView<HomeController> {
                     ),
                   ),
                 ),
-                Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(16.0).r,
-                      child: placeHolderText(
-                        text: StringAssetsConstants.tryItAndReview,
-                        fontSize: 20.sp,
-                        fontFamily: FontsFamilyAssetsConstants.bold,
-                      ),
-                    ),
-                  ],
-                ),
                 Expanded(
                   child: SingleChildScrollView(
-                    controller: companyController.companiesBookmarksScrollController,
+                    controller:
+                        companyController.companiesBookmarksScrollController,
                     child: Padding(
                       padding: EdgeInsets.all(8.0),
                       child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Column(
-                            children: [
-                              Obx(() {
-                                // Show shimmer list while loading (only on initial load)
-                                if (companyController.onLoadingCompaniesBookmarks.value &&
-                                    companyController.currentPageBookmarks == 1) {
-                                  return Column(
-                                    children: List.generate(
-                                      8, // Display 8 shimmer placeholders
-                                      (index) => Padding(
-                                        padding: EdgeInsets.only(bottom: 8.h),
-                                        child: ShimmerCompanyComponent(
-                                          height: 290.h,
-                                          width: 468.w,
-                                        ),
+                          Obx(() {
+                            // Show shimmer list while loading (only on initial load)
+                            if (companyController
+                                    .onLoadingCompaniesBookmarks.value &&
+                                companyController.currentPageBookmarks == 1) {
+                              return Column(
+                                children: List.generate(
+                                  4, // Display 8 shimmer placeholders
+                                  (index) => Padding(
+                                    padding: EdgeInsets.only(bottom: 8.h),
+                                    child: ShimmerCompanyComponent(
+                                      height: 290.h,
+                                      width: 468.w,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }
+
+                            // If no companies are available, display a message
+                            if (companyController
+                                .fetchedCompanyListBookmarks()!
+                                .data!
+                                .isEmpty) {
+                              return Column(
+                                children: [
+                                  SizedBox(height: 107.h,),
+                                  Container(
+                                    height: 450.h,
+                                    width: 320.w,
+                                    child: Center(
+                                      child: RobotLottieCompoenet(
+                                        text: StringAssetsConstants
+                                            .noCompaniesAvailable,
+                                        fontsize: 21.sp,
                                       ),
                                     ),
-                                  );
-                                }
+                                  ),
+                                  SizedBox(
+                                    height: 0.h,
+                                  )
+                                ],
+                              );
+                            }
 
-                                // If no companies are available, display a message
+                            // Display the list of companies once loaded
+                            return Column(
+                              children: [
+                                ListView.builder(
+                                  padding: EdgeInsets.zero,
+                                  shrinkWrap: true,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  itemCount: companyController
+                                      .fetchedCompanyListBookmarks()!
+                                      .data!
+                                      .length,
+                                  itemBuilder: (context, index) {
+                                    return Padding(
+                                      padding: EdgeInsets.only(bottom: 8.h),
+                                      child: CompanyComponent(
+                                        isSpeicial: companyController
+                                            .fetchedCompanyListBookmarks()!
+                                            .data![index]
+                                            .isSpiecial,
+                                        companyStatus: companyController
+                                            .fetchedCompanyListBookmarks()!
+                                            .data![index]
+                                            .companyStatus,
+                                        maxPerStar: companyController
+                                            .fetchedCompanyListBookmarks()!
+                                            .data![index]
+                                            .maxPerStar,
+                                        CompanyId: companyController
+                                            .fetchedCompanyListBookmarks()!
+                                            .data![index]
+                                            .companyId,
+                                        imageUrl: companyController
+                                            .fetchedCompanyListBookmarks()!
+                                            .data![index]
+                                            .logoPath,
+                                        name: companyController
+                                            .fetchedCompanyListBookmarks()!
+                                            .data![index]
+                                            .name,
+                                        location: companyController
+                                            .fetchedCompanyListBookmarks()!
+                                            .data![index]
+                                            .address,
+                                        avatars: companyController
+                                            .fetchedCompanyListBookmarks()!
+                                            .data![index]
+                                            .avatars,
+                                        rating: double.tryParse(companyController
+                                                    .fetchedCompanyListBookmarks()!
+                                                    .data![index]
+                                                    .avgRating!) !=
+                                                null
+                                            ? double.parse(double.tryParse(
+                                                    companyController
+                                                        .fetchedCompanyListBookmarks()!
+                                                        .data![index]
+                                                        .avgRating!)!
+                                                .toStringAsFixed(1))
+                                            : 0.0, // Safely parse avgRating
+                                        height: 290.h,
+                                        width: 468.w,
+                                      ),
+                                    );
+                                  },
+                                ),
+                                // Show loading spinner at the bottom when fetching more data
                                 if (companyController
-                                    .fetchedCompanyListBookmarks()!
-                                    .data!
-                                    .isEmpty) {
-                                  return Center(
-                                    child: Text(StringAssetsConstants.noCompaniesAvailable),
-                                  );
-                                }
-
-                                // Display the list of companies once loaded
-                                return Column(
-                                  children: [
-                                    ListView.builder(
-                                      padding: EdgeInsets.zero,
-                                      shrinkWrap: true,
-                                      physics: NeverScrollableScrollPhysics(),
-                                      itemCount: companyController
-                                          .fetchedCompanyListBookmarks()!
-                                          .data!
-                                          .length,
-                                      itemBuilder: (context, index) {
-                                        return Padding(
-                                          padding: EdgeInsets.only(bottom: 8.h),
-                                          child: CompanyComponent(
-                                            isSpeicial: companyController
-                                                .fetchedCompanyListBookmarks()!
-                                                .data![index]
-                                                .isSpiecial,
-                                            companyStatus: companyController
-                                                .fetchedCompanyListBookmarks()!
-                                                .data![index]
-                                                .companyStatus,
-                                            maxPerStar: companyController
-                                                .fetchedCompanyListBookmarks()!
-                                                .data![index]
-                                                .maxPerStar,
-                                            CompanyId: companyController
-                                                .fetchedCompanyListBookmarks()!
-                                                .data![index]
-                                                .companyId,
-                                            imageUrl: companyController
-                                                .fetchedCompanyListBookmarks()!
-                                                .data![index]
-                                                .logoPath,
-                                            name: companyController
-                                                .fetchedCompanyListBookmarks()!
-                                                .data![index]
-                                                .name,
-                                            location: companyController
-                                                .fetchedCompanyListBookmarks()!
-                                                .data![index]
-                                                .address,
-                                            avatars: companyController
-                                                .fetchedCompanyListBookmarks()!
-                                                .data![index]
-                                                .avatars,
-                                            rating: double.tryParse(
-                                                        companyController
-                                                            .fetchedCompanyListBookmarks()!
-                                                            .data![index]
-                                                            .avgRating!) !=
-                                                    null
-                                                ? double.parse(double.tryParse(
-                                                        companyController
-                                                            .fetchedCompanyListBookmarks()!
-                                                            .data![index]
-                                                            .avgRating!)!
-                                                    .toStringAsFixed(1))
-                                                : 0.0, // Safely parse avgRating
-                                            height: 290.h,
-                                            width: 468.w,
-                                          ),
-                                        );
-                                      },
+                                        .onLoadingCompaniesBookmarks.value &&
+                                    companyController.currentPageBookmarks > 1)
+                                  Padding(
+                                    padding: EdgeInsets.only(top: 16.h),
+                                    child: Center(
+                                      child: WaitAnimation(),
                                     ),
-                                    // Show loading spinner at the bottom when fetching more data
-                                    if (companyController
-                                            .onLoadingCompaniesBookmarks.value &&
-                                        companyController.currentPageBookmarks > 1)
-                                      Padding(
-                                        padding: EdgeInsets.only(top: 16.h),
-                                        child: Center(
-                                          child: WaitAnimation(),
-                                        ),
-                                      ),
-                                  ],
-                                );
-                              }),
-                            ],
-                          ),
+                                  ),
+                              ],
+                            );
+                          }),
                           SizedBox(
                             height: 100.h,
                           )

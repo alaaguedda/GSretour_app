@@ -34,7 +34,7 @@ class ToastComponent {
       boxShadows: [
         BoxShadow(
          
-          spreadRadius: 0,
+          spreadRadius: 3.r,
           blurRadius: 20.r,
           offset: const Offset(0, 0),
         ),
@@ -66,7 +66,7 @@ class ToastComponent {
             width: Get.width - 115,
             child: Text(
               message,
-             
+             style: TextStyle(color: MainColors.whiteColor),
               maxLines: 10,
               overflow: TextOverflow.ellipsis,
             ),

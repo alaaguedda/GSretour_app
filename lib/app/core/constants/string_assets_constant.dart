@@ -133,8 +133,10 @@ class StringAssetsConstants {
   static String get areYouSureLogOut => "areYouSureLogOut".tr;
   static String get areYouSureDeleteAccount => "areYouSureDeleteAccount".tr;
   static String get replied => "replied".tr;
-  static String get searchPage => "'SearchPage'".tr;
+  static String get searchPage => "SearchPage".tr;
   static String get reviewSubmitted => "reviewSubmitted".tr;
   static String get replySubmitted => "replySubmitted".tr;
   static String get noCompaniesMatchSearch => "noCompaniesMatchSearch".tr;
+  static String get notAllowed => "notAllowed".tr;
+  static String get notAllowedReview => "notAllowedReview".tr;
 }
