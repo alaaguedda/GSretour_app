@@ -14,7 +14,7 @@ class AppPages {
   static const INIITAL = Routes.SPLASH;
 
   static final routes = [
-    GetPage(name: _Paths.SPLASH, page: () => const SplashView()),
+    GetPage(name: _Paths.SPLASH, page: () =>  SplashView()),
     GetPage(name: _Paths.SIGN_IN, page: () => SignInView()),
     GetPage(name: _Paths.Profile, page: () => ProfileView()),
     GetPage(name: _Paths.Notification, page: () => NotificationView()),

@@ -133,6 +133,8 @@
   "replySubmitted": "تم ارسال الرد",
   "noCompaniesMatchSearch": "لا يوجد شركات موافقة لهذا البحث",
   "notAllowed": "غير مسموح",
+  "onUpdating": "جار التعديل...",
+  "userInfoUpdated": "تم تعديل معلوماتك",
   "notAllowedReview": "غير مسموح بإرسال أكثر من تقييم واحد يوميًا لكل شركة"
   
   

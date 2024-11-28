@@ -134,6 +134,8 @@
   "replySubmitted": "La réponse a été envoyée",
   "noCompaniesMatchSearch": "Aucune entreprise ne correspond à cette recherche",
   "notAllowed": "Non autorisé",
+  "onUpdating": "En modification ...",
+  "userInfoUpdated": "Informations mises à jour avec succès",
   "notAllowedReview": "Pas autorisé à envoyer plus d'une évaluation par jour pour chaque entreprise"
 
 }

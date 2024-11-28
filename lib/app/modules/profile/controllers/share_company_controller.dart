@@ -98,35 +98,39 @@ class ShareCompanyController extends GetxController {
 
   RxBool onLoadingSubmitCompany = false.obs;
   void submitCompany() {
-  // Check if domainText is empty, and if so, set it to an empty string
-  String domainToSubmit = domainText.value?.isEmpty ?? true ? '' : domainText.value!;
-
-  CompanyProvider()
-      .submitCompany(
-          onLoading: () => onLoadingSubmitCompany(true),
-          onFinal: () => onLoadingSubmitCompany(false),
-          categoryId: selectedCategoryId.value,
-          companyName: companyName.value,
-          address: formattedAddress.value,
-          email: 'email@gmail.com',
-          domain: domainToSubmit, 
-          facebook: facebookText.value,
-          instagram: instagramText.value,
-          mobile: mobileText.value,
-          description: description.value,
-          image: logoImage.value,
-          pictures: selectedImages)
-      .then((value) {
-    if (value) {
-      print('request sent success');
-      showSuccessDialog();
+    // Check if domainText is empty, and if so, set it to an empty string
+    String domainToSubmit;
+    if (domainText.value == null || domainText.value!.isEmpty) {
+      domainToSubmit = '';
     } else {
-      print('request not sent');
-      print('$domainToSubmit');
+      domainToSubmit = domainText.value!;
     }
-  });
-}
 
+    CompanyProvider()
+        .submitCompany(
+            onLoading: () => onLoadingSubmitCompany(true),
+            onFinal: () => onLoadingSubmitCompany(false),
+            categoryId: selectedCategoryId.value,
+            companyName: companyName.value,
+            address: formattedAddress.value,
+            email: 'email@gmail.com',
+            domain: domainToSubmit,
+            facebook: facebookText.value,
+            instagram: instagramText.value,
+            mobile: mobileText.value,
+            description: description.value,
+            image: logoImage.value,
+            pictures: selectedImages)
+        .then((value) {
+      if (value) {
+        print('request sent success');
+        showSuccessDialog();
+      } else {
+        print('request not sent');
+        print('$domainToSubmit');
+      }
+    });
+  }
 
   void showSuccessDialog() {
     Get.dialog(

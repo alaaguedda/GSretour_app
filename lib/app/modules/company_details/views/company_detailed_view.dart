@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:lottie/lottie.dart';
 import 'package:raynaa_app/app/core/components/buttons/animated_button.dart';
+import 'package:raynaa_app/app/core/components/others/image_dialog_bigger.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
@@ -115,73 +116,80 @@ class CompanyDetailedView extends StatelessWidget {
                           child: Directionality(
                             textDirection: TextDirection.ltr,
                             child: PageView.builder(
-                              scrollDirection: Axis.horizontal,
-                              controller: controller.pageController,
-                              itemCount:
-                                  companyDetailedData.pictures!.length + 1,
-                              itemBuilder: (context, index) {
-                                return Container(
-                                  width: MediaQuery.of(context).size.width,
-                                  child: Stack(
-                                    children: [
-                                      // Shimmer placeholder
-                                      Shimmer.fromColors(
-                                        baseColor: Colors.grey[300]!,
-                                        highlightColor:
-                                            Colors.white.withOpacity(0.5),
-                                        period: Duration(
-                                            seconds:
-                                                2), // Adjust speed of shimmer
-                                        child: Container(
-                                          width:
-                                              MediaQuery.of(context).size.width,
-                                          height: double
-                                              .infinity, // Cover full height of the page
-                                          decoration: BoxDecoration(
-                                            gradient: LinearGradient(
-                                              colors: [
-                                                Colors.grey[300]!,
-                                                Colors.grey[100]!,
-                                                Colors.grey[300]!
-                                              ],
-                                              begin: Alignment.centerLeft,
-                                              end: Alignment.centerRight,
-                                              stops: [
-                                                0.1,
-                                                0.3,
-                                                0.4
-                                              ], // Creates a more realistic shine effect
-                                            ),
-                                            borderRadius: BorderRadius.circular(
-                                                8), // Optional: rounded edges
-                                          ),
-                                        ),
-                                      ),
-                                      // Network Image with loading builder
-                                      Image.network(
-                                        (index == 0)
-                                            ? companyDetailedData.logoPath!
-                                            : companyDetailedData
-                                                .pictures![index - 1],
-                                        fit: BoxFit.cover,
-                                        width:
-                                            MediaQuery.of(context).size.width,
-                                        loadingBuilder:
-                                            (context, child, loadingProgress) {
-                                          if (loadingProgress == null) {
-                                            // Image has loaded, so we display it
-                                            return child;
-                                          } else {
-                                            // Image is still loading, show shimmer
-                                            return SizedBox.shrink();
-                                          }
-                                        },
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
+      scrollDirection: Axis.horizontal,
+      controller: controller.pageController,
+      itemCount: companyDetailedData.pictures!.length + 1,
+      itemBuilder: (context, index) {
+        final imageUrl = (index == 0)
+            ? companyDetailedData.logoPath!
+            : companyDetailedData.pictures![index - 1];
+
+        return GestureDetector(
+          onTap: () {
+            Navigator.of(context).push(
+              PageRouteBuilder(
+                pageBuilder: (_, __, ___) => ImageDialogBigger(imageUrl: imageUrl),
+                transitionDuration: Duration(milliseconds: 500), // Custom animation duration
+                transitionsBuilder: (context, animation, secondaryAnimation, child) {
+                  return FadeTransition(
+                    opacity: animation,
+                    child: child,
+                  );
+                },
+              ),
+            );
+          },
+          child: Container(
+            width: MediaQuery.of(context).size.width,
+            child: Stack(
+              children: [
+                // Shimmer effect placeholder for images while loading
+                if (imageUrl != null)
+                  Shimmer.fromColors(
+                    baseColor: Colors.grey[300]!,
+                    highlightColor: Colors.white.withOpacity(0.5),
+                    period: Duration(seconds: 2),
+                    child: Container(
+                      width: MediaQuery.of(context).size.width,
+                      height: double.infinity,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [Colors.grey[300]!, Colors.grey[100]!, Colors.grey[300]!],
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                          stops: [0.1, 0.3, 0.4],
+                        ),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                  ),
+                // Hero Image with Network Image and loading handling
+                Hero(
+                  tag: imageUrl, // Unique tag for Hero animation
+                  child: Image.network(
+                    imageUrl,
+                    fit: BoxFit.cover,
+                    width: MediaQuery.of(context).size.width,
+                    height: double.infinity,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) {
+                        // Image loaded successfully
+                        return child;
+                      } else {
+                        // Show shimmer effect while loading
+                        return Center(
+                          child: CircularProgressIndicator(), // You can replace with shimmer if you want
+                        );
+                      }
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
                           ),
                         ),
                       ),
@@ -351,7 +359,8 @@ class CompanyDetailedView extends StatelessWidget {
                                                             LinearGradient(
                                                           colors: [
                                                             Color(0xFF25D366),
-                                                            Color.fromARGB(255, 46, 168, 125)
+                                                            Color.fromARGB(255,
+                                                                46, 168, 125)
                                                           ],
                                                         ),
                                                         borderRadius:
@@ -360,16 +369,15 @@ class CompanyDetailedView extends StatelessWidget {
                                                       ),
                                                       alignment:
                                                           Alignment.center,
-                                                      child:  Container(
-                                                          height: 30.h,
-                                                          child:
-                                                              Image.asset(
-                                                            IconsConstatns
-                                                                .whatsappLogo,
-                                                            color: MainColors
-                                                                .whiteColor,
-                                                          ),
+                                                      child: Container(
+                                                        height: 30.h,
+                                                        child: Image.asset(
+                                                          IconsConstatns
+                                                              .whatsappLogo,
+                                                          color: MainColors
+                                                              .whiteColor,
                                                         ),
+                                                      ),
                                                     ),
                                                   ),
                                                 ),

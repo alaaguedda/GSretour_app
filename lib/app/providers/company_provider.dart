@@ -59,7 +59,7 @@ class CompanyProvider {
         'description': description, // Nullable
         'address': address, // Address is null for now
         'email': 'email@example.com',
-        'domain': domain,
+        if (domain != null && domain.isNotEmpty) 'domain': domain,
         'facebook_username': facebook,
         'instagram_username': instagram,
         'mobile': mobile,

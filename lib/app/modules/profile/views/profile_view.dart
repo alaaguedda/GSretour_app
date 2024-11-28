@@ -33,7 +33,6 @@ class ProfileView extends StatelessWidget {
   User? user = FirebaseAuth.instance.currentUser;
   final GoogleSignInService _googleSignInService = GoogleSignInService();
 
-  
   final CompanyController companyController = Get.put(CompanyController());
   final CompanyDetailedController companyDetailedController =
       Get.put(CompanyDetailedController());
@@ -45,297 +44,312 @@ class ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        child: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color.fromARGB(255, 148, 220, 251), // Start with blue
-                Colors.white, // Fade to white
-              ],
-              begin: Alignment.topCenter,
-              end: Alignment(0.0, -0.0),
-              stops: [0, 0.4], // 10% blue, 90% white
+    return RefreshIndicator(
+      color: MainColors.primaryColor,
+      backgroundColor: MainColors.whiteColor,
+      onRefresh: () async {
+        userController.fetchUser();
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Color.fromARGB(255, 148, 220, 251), // Start with blue
+                  Colors.white, // Fade to white
+                ],
+                begin: Alignment.topCenter,
+                end: Alignment(0.0, -0.0),
+                stops: [0, 0.4], // 10% blue, 90% white
+              ),
             ),
-          ),
-          child: Column(
-            children: [
-              SizedBox(height: 80.h),
-              // Header with Profile Picture (No Gradient)
-              Container(
-                height: 200.h,
-                color: const Color.fromARGB(0, 21, 101, 192),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Stack(
-                      children: [
-                        CircleAvatar(
-                          radius:
-                              47.r, // Slightly smaller radius to show the ring
-                          backgroundImage:
-                              accountInfoController.pickedFile.value != null
-                                  ? FileImage(
-                                      accountInfoController.pickedFile.value!)
-                                  : (accountInfoController.googleProfileImageUrl
-                                              .value.isNotEmpty
-                                          ? NetworkImage(accountInfoController
-                                              .googleProfileImageUrl.value)
-                                          : NetworkImage(
-                                              'https://via.placeholder.com/150'))
-                                      as ImageProvider,
-                        ),
-                        Positioned(
-                          bottom: 0,
-                          right: 4.w,
-                          child: CircleAvatar(
-                            radius: 15.r,
-                            backgroundColor: MainColors.primaryColor,
-                            child: IconButton(
-                              icon: const Icon(Icons.edit,
-                                  size: 15, color: Colors.white),
-                              onPressed: () {},
+            child: Column(
+              children: [
+                SizedBox(height: 80.h),
+                // Header with Profile Picture (No Gradient)
+                Container(
+                  height: 200.h,
+                  color: const Color.fromARGB(0, 21, 101, 192),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Stack(
+                        children: [
+                          Obx(() {
+                            return CircleAvatar(
+                              radius: 47
+                                  .r, // Slightly smaller radius to show the ring
+                              backgroundImage: userController
+                                          .currentUser.value !=
+                                      null
+                                  ? NetworkImage(
+                                      userController.currentUser.value!.image!)
+                                  : NetworkImage(
+                                      'https://via.placeholder.com/150'),
+                            );
+                          }),
+                          Positioned(
+                            bottom: 0,
+                            right: 4.w,
+                            child: CircleAvatar(
+                              radius: 15.r,
+                              backgroundColor: MainColors.primaryColor,
+                              child: IconButton(
+                                icon: const Icon(Icons.edit,
+                                    size: 15, color: Colors.white),
+                                onPressed: () {},
+                              ),
                             ),
                           ),
-                        ),
-                        Positioned(
-                            bottom: 0.h,
-                            child: GestureDetector(
-                                onTap: () {
-                                  user == null?
-                                  Get.to(SignInView()):
-                                  Get.to(AccountInfoPage());
-                                },
-                                child: Container(
-                                  height: 200.h,
-                                  width: 200.w,
-                                  color: Color.fromARGB(0, 0, 0, 0),
-                                )))
-                      ],
-                    ),
-                    SizedBox(height: 10.h),
-                    Text(
-                      accountInfoController.username.value,
-                      style: TextStyle(
-                        color: const Color.fromARGB(255, 0, 0, 0),
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: FontsFamilyAssetsConstants.bold,
+                          Positioned(
+                              bottom: 0.h,
+                              child: GestureDetector(
+                                  onTap: () {
+    if (user == null) {
+      Get.to(SignInView());
+    } else {
+      userController.pickedFile.value = null;
+      Get.to(AccountInfoPage());
+      userController.fetchUser();
+    }
+  },
+                                  child: Container(
+                                    height: 200.h,
+                                    width: 200.w,
+                                    color: Color.fromARGB(0, 0, 0, 0),
+                                  )))
+                        ],
                       ),
-                    ),
-                    // Text(
-                    //   'عدد التقييمات :',
-                    //   style: TextStyle(
-                    //     color: const Color.fromARGB(179, 0, 0, 0),
-                    //     fontSize: 14.sp,
-                    //     fontFamily: FontsFamilyAssetsConstants.bold,
-                    //   ),
-                    // ),
-                  ],
+                      SizedBox(height: 10.h),
+                      Obx(() {
+                      return Text(
+                        userController.currentUser.value != null
+                            ? userController.currentUser.value!.username ?? ''
+                            : '',
+                        style: TextStyle(fontSize: 18.sp,fontFamily: FontsFamilyAssetsConstants.bold),
+                      );
+                    }),
+                      // Text(
+                      //   'عدد التقييمات :',
+                      //   style: TextStyle(
+                      //     color: const Color.fromARGB(179, 0, 0, 0),
+                      //     fontSize: 14.sp,
+                      //     fontFamily: FontsFamilyAssetsConstants.bold,
+                      //   ),
+                      // ),
+                    ],
+                  ),
                 ),
-              ),
 
-              SizedBox(height: 20.h),
+                SizedBox(height: 20.h),
 
-              // Share Post Button (Blue Background, No Shadow)
-              BoomAnimation(
-                duration: 500,
-                child: GestureDetector(
-                  onTap: () {
-                    User? user = FirebaseAuth.instance.currentUser;
+                // Share Post Button (Blue Background, No Shadow)
+                BoomAnimation(
+                  duration: 500,
+                  child: GestureDetector(
+                    onTap: () {
+                      User? user = FirebaseAuth.instance.currentUser;
 
-                    if (user == null) {
-                      // If user is signed in, navigate to MainPage
-                      Get.to(() => SignInView());
-                    } else {
-                      // If user is not signed in, navigate to SignInView
+                      if (user == null) {
+                        // If user is signed in, navigate to MainPage
+                        Get.to(() => SignInView());
+                      } else {
+                        // If user is not signed in, navigate to SignInView
 
-                      Get.to(ShareCompanyView());
-                    }
-                  },
-                  child: Container(
-                    padding:
-                        EdgeInsets.symmetric(vertical: 12.h, horizontal: 30.w),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(colors: [
-                        Color.fromARGB(255, 33, 145, 194),
-                        Color.fromARGB(255, 95, 185, 224)
-                      ], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                      color: MainColors.primaryColor,
-                      borderRadius: BorderRadius.circular(10),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Color.fromARGB(255, 27, 121, 161)
-                              .withOpacity(0.5),
-                          offset: Offset(2, 2),
-                          blurRadius: 12.r,
-                          spreadRadius: 1.r,
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.add_box, color: Colors.white),
-                        SizedBox(width: 10.w),
-                        Text(
-                          StringAssetsConstants.shareCompany,
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontFamily: FontsFamilyAssetsConstants.bold,
-                            fontSize: 16.sp,
+                        Get.to(ShareCompanyView());
+                      }
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                          vertical: 12.h, horizontal: 30.w),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                            colors: [
+                              Color.fromARGB(255, 33, 145, 194),
+                              Color.fromARGB(255, 95, 185, 224)
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight),
+                        color: MainColors.primaryColor,
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color.fromARGB(255, 27, 121, 161)
+                                .withOpacity(0.5),
+                            offset: Offset(2, 2),
+                            blurRadius: 12.r,
+                            spreadRadius: 1.r,
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.add_box, color: Colors.white),
+                          SizedBox(width: 10.w),
+                          Text(
+                            StringAssetsConstants.shareCompany,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontFamily: FontsFamilyAssetsConstants.bold,
+                              fontSize: 16.sp,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
 
-              SizedBox(height: 20.h),
+                SizedBox(height: 20.h),
 
-              // Gray Container with Two Buttons
-              Container(
-                margin: EdgeInsets.symmetric(horizontal: 20.w),
-                padding: EdgeInsets.all(10.w),
-                decoration: BoxDecoration(
-                  color: Color.fromARGB(240, 255, 255, 255),
-                  borderRadius: BorderRadius.circular(30.r),
-                  border: Border.all(color: Colors.grey.shade400),
-                ),
-                child: Column(
-                  children: [
-                    AnimationAllDirection(
-                      delay: 300,
-                      direction: Get.locale?.languageCode == 'ar'
-                          ? Direction.right
-                          : Direction.left,
-                      howFar: 300,
-                      child: buildProfileButton(
-                          StringAssetsConstants.accountInformation,
-                          Icons.person, () {
-                        User? user = FirebaseAuth.instance.currentUser;
-
-                        if (user == null) {
-                          // If user is signed in, navigate to MainPage
-                          Get.to(() => SignInView());
-                        } else {
-                          // If user is not signed in, navigate to SignInView
-
-                          Get.to(AccountInfoPage());
-                        }
-                      }),
-                    ),
-                    Divider(color: Colors.grey.shade400),
-                    AnimationAllDirection(
-                        delay: 350,
-                        direction: Get.locale?.languageCode == 'ar'
-                            ? Direction.right
-                            : Direction.left,
-                        howFar: 300,
-                        child: buildProfileButton(StringAssetsConstants.myPosts,
-                            Icons.my_library_books, () {
-                          companyController.fetchMyCompanies();
-                          Get.to(MyCompanyView());
-                        })),
-                  ],
-                ),
-              ),
-
-              SizedBox(height: 20.h),
-
-              // Gray Container with Four Buttons
-              Container(
-                margin: EdgeInsets.symmetric(horizontal: 20.w),
-                padding: EdgeInsets.all(10.w),
-                decoration: BoxDecoration(
-                  color: Color.fromARGB(156, 255, 255, 255),
-                  borderRadius: BorderRadius.circular(30.r),
-                  border: Border.all(color: Colors.grey.shade400),
-                ),
-                child: Column(
-                  children: [
-                    AnimationAllDirection(
-                      delay: 400,
-                      direction: Get.locale?.languageCode == 'ar'
-                          ? Direction.right
-                          : Direction.left,
-                      howFar: 300,
-                      child: buildProfileButton(
-                          StringAssetsConstants.changeLanguage, Icons.translate,
-                          () {
-                        showLanguageSelector(context);
-                      }),
-                    ),
-                    Divider(color: Colors.black26),
-                    AnimationAllDirection(
-                        delay: 450,
+                // Gray Container with Two Buttons
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: 20.w),
+                  padding: EdgeInsets.all(10.w),
+                  decoration: BoxDecoration(
+                    color: Color.fromARGB(240, 255, 255, 255),
+                    borderRadius: BorderRadius.circular(30.r),
+                    border: Border.all(color: Colors.grey.shade400),
+                  ),
+                  child: Column(
+                    children: [
+                      AnimationAllDirection(
+                        delay: 300,
                         direction: Get.locale?.languageCode == 'ar'
                             ? Direction.right
                             : Direction.left,
                         howFar: 300,
                         child: buildProfileButton(
-                            StringAssetsConstants.aboutApp, Icons.help, () {Get.to(PrivacyPolicyHtmlView());})),
-                     user == null
-                        ? Container()
-                        :
-                    Divider(color: Colors.black26),
-                    // AnimationAllDirection(
-                    //     delay: 500,
-                    //     direction: Get.locale?.languageCode == 'ar'
-                    //         ? Direction.right
-                    //         : Direction.left,
-                    //     howFar: 300,
-                    //     child: buildProfileButton(
-                    //         StringAssetsConstants.callUs, Icons.call, () {})),
-                    // Divider(color: Colors.black26),
+                            StringAssetsConstants.accountInformation,
+                            Icons.person, () {
+                          User? user = FirebaseAuth.instance.currentUser;
 
-                    user == null
-                        ? Container()
-                        : AnimationAllDirection(
-                            delay: 550,
-                            direction: Get.locale?.languageCode == 'ar'
-                                ? Direction.right
-                                : Direction.left,
-                            howFar: 300,
-                            child: buildProfileButton(
-                                StringAssetsConstants.signout, Icons.logout,
-                                () {
-                              showCustomDialog(context,
-                                  dialogText:
-                                      StringAssetsConstants.areYouSureLogOut,
-                                  dialogTextColor: MainColors.blackColor,
-                                  dialogBackgroundColor:
-                                      Color.fromARGB(255, 255, 255, 255),
-                                  dialogBorderColor:
-                                      const Color.fromARGB(255, 255, 255, 255),
-                                  buttonText1: StringAssetsConstants.confirm,
-                                  buttonTextColor1: MainColors.whiteColor,
-                                  buttonBackgroundColor1: Colors.red,
-                                  buttonText2: StringAssetsConstants.cancel,
-                                  buttonTextColor2:
-                                      Color.fromARGB(255, 0, 0, 0),
-                                  onPressedButton1: () async {
-                                try {
-                                  await _googleSignInService.signOut();
-                                  
-                                  Get.offAll(SplashView());
-                                } catch (e) {
-                                  print('Error during login');
-                                }
-                              }, onPressedButton2: () {});
-                            }, isLogout: true),
-                          ),
-                  ],
+                          if (user == null) {
+                            // If user is signed in, navigate to MainPage
+                            Get.to(() => SignInView());
+                          } else {
+                            userController.pickedFile.value =null;
+                            Get.to(AccountInfoPage());
+                            userController.fetchUser();
+                          }
+                        }),
+                      ),
+                      Divider(color: Colors.grey.shade400),
+                      AnimationAllDirection(
+                          delay: 350,
+                          direction: Get.locale?.languageCode == 'ar'
+                              ? Direction.right
+                              : Direction.left,
+                          howFar: 300,
+                          child: buildProfileButton(
+                              StringAssetsConstants.myPosts,
+                              Icons.my_library_books, () {
+                            companyController.fetchMyCompanies();
+                            Get.to(MyCompanyView());
+                          })),
+                    ],
+                  ),
                 ),
-              ),
-              SizedBox(
-                height: 120.h,
-              )
-            ],
+
+                SizedBox(height: 20.h),
+
+                // Gray Container with Four Buttons
+                Container(
+                  margin: EdgeInsets.symmetric(horizontal: 20.w),
+                  padding: EdgeInsets.all(10.w),
+                  decoration: BoxDecoration(
+                    color: Color.fromARGB(156, 255, 255, 255),
+                    borderRadius: BorderRadius.circular(30.r),
+                    border: Border.all(color: Colors.grey.shade400),
+                  ),
+                  child: Column(
+                    children: [
+                      AnimationAllDirection(
+                        delay: 400,
+                        direction: Get.locale?.languageCode == 'ar'
+                            ? Direction.right
+                            : Direction.left,
+                        howFar: 300,
+                        child: buildProfileButton(
+                            StringAssetsConstants.changeLanguage,
+                            Icons.translate, () {
+                          showLanguageSelector(context);
+                        }),
+                      ),
+                      Divider(color: Colors.black26),
+                      AnimationAllDirection(
+                          delay: 450,
+                          direction: Get.locale?.languageCode == 'ar'
+                              ? Direction.right
+                              : Direction.left,
+                          howFar: 300,
+                          child: buildProfileButton(
+                              StringAssetsConstants.aboutApp, Icons.help, () {
+                            Get.to(PrivacyPolicyHtmlView());
+                          })),
+                      user == null
+                          ? Container()
+                          : Divider(color: Colors.black26),
+                      // AnimationAllDirection(
+                      //     delay: 500,
+                      //     direction: Get.locale?.languageCode == 'ar'
+                      //         ? Direction.right
+                      //         : Direction.left,
+                      //     howFar: 300,
+                      //     child: buildProfileButton(
+                      //         StringAssetsConstants.callUs, Icons.call, () {})),
+                      // Divider(color: Colors.black26),
+
+                      user == null
+                          ? Container()
+                          : AnimationAllDirection(
+                              delay: 550,
+                              direction: Get.locale?.languageCode == 'ar'
+                                  ? Direction.right
+                                  : Direction.left,
+                              howFar: 300,
+                              child: buildProfileButton(
+                                  StringAssetsConstants.signout, Icons.logout,
+                                  () {
+                                showCustomDialog(context,
+                                    dialogText:
+                                        StringAssetsConstants.areYouSureLogOut,
+                                    dialogTextColor: MainColors.blackColor,
+                                    dialogBackgroundColor:
+                                        Color.fromARGB(255, 255, 255, 255),
+                                    dialogBorderColor: const Color.fromARGB(
+                                        255, 255, 255, 255),
+                                    buttonText1: StringAssetsConstants.confirm,
+                                    buttonTextColor1: MainColors.whiteColor,
+                                    buttonBackgroundColor1: Colors.red,
+                                    buttonText2: StringAssetsConstants.cancel,
+                                    buttonTextColor2:
+                                        Color.fromARGB(255, 0, 0, 0),
+                                    onPressedButton1: () async {
+                                  try {
+                                    await _googleSignInService.signOut();
+                                    userController.currentUser.value =
+                                        null; // Reset currentUser to null
+
+                                    Get.offAll(SplashView());
+                                  } catch (e) {
+                                    print('Error during login');
+                                  }
+                                }, onPressedButton2: () {});
+                              }, isLogout: true),
+                            ),
+                    ],
+                  ),
+                ),
+                SizedBox(
+                  height: 120.h,
+                )
+              ],
+            ),
           ),
         ),
       ),

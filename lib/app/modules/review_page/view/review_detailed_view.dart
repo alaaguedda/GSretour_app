@@ -123,6 +123,7 @@ print('this is user from the last page :::::::::::::: $userId');
                                 Text(
                                   reviewDetailed.value.user!.username,
                                   style: TextStyle(
+                                    fontFamily: FontsFamilyAssetsConstants.extraBold,
                                     fontSize:
                                         24.sp, // Adjust font size as needed
                                     fontWeight: FontWeight.bold,

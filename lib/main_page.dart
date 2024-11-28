@@ -183,6 +183,7 @@ class MainPage extends StatelessWidget {
                       GestureDetector(
                         onTap: () {
                           _controller.changePage(3);
+                          userController.fetchUser();
                         },
                         child: Column(
                           mainAxisSize: MainAxisSize.min,

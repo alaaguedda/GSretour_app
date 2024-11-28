@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/components/buttons/text_fileld_navigator.dart';
+import 'package:raynaa_app/app/core/components/cards/company_component_half.dart';
 import 'package:raynaa_app/app/core/components/cards/my_company_component.dart';
 import 'package:raynaa_app/app/core/components/others/category_component.dart';
 import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
@@ -30,12 +31,12 @@ import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controlle
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/modules/home_page/views/home_search_view.dart';
 import 'package:raynaa_app/app/modules/notification/views/notification_view.dart';
+import 'package:raynaa_app/app/modules/profile/controllers/user_controller.dart';
 import 'package:raynaa_app/app/modules/profile/views/account_info_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
 
 class HomeView extends GetView<HomeController> {
   HomeView({Key? key}) : super(key: key);
-
   final CompanyController companyController = Get.put(CompanyController());
   final CategoryController categoryController = Get.put(CategoryController());
   final CompanyDetailedController companyDetailedController =
@@ -51,6 +52,9 @@ class HomeView extends GetView<HomeController> {
               ImagesConstants.background,
               fit: BoxFit.cover,
             ),
+            // child: Container(
+            //   color: Color.fromARGB(255, 252, 252, 252),
+            // ),
           ),
           Column(
             children: [
@@ -131,52 +135,56 @@ class HomeView extends GetView<HomeController> {
                         ),
                         SizedBox(height: 16.h),
                         Row(
-  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  children: [
-    Padding(
-      padding: EdgeInsets.all(20.r).r,
-      child: placeHolderText(
-        text: StringAssetsConstants.mostRated,
-        fontSize: 20.sp,
-        fontFamily: FontsFamilyAssetsConstants.extraBold,
-      ),
-    ),
-    GestureDetector(
-      onTap: () {
-        Get.to(() => MostReviewedView());
-      },
-      child: Container(
-        width: 90.w,
-        child: Row(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(4.0).w,
-              child: placeHolderText(
-                text: StringAssetsConstants.more,
-                fontSize: 20.sp,
-                fontFamily: FontsFamilyAssetsConstants.light,
-              ),
-            ),
-            Obx(
-              () {
-                final length = companyController
-                        .fetchedCompanyListMostReviewed()
-                        ?.data
-                        ?.length ??
-                    0; // Use null-aware operator to safely access the length.
-                return placeHolderText(
-                  text: "($length)", // Show the length or fallback to 0.
-                  fontSize: 18.sp,
-                  fontFamily: FontsFamilyAssetsConstants.light,
-                );
-              },
-            ),
-          ],
-        ),
-      ),
-    )
-  ],
-),
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.all(20.r).r,
+                              child: placeHolderText(
+                                text: StringAssetsConstants.mostRated,
+                                fontSize: 20.sp,
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold,
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                Get.to(() => MostReviewedView());
+                              },
+                              child: Container(
+                                width: 90.w,
+                                child: Row(
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.all(4.0).w,
+                                      child: placeHolderText(
+                                        text: StringAssetsConstants.more,
+                                        fontSize: 20.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.light,
+                                      ),
+                                    ),
+                                    Obx(
+                                      () {
+                                        final length = companyController
+                                                .fetchedCompanyListMostReviewed()
+                                                ?.data
+                                                ?.length ??
+                                            0; // Use null-aware operator to safely access the length.
+                                        return placeHolderText(
+                                          text:
+                                              "($length)", // Show the length or fallback to 0.
+                                          fontSize: 18.sp,
+                                          fontFamily:
+                                              FontsFamilyAssetsConstants.light,
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                          ],
+                        ),
 
                         // Horizontal scroll view with company models
                         Obx(
@@ -365,13 +373,13 @@ class HomeView extends GetView<HomeController> {
                                 if (categoryController
                                     .isLoadingCategories.value) {
                                   return SizedBox(
-                                    height: 120
-                                        .h, // Adjust to reduce shimmer height
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
+                                    height: 240
+                                        .h, // Adjust for two lines of shimmer
+                                    child: Wrap(
+                                      spacing: 8.w,
+                                      runSpacing: 12.h, // Space between rows
                                       children: List.generate(
-                                          4,
+                                          8,
                                           (index) =>
                                               CategoryComponentShimmer()),
                                     ),
@@ -381,36 +389,36 @@ class HomeView extends GetView<HomeController> {
                                 if (categoryController
                                     .availableCategories.isEmpty) {
                                   return Center(
-                                      child: Text(StringAssetsConstants
-                                          .noCategoriesAvailable));
+                                    child: Text(StringAssetsConstants
+                                        .noCategoriesAvailable),
+                                  );
                                 }
 
                                 final categoriesToShow = categoryController
                                     .availableCategories
-                                    .take(4)
+                                    .take(8)
                                     .toList();
 
                                 return SizedBox(
-                                  height: 120
-                                      .h, // Adjust to reduce overall row height
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
+                                  height: 240
+                                      .h, // Height for two rows of categories
+                                  child: Wrap(
+                                    spacing:
+                                        8.w, // Space between items in a row
+                                    runSpacing: 12.h, // Space between rows
+                                    alignment: WrapAlignment.spaceEvenly,
                                     children: List.generate(
                                         categoriesToShow.length, (index) {
                                       final category = categoriesToShow[index];
-
-                                      return Padding(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 8.0.w),
-                                        child: SizedBox(
-                                          height: 120
-                                              .h, // Adjust the individual category height
-                                          child: CategoryComponent(
-                                            svgAssetPath: category.image,
-                                            name: category.name,
-                                            categoryId: category.id,
-                                          ),
+                                      return SizedBox(
+                                        width: 90
+                                            .w, // Width for each category component
+                                        height: 120
+                                            .h, // Height for each category component
+                                        child: CategoryComponent(
+                                          svgAssetPath: category.image,
+                                          name: category.name,
+                                          categoryId: category.id,
                                         ),
                                       );
                                     }),
@@ -474,20 +482,31 @@ class HomeView extends GetView<HomeController> {
                               // Display the list of companies once loaded
                               return Column(
                                 children: [
-                                  ListView.builder(
+                                  GridView.builder(
                                     padding: EdgeInsets
-                                        .zero, // Optionally add padding to the list
+                                        .zero, // Optionally add padding to the grid
                                     shrinkWrap:
-                                        true, // Prevents ListView from taking up infinite space
+                                        true, // Prevents GridView from taking up infinite space
                                     physics: NeverScrollableScrollPhysics(),
+                                    gridDelegate:
+                                        SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 2, // Two items per row
+                                      crossAxisSpacing:
+                                          2.w, // Space between columns
+                                      mainAxisSpacing:
+                                          10.h, // Space between rows
+                                      childAspectRatio: 220.w /
+                                          280.h, // Width to height ratio
+                                    ),
                                     itemCount: companyController
                                         .fetchedCompanyList()!
                                         .data!
                                         .length,
                                     itemBuilder: (context, index) {
                                       return Padding(
-                                        padding: EdgeInsets.only(bottom: 8.h),
-                                        child: CompanyComponent(
+                                        padding: EdgeInsets.all(
+                                            0.0), // Optional padding around each item
+                                        child: CompanyComponentHalf(
                                           isSpeicial: companyController
                                               .fetchedCompanyList()!
                                               .data![index]
@@ -532,13 +551,14 @@ class HomeView extends GetView<HomeController> {
                                                           .data![index]
                                                           .avgRating!)!
                                                   .toStringAsFixed(1))
-                                              : 0.0, // Safely parse avgRating
+                                              : 0.0,
                                           height: 290.h,
-                                          width: 468.w,
+                                          width: 220.w,
                                         ),
                                       );
                                     },
                                   ),
+
                                   // Show loading spinner at the bottom when fetching more data
                                   if (companyController
                                           .onLoadingCompanies.value &&

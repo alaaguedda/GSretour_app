@@ -7,6 +7,7 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/profile/controllers/gender_selection_controler.dart';
+import 'package:raynaa_app/app/modules/profile/controllers/user_controller.dart';
 
 class GenderSelectionWidget extends StatefulWidget {
   @override
@@ -20,7 +21,7 @@ class _GenderSelectionWidgetState extends State<GenderSelectionWidget>
   late Animation<Offset> _leftAnimation;
   late Animation<Offset> _rightAnimation;
 
-  final GenderController genderController = Get.find();
+  final UserController userController = Get.find();
 
   @override
   void initState() {
@@ -72,7 +73,7 @@ class _GenderSelectionWidgetState extends State<GenderSelectionWidget>
               position: _leftAnimation,
               child: GestureDetector(
                 onTap: () {
-                  genderController.selectGender('Female');
+                  userController.selectGender('female');
                   Navigator.pop(context);
                 },
                 child: Container(
@@ -114,7 +115,7 @@ class _GenderSelectionWidgetState extends State<GenderSelectionWidget>
               position: _rightAnimation,
               child: GestureDetector(
                 onTap: () {
-                  genderController.selectGender('Male');
+                  userController.selectGender('male');
                   Navigator.pop(context);
                 },
                 child: Container(

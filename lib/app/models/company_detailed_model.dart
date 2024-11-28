@@ -186,7 +186,7 @@ class UserModel {
     return UserModel(
       id: json['id'] ?? -1,
       username: json['username'] ?? '',
-      image: json['image'] ?? '',
+      image: json['avatar'] ?? '',
     );
   }
 }

@@ -7,12 +7,15 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:raynaa_app/app/core/components/others/dialog_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/shimmers/text_image_shimmers.dart';
+import 'package:raynaa_app/app/core/components/shimmers/text_shimmer_animation_component.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/company_details/views/company_detailed_shimmer.dart';
 import 'package:raynaa_app/app/modules/profile/controllers/date_picker_controller.dart';
 import 'package:raynaa_app/app/modules/profile/controllers/gender_selection_controler.dart';
 import 'package:raynaa_app/app/core/components/others/gender_selection_component.dart';
@@ -32,12 +35,16 @@ class AccountInfoPage extends StatelessWidget {
   Future<void> _pickImage() async {
     final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {
-      accountInfoController.updateImage(File(pickedFile.path));
+      userController.updateImage(File(pickedFile.path));
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    if (userController.isLoadingUser.value &&
+        userController.currentUser.value == null) {
+      return CompanyDetailedModelShimmer();
+    }
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 252, 252, 252),
       body: Padding(
@@ -105,22 +112,19 @@ class AccountInfoPage extends StatelessWidget {
                                   child: CircleAvatar(
                                     radius: 47
                                         .r, // Slightly smaller radius to show the ring
-                                    backgroundImage: accountInfoController
+                                    backgroundImage: userController
                                                 .pickedFile.value !=
                                             null
-                                        ? FileImage(accountInfoController
-                                            .pickedFile.value!)
-                                        : (accountInfoController
-                                                    .googleProfileImageUrl
-                                                    .value
-                                                    .isNotEmpty
-                                                ? NetworkImage(
-                                                    accountInfoController
-                                                        .googleProfileImageUrl
-                                                        .value)
-                                                : NetworkImage(
-                                                    'https://via.placeholder.com/150'))
-                                            as ImageProvider,
+                                        ? FileImage(userController.pickedFile
+                                            .value!) as ImageProvider<Object>
+                                        : (userController
+                                                    .currentUser.value?.image !=
+                                                null
+                                            ? NetworkImage(userController
+                                                    .currentUser.value!.image!)
+                                                as ImageProvider<Object>
+                                            : const NetworkImage(
+                                                'https://via.placeholder.com/150')),
                                   ),
                                 );
                               }),
@@ -159,7 +163,8 @@ class AccountInfoPage extends StatelessWidget {
                       child: Obx(() {
                         return placeHolderText(
                             color: MainColors.primaryColor,
-                            text: '${userController.currentUser.value?.username ?? 'Guest'}',
+                            text:
+                                '${userController.currentUser.value?.username ?? ''}',
                             fontSize: 20.sp,
                             fontFamily: FontsFamilyAssetsConstants.bold);
                       }),
@@ -221,12 +226,15 @@ class AccountInfoPage extends StatelessWidget {
                                   .r,
                               child: Obx(() {
                                 return TextField(
+                                  style: TextStyle(
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold),
                                   onChanged: (value) {
-                                    accountInfoController.updateUsername(value);
+                                    userController.userName.value = value;
                                   },
                                   decoration: InputDecoration(
                                     hintText:
-                                        '${userController.currentUser.value?.username ?? 'Guest'}',
+                                        '${userController.currentUser.value?.username ?? StringAssetsConstants.enterYourName}',
                                     hintStyle: TextStyle(
                                         fontFamily:
                                             FontsFamilyAssetsConstants.bold,
@@ -287,10 +295,13 @@ class AccountInfoPage extends StatelessWidget {
                                       vertical: 4, horizontal: 19)
                                   .r,
                               child: TextField(
+                                onChanged: (value) {
+                                  userController.mobile.value = value;
+                                },
                                 keyboardType: TextInputType.phone,
                                 decoration: InputDecoration(
-                                  hintText: StringAssetsConstants
-                                      .enterYourPhoneNumber,
+                                  hintText:
+                                      '${userController.currentUser.value?.mobile ?? StringAssetsConstants.enterYourPhoneNumber}',
                                   hintStyle: TextStyle(
                                       fontFamily:
                                           FontsFamilyAssetsConstants.bold,
@@ -372,35 +383,33 @@ class AccountInfoPage extends StatelessWidget {
                                         mainAxisAlignment:
                                             MainAxisAlignment.center,
                                         children: [
-                                          genderController
-                                                      .selectedGender.value ==
-                                                  'Male'
+                                          userController.selectedGender.value ==
+                                                  'male'
                                               ? Icon(
                                                   Icons.male,
                                                   color:
                                                       MainColors.primaryColor,
                                                 )
-                                              : genderController.selectedGender
+                                              : userController.selectedGender
                                                           .value ==
-                                                      'Female'
+                                                      'female'
                                                   ? Icon(Icons.female,
                                                       color: Color.fromARGB(
                                                           255, 236, 167, 190))
                                                   : Text(''),
                                           Text(
-                                            genderController
+                                            userController
                                                     .selectedGender.isEmpty
                                                 ? StringAssetsConstants
                                                     .noDataSelected
-                                                : genderController
-                                                            .selectedGender
+                                                : userController.selectedGender
                                                             .value ==
-                                                        'Male'
+                                                        'male'
                                                     ? StringAssetsConstants.male
-                                                    : genderController
+                                                    : userController
                                                                 .selectedGender
                                                                 .value ==
-                                                            'Female'
+                                                            'female'
                                                         ? StringAssetsConstants
                                                             .female
                                                         : '',
@@ -495,7 +504,7 @@ class AccountInfoPage extends StatelessWidget {
                           children: [
                             GestureDetector(
                               onTap: () {
-                                // Define your onTap action here
+                                userController.updateUser();
                               },
                               child: Container(
                                 height: 70.h,
@@ -549,15 +558,23 @@ class AccountInfoPage extends StatelessWidget {
                                     SizedBox(
                                       width: 5.w,
                                     ),
-                                    Container(
-                                      child: placeHolderText(
-                                        color: MainColors.whiteColor,
-                                        text: StringAssetsConstants.save,
-                                        fontSize: 30.sp,
-                                        fontFamily: FontsFamilyAssetsConstants
-                                            .extraBold,
-                                      ),
-                                    ),
+                                   Obx(() {
+  return userController.onLoadingUpdateUser.value
+      ? Center(
+          child: CircularProgressIndicator(
+            color: MainColors.whiteColor,
+          ),
+        )
+      : Container(
+          child: placeHolderText(
+            color: MainColors.whiteColor,
+            text: StringAssetsConstants.save,
+            fontSize: 30.sp,
+            fontFamily: FontsFamilyAssetsConstants.extraBold,
+          ),
+        );
+}),
+
                                   ],
                                 ),
                               ),
