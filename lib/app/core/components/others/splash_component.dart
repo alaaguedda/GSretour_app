@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart'; // Import GetX
 import 'package:firebase_auth/firebase_auth.dart'; // Import FirebaseAuth
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/home_page/views/home_page_view.dart';
 import 'package:raynaa_app/main_page.dart'; // Your MainPage
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart'; // SignInView
 
@@ -29,7 +30,7 @@ class _SplashComponentState extends State<SplashComponent>
   @override
   void initState() {
     super.initState();
-    
+
     // Initialize the animation controller
     _controller = AnimationController(
       duration: const Duration(seconds: 2),
@@ -63,8 +64,8 @@ class _SplashComponentState extends State<SplashComponent>
 
   // Check Firebase Authentication state
   void _checkAuthentication() async {
-    // User? user = FirebaseAuth.instance.currentUser;
-
+    User? user = FirebaseAuth.instance.currentUser;
+    Get.offAll(MainPage());
     // if (user != null) {
     //   // If user is signed in, navigate to MainPage
     //   Get.offAll(() => MainPage());
@@ -72,7 +73,6 @@ class _SplashComponentState extends State<SplashComponent>
     //   // If user is not signed in, navigate to SignInView
     //   Get.offAll(() => SignInView());
     // }
-    Get.offAll(MainPage());
   }
 
   @override
@@ -108,9 +108,12 @@ class _SplashComponentState extends State<SplashComponent>
                       Align(
                         alignment: Alignment.center,
                         child: Container(
-                          width: 200.w * _animation.value, // Progress line grows with animation
+                          width: 200.w *
+                              _animation
+                                  .value, // Progress line grows with animation
                           height: 5.h, // Line thickness
-                          color: MainColors.primaryColor, // Color of the progress line
+                          color: MainColors
+                              .blackColor, // Color of the progress line
                         ),
                       ),
                     ],

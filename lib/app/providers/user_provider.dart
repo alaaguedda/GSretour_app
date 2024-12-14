@@ -10,8 +10,7 @@ import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/core/styles/http_client_service.dart';
 import 'package:raynaa_app/app/models/api_respoces.dart';
-import 'package:raynaa_app/app/models/category_model.dart';
-import 'package:raynaa_app/app/models/company_model.dart';
+
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
 

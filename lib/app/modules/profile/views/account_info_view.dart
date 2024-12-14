@@ -7,15 +7,12 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:raynaa_app/app/core/components/others/dialog_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
-import 'package:raynaa_app/app/core/components/shimmers/text_image_shimmers.dart';
-import 'package:raynaa_app/app/core/components/shimmers/text_shimmer_animation_component.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/company_details/views/company_detailed_shimmer.dart';
 import 'package:raynaa_app/app/modules/profile/controllers/date_picker_controller.dart';
 import 'package:raynaa_app/app/modules/profile/controllers/gender_selection_controler.dart';
 import 'package:raynaa_app/app/core/components/others/gender_selection_component.dart';
@@ -41,10 +38,7 @@ class AccountInfoPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (userController.isLoadingUser.value &&
-        userController.currentUser.value == null) {
-      return CompanyDetailedModelShimmer();
-    }
+    
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 252, 252, 252),
       body: Padding(

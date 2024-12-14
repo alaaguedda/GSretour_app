@@ -13,15 +13,16 @@ import 'package:raynaa_app/app/core/utils/translations/translation.dart';
 import 'package:raynaa_app/app/core/utils/translations/translations_assets_reader';
 import 'package:raynaa_app/app/models/push_notification_model.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
 import 'package:raynaa_app/app/routes/app_pages.dart';
 import 'package:raynaa_app/main_page.dart';
+import 'dart:convert';
 
 /////////////////
 
 late final FirebaseMessaging _messaging;
+
 Future _firebaseMessagingBackgroundHandler(RemoteMessage message) async {}
 
 Future<void> requestAndRegisterNotification() async {
@@ -72,12 +73,49 @@ Future<void> requestAndRegisterNotification() async {
   }
 }
 
+Future<void> fetchAndStoreUserLocation() async {
+  bool serviceEnabled;
+  LocationPermission permission;
+
+  serviceEnabled = await Geolocator.isLocationServiceEnabled();
+  if (!serviceEnabled) {
+    print('Location services are disabled.');
+    return;
+  }
+
+  permission = await Geolocator.checkPermission();
+  if (permission == LocationPermission.denied) {
+    permission = await Geolocator.requestPermission();
+    if (permission == LocationPermission.denied) {
+      print('Location permission denied.');
+      return;
+    }
+  }
+
+  if (permission == LocationPermission.deniedForever) {
+    print('Location permission denied forever.');
+    return;
+  }
+
+  try {
+    Position position = await Geolocator.getCurrentPosition();
+    // Save location in storage or a service
+    await LocalStorageService.saveData(
+      key: StorageKeysConstants.userLocation,
+      type: DataTypes.string,
+      value: jsonEncode({'lat': position.latitude, 'lng': position.longitude}),
+    );
+    print('User location fetched and stored: ${position.latitude}, ${position.longitude}');
+  } catch (e) {
+    print('Failed to fetch user location: $e');
+  }
+}
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-   await requestAndRegisterNotification();
-   LocalNotificationService.initialize();
-  // Initialize Firebase
-  
+  await requestAndRegisterNotification();
+  await fetchAndStoreUserLocation(); // Fetch location during app initialization
+  LocalNotificationService.initialize();
   await Firebase.initializeApp(
     options: const FirebaseOptions(
       apiKey: "AIzaSyC1BR8xyBsMoulnSUj6KEIZmzrYpPZ79pA", // Your API Key
@@ -85,40 +123,17 @@ void main() async {
       messagingSenderId: "554085680275", // Your Messaging Sender ID
       projectId: "raynna-53fa3", // Your Project ID
     ),
-  ); // Add this line
+  );
   await Geolocator.requestPermission()
       .then((value) {})
       .onError((error, stackTrace) async {
     await Geolocator.requestPermission();
     print("ERROR" + error.toString());
-});
+  });
 
   // Perform initialization
   await TranslationsAssetsReader.initialize();
   await TranslationUtil.initialize(); // Load the saved language from storage
-  // String? savedLanguage = await LocalStorageService.loadData(
-  //   key: StorageKeysConstants.localeLang,
-  //   type: DataTypes.string,
-  // );
-
-  // Set the locale based on saved language or device language
-  // Locale initialLocale;
-  // if (savedLanguage != null) {
-  //   // If the user has selected a language, use it
-  //   initialLocale = Locale(savedLanguage);
-  // } else {
-  //   // Default to device language or French
-  //   final deviceLocale = Get.deviceLocale?.languageCode;
-  //   initialLocale = (deviceLocale == 'ar') ? Locale('ar') : Locale('fr');
-  // }
-
-  // Set the initial language in TranslationUtil
-  // TranslationUtil.currentLang = initialLocale;
-  // TranslationUtil.changeLang(
-  //   lang: initialLocale.languageCode == 'ar'
-  //       ? TranslationLanguages.arabic
-  //       : TranslationLanguages.french,
-  // );
   await initializeDateFormatting();
   runApp(const MyApp());
 }
@@ -134,10 +149,10 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return GetMaterialApp(
           onInit: () async {
-            print('this is current lang ::::::::::::::::::::::::::::::::');
+            print('this is current lang ::::::::::::::::::::::::::::::::' );
             print(await LocalStorageService.loadData(
                 key: StorageKeysConstants.localeLang, type: DataTypes.string));
-            print('this is current lang ::::::::::::::::::::::::::::::::');
+            print('this is current lang ::::::::::::::::::::::::::::::::' );
           },
           getPages: AppPages.routes,
           initialRoute: AppPages.INIITAL,

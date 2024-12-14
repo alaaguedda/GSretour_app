@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class placeHolderText extends StatelessWidget {
   final String text;
+  final int maxLines;
   final double fontSize;
   final Color color;
   final FontWeight fontWeight;
@@ -12,6 +13,7 @@ class placeHolderText extends StatelessWidget {
   const placeHolderText({
     Key? key,
     required this.text,
+    this.maxLines = 1,
     required this.fontSize,
     required this.fontFamily,
     this.color = Colors.black,
@@ -22,9 +24,11 @@ class placeHolderText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(
+      maxLines: maxLines,
       text,
       textAlign: textAlign, // Apply text alignment
       style: TextStyle(
+        overflow:TextOverflow.ellipsis,
         fontSize: fontSize.sp,
         color: color,
         fontWeight: fontWeight,

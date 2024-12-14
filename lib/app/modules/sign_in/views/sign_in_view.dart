@@ -4,6 +4,10 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/sign_in_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/choose_account_type_view.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/mobile_signin_view.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_renter_view.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,35 +24,36 @@ class SignInView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.center,
-            end: Alignment.bottomCenter,
-            colors: [
-              Colors.white,
-              MainColors.primaryColor,
-            ],
-          ),
-        ),
-        child: Column(
-          children: [
-            SizedBox(height: 60.h),
-            Expanded(
-              child: Center(
-                child: SvgPicture.asset(
-                  ImagesConstants.raynaaWriting,
-                  width: 50.w,
-                  height: 50.h,
-                ),
+      body: Stack(
+        children: [
+          // Background gradient
+          Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  MainColors.shadeColor, // Top with 80% opacity
+                  MainColors.primaryColor, // Middle with full opacity
+                  MainColors.primaryColor, // Bottom with 80% opacity
+                ],
+
+                stops: [0.0, 0.5, 1.0], // Define where each color should appear
               ),
             ),
-            SizedBox(height: 60.h),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+          ),
+          Column(
+            children: [
+              SizedBox(height: 120.h),
+              // Logo at the center
+              SvgPicture.asset(
+                IconsConstatns.splashLogo,
+                width: 140.w,
+                height: 140.h,
+              ),
+              SizedBox(height: 100.h),
+              // Welcome text
+              Column(
                 children: [
                   Text(
                     'مرحبا بك',
@@ -70,55 +75,52 @@ class SignInView extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
-            SizedBox(height: 110.h),
-            Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SignInButtonComponent(
-                    height: 63.h,
-                    width: 350.w,
-                    logo: IconsConstatns.google,
-                    logoSize: 36.h,
-                    text: 'Continue with Google',
-                    borderRadius: 40.r,
-                    onPressed: () async {
-                      // Show progress indicator while signing in
-                      showDialog(
-                        context: context,
-                        barrierDismissible: false,
-                        builder: (context) =>
-                            Center(child: CircularProgressIndicator()),
-                      );
-
-                      // Perform Google Sign-In
-                      final user =
-                          await _googleSignInService.signInWithGoogle();
-
-                      // Hide progress indicator
-                      Navigator.of(context).pop();
-
-                      if (user != null) {
-                        // Successful sign-in, redirect to Main Page or Splash Screen
-                        Get.offAll(SplashView()); // Adjust to your splash screen widget
-                      } else {
-                        // Handle sign-in failure
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                          content: Text('Sign-In Failed. Please try again.'),
-                          duration: Duration(seconds: 3), // Customize duration
-                        ));
-                      }
-                    },
-                  ),
-                  SizedBox(
-                    height: 40.h,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      Get.back();
-                    },
-                    child: Container(
+              SizedBox(height: 60.h),
+              // Buttons for sign-in options
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    SignInButtonComponent(
+                      height: 63.h,
+                      width: 350.w,
+                      logo: IconsConstatns.google,
+                      logoSize: 36.h,
+                      text: 'Continue with Google',
+                      borderRadius: 40.r,
+                      onPressed: () async {
+                        await _performGoogleSignIn(context);
+                      },
+                    ),
+                    SizedBox(height: 20.h),
+                    SignInButtonComponent(
+                      height: 63.h,
+                      width: 350.w,
+                      logo: IconsConstatns.google,
+                      logoSize: 36.h,
+                      text: 'Continue with Google',
+                      borderRadius: 40.r,
+                      onPressed: ()  {
+                        Get.to(SignInAsDriverView());
+                      },
+                    ),
+                    SizedBox(height: 20.h),
+                    SignInButtonComponent(
+                      height: 63.h,
+                      width: 350.w,
+                      logo: IconsConstatns.google,
+                      logoSize: 36.h,
+                      text: 'Continue with Google',
+                      borderRadius: 40.r,
+                      onPressed: ()  {
+                        Get.to(ChooseAccountTypeView());
+                      },
+                    ),
+                    SizedBox(height: 20.h),
+                    GestureDetector(
+                      onTap: () {
+                        Get.to(SignInAsRenterView());
+                      },
                       child: Text(
                         'واصل كضيف',
                         style: TextStyle(
@@ -128,30 +130,56 @@ class SignInView extends StatelessWidget {
                         ),
                       ),
                     ),
-                  )
-                ],
-              ),
-            ),
-            SizedBox(height: 100.h),
-            Expanded(
-              child: Container(
-                width: 300.w,
-                child: Center(
-                  child: Text(
-                    textAlign: TextAlign.center,
-                    'من خلال تسجيل الدخول باستخدام حسابك، فإنك توافق على شروط الخدمة و سياسة الخصوصية.',
-                    style: TextStyle(
-                      fontFamily: FontsFamilyAssetsConstants.bold,
-                      fontSize: 12.sp,
-                      color: Colors.black,
-                    ),
-                  ),
+                  ],
                 ),
               ),
+              // Bottom text
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                width: double.infinity,
+              ),
+              SizedBox(height: 10.h),
+            ],
+          ),
+          // SVG at the bottom
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: SvgPicture.asset(
+              ImagesConstants
+                  .bottomTruck, // Replace with your actual SVG asset path
+              width: double.infinity,
+              height: 125.h,
+              fit: BoxFit.cover,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
+  }
+
+  Future<void> _performGoogleSignIn(BuildContext context) async {
+    // Show progress indicator while signing in
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => Center(child: CircularProgressIndicator()),
+    );
+
+    // Perform Google Sign-In
+    final user = await _googleSignInService.signInWithGoogle();
+
+    // Hide progress indicator
+    Navigator.of(context).pop();
+
+    if (user != null) {
+      // Successful sign-in, redirect to Main Page or Splash Screen
+      Get.offAll(SplashView()); // Adjust to your splash screen widget
+    } else {
+      // Handle sign-in failure
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Sign-In Failed. Please try again.'),
+        duration: Duration(seconds: 3), // Customize duration
+      ));
+    }
   }
 }

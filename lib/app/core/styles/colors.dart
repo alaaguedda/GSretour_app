@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 
 class MainColors {
   static const Color primaryColor =
-      materialColors.Color(0xFF27AAE1); //155EAD//559DCF
-  static const Color selectedcolor =
-      materialColors.Color(0xFF27AAE1); //155EAD//559DCF
+      materialColors.Color(0xFFFF8001); //155EAD//559DCF
+  static const Color shadeColor =
+      materialColors.Color.fromARGB(255, 253, 198, 60); //155EAD//559DCF
   static const Color whiteColor = materialColors.Colors.white;
   static const Color blackColor = materialColors.Color.fromARGB(255, 0, 0, 0);
   // f5f4f0

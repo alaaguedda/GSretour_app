@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/core/components/items/notification_compoenent.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -23,9 +24,8 @@ class NotificationView extends GetView<HomeController> {
       body: Stack(
         children: [
           Positioned.fill(
-            child: SvgPicture.asset(
-              ImagesConstants.background,
-              fit: BoxFit.cover,
+            child: Container(
+              color: MainColors.whiteColor,
             ),
           ),
           Column(
@@ -69,7 +69,7 @@ class NotificationView extends GetView<HomeController> {
               Expanded(
                 child: SingleChildScrollView(
                   child: Padding(
-                    padding: EdgeInsets.all(8.0),
+                    padding: EdgeInsets.all(0.0),
                     child: Column(
                       children: [
                         Column(
@@ -77,11 +77,19 @@ class NotificationView extends GetView<HomeController> {
                           children: List.generate(
                             13, // Number of NotificationModel widgets
                             (index) => AnimationAllDirection(
-                                direction: Get.locale?.languageCode == 'ar'
-                                    ? Direction.right
-                                    : Direction.left,
-                                delay: index * 30 + 300,
-                                child: NotificationCompoenet()),
+                              direction: Get.locale?.languageCode == 'ar'
+                                  ? Direction.right
+                                  : Direction.left,
+                              delay: index * 30 + 300,
+                              child: NotificationCompoenent(
+                                notificationType: 1,
+                                title: 'اعلان ادارة',
+                                content: 'لقد فوت دفع الفواتير',
+                                createdAt:
+                                    "2024-01-15T14:30:00.000Z", // Use ISO 8601 if parsing is required
+                                isRead: index == 1 || index == 0 ?false:true,
+                              ),
+                            ),
                           ),
                         ),
                         SizedBox(

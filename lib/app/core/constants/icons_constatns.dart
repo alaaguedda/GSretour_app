@@ -3,7 +3,7 @@ class IconsConstatns {
   static String algerianBordred = 'assets/icons/algeriab.png';
   static String frenchFlag = 'assets/icons/france.png';
   static String frenchBordred = 'assets/icons/france_bordred.png';
-  static String home = 'assets/icons/Home.svg';
+  static String home = 'assets/icons/home.svg';
   static String about = 'assets/icons/about.svg';
   static String addFilled = 'assets/icons/add_fill.svg';
   static String addFilledGrey = 'assets/icons/add_filled_grey.png';
@@ -41,7 +41,7 @@ class IconsConstatns {
   static String share = 'assets/icons/share.svg';
   static String shirt = 'assets/icons/shirt.svg';
   static String sofa = 'assets/icons/sofa.svg';
-  static String splash = 'assets/icons/splash.svg';
+  static String splashLogo = 'assets/icons/splash_logo.svg';
   static String starSquar = 'assets/icons/star_squar.svg';
   static String star = 'assets/icons/star.svg';
   static String stethoscope = 'assets/icons/stethoscope.svg';
@@ -49,6 +49,12 @@ class IconsConstatns {
   static String verified = 'assets/icons/verified.svg';
   static String whatsapp = 'assets/icons/whatsapp.png';
   static String whatsappLogo = 'assets/icons/whatsapp_logo.png';
-  static String Facebook= 'assets/icons/facebook-svgrepo-com.svg';
-  static String instagram= 'assets/icons/instagram.svg';
+  static String Facebook = 'assets/icons/facebook-svgrepo-com.svg';
+  static String instagram = 'assets/icons/instagram.svg';
+  static String seekHelp = 'assets/icons/seek_help.svg';
+  static String addTrip = 'assets/icons/add_trip.svg';
+  static String MyTrip = 'assets/icons/my_trip.svg';
+  static String orders = 'assets/icons/orders.svg';
+  static String list = 'assets/icons/list.svg';
+  static String carryinggmcSvg = 'assets/images/carrying_gmc.svg';
 }

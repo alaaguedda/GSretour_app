@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
+
+class DatePickerWidget extends StatefulWidget {
+  final String initialDateText;
+  final Function(DateTime?)? onDatePicked;
+
+  const DatePickerWidget({
+    Key? key,
+    this.initialDateText = 'Select a date',
+    this.onDatePicked,
+  }) : super(key: key);
+
+  @override
+  _DatePickerWidgetState createState() => _DatePickerWidgetState();
+}
+
+class _DatePickerWidgetState extends State<DatePickerWidget> {
+  DateTime? _selectedDate;
+
+  void _pickDate() async {
+    DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
+    );
+
+    if (pickedDate != null) {
+      setState(() {
+        _selectedDate = pickedDate;
+      });
+
+      if (widget.onDatePicked != null) {
+        widget.onDatePicked!(pickedDate);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: _pickDate,
+      child: Container(
+        height: 50.h,
+        width: 180.w,
+        padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 12.h),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.orange, width: 1.w),
+          borderRadius: BorderRadius.circular(20.r),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.calendar_today, color: Colors.orange),
+                SizedBox(width: 10.w),
+                Text(
+                  _selectedDate != null
+                      ? DateFormat('yyyy-MM-dd').format(_selectedDate!)
+                      : widget.initialDateText,
+                  style: TextStyle(fontSize: 18.sp, color: Colors.black),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,5 +1,8 @@
 class ImagesConstants{
-  static String background = 'assets/images/background.svg';
-  static String raynaaWriting = 'assets/images/raynaa_writing.svg';
-  static String imageLike = 'assets/images/homepage_image.png';
+  static String splash = 'assets/images/splash.svg';
+  static String bottomTruck = 'assets/images/bottom_truck.svg';
+  static String driver = 'assets/images/driver.svg';
+  static String renter = 'assets/images/renter.svg';
+  static String heavyTransportation = 'assets/images/heavy_transportation_png.png';
+  static String carryingGmc = 'assets/images/Gmc_png.png';
 }

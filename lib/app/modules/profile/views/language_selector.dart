@@ -7,10 +7,8 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/category/controllers/category_controller.dart';
 
 void showLanguageSelector(BuildContext context) {
-  final CategoryController categoryController = Get.put(CategoryController());
   showModalBottomSheet(
     backgroundColor: MainColors.whiteColor,
     context: context,
@@ -42,7 +40,7 @@ void showLanguageSelector(BuildContext context) {
                       value: 'ar',
                       type: DataTypes.string);
                   Get.updateLocale(Locale('ar'));
-                  categoryController.fetchCategories();
+                  
                   Get.back(); // Close the bottom sheet
                 }),
                 _buildLanguageButton(
@@ -54,7 +52,7 @@ void showLanguageSelector(BuildContext context) {
                       type: DataTypes.string);
 
                   Get.updateLocale(Locale('fr'));
-                  categoryController.fetchCategories();
+                  
                   Get.back(); // Close the bottom sheet
                 }),
               ],

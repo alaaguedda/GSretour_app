@@ -62,6 +62,7 @@ class SignInButtonComponent extends StatelessWidget {
                 color: textColor ?? MainColors.blackColor, // Text color
               ),
             ),
+            
           ],
         ),
       ),

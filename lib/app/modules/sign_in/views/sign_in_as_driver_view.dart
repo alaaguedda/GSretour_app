@@ -1,0 +1,264 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
+import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:get/get.dart';
+import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_driver_controller.dart';
+
+class SignInAsDriverView extends StatelessWidget {
+  // Instantiate the controller
+  final SigninAsDriverController controller =
+      Get.put(SigninAsDriverController());
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.centerRight,
+              end: Alignment.centerLeft,
+              colors: [
+                MainColors.primaryColor, // Orange color
+                MainColors.shadeColor, // Light orange color
+              ],
+            ),
+          ),
+        ),
+        title: Text(
+          'خطوات التسجيل',
+          style: TextStyle(
+            fontFamily: FontsFamilyAssetsConstants.extraBold,
+            fontSize: 18.sp,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        centerTitle: true,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back),
+          onPressed: controller.previousStep,
+          color: Colors.white,
+        ),
+      ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // Step Circles
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(3, (index) {
+                return Obx(
+                  () => Container(
+                    margin: EdgeInsets.symmetric(horizontal: 10.w),
+                    decoration: BoxDecoration(
+                      color: controller.currentStep.value == index
+                          ? MainColors.primaryColor // Orange when active
+                          : controller.currentStep.value > index
+                              ? MainColors
+                                  .primaryColor // Orange for completed steps
+                              : Colors.grey[350],
+                      shape: BoxShape.circle,
+                    ),
+                    width: controller.currentStep.value == index
+                        ? 60.w // Larger size for the current step
+                        : 40.w, // Normal size for others
+                    height: controller.currentStep.value == index ? 60.h : 40.h,
+                    child: Center(
+                      child: controller.currentStep.value == index
+                          ? Text(
+                              (index + 1).toString(),
+                              style: TextStyle(
+                                fontSize: 18.sp,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            )
+                          : controller.currentStep.value > index
+                              ? Icon(
+                                  Icons.check,
+                                  color: Colors.white,
+                                  size: 24.sp,
+                                )
+                              : SizedBox.shrink(),
+                    ),
+                  ),
+                );
+              }),
+            ),
+            SizedBox(height: 20.h),
+
+            // Stepper Content (Different Widgets for each step)
+            Expanded(
+              child: Obx(
+                () {
+                  // Based on current step, show the respective content
+                  if (controller.currentStep.value == 0) {
+                    return _buildStep1();
+                  } else if (controller.currentStep.value == 1) {
+                    return _buildStep2();
+                  } else if (controller.currentStep.value == 2) {
+                    return _buildStep3();
+                  } else {
+                    return SizedBox.shrink();
+                  }
+                },
+              ),
+            ),
+
+            
+            PrimaryButton(
+              text: 'التالي',
+              width: double.infinity,
+              height: 60.h,
+              onPressed: controller.nextStep,
+            ),
+            
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Step 1: Text Fields
+  Widget _buildStep1() {
+    return Column(
+      children: List.generate(5, (index) {
+        return Padding(
+            padding: EdgeInsets.only(bottom: 25.h),
+            child: CustomTextField(
+              labelText: 'كلمة مرور',
+            ));
+      }),
+    );
+  }
+
+  // Step 2: Radio Buttons
+  Widget _buildStep2() {
+    return Column(
+      children: [
+        Text(
+          'اختر الخيار المفضل لديك:',
+          style: TextStyle(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        ListTile(
+          title: Text('خيار 1'),
+          leading: Radio<int>(
+            value: 1,
+            groupValue: controller.selectedOption.value,
+            onChanged: (value) {
+              controller.selectedOption.value = value!;
+            },
+          ),
+        ),
+        ListTile(
+          title: Text('خيار 2'),
+          leading: Radio<int>(
+            value: 2,
+            groupValue: controller.selectedOption.value,
+            onChanged: (value) {
+              controller.selectedOption.value = value!;
+            },
+          ),
+        ),
+        ListTile(
+          title: Text('خيار 3'),
+          leading: Radio<int>(
+            value: 3,
+            groupValue: controller.selectedOption.value,
+            onChanged: (value) {
+              controller.selectedOption.value = value!;
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  // Step 3: Large Text and Radio Button
+  Widget _buildStep3() {
+    // Initialize the controller
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        // Top Text
+        placeHolderText(
+            text: 'شروط الإستخدام',
+            fontSize: 20.sp,
+            fontFamily: FontsFamilyAssetsConstants.bold),
+        SizedBox(height: 20.h),
+
+        // Scrollable Container
+        Container(
+          width: 0.9.sw,
+          height: 0.5.sh, // 70% of screen height
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey),
+            borderRadius: BorderRadius.circular(10.r),
+          ),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.all(16.w),
+            child: Text(
+              'علي الجانب الآخر نشجب ونستنكر هؤلاء الرجال   اللحظة الهائمون في رغباتهم فلا يدركون ما يعقبها من الألم والأسي المحتم، واللوم كذلك يشمل هؤلاء الذين أخفقوا في واجباتهم نتيجة لضعف إرادتهم فيتساوي مع هؤلاء الذين يتجنبون وينأون عن تحمل الكدح والألم . من المفترض أن نفرق بين هذه الحالات بكل سهولة ومرونة. في ذاك الوقت عندما تكون قدرتنا علي الاختيار غير مقيدة بشرط وعندما لا نجد ما يمنعنا أن نفعل الأفضل فها نحن نرحب بالسرور والسعادة ونتجنب كل ما يبعث إلينا الألم. في بعض الأحيان ونظراً للالتزامات التي يفرضها علينا الواجب والعمل سنتنازل غالباً ونرفض الشعور بالسرور ونقبل ما يجلبه إلينا الأسى. الإنسان الحكيم عليه أن يمسك زمام الأمور ويختار إما أن يرفض مصادر السعادة من أجل ما هو أكثر أهمية أو يتحمل الألم من أجل ألا يتحمل ما هو أسوأ. </p>',
+              style: TextStyle(
+                  fontSize: 18.sp, fontFamily: FontsFamilyAssetsConstants.bold),
+              textAlign: TextAlign.right,
+            ),
+          ),
+        ),
+        SizedBox(height: 20.h),
+
+        // Outlined Box with Clickable Toggle
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Text(
+              'أقر بأنني قرأت الشروط والأحكام',
+              style: TextStyle(
+                  fontSize: 16.sp, fontFamily: FontsFamilyAssetsConstants.bold),
+            ),
+            SizedBox(width: 10.w),
+            Obx(() => GestureDetector(
+                  onTap: () {
+                    controller.confirmation.value =
+                        !controller.confirmation.value;
+                  },
+                  child: Container(
+                    width: 30.w,
+                    height: 30.w,
+                    decoration: BoxDecoration(
+                      border: Border.all(
+                          color: const Color.fromARGB(255, 0, 0, 0),
+                          width: 2.w),
+                      borderRadius: BorderRadius.circular(4.r),
+                    ),
+                    child: controller.confirmation.value
+                        ? Center(
+                            child: Container(
+                              width: 20.w,
+                              height: 20.w,
+                              color: Colors.orange,
+                            ),
+                          )
+                        : null,
+                  ),
+                )),
+          ],
+        ),
+      ],
+    );
+  }
+}

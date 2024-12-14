@@ -24,7 +24,7 @@ class NotificationsView extends GetView<NotificationsController> {
       body: Stack(children: [
         Positioned.fill(
           child: SvgPicture.asset(
-            ImagesConstants.background,
+            ImagesConstants.splash,
             fit: BoxFit.cover,
           ),
         ),
