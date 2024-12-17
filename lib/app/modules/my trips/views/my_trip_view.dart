@@ -18,22 +18,24 @@ class MyTripView extends StatelessWidget {
       ),
       body: Padding(
         padding: EdgeInsets.all(16.0.r),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,  // Center vertically
-            crossAxisAlignment: CrossAxisAlignment.center,  // Center horizontally
-            children: [
-              // Wrap each MyTripComponent with a Center widget
-              Center(child: MyTripComponent(state: 1,)),
-              SizedBox(height: 16.h),  // Add some vertical spacing between components
-              Center(child: MyTripComponent(state: 2,)),
-              SizedBox(height: 16.h),
-              Center(child: MyTripComponent(state: 3,)),
-              SizedBox(height: 16.h),
-              Center(child: MyTripComponent(state: 5,)),
-              SizedBox(height: 16.h),
-              Center(child: MyTripComponent(state: 4,)),
-            ],
+        child: Expanded(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,  // Center vertically
+              crossAxisAlignment: CrossAxisAlignment.center,  // Center horizontally
+              children: [
+                // Wrap each MyTripComponent with a Center widget
+                Center(child: MyTripComponent(state: 1,)),
+                SizedBox(height: 16.h),  // Add some vertical spacing between components
+                Center(child: MyTripComponent(state: 2,)),
+                SizedBox(height: 16.h),
+                Center(child: MyTripComponent(state: 3,)),
+                SizedBox(height: 16.h),
+                Center(child: MyTripComponent(state: 5,)),
+                SizedBox(height: 16.h),
+                Center(child: MyTripComponent(state: 4,)),
+              ],
+            ),
           ),
         ),
       ),

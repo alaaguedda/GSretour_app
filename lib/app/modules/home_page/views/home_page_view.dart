@@ -10,7 +10,9 @@ import 'package:raynaa_app/app/modules/add%20trip/views/add_trip_view.dart';
 import 'package:raynaa_app/app/modules/add%20trip/views/transportation_type_view.dart';
 import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
-import 'package:raynaa_app/app/modules/my%20trips/views/my_trip_view.dart'; // For SVG handling
+import 'package:raynaa_app/app/modules/my%20trips/views/my_trip_view.dart';
+import 'package:raynaa_app/app/modules/search%20orders/search_view.dart';
+import 'package:raynaa_app/app/modules/seek%20help/seek_help_view.dart'; // For SVG handling
 
 class HomeView extends StatelessWidget {
   final GoogleMapViewController googleMapViewController = Get.put(GoogleMapViewController());
@@ -130,11 +132,11 @@ class HomeView extends StatelessWidget {
                         NavigatorButton(
                             svgPath: IconsConstatns.seekHelp,
                             indicatorText: 'طلب اغاثة',
-                            onTap: () {}),
+                            onTap: () {Get.to(SeekHelpView());}),
                         NavigatorButton(
                             svgPath: IconsConstatns.search,
                             indicatorText: 'البحث',
-                            onTap: () {}),
+                            onTap: () {Get.to(SearchView());}),
                       ],
                     )
                   ],

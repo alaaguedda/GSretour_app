@@ -1,0 +1,235 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/styles/colors.dart';
+
+class OrdersComponent extends StatelessWidget {
+  // Constructor with named parameters and default values
+  const OrdersComponent({
+    Key? key,
+  }) : super(key: key);
+
+  // Method to get state color
+
+  @override
+  Widget build(BuildContext context) {
+    // Get color, icon, and text based on state
+
+    return Container(
+      width: 380.w,
+      height: 390.h,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(26.0.r),
+        color: Color.fromARGB(255, 255, 255, 255),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.5), // Soft grey shadow
+            spreadRadius: 2,
+            blurRadius: 7,
+            offset: Offset(0, 3), // Shadow position: bottom right
+          ),
+        ], // Background color for the whole container
+      ),
+      child: Column(
+        children: [
+          // Top 20% with state color, locations, and dots
+          Container(
+            width: double.infinity,
+            height: 110.h, // 20% height for the top section
+            decoration: BoxDecoration(
+              color: Color.fromARGB(255, 232, 232, 232),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
+            ),
+            child: Padding(
+              padding: EdgeInsets.all(18.0).r,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // Left side: State and Icon
+
+                  // Right side: Start and End locations with dots
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Start Location
+                      Container(
+                        padding: EdgeInsets.only(bottom: 0.0.h),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 8.w,
+                              height: 8.w,
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle, color: Colors.black),
+                            ),
+                            SizedBox(width: 8.w),
+                            Text('نيويورك سيتي',
+                                style: TextStyle(
+                                    color: MainColors.blackColor,
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ],
+                        ),
+                      ),
+                      // Line
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 2.5.w),
+                        child: Container(
+                          width: 2.w,
+                          height: 20.h,
+                          color: Colors.black,
+                        ),
+                      ),
+                      // End Location
+                      Container(
+                        padding: EdgeInsets.only(top: 0.0.h),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 8.w,
+                              height: 8.w,
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle, color: Colors.black),
+                            ),
+                            SizedBox(width: 8.w),
+                            Text('البياضة ، الوادي',
+                                style: TextStyle(
+                                    color: MainColors.blackColor,
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        '2024-12-17',
+                        style: TextStyle(
+                            color: MainColors.blackColor,
+                            fontSize: 17.sp,
+                            fontWeight: FontWeight.bold,
+                            fontFamily: FontsFamilyAssetsConstants.bold),
+                      ),
+                      placeHolderText(
+                          text: '9:00',
+                          fontSize: 20.sp,
+                          fontFamily: FontsFamilyAssetsConstants.bold)
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          // Bottom 80% with Arabic indicator texts
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(18.0).r,
+              child: Container(
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(16.0.r),
+                        bottomRight: Radius.circular(16.0.r))),
+                // black background for the remaining space
+                child: Column(
+                  children: [
+                    // First indicator row
+                    Row(
+                      children: [
+                        Text('المؤشر 1:',
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Text('بعض التفاصيل عن الرحلة',
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                      ],
+                    ),
+Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
+
+                    // Second indicator row
+                    Row(
+                      children: [
+                        Text('المؤشر 2:',
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Text('مزيد من المعلومات عن الرحلة',
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                      ],
+                    ),
+Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
+                    // Third indicator row
+                    Row(
+                      children: [
+                        Text('المؤشر 3:',
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Text('بيانات إضافية',
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                      ],
+                    ),
+Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
+                    // Fourth indicator row
+                    
+                    // Fifth indicator row
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('المؤشر 5:',
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontWeight: FontWeight.bold,
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold)),
+                        Text('27000دج',
+                            style: TextStyle(
+                                color: MainColors.primaryColor,
+                                fontSize: 19.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 18.h,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        NormalButton(
+                          width: 200.w,
+                          text: 'ارسال طلب',
+                          onPressed: () {},
+                          color1: Color.fromARGB(255, 96, 194, 74),
+                          color2: Color.fromARGB(255, 23, 130, 29),
+                          shadowColor: const Color.fromARGB(255, 13, 105, 17),
+                        ),
+                       
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

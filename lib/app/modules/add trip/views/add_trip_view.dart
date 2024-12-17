@@ -18,7 +18,9 @@ class TwoFieldPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
+        backgroundColor: MainColors.whiteColor,
         title: Text("Select Locations"),
         centerTitle: true,
       ),
