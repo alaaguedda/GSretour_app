@@ -17,7 +17,7 @@ class MyTripView extends StatelessWidget {
         title: const Text('My Trip Details'),
       ),
       body: Padding(
-        padding: EdgeInsets.all(16.0.r),
+        padding: EdgeInsets.all(0.0.r),
         child: Expanded(
           child: SingleChildScrollView(
             child: Column(
@@ -34,6 +34,7 @@ class MyTripView extends StatelessWidget {
                 Center(child: MyTripComponent(state: 5,)),
                 SizedBox(height: 16.h),
                 Center(child: MyTripComponent(state: 4,)),
+                SizedBox(height: 30.h),
               ],
             ),
           ),

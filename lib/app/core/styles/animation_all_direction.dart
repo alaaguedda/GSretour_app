@@ -9,9 +9,9 @@ class AnimationAllDirection extends StatefulWidget {
 
   AnimationAllDirection({
     required this.child,
-    this.delay = 900,
+    this.delay = 300,
     this.howFar = 350.0,
-    this.direction = Direction.right,
+    this.direction = Direction.left,
   });
 
   @override

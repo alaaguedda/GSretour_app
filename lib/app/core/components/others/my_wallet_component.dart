@@ -1,0 +1,138 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/styles/colors.dart';
+
+class MyWalletComponent extends StatelessWidget {
+  final String title1;
+  final String price1;
+  final String title2;
+  final String price2;
+  final String buttonText;
+
+  MyWalletComponent({
+    Key? key,
+    required this.title1,
+    required this.price1,
+    required this.title2,
+    required this.price2,
+    required this.buttonText,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 230.h,
+      width: 380.w,
+      padding: EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [MainColors.primaryColor, Color.fromARGB(255, 255, 197, 71)],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.5),
+            spreadRadius: 2,
+            blurRadius: 5,
+            offset: Offset(0, 3),
+          ),
+        ],
+        borderRadius: BorderRadius.circular(32.r),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.account_balance_wallet, color: Colors.white),
+                  SizedBox(width: 8),
+                  Text(
+                    title1,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              Text(
+                price1,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.attach_money, color: Colors.white),
+                  SizedBox(width: 8),
+                  Text(
+                    title2,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+              Text(
+                price2,
+                style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: FontsFamilyAssetsConstants.bold),
+              ),
+            ],
+          ),
+          SizedBox(height: 16),
+          Divider(
+            thickness: 3,
+            color: Colors.orange,
+          ),
+          SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(26.r),
+                  color: MainColors.whiteColor,
+                ),
+                height: 50.h,
+                width: 160.w,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.add),
+                    placeHolderText(
+                        text: 'شحن رصيد',
+                        fontSize: 20.sp,
+                        fontFamily: FontsFamilyAssetsConstants.bold)
+                  ],
+                ),
+              ),
+            ],
+          )
+        ],
+      ),
+    );
+  }
+}

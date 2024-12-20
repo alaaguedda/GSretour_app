@@ -17,6 +17,7 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 
 import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
+import 'package:raynaa_app/app/modules/orders/views/order_details_view.dart';
 
 class OrdersView extends GetView<HomeController> {
   OrdersView({Key? key}) : super(key: key);
@@ -43,11 +44,12 @@ class OrdersView extends GetView<HomeController> {
                 return Column(
                   children: [
                     AnimationAllDirection(
-                      direction: Get.locale?.languageCode == 'ar'
-                                  ? Direction.right
-                                  : Direction.left,
-                              delay: index * 30 + 300,
-                        child: MyOrdersComponent()),
+                        direction: Get.locale?.languageCode == 'ar'
+                            ? Direction.right
+                            : Direction.left,
+                        delay: index * 30 + 300,
+                        child: GestureDetector(onTap: (){Get.to(OrderDetailsView());},
+                          child: MyOrdersComponent())),
                     SizedBox(height: 16.h), // Add spacing between components
                   ],
                 );

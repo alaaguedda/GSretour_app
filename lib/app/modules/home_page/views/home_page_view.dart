@@ -11,12 +11,14 @@ import 'package:raynaa_app/app/modules/add%20trip/views/transportation_type_view
 import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
 import 'package:raynaa_app/app/modules/my%20trips/views/my_trip_view.dart';
+import 'package:raynaa_app/app/modules/my%20wallet/views/my_wallet_view.dart';
 import 'package:raynaa_app/app/modules/search%20orders/search_view.dart';
 import 'package:raynaa_app/app/modules/seek%20help/seek_help_view.dart'; // For SVG handling
 
 class HomeView extends StatelessWidget {
-  final GoogleMapViewController googleMapViewController = Get.put(GoogleMapViewController());
-   HomeView({
+  final GoogleMapViewController googleMapViewController =
+      Get.put(GoogleMapViewController());
+  HomeView({
     Key? key,
   }) : super(key: key);
 
@@ -101,7 +103,7 @@ class HomeView extends StatelessWidget {
                 title: 'تذكير',
                 description: 'اذا لم تقم بالتسجيل قم بالتسجيل',
                 buttonText: 'اكمال الملفات',
-                onClose: () {}),
+                onClose: () {Get.to(MyWalletView());}),
             SizedBox(height: 16.h),
             Expanded(
               child: SingleChildScrollView(
@@ -121,8 +123,6 @@ class HomeView extends StatelessWidget {
                             indicatorText: 'اضافة رحلة',
                             onTap: () {
                               Get.to(TwoFieldPage());
-                              
-
                             }),
                       ],
                     ),
@@ -132,11 +132,15 @@ class HomeView extends StatelessWidget {
                         NavigatorButton(
                             svgPath: IconsConstatns.seekHelp,
                             indicatorText: 'طلب اغاثة',
-                            onTap: () {Get.to(SeekHelpView());}),
+                            onTap: () {
+                              Get.to(SeekHelpView());
+                            }),
                         NavigatorButton(
                             svgPath: IconsConstatns.search,
                             indicatorText: 'البحث',
-                            onTap: () {Get.to(SearchView());}),
+                            onTap: () {
+                              Get.to(SearchView());
+                            }),
                       ],
                     )
                   ],

@@ -29,7 +29,7 @@ class SearchView extends GetView<HomeController> {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
-        title: const Text('البحث'),
+        title:  Text('البحث'),
       ),
       body: Padding(
         padding: EdgeInsets.all(0.0.r),

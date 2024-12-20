@@ -155,7 +155,11 @@ class OrdersComponent extends StatelessWidget {
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
+                    Divider(
+                      color: Colors.grey,
+                      indent: 25.w,
+                      endIndent: 25.w,
+                    ),
 
                     // Second indicator row
                     Row(
@@ -171,7 +175,11 @@ Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
+                    Divider(
+                      color: Colors.grey,
+                      indent: 25.w,
+                      endIndent: 25.w,
+                    ),
                     // Third indicator row
                     Row(
                       children: [
@@ -186,9 +194,13 @@ Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
+                    Divider(
+                      color: Colors.grey,
+                      indent: 25.w,
+                      endIndent: 25.w,
+                    ),
                     // Fourth indicator row
-                    
+
                     // Fifth indicator row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -216,11 +228,10 @@ Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
                           width: 200.w,
                           text: 'ارسال طلب',
                           onPressed: () {},
-                          color1: Color.fromARGB(255, 96, 194, 74),
+                          color1: Color.fromARGB(207, 96, 194, 74),
                           color2: Color.fromARGB(255, 23, 130, 29),
                           shadowColor: const Color.fromARGB(255, 13, 105, 17),
                         ),
-                       
                       ],
                     )
                   ],

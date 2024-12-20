@@ -6,6 +6,7 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/profile/views/language_selector.dart';
 
 class CustomDrawer extends StatelessWidget {
   final String avatarUrl = IconsConstatns.list; // Example Avatar URL
@@ -75,7 +76,7 @@ class CustomDrawer extends StatelessWidget {
                         svgIconPath: IconsConstatns.list, // Change the SVG path
                         text: 'الصف ${index + 1}', // Change the text
                         onPressed: () {
-                          print('Row ${index + 1} pressed');
+                         showLanguageSelector(context);
                         },
                       ),
                     ),
