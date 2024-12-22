@@ -243,14 +243,14 @@ Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
                         NormalButton(
                           text: 'clcik',
                           onPressed: () {},
-                          color1: const Color.fromARGB(255, 95, 204, 99),
+                          color1: Color.fromARGB(217, 95, 204, 99),
                           color2: Color.fromARGB(255, 23, 130, 29),
                           shadowColor: const Color.fromARGB(255, 13, 105, 17),
                         ),
                         NormalButton(
                           text: 'clcik',
                           onPressed: () {},
-                          color1: Color.fromARGB(255, 232, 82, 82),
+                          color1: Color.fromARGB(214, 232, 82, 82),
                           color2: Color.fromARGB(255, 196, 42, 42),
                           shadowColor: Color.fromARGB(255, 86, 11, 11),
                         )

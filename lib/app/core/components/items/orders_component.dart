@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/styles/animation_boom.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class OrdersComponent extends StatelessWidget {
@@ -39,7 +42,14 @@ class OrdersComponent extends StatelessWidget {
             width: double.infinity,
             height: 110.h, // 20% height for the top section
             decoration: BoxDecoration(
-              color: Color.fromARGB(255, 232, 232, 232),
+              gradient: LinearGradient(
+                begin: Alignment.centerRight,
+                end: Alignment.centerLeft,
+                colors: [
+                  Color.fromARGB(255, 203, 203, 203), // Starting color
+                  Color.fromARGB(255, 239, 239, 239), // Ending color
+                ],
+              ),
               borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
             ),
             child: Padding(
@@ -110,18 +120,10 @@ class OrdersComponent extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        '2024-12-17',
-                        style: TextStyle(
-                            color: MainColors.blackColor,
-                            fontSize: 17.sp,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: FontsFamilyAssetsConstants.bold),
-                      ),
-                      placeHolderText(
-                          text: '9:00',
-                          fontSize: 20.sp,
-                          fontFamily: FontsFamilyAssetsConstants.bold)
+                      GestureDetector(
+                        onTap: (){},
+                          child: Container(
+                              child: SvgPicture.asset(IconsConstatns.favorite)))
                     ],
                   ),
                 ],
@@ -224,13 +226,16 @@ class OrdersComponent extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        NormalButton(
-                          width: 200.w,
-                          text: 'ارسال طلب',
-                          onPressed: () {},
-                          color1: Color.fromARGB(207, 96, 194, 74),
-                          color2: Color.fromARGB(255, 23, 130, 29),
-                          shadowColor: const Color.fromARGB(255, 13, 105, 17),
+                        BoomAnimation(
+                          duration: 450,
+                          child: NormalButton(
+                            width: 200.w,
+                            text: 'ارسال طلب',
+                            onPressed: () {},
+                            color1: Color.fromARGB(207, 96, 194, 74),
+                            color2: Color.fromARGB(255, 23, 130, 29),
+                            shadowColor: const Color.fromARGB(255, 13, 105, 17),
+                          ),
                         ),
                       ],
                     )

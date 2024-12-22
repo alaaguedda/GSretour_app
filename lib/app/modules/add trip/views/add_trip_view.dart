@@ -12,7 +12,7 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
 
-class TwoFieldPage extends StatelessWidget {
+class AddTripView extends StatelessWidget {
   final GoogleMapViewController controller = Get.put(GoogleMapViewController());
 
   @override
@@ -31,42 +31,138 @@ class TwoFieldPage extends StatelessWidget {
             child: Column(
               children: [
                 // Start Location TextField
-                TextField(
-                  style: TextStyle(fontFamily: FontsFamilyAssetsConstants.bold),
-                  controller: controller.startLocationController,
-                  readOnly: true,
-                  decoration: InputDecoration(
-                    labelText: 'Start Location',
-                    labelStyle:
-                        TextStyle(fontFamily: FontsFamilyAssetsConstants.bold),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(18.r),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Column(
+                      children: [
+                        SizedBox(
+                          height: 20.h,
+                        ),
+                        Container(
+                          height: 20.h,
+                          width: 20.w,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              width: 3.w,
+                              color: MainColors.blackColor,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 4.h), // Space before vertical lines
+                        Column(
+                          children: List.generate(
+                            4, // Number of unconnected lines
+                            (index) => Padding(
+                              padding: EdgeInsets.symmetric(vertical: 2.h),
+                              child: Container(
+                                height: 6.h, // Line height
+                                width: 2.w, // Line thickness
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  onTap: () {
-                    controller.locationType.value = 0; // Set type to start location
-                    Get.to(() => GoogleMapView());
-                  },
+                    SizedBox(width: 8.w), // Space between box and TextField
+                    Expanded(
+                      child: TextField(
+                        style: TextStyle(
+                          fontFamily: FontsFamilyAssetsConstants.bold,
+                        ),
+                        controller: controller.startLocationController,
+                        readOnly: true,
+                        decoration: InputDecoration(
+                          labelText: 'Start Location',
+                          labelStyle: TextStyle(
+                            fontFamily: FontsFamilyAssetsConstants.bold,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(18.r),
+                          ),
+                        ),
+                        onTap: () {
+                          controller.locationType.value =
+                              0; // Set type to start location
+                          Get.to(() => GoogleMapView());
+                        },
+                      ),
+                    ),
+                  ],
                 ),
-                SizedBox(height: 20.h),
-            
-                // End Location TextField
-                TextField(
-                  style: TextStyle(fontFamily: FontsFamilyAssetsConstants.bold),
-                  controller: controller.endLocationController,
-                  readOnly: true,
-                  decoration: InputDecoration(
-                    labelText: 'End Location',
-                    labelStyle:
-                        TextStyle(fontFamily: FontsFamilyAssetsConstants.bold),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(18.r),
+
+                // Space between start and end location rows
+                SizedBox(height: 0.h),
+
+                // End Location Row
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Column(
+                      children: [
+                        Column(
+                          children: List.generate(
+                            4, // Number of unconnected lines
+                            (index) => Padding(
+                              padding: EdgeInsets.symmetric(vertical: 2.h),
+                              child: Container(
+                                height: 6.h, // Line height
+                                width: 2.w, // Line thickness
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 4.h), // Space before circle
+                        Container(
+                          height: 20.h,
+                          width: 20.w,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.orange,
+                          ),
+                          child: Center(
+                            child: Container(
+                              height: 14.h,
+                              width: 14.w,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: const Color.fromARGB(255, 255, 255, 255),
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 20.h,
+                        ),
+                      ],
                     ),
-                  ),
-                  onTap: () {
-                    controller.locationType.value = 1; // Set type to end location
-                    Get.to(() => GoogleMapView());
-                  },
+                    SizedBox(width: 8.w), // Space between circle and TextField
+                    Expanded(
+                      child: TextField(
+                        style: TextStyle(
+                          fontFamily: FontsFamilyAssetsConstants.bold,
+                        ),
+                        controller: controller.endLocationController,
+                        readOnly: true,
+                        decoration: InputDecoration(
+                          labelText: 'End Location',
+                          labelStyle: TextStyle(
+                            fontFamily: FontsFamilyAssetsConstants.bold,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(18.r),
+                          ),
+                        ),
+                        onTap: () {
+                          controller.locationType.value =
+                              1; // Set type to end location
+                          Get.to(() => GoogleMapView());
+                        },
+                      ),
+                    ),
+                  ],
                 ),
                 SizedBox(
                   height: 50.h,
@@ -118,7 +214,8 @@ class TwoFieldPage extends StatelessWidget {
                             fontFamily: FontsFamilyAssetsConstants.bold),
                         CustomTimePicker(
                           onTimeSelected: (time) {
-                            debugPrint('Selected time: ${time.format(context)}');
+                            debugPrint(
+                                'Selected time: ${time.format(context)}');
                           },
                         ),
                       ],
@@ -156,8 +253,8 @@ class TwoFieldPage extends StatelessWidget {
                         text: 'السعر ',
                         fontSize: 25.sp,
                         fontFamily: FontsFamilyAssetsConstants.extraBold),
-                         placeHolderText(
-                          color: MainColors.primaryColor,
+                    placeHolderText(
+                        color: MainColors.primaryColor,
                         text: '2500 دج ',
                         fontSize: 25.sp,
                         fontFamily: FontsFamilyAssetsConstants.extraBold)
@@ -170,19 +267,20 @@ class TwoFieldPage extends StatelessWidget {
                         text: 'عمولة الادارة ',
                         fontSize: 25.sp,
                         fontFamily: FontsFamilyAssetsConstants.extraBold),
-                         Padding(
-                           padding:  EdgeInsets.all(12.0.r),
-                           child: placeHolderText(
-                            color: MainColors.primaryColor,
-                                               text: '500 دج ',
-                                               fontSize: 25.sp,
-                                               fontFamily: FontsFamilyAssetsConstants.extraBold),
-                         )
+                    Padding(
+                      padding: EdgeInsets.all(12.0.r),
+                      child: placeHolderText(
+                          color: MainColors.primaryColor,
+                          text: '500 دج ',
+                          fontSize: 25.sp,
+                          fontFamily: FontsFamilyAssetsConstants.extraBold),
+                    )
                   ],
                 ),
-                SizedBox(height: 90.h,),
-                PrimaryButton(text: 'التالي', onPressed: (){}),
-                
+                SizedBox(
+                  height: 90.h,
+                ),
+                PrimaryButton(text: 'التالي', onPressed: () {}),
               ],
             ),
           ),

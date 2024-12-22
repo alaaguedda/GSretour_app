@@ -48,7 +48,7 @@ class PrimaryButton extends StatelessWidget {
             text,
             style: TextStyle(
               fontFamily: FontsFamilyAssetsConstants.extraBold,
-              fontSize: 18.sp,
+              fontSize: 20.sp,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),

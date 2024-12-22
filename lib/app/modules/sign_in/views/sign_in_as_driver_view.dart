@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/others/custom_dropdown.dart';
 import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
+import 'package:raynaa_app/app/core/components/others/image_picker_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
@@ -17,6 +21,7 @@ class SignInAsDriverView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         flexibleSpace: Container(
@@ -56,7 +61,7 @@ class SignInAsDriverView extends StatelessWidget {
             // Step Circles
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(3, (index) {
+              children: List.generate(4, (index) {
                 return Obx(
                   () => Container(
                     margin: EdgeInsets.symmetric(horizontal: 10.w),
@@ -108,6 +113,8 @@ class SignInAsDriverView extends StatelessWidget {
                     return _buildStep2();
                   } else if (controller.currentStep.value == 2) {
                     return _buildStep3();
+                  } else if (controller.currentStep.value == 3) {
+                    return _buildStep4();
                   } else {
                     return SizedBox.shrink();
                   }
@@ -115,14 +122,12 @@ class SignInAsDriverView extends StatelessWidget {
               ),
             ),
 
-            
             PrimaryButton(
               text: 'التالي',
               width: double.infinity,
               height: 60.h,
               onPressed: controller.nextStep,
             ),
-            
           ],
         ),
       ),
@@ -131,64 +136,151 @@ class SignInAsDriverView extends StatelessWidget {
 
   // Step 1: Text Fields
   Widget _buildStep1() {
-    return Column(
-      children: List.generate(5, (index) {
-        return Padding(
-            padding: EdgeInsets.only(bottom: 25.h),
-            child: CustomTextField(
-              labelText: 'كلمة مرور',
-            ));
-      }),
+    return Expanded(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            SizedBox(
+              height: 10.h,
+            ),
+            Column(
+              children: List.generate(4, (index) {
+                return Padding(
+                    padding: EdgeInsets.only(bottom: 25.h),
+                    child: CustomTextField(
+                      labelText: 'كلمة مرور',
+                    ));
+              }),
+            ),
+            Row(
+              children: [
+                SizedBox(
+                  width: 26.w,
+                ),
+                placeHolderText(
+                    color: MainColors.greyColor,
+                    text: 'بطاقة الهوية',
+                    fontSize: 20.sp,
+                    fontFamily: FontsFamilyAssetsConstants.bold)
+              ],
+            ),
+            SizedBox(
+              height: 12.h,
+            ),
+            ImagePickerComponent(
+              initialSvg: ImagesConstants.idCard,
+              componentKey: 'idcard',
+            ),
+            SizedBox(
+              height: 20.h,
+            ),
+            Row(
+              children: [
+                SizedBox(
+                  width: 26.w,
+                ),
+                placeHolderText(
+                    color: MainColors.greyColor,
+                    text: 'رفع بطاقة الهوية ',
+                    fontSize: 20.sp,
+                    fontFamily: FontsFamilyAssetsConstants.bold)
+              ],
+            ),
+            SizedBox(
+              height: 12.h,
+            ),
+            ImagePickerComponent(
+              initialSvg: ImagesConstants.idCard,
+              componentKey: 'selfie',
+            ),
+            SizedBox(
+              height: 60.h,
+            )
+          ],
+        ),
+      ),
     );
   }
 
   // Step 2: Radio Buttons
   Widget _buildStep2() {
-    return Column(
-      children: [
-        Text(
-          'اختر الخيار المفضل لديك:',
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.bold,
-          ),
+    return Expanded(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            CustomDropdown(
+                items: ['نقل ركاب', 'شحن', 'توصيل', 'اشغال'],
+                hintText: 'select'),
+            SizedBox(
+              height: 32.h,
+            ),
+            CustomTextField(labelText: 'عدد الركاب'),
+            SizedBox(
+              height: 32.h,
+            ),
+            CustomTextField(labelText: 'عدد الركاب'),
+            SizedBox(
+              height: 32.h,
+            ),
+            CustomTextField(labelText: 'عدد الركاب'),
+          ],
         ),
-        ListTile(
-          title: Text('خيار 1'),
-          leading: Radio<int>(
-            value: 1,
-            groupValue: controller.selectedOption.value,
-            onChanged: (value) {
-              controller.selectedOption.value = value!;
-            },
-          ),
+      ),
+    );
+  }
+
+  Widget _buildStep3() {
+    return Expanded(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            CustomTextField(labelText: 'عدد الركاب'),
+            SizedBox(
+              height: 32.h,
+            ),
+            Row(
+              children: [
+                SizedBox(
+                  width: 26.w,
+                ),
+                placeHolderText(
+                    color: MainColors.greyColor,
+                    text: 'رفع بطاقة الهوية ',
+                    fontSize: 20.sp,
+                    fontFamily: FontsFamilyAssetsConstants.bold)
+              ],
+            ),
+            SizedBox(
+              height: 12.h,
+            ),
+            ImagePickerComponent(
+                initialSvg: ImagesConstants.idCard, componentKey: 'greycard'),
+                SizedBox(height: 32.h,),
+                Row(
+              children: [
+                SizedBox(
+                  width: 26.w,
+                ),
+                placeHolderText(
+                    color: MainColors.greyColor,
+                    text: 'رفع بطاقة الهوية ',
+                    fontSize: 20.sp,
+                    fontFamily: FontsFamilyAssetsConstants.bold)
+              ],
+            ),
+            SizedBox(
+              height: 12.h,
+            ),
+            ImagePickerComponent(
+                initialSvg: ImagesConstants.idCard, componentKey: 'drivelicense'),
+          ],
         ),
-        ListTile(
-          title: Text('خيار 2'),
-          leading: Radio<int>(
-            value: 2,
-            groupValue: controller.selectedOption.value,
-            onChanged: (value) {
-              controller.selectedOption.value = value!;
-            },
-          ),
-        ),
-        ListTile(
-          title: Text('خيار 3'),
-          leading: Radio<int>(
-            value: 3,
-            groupValue: controller.selectedOption.value,
-            onChanged: (value) {
-              controller.selectedOption.value = value!;
-            },
-          ),
-        ),
-      ],
+      ),
     );
   }
 
   // Step 3: Large Text and Radio Button
-  Widget _buildStep3() {
+  Widget _buildStep4() {
     // Initialize the controller
 
     return Column(

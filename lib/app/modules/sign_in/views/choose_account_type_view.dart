@@ -3,13 +3,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/choose_account_type_controller.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_renter_view.dart';
 
 class ChooseAccountTypeView extends StatelessWidget {
-  final ChooseAccountTypeController controller = Get.put(ChooseAccountTypeController());
+  final ChooseAccountTypeController controller =
+      Get.put(ChooseAccountTypeController());
 
   @override
   Widget build(BuildContext context) {
@@ -22,20 +26,22 @@ class ChooseAccountTypeView extends StatelessWidget {
             SizedBox(height: 100.h),
             // Title
             Text(
-              'Title Goes Here',
+              'اختر نوع الحساب',
               style: TextStyle(
                 fontSize: 24.sp,
                 fontWeight: FontWeight.bold,
+                fontFamily: FontsFamilyAssetsConstants.extraBold
               ),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 10.h),
             // Subtitle
             Text(
-              'Smaller text goes here',
+              'قم باختير الحساب بناء على الخدمة التي تقدمها ',
               style: TextStyle(
                 fontSize: 16.sp,
-                color: Colors.grey,
+                color: const Color.fromARGB(255, 117, 117, 117),
+                fontFamily: FontsFamilyAssetsConstants.light
               ),
               textAlign: TextAlign.center,
             ),
@@ -63,7 +69,15 @@ class ChooseAccountTypeView extends StatelessWidget {
                 Container(),
               ],
             ),
-            PrimaryButton(text: 'التالي', onPressed: (){})
+            PrimaryButton(
+                text: 'التالي',
+                onPressed: () {
+                  controller.selectedType.value == 0? 
+                  SnackBarCustom(title: 'خطا  ', message:  'يجب اختيار صنف').show():
+                  controller.selectedType.value == 1?
+                  Get.to(SignInAsDriverView()):
+                  Get.to(SignInAsRenterView());
+                })
           ],
         ),
       ),
@@ -81,7 +95,6 @@ class ChooseAccountTypeView extends StatelessWidget {
       child: Container(
         width: 320.w,
         height: 100.h,
-        
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(0.r),
           gradient: LinearGradient(
@@ -139,12 +152,12 @@ class ChooseAccountTypeView extends StatelessWidget {
                           ),
                         ]
                       : [
-                        BoxShadow(
+                          BoxShadow(
                             color: MainColors.greyColor.withOpacity(0.6),
                             blurRadius: 10,
                             spreadRadius: 3,
                           ),
-                      ],
+                        ],
                 ),
                 child: Center(
                   child: SvgPicture.asset(

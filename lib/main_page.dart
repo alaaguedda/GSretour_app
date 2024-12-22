@@ -59,7 +59,7 @@ class MainPage extends StatelessWidget {
                               IconsConstatns.home, // Home icon
                               color: _controller.currentIndex.value == 0
                                   ? MainColors.primaryColor
-                                  : Colors.grey,
+                                  : Colors.black,
                             ),
                             const SizedBox(height: 4),
                             _controller.currentIndex.value == 0
@@ -90,7 +90,7 @@ class MainPage extends StatelessWidget {
                               IconsConstatns.orders, // Orders icon
                               color: _controller.currentIndex.value == 1
                                   ? MainColors.primaryColor
-                                  : Colors.grey,
+                                  : Colors.black,
                             ),
                             const SizedBox(height: 4),
                             _controller.currentIndex.value == 1
@@ -118,10 +118,10 @@ class MainPage extends StatelessWidget {
                                     ? 4.h
                                     : 9.h),
                             SvgPicture.asset(
-                              IconsConstatns.Facebook, // Bookmark icon
+                              IconsConstatns.favorite, // Bookmark icon
                               color: _controller.currentIndex.value == 2
                                   ? MainColors.primaryColor
-                                  : Colors.grey,
+                                  : Colors.black,
                             ),
                             const SizedBox(height: 4),
                             _controller.currentIndex.value == 2
@@ -153,7 +153,7 @@ class MainPage extends StatelessWidget {
                               IconsConstatns.notification, // Notification icon
                               color: _controller.currentIndex.value == 3
                                   ? MainColors.primaryColor
-                                  : Colors.grey,
+                                  : Colors.black,
                             ),
                             const SizedBox(height: 4),
                             _controller.currentIndex.value == 3
@@ -185,7 +185,7 @@ class MainPage extends StatelessWidget {
                               IconsConstatns.list, // Profile icon
                               color: _controller.currentIndex.value == 4
                                   ? MainColors.primaryColor
-                                  : Colors.grey,
+                                  : Colors.black,
                             ),
                             const SizedBox(height: 4),
                             _controller.currentIndex.value == 4

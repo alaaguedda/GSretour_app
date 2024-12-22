@@ -21,6 +21,12 @@ class CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      style: TextStyle(
+        fontFamily: FontsFamilyAssetsConstants
+            .bold, // Change font family for the text input
+        fontSize: 18.sp, // Adjust font size if needed
+        color: Colors.black, // You can customize the text color here
+      ),
       keyboardType: keyboardType,
       obscureText: obscureText,
       textInputAction: textInputAction,
@@ -30,7 +36,7 @@ class CustomTextField extends StatelessWidget {
         labelStyle: TextStyle(
           fontFamily: FontsFamilyAssetsConstants.bold,
           color: Colors.grey, // Grey color for the label
-          fontSize: 21.sp,
+          fontSize: 18.sp,
         ),
         border: OutlineInputBorder(
           borderSide: BorderSide(
@@ -51,7 +57,7 @@ class CustomTextField extends StatelessWidget {
                 Colors.grey, // Grey border color when the field is not focused
           ),
         ),
-        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 25.h),
+        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 20.h),
       ),
     );
   }

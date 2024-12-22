@@ -39,90 +39,50 @@ class SeekHelpComponent extends StatelessWidget {
             width: double.infinity,
             height: 110.h, // 20% height for the top section
             decoration: BoxDecoration(
-              color: Color.fromARGB(255, 232, 232, 232),
+             gradient: LinearGradient(
+                begin: Alignment.centerRight,
+                end: Alignment.centerLeft,
+                colors: [
+                  Color.fromARGB(255, 203, 203, 203), // Starting color
+                  Color.fromARGB(255, 239, 239, 239), // Ending color
+                ],
+              ),
               borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
             ),
             child: Padding(
               padding: EdgeInsets.all(18.0).r,
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  // Left side: State and Icon
-
-                  // Right side: Start and End locations with dots
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Start Location
-                      Container(
-                        padding: EdgeInsets.only(bottom: 0.0.h),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 8.w,
-                              height: 8.w,
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.circle, color: Colors.black),
-                            ),
-                            SizedBox(width: 8.w),
-                            Text('نيويورك سيتي',
-                                style: TextStyle(
-                                    color: MainColors.blackColor,
-                                    fontSize: 17.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
-                          ],
-                        ),
-                      ),
-                      // Line
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 2.5.w),
-                        child: Container(
-                          width: 2.w,
-                          height: 20.h,
-                          color: Colors.black,
-                        ),
-                      ),
-                      // End Location
-                      Container(
-                        padding: EdgeInsets.only(top: 0.0.h),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 8.w,
-                              height: 8.w,
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.circle, color: Colors.black),
-                            ),
-                            SizedBox(width: 8.w),
-                            Text('البياضة ، الوادي',
-                                style: TextStyle(
-                                    color: MainColors.blackColor,
-                                    fontSize: 17.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
-                          ],
-                        ),
-                      ),
-                    ],
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Container(
+                      child: CircleAvatar(),
+                    ),
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        '2024-12-17',
-                        style: TextStyle(
-                            color: MainColors.blackColor,
-                            fontSize: 17.sp,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: FontsFamilyAssetsConstants.bold),
-                      ),
-                      placeHolderText(
-                          text: '9:00',
-                          fontSize: 20.sp,
-                          fontFamily: FontsFamilyAssetsConstants.bold)
-                    ],
+                  Container(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            placeHolderText(
+                                text: 'username',
+                                fontSize: 20.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold)
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            placeHolderText(
+                                text: 'renter',
+                                fontSize: 20.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold),
+                          ],
+                        )
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -155,7 +115,11 @@ class SeekHelpComponent extends StatelessWidget {
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
+                    Divider(
+                      color: Colors.grey,
+                      indent: 25.w,
+                      endIndent: 25.w,
+                    ),
 
                     // Second indicator row
                     Row(
@@ -171,7 +135,11 @@ Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
+                    Divider(
+                      color: Colors.grey,
+                      indent: 25.w,
+                      endIndent: 25.w,
+                    ),
                     // Third indicator row
                     Row(
                       children: [
@@ -186,9 +154,13 @@ Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
+                    Divider(
+                      color: Colors.grey,
+                      indent: 25.w,
+                      endIndent: 25.w,
+                    ),
                     // Fourth indicator row
-                    
+
                     // Fifth indicator row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -221,7 +193,6 @@ Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
                           color2: Color.fromARGB(255, 23, 68, 141),
                           shadowColor: Color.fromARGB(255, 16, 39, 87),
                         ),
-                       
                       ],
                     )
                   ],

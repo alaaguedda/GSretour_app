@@ -2,9 +2,11 @@ import 'dart:async'; // Importing async for Timer
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
+import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/choose_account_type_view.dart';
 
 class OtpValidationView extends StatefulWidget {
   @override
@@ -188,7 +190,8 @@ class _OtpValidationViewState extends State<OtpValidationView> {
               width: double.infinity,
               height: 60.h,
               onPressed: () {
-                print("Verify button pressed");
+                
+                Get.to(ChooseAccountTypeView());
               },
             ),
             SizedBox(height: 20.h),

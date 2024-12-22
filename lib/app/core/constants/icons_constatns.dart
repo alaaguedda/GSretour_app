@@ -57,4 +57,10 @@ class IconsConstatns {
   static String orders = 'assets/icons/orders.svg';
   static String list = 'assets/icons/list.svg';
   static String carryinggmcSvg = 'assets/images/carrying_gmc.svg';
+  static String favorite = 'assets/icons/favorite.svg';
+  static String profile = 'assets/icons/profile.svg';
+  static String money = 'assets/icons/money.svg';
+  static String map = 'assets/icons/map.svg';
+  static String phone = 'assets/icons/phone.svg';
+  
 }

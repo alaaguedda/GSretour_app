@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/items/bill_component.dart';
+import 'package:raynaa_app/app/core/components/items/transaction_component.dart';
 import 'package:raynaa_app/app/core/components/others/my_wallet_component.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/my%20wallet/views/bill_details_view.dart';
 
 class MyWalletView extends StatelessWidget {
   const MyWalletView({Key? key}) : super(key: key);
@@ -89,7 +91,7 @@ class MyWalletView extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          'Wallets',
+                          'transaction',
                           style: TextStyle(
                             fontSize: 16.sp,
                             color: !controller.isBillsSelected.value
@@ -107,9 +109,9 @@ class MyWalletView extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           // Scrollable list showing BillComponents or MyWalletComponents
-          Expanded(
-            child: Obx(
-              () => SingleChildScrollView(
+          Obx(
+            () => Expanded(
+              child: SingleChildScrollView(
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: Column(
@@ -117,15 +119,19 @@ class MyWalletView extends StatelessWidget {
                         ? [
                             // Show 2 BillComponents if "Bills" is selected
                             AnimationAllDirection(
-                              child: BillComponent(
-                                date: '20 Dec 2024',
-                                title: 'Electricity Bill',
-                                description1: 'Usage Charges',
-                                price1: '\$50.00',
-                                description2: 'Taxes & Fees',
-                                price2: '\$5.00',
-                                buttonText: 'Pay Now',
-                                
+                              child: GestureDetector(
+                                onTap:() {Get.to(BillDetailsView());},
+                                child: BillComponent(
+                                  date: '20 Dec 2024',
+                                  title: 'Electricity Bill',
+                                  description1: 'Usage Charges',
+                                  price1: '\$50.00',
+                                  description2: 'Taxes & Fees',
+                                  status: 'done',
+                                  buttonText: 'Pay Now',
+                                  isPayed: false,
+                                  
+                                ),
                               ),
                             ),
                             SizedBox(height: 16.h),
@@ -136,29 +142,36 @@ class MyWalletView extends StatelessWidget {
                                 description1: 'Water Usage',
                                 price1: '\$30.00',
                                 description2: 'Service Charges',
-                                price2: '\$3.00',
+                                status:'done',
                                 buttonText: 'Pay Now',
+                                isPayed: true,
                                 
                               ),
                             ),
+                            SizedBox(height: 50.h,)
                           ]
                         : [
                             // Show 2 MyWalletComponents if "Wallets" is selected
-                            MyWalletComponent(
-                              title1: 'Main Wallet',
-                              price1: '\$200.00',
-                              title2: 'Savings Wallet',
-                              price2: '\$50.00',
-                              buttonText: 'Add Funds',
+                            TransactionComponent(
+                              title: 'معاملات شهر نوفمبر',
+                              date: '20 december 2024',
+                              from: 'نيو يورك سيتي',
+                              to: 'حي الشهداء',
+                              tax: 1000,
+                              credit: 12000,
+                              
                             ),
                             SizedBox(height: 16.h),
-                            MyWalletComponent(
-                              title1: 'Gift Wallet',
-                              price1: '\$100.00',
-                              title2: 'Rewards Wallet',
-                              price2: '\$30.00',
-                              buttonText: 'Redeem Points',
+                            TransactionComponent(
+                              title: 'معاملات شهر فيفري',
+                              date: '20 december 2024',
+                              from: 'نيو يورك سيتي',
+                              to: 'حي الشهداء',
+                              tax: 5122,
+                              credit: 11564,
+                              
                             ),
+                            SizedBox(height: 50.h,)
                           ],
                   ),
                 ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
@@ -59,14 +60,17 @@ class MobileSigninView extends StatelessWidget {
           children: [
             SizedBox(height: 60.h),
             // Big title
-            Text(
-              'التحقق من رقم هاتفك',
+            TypingText(
+              text: 'التحقق من رقم هاتفك',
               style: TextStyle(
-                fontFamily: FontsFamilyAssetsConstants.extraBold,
+                fontFamily: FontsFamilyAssetsConstants
+                    .extraBold, // Replace with your font family
                 fontSize: 32.sp,
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
               ),
+              duration:
+                  const Duration(milliseconds: 100), // Adjust typing speed
             ),
             SizedBox(height: 8.h),
             // Smaller text
@@ -90,7 +94,9 @@ class MobileSigninView extends StatelessWidget {
                     fontFamily: FontsFamilyAssetsConstants.bold)
               ],
             ),
-            SizedBox(height: 10.h,),
+            SizedBox(
+              height: 10.h,
+            ),
             // Row with two containers
             Row(
               children: [
@@ -107,7 +113,6 @@ class MobileSigninView extends StatelessWidget {
                       decoration: InputDecoration(
                         contentPadding: EdgeInsets.symmetric(
                             horizontal: 8.w, vertical: 18.h),
-                        hintText: 'Enter number',
                         hintStyle: TextStyle(fontSize: 14.sp),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8.r),
@@ -141,9 +146,9 @@ class MobileSigninView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          '+213',
+                          '213 +',
                           style: TextStyle(
-                            fontSize: 16.sp,
+                            fontSize: 18.sp,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -157,7 +162,11 @@ class MobileSigninView extends StatelessWidget {
             SizedBox(
               height: 50.h,
             ),
-            PrimaryButton(text: 'ارسال الرمز', onPressed: () {Get.to(OtpValidationView());}),
+            PrimaryButton(
+                text: 'ارسال الرمز',
+                onPressed: () {
+                  Get.to(OtpValidationView());
+                }),
           ],
         ),
       ),

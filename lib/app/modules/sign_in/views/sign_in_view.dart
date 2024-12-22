@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:raynaa_app/app/core/components/buttons/sign_in_button_component.dart';
+import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
+import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/choose_account_type_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/mobile_signin_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
@@ -65,13 +67,14 @@ class SignInView extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 8.h),
-                  Text(
-                    'إختر طريقة لتسجيل الدخول',
+                  TypingText(
+                    text :'إختر طريقة لتسجيل الدخول',
                     style: TextStyle(
                       fontFamily: FontsFamilyAssetsConstants.bold,
                       fontSize: 16.sp,
                       color: MainColors.blackColor,
                     ),
+                    duration:  const Duration(milliseconds: 100),
                   ),
                 ],
               ),
@@ -88,17 +91,18 @@ class SignInView extends StatelessWidget {
                       logoSize: 36.h,
                       text: 'Continue with Google',
                       borderRadius: 40.r,
-                      onPressed: () async {
-                        await _performGoogleSignIn(context);
-                      },
+                      onPressed: (){},
+                      // onPressed: () async {
+                      //   await _performGoogleSignIn(context);
+                      // },
                     ),
                     SizedBox(height: 20.h),
                     SignInButtonComponent(
                       height: 63.h,
                       width: 350.w,
-                      logo: IconsConstatns.google,
+                      logo: IconsConstatns.apple,
                       logoSize: 36.h,
-                      text: 'Continue with Google',
+                      text: 'Continue with apple',
                       borderRadius: 40.r,
                       onPressed: ()  {
                         Get.to(SignInAsDriverView());
@@ -108,12 +112,12 @@ class SignInView extends StatelessWidget {
                     SignInButtonComponent(
                       height: 63.h,
                       width: 350.w,
-                      logo: IconsConstatns.google,
+                      logo: IconsConstatns.phone,
                       logoSize: 36.h,
-                      text: 'Continue with Google',
+                      text: 'Continue with phone',
                       borderRadius: 40.r,
                       onPressed: ()  {
-                        Get.to(ChooseAccountTypeView());
+                        Get.to(MobileSigninView());
                       },
                     ),
                     SizedBox(height: 20.h),
@@ -122,11 +126,12 @@ class SignInView extends StatelessWidget {
                         Get.to(SignInAsRenterView());
                       },
                       child: Text(
-                        'واصل كضيف',
+                        ' ! واصل كضيف',
                         style: TextStyle(
+                          color: MainColors.whiteColor,
                           fontSize: 18.sp,
                           fontFamily: FontsFamilyAssetsConstants.bold,
-                          decoration: TextDecoration.underline,
+                          
                         ),
                       ),
                     ),
@@ -142,14 +147,17 @@ class SignInView extends StatelessWidget {
             ],
           ),
           // SVG at the bottom
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: SvgPicture.asset(
-              ImagesConstants
-                  .bottomTruck, // Replace with your actual SVG asset path
-              width: double.infinity,
-              height: 125.h,
-              fit: BoxFit.cover,
+          AnimationAllDirection(
+            direction: Direction.down,
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: SvgPicture.asset(
+                ImagesConstants
+                    .bottomTruck, // Replace with your actual SVG asset path
+                width: double.infinity,
+                height: 125.h,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ],

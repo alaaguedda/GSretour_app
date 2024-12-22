@@ -65,7 +65,7 @@ class _SplashComponentState extends State<SplashComponent>
   // Check Firebase Authentication state
   void _checkAuthentication() async {
     User? user = FirebaseAuth.instance.currentUser;
-    Get.offAll(MainPage());
+    Get.offAll(SignInView());
     // if (user != null) {
     //   // If user is signed in, navigate to MainPage
     //   Get.offAll(() => MainPage());

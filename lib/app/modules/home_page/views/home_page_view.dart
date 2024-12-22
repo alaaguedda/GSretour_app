@@ -4,7 +4,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
 import 'package:raynaa_app/app/core/components/items/reminder_box.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/add%20trip/views/add_trip_view.dart';
 import 'package:raynaa_app/app/modules/add%20trip/views/transportation_type_view.dart';
@@ -73,16 +75,18 @@ class HomeView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'userName',
+                  'عيسى علي',
                   style: TextStyle(
+                    fontFamily: FontsFamilyAssetsConstants.extraBold,
                     fontSize: 20.sp,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
                   ),
                 ),
                 Text(
-                  'userType',
+                  'سائق',
                   style: TextStyle(
+                    fontFamily: FontsFamilyAssetsConstants.bold,
                     fontSize: 16.sp,
                     color: Colors.white70,
                   ),
@@ -103,7 +107,9 @@ class HomeView extends StatelessWidget {
                 title: 'تذكير',
                 description: 'اذا لم تقم بالتسجيل قم بالتسجيل',
                 buttonText: 'اكمال الملفات',
-                onClose: () {Get.to(MyWalletView());}),
+                onClose: () {
+                  
+                }),
             SizedBox(height: 16.h),
             Expanded(
               child: SingleChildScrollView(
@@ -112,35 +118,51 @@ class HomeView extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        NavigatorButton(
-                            svgPath: IconsConstatns.MyTrip,
-                            indicatorText: 'رحلاتي',
-                            onTap: () {
-                              Get.to(MyTripView());
-                            }),
-                        NavigatorButton(
-                            svgPath: IconsConstatns.addTrip,
-                            indicatorText: 'اضافة رحلة',
-                            onTap: () {
-                              Get.to(TwoFieldPage());
-                            }),
+                        AnimationAllDirection(
+                          delay: 400,
+                          direction: Direction.right,
+                          child: NavigatorButton(
+                              svgPath: IconsConstatns.MyTrip,
+                              indicatorText: 'رحلاتي',
+                              onTap: () {
+                                Get.to(MyTripView());
+                              }),
+                        ),
+                        AnimationAllDirection(
+                          delay: 450,
+                          direction: Direction.right,
+                          child: NavigatorButton(
+                              svgPath: IconsConstatns.addTrip,
+                              indicatorText: 'اضافة رحلة',
+                              onTap: () {
+                                Get.to(AddTripView());
+                              }),
+                        ),
                       ],
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        NavigatorButton(
-                            svgPath: IconsConstatns.seekHelp,
-                            indicatorText: 'طلب اغاثة',
-                            onTap: () {
-                              Get.to(SeekHelpView());
-                            }),
-                        NavigatorButton(
-                            svgPath: IconsConstatns.search,
-                            indicatorText: 'البحث',
-                            onTap: () {
-                              Get.to(SearchView());
-                            }),
+                        AnimationAllDirection(
+delay: 550,
+                          direction: Direction.right,
+                          child: NavigatorButton(
+                              svgPath: IconsConstatns.seekHelp,
+                              indicatorText: 'طلب اغاثة',
+                              onTap: () {
+                                Get.to(SeekHelpView());
+                              }),
+                        ),
+                        AnimationAllDirection(
+                          direction: Direction.right,
+                          delay: 500,
+                          child: NavigatorButton(
+                              svgPath: IconsConstatns.search,
+                              indicatorText: 'البحث',
+                              onTap: () {
+                                Get.to(SearchView());
+                              }),
+                        ),
                       ],
                     )
                   ],

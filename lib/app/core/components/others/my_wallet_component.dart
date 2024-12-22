@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/my%20wallet/views/payment_method_view.dart';
 
 class MyWalletComponent extends StatelessWidget {
   final String title1;
@@ -25,9 +28,9 @@ class MyWalletComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 230.h,
-      width: 380.w,
-      padding: EdgeInsets.all(16),
+      height: 250.h,
+      width: 400.w,
+      padding: EdgeInsets.all(32.r),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [MainColors.primaryColor, Color.fromARGB(255, 255, 197, 71)],
@@ -111,22 +114,25 @@ class MyWalletComponent extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(26.r),
-                  color: MainColors.whiteColor,
-                ),
-                height: 50.h,
-                width: 160.w,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.add),
-                    placeHolderText(
-                        text: 'شحن رصيد',
-                        fontSize: 20.sp,
-                        fontFamily: FontsFamilyAssetsConstants.bold)
-                  ],
+              GestureDetector(
+                onTap: (){Get.to(PaymentMethodsView());},
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(26.r),
+                    color: MainColors.whiteColor,
+                  ),
+                  height: 50.h,
+                  width: 160.w,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.add),
+                      placeHolderText(
+                          text: 'شحن رصيد',
+                          fontSize: 20.sp,
+                          fontFamily: FontsFamilyAssetsConstants.bold)
+                    ],
+                  ),
                 ),
               ),
             ],

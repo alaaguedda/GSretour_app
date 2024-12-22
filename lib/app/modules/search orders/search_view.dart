@@ -18,6 +18,7 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 
 import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
+import 'package:raynaa_app/app/modules/orders/views/order_filter_view.dart';
 
 class SearchView extends GetView<HomeController> {
   SearchView({Key? key}) : super(key: key);
@@ -29,7 +30,10 @@ class SearchView extends GetView<HomeController> {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
-        title:  Text('البحث'),
+        title: placeHolderText(
+            text: 'البخث عن طلبات',
+            fontSize: 30.sp,
+            fontFamily: FontsFamilyAssetsConstants.extraBold),
       ),
       body: Padding(
         padding: EdgeInsets.all(0.0.r),
@@ -38,21 +42,75 @@ class SearchView extends GetView<HomeController> {
             // Center the content horizontally
             alignment: Alignment.center,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center, // Center vertically
-              mainAxisSize: MainAxisSize.min, // Fit the size of children
-              children: List.generate(6, (index) {
-                return Column(
-                  children: [
-                    AnimationAllDirection(
-                        direction: Get.locale?.languageCode == 'ar'
-                            ? Direction.left
-                            : Direction.left,
-                        delay: index * 30 + 300,
-                        child: OrdersComponent()),
-                    SizedBox(height: 16.h), // Add spacing between components
-                  ],
-                );
-              }),
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    Get.to(OrderFilterView());
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0).r,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 160.w,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(16.r),
+                            border: Border.all(
+                                color: MainColors.primaryColor, width: 2.w),
+                          ),
+                          child: Center(
+                            child: Row(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child:
+                                      SvgPicture.asset(IconsConstatns.filter),
+                                ),
+                                placeHolderText(
+                                    color: MainColors.primaryColor,
+                                    text: 'فلتر الطلبات',
+                                    fontSize: 20.sp,
+                                    fontFamily: FontsFamilyAssetsConstants.bold)
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                // Padding(
+                //   padding:  EdgeInsets.only(bottom: 22.r,right: 18.r,left: 18.r),
+                //   child: Row(
+                //     children: [
+                //       placeHolderText(
+                //           text: 'جميع العروض',
+                //           fontSize: 20.sp,
+                //           fontFamily: FontsFamilyAssetsConstants.bold)
+                //     ],
+                //   ),
+                // ),
+                Column(
+                  mainAxisAlignment:
+                      MainAxisAlignment.center, // Center vertically
+                  mainAxisSize: MainAxisSize.min, // Fit the size of children
+                  children: List.generate(6, (index) {
+                    return Column(
+                      children: [
+                        AnimationAllDirection(
+                            direction: Get.locale?.languageCode == 'ar'
+                                ? Direction.left
+                                : Direction.left,
+                            delay: index * 30 + 300,
+                            child: OrdersComponent()),
+                        SizedBox(
+                            height: 16.h), // Add spacing between components
+                      ],
+                    );
+                  }),
+                ),
+              ],
             ),
           ),
         ),

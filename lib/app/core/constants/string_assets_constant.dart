@@ -141,4 +141,6 @@ class StringAssetsConstants {
   static String get notAllowedReview => "notAllowedReview".tr;
   static String get onUpdating => "onUpdating".tr;
   static String get userInfoUpdated => "userInfoUpdated".tr;
+  static String get tripTime=> "tripTime".tr;
+  static String get tripDate=> "tripDate".tr;
 }

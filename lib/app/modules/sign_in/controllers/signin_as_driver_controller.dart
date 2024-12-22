@@ -2,11 +2,11 @@ import 'package:get/get.dart';
 
 class SigninAsDriverController extends GetxController {
   var currentStep = 0.obs;
-  var selectedOption = 0.obs; // To store the selected radio button value
-  var confirmation = false.obs; // To store confirmation state
+ 
+  var confirmation = false.obs; 
 
   void nextStep() {
-    if (currentStep < 2) { 
+    if (currentStep < 4) { 
       currentStep++;
     }
   }
