@@ -5,6 +5,7 @@ import 'package:flutter_otp_text_field/flutter_otp_text_field.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/choose_account_type_view.dart';
 
@@ -76,7 +77,7 @@ class _OtpValidationViewState extends State<OtpValidationView> {
             ),
             Spacer(),
             Text(
-              'التسجيل من خلال رقم الهاتف',
+             StringAssetsConstants.SignInWithPhone,
               style: TextStyle(
                 fontFamily: FontsFamilyAssetsConstants.extraBold,
                 fontSize: 18.sp,
@@ -101,7 +102,7 @@ class _OtpValidationViewState extends State<OtpValidationView> {
             SizedBox(height: 80.h),
             // Title
             Text(
-              'التحقق من الكود',
+              StringAssetsConstants.varifyPhoneNumber,
               style: TextStyle(
                 fontFamily: FontsFamilyAssetsConstants.extraBold,
                 fontSize: 24.sp,
@@ -112,7 +113,7 @@ class _OtpValidationViewState extends State<OtpValidationView> {
             SizedBox(height: 8.h),
             // Subtitle
             Text(
-              'يرجى إدخال رمز التحقق المرسل إلى رقم هاتفك',
+              StringAssetsConstants.enterYourCode,
               style: TextStyle(
                 fontFamily: FontsFamilyAssetsConstants.light,
                 fontSize: 16.sp,
@@ -159,7 +160,7 @@ class _OtpValidationViewState extends State<OtpValidationView> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'لم تتلقَ رمزًا؟',
+                 StringAssetsConstants.didNotRecieveCode,
                   style: TextStyle(
                     fontFamily: FontsFamilyAssetsConstants.light,
                     fontSize: 14.sp,
@@ -172,7 +173,7 @@ class _OtpValidationViewState extends State<OtpValidationView> {
                     print("Resend code tapped");
                   },
                   child: Text(
-                    'إعادة الإرسال',
+                    StringAssetsConstants.resend,
                     style: TextStyle(
                       fontFamily: FontsFamilyAssetsConstants.bold,
                       fontSize: 14.sp,
@@ -186,7 +187,7 @@ class _OtpValidationViewState extends State<OtpValidationView> {
             Spacer(),
             // Custom Button
             PrimaryButton(
-              text: 'تحقق',
+              text: StringAssetsConstants.confirm,
               width: double.infinity,
               height: 60.h,
               onPressed: () {

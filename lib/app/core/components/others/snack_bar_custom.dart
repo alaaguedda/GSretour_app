@@ -5,8 +5,13 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 class SnackBarCustom extends StatelessWidget {
   final String title;
   final String message;
+  final Gradient? gradient; // Optional gradient parameter
 
-  SnackBarCustom({required this.title, required this.message});
+  SnackBarCustom({
+    required this.title,
+    required this.message,
+    this.gradient, // Allow overriding the gradient
+  });
 
   void _showCustomTopSnackbar() {
     Get.rawSnackbar(
@@ -44,20 +49,20 @@ class SnackBarCustom extends StatelessWidget {
           fontSize: 14,
         ),
       ),
-      backgroundGradient: LinearGradient(
-  colors: Get.locale?.languageCode == 'ar'
-      ? [
-          Color.fromARGB(255, 244, 102, 92),
-          Color.fromARGB(255, 255, 27, 27),
-        ]
-      : [
-          Color.fromARGB(255, 255, 27, 27),
-          Color.fromARGB(255, 244, 102, 92),
-        ],
-  begin: Alignment.topLeft,
-  end: Alignment.bottomRight,
-),
-
+      backgroundGradient: gradient ??
+          LinearGradient(
+            colors: Get.locale?.languageCode == 'ar'
+                ? [
+                    Color.fromARGB(255, 244, 102, 92),
+                    Color.fromARGB(255, 255, 27, 27),
+                  ]
+                : [
+                    Color.fromARGB(255, 255, 27, 27),
+                    Color.fromARGB(255, 244, 102, 92),
+                  ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
     );
   }
 

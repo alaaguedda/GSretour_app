@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/modules/my%20wallet/views/baridy_mob_sheet.dart';
+import 'package:raynaa_app/app/modules/my%20wallet/views/golden_card_sheet.dart';
 
 class PaymentMethodController extends GetxController {
   var selectedIndex = (-1).obs;
@@ -25,18 +28,59 @@ class PaymentMethodComponent extends StatelessWidget {
     required this.controller,
   }) : super(key: key);
 
+  void showBaridyMobsheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) {
+        return BaridyMobSheet(
+          title: 'Payment Details',
+          numbersToCopy: '1234 5678 9012 3456',
+          textBelowNumbers: 'Copy this number to use it later.',
+          textBelowField: 'Enter any additional information:',
+        );
+      },
+    );
+  }
+
+  void showGolderCardSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) {
+        return GoldenCardSheet(
+          title: 'Payment Details',
+          numbersToCopy: '1234 5678 9012 3456',
+          textBelowNumbers: 'Copy this number to use it later.',
+          textBelowField: 'Enter any additional information:',
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Obx(() {
       final isSelected = controller.selectedIndex.value == index;
 
       return GestureDetector(
-        onTap: () => controller.selectMethod(index),
+        onTap: () {
+          controller.selectMethod(index);
+          controller.selectedIndex.value == 0
+              ? showBaridyMobsheet(context)
+              : controller.selectedIndex.value == 1
+                  ? showGolderCardSheet(context)
+                  : [];
+        },
         child: Container(
           height: 70.h,
           decoration: BoxDecoration(
             border: Border.all(
-              color: isSelected ? Colors.orange : const Color.fromARGB(255, 201, 201, 201),
+              color: isSelected
+                  ? Colors.orange
+                  : const Color.fromARGB(255, 201, 201, 201),
               width: isSelected ? 2.w : 1.w,
             ),
             borderRadius: BorderRadius.circular(25.r),
@@ -70,9 +114,9 @@ class PaymentMethodComponent extends StatelessWidget {
               Text(
                 text,
                 style: TextStyle(
-                  fontSize: 19.sp,
-                  fontWeight: FontWeight.w500,
-                ),
+                    fontSize: 19.sp,
+                    fontWeight: FontWeight.w500,
+                    fontFamily: FontsFamilyAssetsConstants.bold),
               ),
             ],
           ),

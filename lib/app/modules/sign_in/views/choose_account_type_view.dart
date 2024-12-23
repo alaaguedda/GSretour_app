@@ -6,6 +6,7 @@ import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/choose_account_type_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
@@ -26,7 +27,7 @@ class ChooseAccountTypeView extends StatelessWidget {
             SizedBox(height: 100.h),
             // Title
             Text(
-              'اختر نوع الحساب',
+              StringAssetsConstants.chooseAccountType,
               style: TextStyle(
                 fontSize: 24.sp,
                 fontWeight: FontWeight.bold,
@@ -37,7 +38,7 @@ class ChooseAccountTypeView extends StatelessWidget {
             SizedBox(height: 10.h),
             // Subtitle
             Text(
-              'قم باختير الحساب بناء على الخدمة التي تقدمها ',
+              StringAssetsConstants.signInBasedOnServiceType,
               style: TextStyle(
                 fontSize: 16.sp,
                 color: const Color.fromARGB(255, 117, 117, 117),
@@ -51,7 +52,7 @@ class ChooseAccountTypeView extends StatelessWidget {
               children: [
                 // Driver Button
                 Obx(() => _buildSpecialButton(
-                      title: 'سائق',
+                      title: StringAssetsConstants.signInAsDriver,
                       svgPath: ImagesConstants.driver,
                       isSelected: controller.selectedType.value == 1,
                       onTap: () => controller.chooseAccountType(1),
@@ -59,7 +60,7 @@ class ChooseAccountTypeView extends StatelessWidget {
                 SizedBox(height: 40.h),
                 // Renter Button
                 Obx(() => _buildSpecialButton(
-                      title: 'مستاجر',
+                      title: StringAssetsConstants.signInAsRenter,
                       svgPath: ImagesConstants.renter,
                       isSelected: controller.selectedType.value == 2,
                       onTap: () => controller.chooseAccountType(2),
@@ -70,7 +71,7 @@ class ChooseAccountTypeView extends StatelessWidget {
               ],
             ),
             PrimaryButton(
-                text: 'التالي',
+                text: StringAssetsConstants.next,
                 onPressed: () {
                   controller.selectedType.value == 0? 
                   SnackBarCustom(title: 'خطا  ', message:  'يجب اختيار صنف').show():

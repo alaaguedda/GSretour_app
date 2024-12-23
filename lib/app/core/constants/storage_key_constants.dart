@@ -10,4 +10,7 @@ class StorageKeysConstants {
   static const String userGender = 'user_gender';
   static const String userBirthday = 'user_birthday';
   static const String userLocation = 'user_location';
+  static const String renterIdCard = 'renterIdCard';
+  static const String renterSelfie = 'renterSelfie';
+  static const String goldenCardImagePicker = 'goldenCardImagePicker';
 }

@@ -8,6 +8,7 @@ import 'package:raynaa_app/app/core/components/items/day_night_time_picker.dart'
 import 'package:raynaa_app/app/core/components/items/duration_picker.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
@@ -21,11 +22,14 @@ class AddTripView extends StatelessWidget {
       backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
         backgroundColor: MainColors.whiteColor,
-        title: Text("Select Locations"),
+        title: placeHolderText(
+            text: StringAssetsConstants.addTrip,
+            fontSize: 30.sp,
+            fontFamily: FontsFamilyAssetsConstants.extraBold),
         centerTitle: true,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(15.0),
+        padding: const EdgeInsets.all(18.0).r,
         child: Expanded(
           child: SingleChildScrollView(
             child: Column(
@@ -74,7 +78,7 @@ class AddTripView extends StatelessWidget {
                         controller: controller.startLocationController,
                         readOnly: true,
                         decoration: InputDecoration(
-                          labelText: 'Start Location',
+                          labelText: StringAssetsConstants.startLocation,
                           labelStyle: TextStyle(
                             fontFamily: FontsFamilyAssetsConstants.bold,
                           ),
@@ -147,7 +151,7 @@ class AddTripView extends StatelessWidget {
                         controller: controller.endLocationController,
                         readOnly: true,
                         decoration: InputDecoration(
-                          labelText: 'End Location',
+                          labelText:StringAssetsConstants.endLocation,
                           labelStyle: TextStyle(
                             fontFamily: FontsFamilyAssetsConstants.bold,
                           ),
@@ -171,7 +175,7 @@ class AddTripView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     placeHolderText(
-                        text: ' distance :  ',
+                        text:StringAssetsConstants.distance,
                         fontSize: 20.sp,
                         fontFamily: FontsFamilyAssetsConstants.bold),
                     placeHolderText(
@@ -198,7 +202,7 @@ class AddTripView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         placeHolderText(
-                            text: 'تاريخ الرحلة',
+                            text: StringAssetsConstants.tripDate,
                             fontSize: 20.sp,
                             fontFamily: FontsFamilyAssetsConstants.bold),
                         SizedBox(
@@ -209,7 +213,7 @@ class AddTripView extends StatelessWidget {
                           height: 20.h,
                         ),
                         placeHolderText(
-                            text: 'تاريخ الرحلة',
+                            text: StringAssetsConstants.tripTime,
                             fontSize: 20.sp,
                             fontFamily: FontsFamilyAssetsConstants.bold),
                         CustomTimePicker(
@@ -224,7 +228,7 @@ class AddTripView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         placeHolderText(
-                            text: 'تاريخ الانتظار',
+                            text:StringAssetsConstants.waitTime,
                             fontSize: 20.sp,
                             fontFamily: FontsFamilyAssetsConstants.bold),
                         SizedBox(
@@ -250,7 +254,7 @@ class AddTripView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     placeHolderText(
-                        text: 'السعر ',
+                        text:StringAssetsConstants.price,
                         fontSize: 25.sp,
                         fontFamily: FontsFamilyAssetsConstants.extraBold),
                     placeHolderText(
@@ -264,7 +268,8 @@ class AddTripView extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     placeHolderText(
-                        text: 'عمولة الادارة ',
+                        text: StringAssetsConstants.tax
+                        ,
                         fontSize: 25.sp,
                         fontFamily: FontsFamilyAssetsConstants.extraBold),
                     Padding(
@@ -280,7 +285,7 @@ class AddTripView extends StatelessWidget {
                 SizedBox(
                   height: 90.h,
                 ),
-                PrimaryButton(text: 'التالي', onPressed: () {}),
+                PrimaryButton(text:StringAssetsConstants.next, onPressed: () {}),
               ],
             ),
           ),

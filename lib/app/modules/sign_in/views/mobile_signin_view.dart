@@ -5,6 +5,7 @@ import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/otp_validation_view.dart';
 
@@ -36,7 +37,7 @@ class MobileSigninView extends StatelessWidget {
             ),
             Spacer(),
             Text(
-              'التسجيل من خلال رقم الهاتف',
+              StringAssetsConstants.SignInWithPhone,
               style: TextStyle(
                 fontFamily: FontsFamilyAssetsConstants.extraBold,
                 fontSize: 18.sp,
@@ -77,7 +78,7 @@ class MobileSigninView extends StatelessWidget {
             Container(
               width: 250.w,
               child: Text(
-                'سنرسل لك رقم التحقق على رقم الهاتف المحمول الذي ستدخله',
+                StringAssetsConstants.weWillSendVarificationCode,
                 style: TextStyle(
                   fontFamily: FontsFamilyAssetsConstants.light,
                   fontSize: 16.sp,
@@ -89,7 +90,7 @@ class MobileSigninView extends StatelessWidget {
             Row(
               children: [
                 placeHolderText(
-                    text: 'ادخل رقم الهاتف',
+                    text: StringAssetsConstants.enterYourPhoneNumber,
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.bold)
               ],
@@ -163,7 +164,7 @@ class MobileSigninView extends StatelessWidget {
               height: 50.h,
             ),
             PrimaryButton(
-                text: 'ارسال الرمز',
+                text: StringAssetsConstants.recieveCode,
                 onPressed: () {
                   Get.to(OtpValidationView());
                 }),

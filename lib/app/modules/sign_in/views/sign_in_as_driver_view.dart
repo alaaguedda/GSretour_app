@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/items/date_picker_widget.dart';
 import 'package:raynaa_app/app/core/components/others/custom_dropdown.dart';
 import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
 import 'package:raynaa_app/app/core/components/others/image_picker_component.dart';
+import 'package:raynaa_app/app/core/components/others/multi_image_picker.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
@@ -37,7 +40,7 @@ class SignInAsDriverView extends StatelessWidget {
           ),
         ),
         title: Text(
-          'خطوات التسجيل',
+          StringAssetsConstants.signInSteps,
           style: TextStyle(
             fontFamily: FontsFamilyAssetsConstants.extraBold,
             fontSize: 18.sp,
@@ -61,7 +64,7 @@ class SignInAsDriverView extends StatelessWidget {
             // Step Circles
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(4, (index) {
+              children: List.generate(6, (index) {
                 return Obx(
                   () => Container(
                     margin: EdgeInsets.symmetric(horizontal: 10.w),
@@ -115,6 +118,10 @@ class SignInAsDriverView extends StatelessWidget {
                     return _buildStep3();
                   } else if (controller.currentStep.value == 3) {
                     return _buildStep4();
+                  } else if (controller.currentStep.value == 4) {
+                    return _buildStep5();
+                  } else if (controller.currentStep.value == 5) {
+                    return _buildStep6();
                   } else {
                     return SizedBox.shrink();
                   }
@@ -123,7 +130,7 @@ class SignInAsDriverView extends StatelessWidget {
             ),
 
             PrimaryButton(
-              text: 'التالي',
+              text: StringAssetsConstants.next,
               width: double.infinity,
               height: 60.h,
               onPressed: controller.nextStep,
@@ -148,7 +155,7 @@ class SignInAsDriverView extends StatelessWidget {
                 return Padding(
                     padding: EdgeInsets.only(bottom: 25.h),
                     child: CustomTextField(
-                      labelText: 'كلمة مرور',
+                      labelText: StringAssetsConstants.password,
                     ));
               }),
             ),
@@ -159,7 +166,7 @@ class SignInAsDriverView extends StatelessWidget {
                 ),
                 placeHolderText(
                     color: MainColors.greyColor,
-                    text: 'بطاقة الهوية',
+                    text: StringAssetsConstants.addIdCard,
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.bold)
               ],
@@ -181,7 +188,7 @@ class SignInAsDriverView extends StatelessWidget {
                 ),
                 placeHolderText(
                     color: MainColors.greyColor,
-                    text: 'رفع بطاقة الهوية ',
+                    text:StringAssetsConstants.selfie,
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.bold)
               ],
@@ -214,15 +221,15 @@ class SignInAsDriverView extends StatelessWidget {
             SizedBox(
               height: 32.h,
             ),
-            CustomTextField(labelText: 'عدد الركاب'),
+            CustomTextField(labelText: StringAssetsConstants.numberOfRiders),
             SizedBox(
               height: 32.h,
             ),
-            CustomTextField(labelText: 'عدد الركاب'),
+            CustomTextField(labelText: StringAssetsConstants.vehicalType),
             SizedBox(
               height: 32.h,
             ),
-            CustomTextField(labelText: 'عدد الركاب'),
+            CustomTextField(labelText: StringAssetsConstants.vehicalWeight),
           ],
         ),
       ),
@@ -255,8 +262,10 @@ class SignInAsDriverView extends StatelessWidget {
             ),
             ImagePickerComponent(
                 initialSvg: ImagesConstants.idCard, componentKey: 'greycard'),
-                SizedBox(height: 32.h,),
-                Row(
+            SizedBox(
+              height: 32.h,
+            ),
+            Row(
               children: [
                 SizedBox(
                   width: 26.w,
@@ -272,7 +281,146 @@ class SignInAsDriverView extends StatelessWidget {
               height: 12.h,
             ),
             ImagePickerComponent(
-                initialSvg: ImagesConstants.idCard, componentKey: 'drivelicense'),
+                initialSvg: ImagesConstants.idCard,
+                componentKey: 'drivelicense'),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStep4() {
+    return Expanded(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            SizedBox(
+              height: 12.h,
+            ),
+            Row(
+              children: [
+                SizedBox(
+                  width: 26.w,
+                ),
+                placeHolderText(
+                    color: MainColors.greyColor,
+                    text: 'رفع بطاقة الهوية ',
+                    fontSize: 20.sp,
+                    fontFamily: FontsFamilyAssetsConstants.bold)
+              ],
+            ),
+            SizedBox(
+              height: 12.h,
+            ),
+            ImagePickerComponent(
+                initialSvg: ImagesConstants.idCard, componentKey: 'greycard'),
+            SizedBox(
+              height: 32.h,
+            ),
+            DatePickerWidget(
+              initialDateText: StringAssetsConstants.insuranceEndDate,
+              height: 70.h,
+              width: 400.w,
+              borderColor: Colors.grey,
+              iconColor: Colors.black,
+            ),
+            SizedBox(
+              height: 50.h,
+            ),
+            Row(
+              children: [
+                SizedBox(
+                  width: 26.w,
+                ),
+                placeHolderText(
+                    color: MainColors.greyColor,
+                    text: StringAssetsConstants.addIdCard,
+                    fontSize: 20.sp,
+                    fontFamily: FontsFamilyAssetsConstants.bold)
+              ],
+            ),
+            SizedBox(
+              height: 12.h,
+            ),
+            ImagePickerComponent(
+                initialSvg: ImagesConstants.idCard,
+                componentKey: 'drivelicense'),
+            SizedBox(
+              height: 32.h,
+            ),
+            DatePickerWidget(
+              initialDateText: StringAssetsConstants.insuranceEndDate,
+              height: 70.h,
+              width: 400.w,
+              borderColor: Colors.grey,
+              iconColor: Colors.black,
+            ),
+            SizedBox(
+              height: 50.h,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStep5() {
+    return Expanded(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            SizedBox(
+              height: 12.h,
+            ),
+            MultiImagePickerComponent(
+                initialSvg: ImagesConstants.carPhotos,
+                componentKey: 'vihecalphotos'),
+            SizedBox(
+              height: 20.h,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  StringAssetsConstants.iReadTheTerms,
+                  style: TextStyle(
+                      fontSize: 16.sp,
+                      fontFamily: FontsFamilyAssetsConstants.bold),
+                ),
+                SizedBox(width: 10.w),
+                Obx(() => GestureDetector(
+                      onTap: () {
+                        controller.vihecalConfirmation.value =
+                            !controller.vihecalConfirmation.value;
+                      },
+                      child: Container(
+                        width: 30.w,
+                        height: 30.w,
+                        decoration: BoxDecoration(
+                          border: Border.all(
+                              color: const Color.fromARGB(255, 0, 0, 0),
+                              width: 2.w),
+                          borderRadius: BorderRadius.circular(4.r),
+                        ),
+                        child: controller.confirmation.value
+                            ? Center(
+                                child: Container(
+                                  width: 20.w,
+                                  height: 20.w,
+                                  color: Colors.orange,
+                                ),
+                              )
+                            : null,
+                      ),
+                    )),
+              ],
+            ),
+            SizedBox(
+              height: 60.h,
+            ),
+            MultiImagePickerComponent(
+                initialSvg: ImagesConstants.idCard,
+                componentKey: 'paperPhotos'),
           ],
         ),
       ),
@@ -280,11 +428,11 @@ class SignInAsDriverView extends StatelessWidget {
   }
 
   // Step 3: Large Text and Radio Button
-  Widget _buildStep4() {
+  Widget _buildStep6() {
     // Initialize the controller
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Top Text
         placeHolderText(
@@ -315,7 +463,7 @@ class SignInAsDriverView extends StatelessWidget {
 
         // Outlined Box with Clickable Toggle
         Row(
-          mainAxisAlignment: MainAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Text(
               'أقر بأنني قرأت الشروط والأحكام',

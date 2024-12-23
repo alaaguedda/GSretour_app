@@ -30,7 +30,7 @@ class SeekHelpView extends GetView<HomeController> {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
-        title: const Text('البحث'),
+        title: placeHolderText(text: StringAssetsConstants.seekHelp, fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold),
       ),
       body: Padding(
         padding: EdgeInsets.all(0.0.r),

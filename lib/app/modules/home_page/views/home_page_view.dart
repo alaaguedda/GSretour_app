@@ -6,6 +6,7 @@ import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
 import 'package:raynaa_app/app/core/components/items/reminder_box.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/add%20trip/views/add_trip_view.dart';
@@ -84,7 +85,7 @@ class HomeView extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'سائق',
+                  StringAssetsConstants.driver,
                   style: TextStyle(
                     fontFamily: FontsFamilyAssetsConstants.bold,
                     fontSize: 16.sp,
@@ -105,8 +106,8 @@ class HomeView extends StatelessWidget {
             ),
             ReminderBox(
                 title: 'تذكير',
-                description: 'اذا لم تقم بالتسجيل قم بالتسجيل',
-                buttonText: 'اكمال الملفات',
+                description: StringAssetsConstants.youHaveToAddYourPaper,
+                buttonText: StringAssetsConstants.completeFiles,
                 onClose: () {
                   
                 }),
@@ -123,7 +124,7 @@ class HomeView extends StatelessWidget {
                           direction: Direction.right,
                           child: NavigatorButton(
                               svgPath: IconsConstatns.MyTrip,
-                              indicatorText: 'رحلاتي',
+                              indicatorText: StringAssetsConstants.myTrips,
                               onTap: () {
                                 Get.to(MyTripView());
                               }),
@@ -133,7 +134,7 @@ class HomeView extends StatelessWidget {
                           direction: Direction.right,
                           child: NavigatorButton(
                               svgPath: IconsConstatns.addTrip,
-                              indicatorText: 'اضافة رحلة',
+                              indicatorText: StringAssetsConstants.addTrip,
                               onTap: () {
                                 Get.to(AddTripView());
                               }),
@@ -148,7 +149,7 @@ delay: 550,
                           direction: Direction.right,
                           child: NavigatorButton(
                               svgPath: IconsConstatns.seekHelp,
-                              indicatorText: 'طلب اغاثة',
+                              indicatorText: StringAssetsConstants.seekHelp,
                               onTap: () {
                                 Get.to(SeekHelpView());
                               }),
@@ -158,7 +159,7 @@ delay: 550,
                           delay: 500,
                           child: NavigatorButton(
                               svgPath: IconsConstatns.search,
-                              indicatorText: 'البحث',
+                              indicatorText: StringAssetsConstants.search,
                               onTap: () {
                                 Get.to(SearchView());
                               }),

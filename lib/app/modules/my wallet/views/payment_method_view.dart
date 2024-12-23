@@ -21,14 +21,14 @@ class PaymentMethodsView extends StatelessWidget {
           children: [
             PaymentMethodComponent(
               index: 0,
-              text: "Credit Card",
+              text: 'baridy mob',
               svgPath: IconsConstatns.MyTrip,
               controller: controller,
             ),
             const SizedBox(height: 16),
             PaymentMethodComponent(
               index: 1,
-              text: "PayPal",
+              text: "البطاقة الذهبية",
               svgPath: IconsConstatns.MyTrip,
               controller: controller,
             ),

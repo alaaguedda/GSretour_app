@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/my%20trips/views/my_trip_view.dart';
@@ -81,40 +82,40 @@ class CustomDrawer extends StatelessWidget {
                   children: [
                     _DrawerRowBuilder(
                       svgIconPath: IconsConstatns.profile,
-                      text: 'الملف الشخصي',
+                      text: StringAssetsConstants.profile,
                       onPressed: () {},
                     ),
                     _DrawerRowBuilder(
                       svgIconPath: IconsConstatns.money,
-                      text: 'المحفظة',
+                      text: StringAssetsConstants.wallet,
                       onPressed: () {
                         Get.to(MyWalletView());
                       },
                     ),
                     _DrawerRowBuilder(
                       svgIconPath: IconsConstatns.map,
-                      text: 'رحلاتي',
+                      text:StringAssetsConstants.myTrips,
                       onPressed: () {
                         Get.to(MyTripView());
                       },
                     ),
                     _DrawerRowBuilder(
                       svgIconPath: IconsConstatns.list,
-                      text: 'تعديل معلومات المركبة',
+                      text: StringAssetsConstants.editVehicalInformation,
                       onPressed: () {
-                        print('Settings pressed');
+                       Get.to(EditVehicalInformationView());
                       },
                     ),
                     _DrawerRowBuilder(
                       svgIconPath: IconsConstatns.list,
-                      text: 'الشروط و الالحكام',
+                      text: StringAssetsConstants.termsOfCondition,
                       onPressed: () {
                         print('Help & Support pressed');
                       },
                     ),
                     _DrawerRowBuilder(
                       svgIconPath: IconsConstatns.list,
-                      text: 'اللغة',
+                      text: StringAssetsConstants.changeLanguage,
                       onPressed: () {
                         showLanguageSelector(context);
                       },
@@ -131,7 +132,7 @@ class CustomDrawer extends StatelessWidget {
                 color: MainColors.transparentColor,
                 child: _DrawerRowBuilder(
                     svgIconPath: IconsConstatns.list,
-                    text: 'تسجيل الخروج',
+                    text: StringAssetsConstants.signout,
                     onPressed: () {}),
               )
             ],

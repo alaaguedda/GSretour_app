@@ -67,64 +67,64 @@ class OrderDetailsView extends StatelessWidget {
                         )
                       ],
                     ),
-                    Divider(
-                      color: Colors.grey,
-                      indent: 25.w,
-                      endIndent: 25.w,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        Container(
-                          child: CircleAvatar(),
-                        ),
-                        Container(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  placeHolderText(
-                                      text: 'username',
-                                      fontSize: 20.sp,
-                                      fontFamily: FontsFamilyAssetsConstants.bold)
-                                ],
-                              ),
-                              Row(
-                                children: [
-                                  placeHolderText(
-                                      text: 'renter',
-                                      fontSize: 20.sp,
-                                      fontFamily:
-                                          FontsFamilyAssetsConstants.bold),
-                                  Row(
-                                    children: [
-                                      Icon(Icons.star),
-                                      Icon(Icons.star),
-                                      Icon(Icons.star),
-                                      Icon(Icons.star),
-                                      Icon(Icons.star),
-                                    ],
-                                  )
-                                ],
-                              )
-                            ],
+                    
+                    Padding(
+                      padding: const EdgeInsets.all(8.0).r,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          Container(
+                            height: 80.h,
+                            child: CircleAvatar(),
                           ),
-                        ),
-                        Container(
-                          width: 140.w,
-                          child: NormalButton(
-                            height: 50.h,
-                            icon: Icons.call,
-                            width: 200.w,
-                            text: 'اتصال',
-                            onPressed: () {},
-                            color1: Color.fromARGB(210, 73, 106, 177),
-                            color2: Color.fromARGB(255, 23, 68, 141),
-                            shadowColor: Color.fromARGB(255, 16, 39, 87),
+                          Container(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    placeHolderText(
+                                        text: 'username',
+                                        fontSize: 20.sp,
+                                        fontFamily: FontsFamilyAssetsConstants.bold)
+                                  ],
+                                ),
+                                Row(
+                                  children: [
+                                    placeHolderText(
+                                        text: 'renter',
+                                        fontSize: 20.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold),
+                                    Row(
+                                      children: [
+                                        Icon(Icons.star),
+                                        Icon(Icons.star),
+                                        Icon(Icons.star),
+                                        Icon(Icons.star),
+                                        Icon(Icons.star),
+                                      ],
+                                    )
+                                  ],
+                                )
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
+                          Container(
+                            width: 120.w,
+                            child: NormalButton(
+                              height: 50.h,
+                              icon: Icons.call,
+                              width: 200.w,
+                              text: 'اتصال',
+                              onPressed: () {},
+                              color1: Color.fromARGB(210, 73, 106, 177),
+                              color2: Color.fromARGB(255, 23, 68, 141),
+                              shadowColor: Color.fromARGB(255, 16, 39, 87),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     Divider(
                       color: Colors.grey,

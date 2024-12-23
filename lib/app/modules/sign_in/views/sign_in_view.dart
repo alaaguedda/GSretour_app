@@ -4,8 +4,11 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/sign_in_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
+import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
+import 'package:raynaa_app/app/modules/my%20wallet/views/my_wallet_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/choose_account_type_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/mobile_signin_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
@@ -58,7 +61,7 @@ class SignInView extends StatelessWidget {
               Column(
                 children: [
                   Text(
-                    'مرحبا بك',
+                    StringAssetsConstants.welcome,
                     style: TextStyle(
                       fontFamily: FontsFamilyAssetsConstants.extraBold,
                       fontSize: 24.sp,
@@ -68,7 +71,7 @@ class SignInView extends StatelessWidget {
                   ),
                   SizedBox(height: 8.h),
                   TypingText(
-                    text :'إختر طريقة لتسجيل الدخول',
+                    text :StringAssetsConstants.chooseLogin,
                     style: TextStyle(
                       fontFamily: FontsFamilyAssetsConstants.bold,
                       fontSize: 16.sp,
@@ -89,9 +92,11 @@ class SignInView extends StatelessWidget {
                       width: 350.w,
                       logo: IconsConstatns.google,
                       logoSize: 36.h,
-                      text: 'Continue with Google',
+                      text: StringAssetsConstants.continueWithGoogle,
                       borderRadius: 40.r,
-                      onPressed: (){},
+                      onPressed: (){
+                        Get.to(RenterMainPage());
+                      },
                       // onPressed: () async {
                       //   await _performGoogleSignIn(context);
                       // },
@@ -102,10 +107,10 @@ class SignInView extends StatelessWidget {
                       width: 350.w,
                       logo: IconsConstatns.apple,
                       logoSize: 36.h,
-                      text: 'Continue with apple',
+                      text: StringAssetsConstants.continueWithApple,
                       borderRadius: 40.r,
                       onPressed: ()  {
-                        Get.to(SignInAsDriverView());
+                        Get.to(MyWalletView());
                       },
                     ),
                     SizedBox(height: 20.h),
@@ -114,7 +119,7 @@ class SignInView extends StatelessWidget {
                       width: 350.w,
                       logo: IconsConstatns.phone,
                       logoSize: 36.h,
-                      text: 'Continue with phone',
+                      text: StringAssetsConstants.continueWithPhone,
                       borderRadius: 40.r,
                       onPressed: ()  {
                         Get.to(MobileSigninView());
@@ -123,10 +128,10 @@ class SignInView extends StatelessWidget {
                     SizedBox(height: 20.h),
                     GestureDetector(
                       onTap: () {
-                        Get.to(SignInAsRenterView());
+                        Get.to(MainPage());
                       },
                       child: Text(
-                        ' ! واصل كضيف',
+                       StringAssetsConstants.continueAsGuest,
                         style: TextStyle(
                           color: MainColors.whiteColor,
                           fontSize: 18.sp,

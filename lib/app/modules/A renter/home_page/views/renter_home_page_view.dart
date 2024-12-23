@@ -1,0 +1,178 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
+import 'package:raynaa_app/app/core/components/items/reminder_box.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
+import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/add%20trip/views/add_trip_view.dart';
+import 'package:raynaa_app/app/modules/add%20trip/views/transportation_type_view.dart';
+import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
+import 'package:raynaa_app/app/modules/my%20trips/views/my_trip_view.dart';
+import 'package:raynaa_app/app/modules/my%20wallet/views/my_wallet_view.dart';
+import 'package:raynaa_app/app/modules/search%20orders/search_view.dart';
+import 'package:raynaa_app/app/modules/seek%20help/seek_help_view.dart'; // For SVG handling
+
+class RenterHomePageView extends StatelessWidget {
+  final GoogleMapViewController googleMapViewController =
+      Get.put(GoogleMapViewController());
+  RenterHomePageView({
+    Key? key,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: MainColors.whiteColor,
+      appBar: AppBar(
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                Color.fromARGB(255, 161, 161, 161), // Orange color
+                Color.fromARGB(255, 246, 246, 246), // Light orange color
+              ],
+              begin: Alignment.centerRight,
+              end: Alignment.centerLeft,
+            ),
+          ),
+        ),
+        elevation: 0,
+        toolbarHeight: 100.0.h,
+        title: Row(
+          children: [
+            Stack(
+              children: [
+                CircleAvatar(
+                  radius: 35.0.r,
+                  backgroundImage: AssetImage(''), // Add your image path here
+                ),
+                Positioned(
+                  bottom: 2.h,
+                  right: 2.w,
+                  child: Container(
+                    width: 15.0.w,
+                    height: 15.0.h,
+                    decoration: BoxDecoration(
+                      color: Colors.green,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.white,
+                        width: 2.0.w,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(width: 10.w),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'عيسى علي',
+                  style: TextStyle(
+                    fontFamily: FontsFamilyAssetsConstants.extraBold,
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                Text(
+                  StringAssetsConstants.driver,
+                  style: TextStyle(
+                    fontFamily: FontsFamilyAssetsConstants.bold,
+                    fontSize: 16.sp,
+                    color: Colors.white70,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(2.0.r),
+        child: Column(
+          children: [
+            SizedBox(
+              height: 50.h,
+            ),
+            ReminderBox(
+                title: 'تذكير',
+                description: StringAssetsConstants.youHaveToAddYourPaper,
+                buttonText: StringAssetsConstants.completeFiles,
+                onClose: () {
+                  
+                }),
+            SizedBox(height: 16.h),
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AnimationAllDirection(
+                          delay: 400,
+                          direction: Direction.right,
+                          child: NavigatorButton(
+                              svgPath: IconsConstatns.MyTrip,
+                              indicatorText: StringAssetsConstants.myTrips,
+                              onTap: () {
+                                Get.to(MyTripView());
+                              }),
+                        ),
+                        AnimationAllDirection(
+                          delay: 450,
+                          direction: Direction.right,
+                          child: NavigatorButton(
+                              svgPath: IconsConstatns.addTrip,
+                              indicatorText: StringAssetsConstants.addTrip,
+                              onTap: () {
+                                Get.to(AddTripView());
+                              }),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AnimationAllDirection(
+delay: 550,
+                          direction: Direction.right,
+                          child: NavigatorButton(
+                              svgPath: IconsConstatns.seekHelp,
+                              indicatorText: StringAssetsConstants.seekHelp,
+                              onTap: () {
+                                Get.to(SeekHelpView());
+                              }),
+                        ),
+                        AnimationAllDirection(
+                          direction: Direction.right,
+                          delay: 500,
+                          child: NavigatorButton(
+                              svgPath: IconsConstatns.search,
+                              indicatorText: StringAssetsConstants.search,
+                              onTap: () {
+                                Get.to(SearchView());
+                              }),
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

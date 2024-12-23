@@ -30,7 +30,7 @@ class BookmarkView extends GetView<HomeController> {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
-        title: const Text('العروض المفضلة'),
+        title: placeHolderText(text: StringAssetsConstants.favoriteOffers, fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold),
       ),
       body: Padding(
         padding: EdgeInsets.all(0.0.r),

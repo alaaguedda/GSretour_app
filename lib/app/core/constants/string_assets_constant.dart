@@ -1,12 +1,79 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+  static String get renter => "renter".tr;
+  static String get profile => "profile".tr;
+  static String get wallet => "wallet".tr;
+  static String get sendOrder => "sendOrder".tr;
+  static String get startLocation => "startLocation".tr;
+  static String get endLocation => "endLocation".tr;
+  static String get distance => "distance".tr;
+  static String get call => "call".tr;
+  static String get vehicalInformation => "vehicalPhotos".tr;
+  static String get type => "type".tr;
+  static String get vehicalModel => "vehicalModel".tr;
+  static String get vehicalNumber=> "vehicalNumber".tr;
+  static String get photosAndPapers => "photosAndPapers".tr;
+  static String get vehicalPhotos => "vehicalPhotos".tr;
+  static String get greyCard => "greyCard".tr;
+  static String get drivingLicense => "drivingLicense".tr;
+  static String get insuranceCertificate => "insuranceCertificate".tr;
+  static String get scannerCertificate => "scannerCertificate".tr;
+  static String get agencyPapers => "agencyPapers".tr;
+  
+  static String get price => "price".tr;
+
+  static String get editVehicalInformation => "editVehicalInformation".tr;
+  static String get termsOfCondition => "sendOtermsOfConditionrder".tr;
+  static String get agree => "agree".tr;
+  static String get decline => "decline".tr;
+  static String get favoriteOffers => "favoriteOffers".tr;
+  static String get tripPrice => "tripPrice".tr;
+  static String get tax => "tax".tr;
+  static String get totalPrice => "totalPrice".tr;
+  static String get waitTime => "waitTime".tr;
+  static String get rentersOrders => "rentersOrders".tr;
+  static String get search => "search".tr;
+  static String get seekHelp => "seekHelp".tr;
+  static String get addTrip => "addTrip".tr;
+  static String get myTrips => "myTrips".tr;
+  static String get completeFiles => "completeFiles".tr;
+  static String get youHaveToAddYourPaper => "youHaveToAddYourPaper".tr;
+  static String get driver => "driver".tr;
+  static String get vehicalWeight => "vehicalWeight".tr;
+  static String get vehicalType => "vehicalType".tr;
+  static String get numberOfRiders => "numberOfRiders".tr;
+  static String get selfie => "selfie".tr;
+  static String get signInSteps => "signInSteps".tr;
+  static String get signInAsRenter => "signInAsRenter".tr;
+  static String get signInAsDriver => "signInAsDriver".tr;
+  static String get signInBasedOnServiceType => "signInBasedOnServiceType".tr;
+  static String get chooseAccountType => "chooseAccountType".tr;
+  static String get resend => "resend".tr;
+  static String get didNotRecieveCode => "didNotRecieveCode".tr;
+  static String get enterYourCode => "enterYourCode".tr;
+  static String get varifyPhoneNumber => "varifyPhoneNumber".tr;
+  static String get weWillSendVarificationCode =>
+      "weWillSendVarificationCode".tr;
+  static String get SignInWithPhone => "SignInWithPhone".tr;
+  static String get recieveCode => "recieveCode".tr;
+  static String get continueWithGoogle => "continueWithGoogle".tr;
+  static String get continueWithApple => "continueWithApple".tr;
+  static String get continueWithPhone => "continueWithPhone".tr;
+  static String get continueAsGuest => "continueAsGuest".tr;
+  static String get confirmPassword => "confirmPassword".tr;
+  static String get password => "password".tr;
+  static String get fullName => "fullName".tr;
+  static String get iReadTheTerms => "iReadTheTerms".tr;
+  static String get addIdCard => "addIdCard".tr;
+  static String get insuranceEndDate => "insuranceEndDate".tr;
+  static String get tryAnotherRating => "tryAnotherRating".tr;
+
   static String get noRatingDataAvailable => "noRatingDataAvailable".tr;
   static String get noReviewsForSelectedRating =>
       "noReviewsForSelectedRating".tr;
   static String get noReviewsAvailableInThisRating =>
       "noReviewsAvailableInThisRating".tr;
-  static String get tryAnotherRating => "tryAnotherRating".tr;
 
   static String get welcome => "welcome".tr;
   static String get chooseLogin => "chooseLogin".tr;
@@ -35,7 +102,7 @@ class StringAssetsConstants {
   static String get describeExperience => "describeExperience".tr;
   static String get addPhotos => "addPhotos".tr;
   static String get send => "send".tr;
-  static String get search => "search".tr;
+
   static String get categories => "categories".tr;
   static String get cantAddFour => "cantAddFour".tr;
   static String get restaurants => "restaurants".tr;
@@ -141,6 +208,6 @@ class StringAssetsConstants {
   static String get notAllowedReview => "notAllowedReview".tr;
   static String get onUpdating => "onUpdating".tr;
   static String get userInfoUpdated => "userInfoUpdated".tr;
-  static String get tripTime=> "tripTime".tr;
-  static String get tripDate=> "tripDate".tr;
+  static String get tripTime => "tripTime".tr;
+  static String get tripDate => "tripDate".tr;
 }

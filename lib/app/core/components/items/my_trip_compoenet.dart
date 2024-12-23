@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class MyTripComponent extends StatelessWidget {
@@ -85,7 +88,7 @@ class MyTripComponent extends StatelessWidget {
 
     return Container(
       width: 380.w,
-      height: 380.h,
+      height: 395.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.0.r),
         color: Color.fromARGB(255, 255, 255, 255),
@@ -109,7 +112,7 @@ class MyTripComponent extends StatelessWidget {
               borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
             ),
             child: Padding(
-              padding:  EdgeInsets.all(18.0).r,
+              padding: EdgeInsets.all(18.0).r,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -211,7 +214,14 @@ class MyTripComponent extends StatelessWidget {
                     // First indicator row
                     Row(
                       children: [
-                        Text('المؤشر 1:',
+                        Padding(
+                          padding: const EdgeInsets.all(2.0).r,
+                          child: SvgPicture.asset(
+                            IconsConstatns.truck,
+                            height: 24.h,
+                          ),
+                        ),
+                        Text(StringAssetsConstants.vehicalType,
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
@@ -222,12 +232,23 @@ class MyTripComponent extends StatelessWidget {
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-                    Divider(color: Colors.grey),
+                    Divider(
+                      color: Colors.grey,
+                      indent: 25.w,
+                      endIndent: 25.w,
+                    ),
 
                     // Second indicator row
                     Row(
                       children: [
-                        Text('المؤشر 2:',
+                        Padding(
+                          padding: const EdgeInsets.all(2.0).r,
+                          child: SvgPicture.asset(
+                            IconsConstatns.calender,
+                            height: 24.h,
+                          ),
+                        ),
+                        Text(StringAssetsConstants.tripDate,
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
@@ -238,12 +259,22 @@ class MyTripComponent extends StatelessWidget {
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-                    Divider(color: Colors.grey),
-
+                    Divider(
+                      color: Colors.grey,
+                      indent: 25.w,
+                      endIndent: 25.w,
+                    ),
                     // Third indicator row
                     Row(
                       children: [
-                        Text('المؤشر 3:',
+                        Padding(
+                          padding: const EdgeInsets.all(2.0).r,
+                          child: SvgPicture.asset(
+                            IconsConstatns.timer,
+                            height: 24.h,
+                          ),
+                        ),
+                        Text(StringAssetsConstants.waitTime,
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
@@ -254,7 +285,12 @@ class MyTripComponent extends StatelessWidget {
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-                    Divider(color: Colors.grey),
+                    Divider(
+                      color: Colors.grey,
+                      indent: 25.w,
+                      endIndent: 25.w,
+                    ),
+                    
 
                     // Fourth indicator row
                     Row(
@@ -285,7 +321,11 @@ class MyTripComponent extends StatelessWidget {
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-                    Divider(color: Colors.grey),
+                   Divider(
+                      color: Colors.grey,
+                      indent: 25.w,
+                      endIndent: 25.w,
+                    ),
 
                     // Fifth indicator row
                     Row(
@@ -295,10 +335,11 @@ class MyTripComponent extends StatelessWidget {
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
-                                fontFamily: FontsFamilyAssetsConstants.extraBold)),
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold)),
                         Text('27000دج',
                             style: TextStyle(
-                              color: MainColors.primaryColor,
+                                color: MainColors.primaryColor,
                                 fontSize: 19.sp,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],

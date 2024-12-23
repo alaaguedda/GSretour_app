@@ -27,10 +27,12 @@ class OrdersView extends GetView<HomeController> {
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: MainColors.whiteColor,
-        title: const Text('My Trip Details'),
-      ),
+          centerTitle: true,
+          backgroundColor: MainColors.whiteColor,
+          title: placeHolderText(
+              text: StringAssetsConstants.rentersOrders,
+              fontSize: 30.sp,
+              fontFamily: FontsFamilyAssetsConstants.extraBold)),
       body: Padding(
         padding: EdgeInsets.all(0.0.r),
         child: SingleChildScrollView(
@@ -48,8 +50,11 @@ class OrdersView extends GetView<HomeController> {
                             ? Direction.right
                             : Direction.left,
                         delay: index * 30 + 300,
-                        child: GestureDetector(onTap: (){Get.to(OrderDetailsView());},
-                          child: MyOrdersComponent())),
+                        child: GestureDetector(
+                            onTap: () {
+                              Get.to(OrderDetailsView());
+                            },
+                            child: MyOrdersComponent())),
                     SizedBox(height: 16.h), // Add spacing between components
                   ],
                 );

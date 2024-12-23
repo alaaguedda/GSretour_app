@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/items/bill_component.dart';
 import 'package:raynaa_app/app/core/components/items/transaction_component.dart';
 import 'package:raynaa_app/app/core/components/others/my_wallet_component.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/my%20wallet/views/bill_details_view.dart';
@@ -18,9 +19,11 @@ class MyWalletView extends StatelessWidget {
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
+        backgroundColor: MainColors.whiteColor,
+        centerTitle: true,
         title: Text(
-          'My Wallet & Bills',
-          style: TextStyle(fontSize: 18.sp),
+          'المحفظة',
+          style: TextStyle(fontSize: 30.sp,fontFamily: FontsFamilyAssetsConstants.extraBold),
         ),
       ),
       body: Column(

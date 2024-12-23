@@ -2,13 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
+import 'package:raynaa_app/app/core/components/others/image_picker_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/constants/images_constants.dart';
+import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_driver_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_renter_controller.dart';
+import 'package:raynaa_app/main_page.dart';
 
 class SignInAsRenterView extends StatelessWidget {
   // Instantiate the controller
@@ -45,7 +51,7 @@ class SignInAsRenterView extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
-          onPressed: (){},
+          onPressed: () {},
           color: Colors.white,
         ),
       ),
@@ -55,7 +61,7 @@ class SignInAsRenterView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             // Step Circles
-           
+
             SizedBox(height: 20.h),
 
             // Stepper Content (Different Widgets for each step)
@@ -63,14 +69,12 @@ class SignInAsRenterView extends StatelessWidget {
               child: SingleChildScrollView(child: _buildStep()),
             ),
 
-            
             PrimaryButton(
               text: 'التالي',
               width: double.infinity,
               height: 60.h,
-              onPressed: (){},
+              onPressed: () {Get.to(RenterMainPage());},
             ),
-            
           ],
         ),
       ),
@@ -78,35 +82,89 @@ class SignInAsRenterView extends StatelessWidget {
   }
 
   // Step 1: Text Fields
-  
 
   // Step 2: Radio Buttons
-  
+
   // Step 3: Large Text and Radio Button
   Widget _buildStep() {
     // Initialize the controller
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        SizedBox(
+          height: 12.h,
+        ),
         // Top Text
         CustomTextField(
-              labelText: 'كلمة مرور',
+          labelText: StringAssetsConstants.fullName,
+        ),
+        SizedBox(
+          height: 15.h,
+        ),
+        CustomTextField(
+          labelText: StringAssetsConstants.phoneNumber,
+        ),
+        SizedBox(
+          height: 32.h,
+        ),
+        Row(
+          children: [
+            SizedBox(
+              width: 26.w,
             ),
-            SizedBox(height: 15.h,),
-        CustomTextField(
-              labelText: 'كلمة مرور',
+            placeHolderText(
+                color: MainColors.greyColor,
+                text: StringAssetsConstants.addIdCard,
+                fontSize: 20.sp,
+                fontFamily: FontsFamilyAssetsConstants.bold)
+          ],
+        ),
+        SizedBox(
+          height: 8.h,
+        ),
+        ImagePickerComponent(
+            initialSvg: ImagesConstants.idCard,
+            componentKey: StorageKeysConstants.renterIdCard),
+        SizedBox(
+          height: 32.h,
+        ),
+        Row(
+          children: [
+            SizedBox(
+              width: 26.w,
             ),
-            SizedBox(height: 15.h,),
+            placeHolderText(
+                color: MainColors.greyColor,
+                text: StringAssetsConstants.addIdCard,
+                fontSize: 20.sp,
+                fontFamily: FontsFamilyAssetsConstants.bold)
+          ],
+        ),
+        SizedBox(
+          height: 8.h,
+        ),
+        ImagePickerComponent(
+            initialSvg: ImagesConstants.selfieWithCard,
+            componentKey: StorageKeysConstants.renterSelfie),
+        SizedBox(
+          height: 32.h,
+        ),
+        // Top Text
         CustomTextField(
-              labelText: 'كلمة مرور',
-            ),SizedBox(height: 15.h,),
+          labelText: StringAssetsConstants.password,
+        ),
+        SizedBox(
+          height: 15.h,
+        ),
+
+        // Top Text
         CustomTextField(
-              labelText: 'كلمة مرور',
-            ),SizedBox(height: 15.h,),
-        CustomTextField(
-              labelText: 'كلمة مرور',
-            ),SizedBox(height: 15.h,),
+          labelText: StringAssetsConstants.confirmPassword,
+        ),
+        SizedBox(
+          height: 15.h,
+        ),
         placeHolderText(
             text: 'شروط الإستخدام',
             fontSize: 20.sp,
@@ -170,7 +228,9 @@ class SignInAsRenterView extends StatelessWidget {
                 )),
           ],
         ),
-        SizedBox(height: 50.h,)
+        SizedBox(
+          height: 50.h,
+        )
       ],
     );
   }

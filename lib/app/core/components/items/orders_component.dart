@@ -5,6 +5,7 @@ import 'package:raynaa_app/app/core/components/buttons/normal_button_component.d
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_boom.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
@@ -22,7 +23,7 @@ class OrdersComponent extends StatelessWidget {
 
     return Container(
       width: 380.w,
-      height: 390.h,
+      height: 398.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(26.0.r),
         color: Color.fromARGB(255, 255, 255, 255),
@@ -146,7 +147,14 @@ class OrdersComponent extends StatelessWidget {
                     // First indicator row
                     Row(
                       children: [
-                        Text('المؤشر 1:',
+                        Padding(
+                          padding: const EdgeInsets.all(2.0).r,
+                          child: SvgPicture.asset(
+                            IconsConstatns.truck,
+                            height: 24.h,
+                          ),
+                        ),
+                        Text(StringAssetsConstants.vehicalType,
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
@@ -166,7 +174,14 @@ class OrdersComponent extends StatelessWidget {
                     // Second indicator row
                     Row(
                       children: [
-                        Text('المؤشر 2:',
+                        Padding(
+                          padding: const EdgeInsets.all(2.0).r,
+                          child: SvgPicture.asset(
+                            IconsConstatns.calender,
+                            height: 24.h,
+                          ),
+                        ),
+                        Text(StringAssetsConstants.tripDate,
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
@@ -185,7 +200,14 @@ class OrdersComponent extends StatelessWidget {
                     // Third indicator row
                     Row(
                       children: [
-                        Text('المؤشر 3:',
+                        Padding(
+                          padding: const EdgeInsets.all(2.0).r,
+                          child: SvgPicture.asset(
+                            IconsConstatns.timer,
+                            height: 24.h,
+                          ),
+                        ),
+                        Text(StringAssetsConstants.waitTime,
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
@@ -207,7 +229,7 @@ class OrdersComponent extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('المؤشر 5:',
+                        Text(StringAssetsConstants.tripPrice,
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
@@ -230,7 +252,7 @@ class OrdersComponent extends StatelessWidget {
                           duration: 450,
                           child: NormalButton(
                             width: 200.w,
-                            text: 'ارسال طلب',
+                            text:StringAssetsConstants.sendOrder,
                             onPressed: () {},
                             color1: Color.fromARGB(207, 96, 194, 74),
                             color2: Color.fromARGB(255, 23, 130, 29),
