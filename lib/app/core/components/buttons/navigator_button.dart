@@ -3,14 +3,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/core/styles/floating_animation.dart';
 
 class NavigatorButton extends StatelessWidget {
+  final double width;
+  final double height;
   final String svgPath;
   final String indicatorText;
   final VoidCallback onTap;
 
   const NavigatorButton({
     Key? key,
+     required this.width,
+    required this.height,
     required this.svgPath,
     required this.indicatorText,
     required this.onTap,
@@ -23,8 +28,8 @@ class NavigatorButton extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.all(8.0.r),
         child: Container(
-          width: 180.w,
-          height: 160.w,
+          width: width,
+          height: height,
           padding:  EdgeInsets.all(16.0.r),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
@@ -35,7 +40,7 @@ class NavigatorButton extends StatelessWidget {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),
-            borderRadius: BorderRadius.circular(12.0.r),
+            borderRadius: BorderRadius.circular(30.0.r),
             border: Border.all(
               color: const Color.fromARGB(255, 218, 218, 217),
               width: 1.5,
@@ -52,10 +57,13 @@ class NavigatorButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
-              SvgPicture.asset(
-                svgPath,
-                width: 60.w,
-                height: 60.h,
+              FloatingAnimation(
+                floatRange: 8.h,
+                child: SvgPicture.asset(
+                  svgPath,
+                  width: 60.w,
+                  height: 60.h,
+                ),
               ),
                SizedBox(height: 8.h),
               Text(

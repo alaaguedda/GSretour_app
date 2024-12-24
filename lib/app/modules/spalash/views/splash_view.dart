@@ -16,8 +16,7 @@ class SplashView extends StatelessWidget {
     userController.fetchUser();
     return Scaffold(
       body: SplashComponent(
-        background: ImagesConstants.splash, // Your background SVG path
-        logo: IconsConstatns.splashLogo, // Your logo SVG path
+        // Your logo SVG path
       ),
     );
   }

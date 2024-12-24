@@ -6,7 +6,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:http/http.dart' as http;
 
-class GoogleMapViewController extends GetxController {
+class RenterGoogleMapController extends GetxController {
   GoogleMapController? mapController;
   RxInt locationType = 0.obs; //0  for the start location and 1 for the end
   Rx<LatLng?> selectedLocation = Rx<LatLng?>(null);

@@ -8,9 +8,10 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_trip_view.dart';
 
-class VehicleTypeView extends StatelessWidget {
-  VehicleTypeView({Key? key}) : super(key: key);
+class RenterVehicalTypeView extends StatelessWidget {
+  RenterVehicalTypeView({Key? key}) : super(key: key);
 
   // Sample data
   
@@ -41,7 +42,7 @@ class VehicleTypeView extends StatelessWidget {
                   
                   return VehicleTypeComponent(
                     svgAsset: ImagesConstants.carryingGmc,
-                    bottomText: 'truck',
+                    bottomText: 'حمل الثقيل',
                     index: index, // Pass the index
                   );
                 },
@@ -51,7 +52,7 @@ class VehicleTypeView extends StatelessWidget {
             PrimaryButton(
               text: 'التالي', // 'Next' in Arabic
               onPressed: () {
-                // Handle button press here
+                Get.to(RenterAddTripView());
               },
             ),
           ],

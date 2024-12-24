@@ -108,9 +108,7 @@ class HomeView extends StatelessWidget {
                 title: 'تذكير',
                 description: StringAssetsConstants.youHaveToAddYourPaper,
                 buttonText: StringAssetsConstants.completeFiles,
-                onClose: () {
-                  
-                }),
+                onClose: () {}),
             SizedBox(height: 16.h),
             Expanded(
               child: SingleChildScrollView(
@@ -123,6 +121,8 @@ class HomeView extends StatelessWidget {
                           delay: 400,
                           direction: Direction.right,
                           child: NavigatorButton(
+                              height: 160.h,
+                              width: 180.w,
                               svgPath: IconsConstatns.MyTrip,
                               indicatorText: StringAssetsConstants.myTrips,
                               onTap: () {
@@ -133,6 +133,8 @@ class HomeView extends StatelessWidget {
                           delay: 450,
                           direction: Direction.right,
                           child: NavigatorButton(
+                              height: 160.h,
+                              width: 180.w,
                               svgPath: IconsConstatns.addTrip,
                               indicatorText: StringAssetsConstants.addTrip,
                               onTap: () {
@@ -145,9 +147,11 @@ class HomeView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         AnimationAllDirection(
-delay: 550,
+                          delay: 550,
                           direction: Direction.right,
                           child: NavigatorButton(
+                              height: 160.h,
+                              width: 180.w,
                               svgPath: IconsConstatns.seekHelp,
                               indicatorText: StringAssetsConstants.seekHelp,
                               onTap: () {
@@ -158,6 +162,8 @@ delay: 550,
                           direction: Direction.right,
                           delay: 500,
                           child: NavigatorButton(
+                              height: 160.h,
+                              width: 180.w,
                               svgPath: IconsConstatns.search,
                               indicatorText: StringAssetsConstants.search,
                               onTap: () {

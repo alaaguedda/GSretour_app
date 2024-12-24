@@ -8,6 +8,9 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_trip_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_transportation_type_view.dart';
+import 'package:raynaa_app/app/modules/add%20trip/views/transportation_type_view.dart';
 
 class VehicleTypeView extends StatelessWidget {
   VehicleTypeView({Key? key}) : super(key: key);
@@ -51,7 +54,7 @@ class VehicleTypeView extends StatelessWidget {
             PrimaryButton(
               text: 'التالي', // 'Next' in Arabic
               onPressed: () {
-                // Handle button press here
+                Get.to(RenterAddTripView());
               },
             ),
           ],

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/items/my_orders_component.dart';
+import 'package:raynaa_app/app/core/components/items/driver_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
@@ -54,7 +54,7 @@ class OrdersView extends GetView<HomeController> {
                             onTap: () {
                               Get.to(OrderDetailsView());
                             },
-                            child: MyOrdersComponent())),
+                            child: DriverOrderComponent())),
                     SizedBox(height: 16.h), // Add spacing between components
                   ],
                 );

@@ -6,7 +6,7 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/providers/notification_provider.dart';
 
 
-class NotificationsController extends GetxController {
+class RenterNotificationsController extends GetxController {
   ScrollController notificationsScrollController = ScrollController();
 
   RxBool isLoadingGetNotifications = false.obs;

@@ -1,196 +1,208 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/core/styles/floating_animation.dart';
 
-class GoogleMapView extends StatelessWidget {
-  final GoogleMapViewController controller = Get.put(GoogleMapViewController());
-
+class RenterGoogleMapView extends StatelessWidget {
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        backgroundColor: MainColors.whiteColor,
+        title: placeHolderText(
+          text: StringAssetsConstants.followTrip,
+          fontSize: 30.sp,
+          fontFamily: FontsFamilyAssetsConstants.extraBold,
+        ),
+      ),
       body: Stack(
         children: [
           // Map (Bottom 70%)
           Positioned.fill(
-            top: MediaQuery.of(context).size.height * 0.25,
-            child: Obx(() {
-              return GoogleMap(
-                  initialCameraPosition: CameraPosition(
-                    target:
-                        controller.initialPosition ?? LatLng(36.7372, 3.0866),
-                    zoom: 14,
+            top: MediaQuery.of(context).size.height * 0.10,
+            child: GoogleMap(
+              initialCameraPosition: CameraPosition(
+                target: LatLng(33.3683, 6.8675), // El Oued city coordinates
+                zoom: 14,
+              ),
+              markers: {
+                Marker(
+                  markerId: MarkerId('truck-location'),
+                  position: LatLng(33.3683, 6.8675), // Static truck location
+                  icon: BitmapDescriptor.defaultMarker, // Placeholder for the SVG
+                  infoWindow: InfoWindow(
+                    title: 'Truck Location',
                   ),
-                  onMapCreated: (mapController) =>
-                      controller.mapController = mapController,
-                  onTap: (location) {
-                    controller.locationType == 0
-                        ? controller.startSelectedLocation.value = location
-                        : controller.endSelectedLocation.value = location;
-                    controller.fetchAddress(location);
-                  },
-                  markers: {
-                    if (controller.startSelectedLocation.value != null)
-                      Marker(
-                        markerId: MarkerId('start-location'),
-                        position: controller.startSelectedLocation.value!,
-                        infoWindow: InfoWindow(
-                          title: 'Start Location',
-                          
-                        ),
-                      ),
-                    if (controller.endSelectedLocation.value != null)
-                      Marker(
-                        markerId: MarkerId('end-location'),
-                        position: controller.endSelectedLocation.value!,
-                        infoWindow: InfoWindow(
-                          title: 'End Location',
-                          
-                        ),
-                      ),
-                  });
-            }),
+                ),
+              },
+              zoomControlsEnabled: false, // Disables zoom in/out buttons
+              onMapCreated: (mapController) {},
+            ),
           ),
 
-          // Top 30% - AppBar and Search Row
+          // Top Gradient Row
           Positioned(
             top: 0,
             left: 0,
             right: 0,
             child: Container(
-              height: MediaQuery.of(context).size.height * 0.25,
-              color: Colors.white,
-              child: Column(
-                children: [
-                  AppBar(
-                    centerTitle: true,
-                    title: Text("Select Location"),
-                    backgroundColor: MainColors.whiteColor,
-                    elevation: 0,
-                  ),
-                  Divider(
-                    indent: 50.w,
-                    endIndent: 50.w,
-                    color: Colors.black.withOpacity(0.1),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(15.0).r,
-                    child: Row(
-                      children: [
-                        // Small Outlined Box
-                        Column(
+              
+              height: MediaQuery.of(context).size.height * 0.10,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [MainColors.primaryColor, MainColors.shadeColor],
+                  begin: Alignment.centerRight,
+                  end: Alignment.centerLeft,
+                ),
+              ),
+              child:  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // Start Location
+                      Container(
+                        padding: EdgeInsets.only(right: 22.0.w),
+                        child: Row(
                           children: [
-                            // "Start" text
-                            Text(
-                              'Start',
-                              style: TextStyle(
-                                fontFamily: FontsFamilyAssetsConstants.bold,
-                                fontSize: 14.sp,
-                                color: Colors.black,
-                              ),
-                            ),
-                            SizedBox(height: 8.h),
-
-                            // Outlined box
                             Container(
-                              width: 15,
-                              height: 15,
+                              width: 8.w,
+                              height: 8.w,
                               decoration: BoxDecoration(
-                                border: Border.all(color: Colors.grey),
-                                borderRadius: BorderRadius.circular(5),
-                              ),
+                                  shape: BoxShape.circle, color: Colors.white),
                             ),
-                            SizedBox(height: 8.h),
-
-                            // Non-connected vertical line (trace)
-                            SizedBox(
-                              height: 10.h,
-                              child: Center(
-                                child: Container(
-                                  width: 2,
-                                  height: double.infinity,
-                                  color: Colors.grey,
-                                ),
-                              ),
-                            ),
+                            SizedBox(width: 8.w),
+                            Text('نيويورك سيتي ',
+                                style: TextStyle(
+                                    color: MainColors.whiteColor,
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.extraBold)),
                           ],
                         ),
-
-                        SizedBox(width: 10),
-                        // Search TextField
-                        Expanded(
-                          child: Obx(() {
-                            if (controller.isFetchingLocation.value ||
-                                controller.isLoading.value) {
-                              controller.locationController.text =
-                                  'جاري البحث...';
-                            }
-                            return TextField(
-                              style: TextStyle(
-                                  fontFamily: FontsFamilyAssetsConstants.bold),
-                              controller: controller.locationController,
-                              decoration: InputDecoration(
-                                labelText: 'نقطة البداية',
-                                labelStyle: TextStyle(
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(18.r),
-                                ),
-                              ),
-                              onSubmitted: controller.searchLocation,
-                            );
-                          }),
+                      ),
+                      // Line
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 25.5.w),
+                        child: Container(
+                          width: 2.w,
+                          height: 20.h,
+                          color: Colors.white,
                         ),
-                      ],
-                    ),
+                      ),
+                      // End Location
+                      Container(
+                        padding: EdgeInsets.only(right: 22.0.w),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 8.w,
+                              height: 8.w,
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle, color: Colors.white),
+                            ),
+                            SizedBox(width: 8.w),
+                            Text('حي الرمال ة الودي',
+                                style: TextStyle(
+                                    color: MainColors.whiteColor,
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.extraBold)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+            ),
+          ),
+
+          // Floating Container (Bottom)
+          Positioned(
+            bottom: 50.h,
+            left: 20.w,
+            right: 20.w,
+            child: Container(
+              height: 110.h,
+              width: 350.w,
+              padding: EdgeInsets.all(16.r),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(22.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 10.r,
                   ),
                 ],
               ),
-            ),
-          ),
-          Positioned(
-            bottom: 90.h,
-            left: 20.w,
-            child: GestureDetector(
-              onTap: () {
-                controller.determinePosition();
-              },
-              child: Container(
-                height: 50.h,
-                width: 50.w,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12.r),
-                    color: MainColors.primaryColor),
-                child: Icon(
-                  Icons.location_on_outlined,
-                  color: MainColors.whiteColor,
-                ),
+              child: Center(
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // Start Location
+                      FloatingAnimation(
+                        floatRange: 7.h,
+                        child: Container(
+                          padding: EdgeInsets.only(right: 22.0.w),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 8.w,
+                                height: 8.w,
+                                decoration: BoxDecoration(
+                                    shape: BoxShape.circle, color: Colors.black),
+                              ),
+                              SizedBox(width: 8.w),
+                              Text('نيويورك سيتي ',
+                                  style: TextStyle(
+                                      color: MainColors.blackColor,
+                                      fontSize: 17.sp,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.extraBold)),
+                            ],
+                          ),
+                        ),
+                      ),
+                      // Line
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 25.5.w),
+                        child: Container(
+                          width: 2.w,
+                          height: 20.h,
+                          color: Colors.black,
+                        ),
+                      ),
+                      // End Location
+                      Container(
+                        padding: EdgeInsets.only(right: 22.0.w),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 8.w,
+                              height: 8.w,
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle, color: Colors.black),
+                            ),
+                            SizedBox(width: 8.w),
+                            Text('حي الرمال ة الودي',
+                                style: TextStyle(
+                                    color: MainColors.blackColor,
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.extraBold)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
               ),
-            ),
-          ),
-          // Floating Button
-          Positioned(
-            bottom: 20.h,
-            right: 20.w,
-            left: 20.w,
-            child: PrimaryButton(
-              text: 'تاكيد الموقع',
-              onPressed: () {
-                if (controller.selectedLocation.value != null &&
-                    controller.selectedAddress.value.isNotEmpty) {
-                  Get.back(result: {
-                    'location': controller.selectedLocation.value,
-                    'address': controller.selectedAddress.value,
-                  });
-                } else {
-                  Get.snackbar('Error', 'Please select a location');
-                }
-              },
             ),
           ),
         ],

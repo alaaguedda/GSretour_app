@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/items/my_orders_component.dart';
+import 'package:raynaa_app/app/core/components/items/driver_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/orders_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
@@ -16,12 +16,13 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
+import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_home_page_controller.dart';
 
 import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
 import 'package:raynaa_app/app/modules/orders/views/order_filter_view.dart';
 
-class SearchView extends GetView<HomeController> {
-  SearchView({Key? key}) : super(key: key);
+class RenterSearchVehicalView extends GetView<RenterHomePageController> {
+  RenterSearchVehicalView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,7 @@ class SearchView extends GetView<HomeController> {
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
         title: placeHolderText(
-            text: 'البخث عن طلبات',
+            text:StringAssetsConstants.searchForVehical,
             fontSize: 30.sp,
             fontFamily: FontsFamilyAssetsConstants.extraBold),
       ),

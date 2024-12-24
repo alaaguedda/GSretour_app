@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class HomeController extends GetxController {
+class RenterHomePageController extends GetxController {
   
   @override
   void onInit() {

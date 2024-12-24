@@ -10,13 +10,14 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/utils/translation_util.dart';
+import 'package:raynaa_app/app/modules/A%20renter/notification/controllers/renter_notifications_controller.dart';
 import 'package:raynaa_app/app/modules/notification/controllers/notifications_controller.dart';
 import 'package:raynaa_app/app/modules/notification/views/notification_card_component.dart';
 import 'package:raynaa_app/app/modules/notification/views/notifications_shimmer_component.dart';
 
-class NotificationsView extends GetView<NotificationsController> {
-  final NotificationsController controller = Get.put(NotificationsController());
-  NotificationsView({Key? key}) : super(key: key);
+class RenterNotificationYacineView extends GetView<RenterNotificationsController> {
+  final RenterNotificationsController  controller = Get.put(RenterNotificationsController());
+  RenterNotificationYacineView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

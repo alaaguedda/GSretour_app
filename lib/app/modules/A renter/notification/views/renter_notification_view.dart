@@ -15,8 +15,8 @@ import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controlle
 import 'package:raynaa_app/app/modules/home_page/views/home_page_view.dart';
 import 'package:raynaa_app/app/routes/app_pages.dart';
 
-class NotificationView extends GetView<HomeController> {
-  NotificationView({Key? key}) : super(key: key);
+class RenterNotificationView extends GetView<HomeController> {
+  RenterNotificationView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

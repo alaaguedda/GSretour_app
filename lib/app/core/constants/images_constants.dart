@@ -11,4 +11,5 @@ class ImagesConstants{
   static String selfieWithCard = 'assets/images/selfie_with_card.svg';
   static String carPhotos = 'assets/images/car_photos.svg';
   static String addImage = 'assets/images/add_image.svg';
+  
 }

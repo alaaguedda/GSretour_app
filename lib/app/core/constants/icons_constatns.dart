@@ -65,5 +65,7 @@ class IconsConstatns {
   static String truck = 'assets/icons/truck.svg';
   static String calender = 'assets/icons/calendar.svg';
   static String timer = 'assets/icons/timer.svg';
+  static String earth = 'assets/icons/earth.svg';
+  static String mapMarker = 'assets/icons/map_marker.svg';
   
 }

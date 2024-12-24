@@ -2,11 +2,11 @@ import 'package:get/get.dart';
 
 import '../controllers/renter_notifications_controller.dart';
 
-class NotificationsBinding extends Bindings {
+class RenterNotificationsBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<NotificationsController>(
-      () => NotificationsController(),
+    Get.lazyPut<RenterNotificationsController>(
+      () => RenterNotificationsController(),
     );
   }
 }

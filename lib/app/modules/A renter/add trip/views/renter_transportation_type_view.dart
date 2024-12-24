@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
@@ -16,8 +17,8 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 
 import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
 
-class TransportationTypeView extends GetView<HomeController> {
-  TransportationTypeView({Key? key}) : super(key: key);
+class RenterTransportationTypeView extends GetView<HomeController> {
+  RenterTransportationTypeView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -38,21 +39,30 @@ class TransportationTypeView extends GetView<HomeController> {
                 SizedBox(
                   height: 50.h,
                 ),
-                TransportationTypeComponent(
-                  svgAsset: ImagesConstants.heavyTransportation,
+                AnimationAllDirection(
+                  child: TransportationTypeComponent(
+                    svgAsset: ImagesConstants.heavyTransportation,
+                  ),
                 ),
                 SizedBox(
                   height: 10.h,
                 ),
-                TransportationTypeComponent(
-                  svgAsset: ImagesConstants.heavyTransportation,
+                AnimationAllDirection(
+                  delay: 350,
+                  child: TransportationTypeComponent(
+                    svgAsset: ImagesConstants.heavyTransportation,
+                  ),
                 ),
                 SizedBox(
                   height: 10.h,
                 ),
-                TransportationTypeComponent(
-                  svgAsset: ImagesConstants.heavyTransportation,
-                )
+                AnimationAllDirection(
+                  delay: 400,
+                  child: TransportationTypeComponent(
+                    svgAsset: ImagesConstants.heavyTransportation,
+                  ),
+                ),
+               
               ],
             ),
           ),

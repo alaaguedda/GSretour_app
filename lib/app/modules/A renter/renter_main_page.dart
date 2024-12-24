@@ -3,9 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/others/Custom_drawer.dart';
+import 'package:raynaa_app/app/core/components/others/renter_custom_drawer.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/A%20renter/bookmark/views/renter_bookmark_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/views/renter_home_page_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/notification/views/renter_notification_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/orders/views/renter_orders_view.dart';
 import 'package:raynaa_app/app/modules/bookmark/views/bookmark_view.dart';
 import 'package:raynaa_app/app/modules/home_page/views/home_page_view.dart';
 import 'package:raynaa_app/app/modules/notification/views/notification_view.dart';
@@ -20,10 +24,10 @@ class RenterMainPage extends StatelessWidget {
 
   final List<Widget> _pages = [
     RenterHomePageView(),
-    OrdersView(),
-    BookmarkView(),
-    NotificationView(),
-    CustomDrawer(),
+    RenterOrdersView(),
+    RenterBookmarkView(),
+    RenterNotificationView(),
+    RenterCustomDrawer(),
   ];
 
   @override

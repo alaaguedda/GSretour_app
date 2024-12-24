@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/items/my_orders_component.dart';
+import 'package:raynaa_app/app/core/components/items/driver_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/orders_component.dart';
 import 'package:raynaa_app/app/core/components/items/seek_help_component.dart';
@@ -17,11 +17,12 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
+import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_home_page_controller.dart';
 
 import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
 
-class SeekHelpView extends GetView<HomeController> {
-  SeekHelpView({Key? key}) : super(key: key);
+class RenterSeekHelpView extends GetView<RenterHomePageController> {
+  RenterSeekHelpView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

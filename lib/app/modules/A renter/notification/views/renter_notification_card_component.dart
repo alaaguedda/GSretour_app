@@ -9,8 +9,8 @@ import 'package:intl/intl.dart';
 
 import 'package:raynaa_app/app/models/notification_model.dart';
 
-class NotificationCardComponent extends StatelessWidget {
-   NotificationCardComponent(
+class RenterNotificationCardComponent extends StatelessWidget {
+   RenterNotificationCardComponent(
       {super.key,
       required this.notification,
       required this.deleteNotification,

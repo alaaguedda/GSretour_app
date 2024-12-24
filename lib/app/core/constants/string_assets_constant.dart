@@ -1,6 +1,9 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+  static String get followTrip => "followTrip".tr;
+  static String get searchForVehical => "searchForVehical".tr;
+  static String get myOrders => "myOrders".tr;
   static String get renter => "renter".tr;
   static String get profile => "profile".tr;
   static String get wallet => "wallet".tr;

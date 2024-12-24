@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/items/my_orders_component.dart';
+import 'package:raynaa_app/app/core/components/items/driver_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
+import 'package:raynaa_app/app/core/components/items/renter_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
@@ -19,14 +20,15 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
 import 'package:raynaa_app/app/modules/orders/views/order_details_view.dart';
 
-class OrdersView extends GetView<HomeController> {
-  OrdersView({Key? key}) : super(key: key);
+class RenterOrdersView extends GetView<HomeController> {
+  RenterOrdersView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
           centerTitle: true,
           backgroundColor: MainColors.whiteColor,
           title: placeHolderText(
@@ -54,7 +56,7 @@ class OrdersView extends GetView<HomeController> {
                             onTap: () {
                               Get.to(OrderDetailsView());
                             },
-                            child: MyOrdersComponent())),
+                            child: RenterOrderComponent())),
                     SizedBox(height: 16.h), // Add spacing between components
                   ],
                 );

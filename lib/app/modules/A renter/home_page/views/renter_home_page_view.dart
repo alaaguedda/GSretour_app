@@ -9,8 +9,16 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_trip_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_transportation_type_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_google_map_controller.dart';
+import 'package:raynaa_app/app/modules/A%20renter/home_page/views/renter_google_map_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/my%20orders/views/renter_my_order_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/search%20orders/renter_search_vehical_view.dart.dart';
+import 'package:raynaa_app/app/modules/A%20renter/seek%20help/renter_seek_help_view.dart';
 import 'package:raynaa_app/app/modules/add%20trip/views/add_trip_view.dart';
 import 'package:raynaa_app/app/modules/add%20trip/views/transportation_type_view.dart';
+import 'package:raynaa_app/app/modules/add%20trip/views/vehical_type_view.dart';
 import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
 import 'package:raynaa_app/app/modules/my%20trips/views/my_trip_view.dart';
@@ -19,8 +27,8 @@ import 'package:raynaa_app/app/modules/search%20orders/search_view.dart';
 import 'package:raynaa_app/app/modules/seek%20help/seek_help_view.dart'; // For SVG handling
 
 class RenterHomePageView extends StatelessWidget {
-  final GoogleMapViewController googleMapViewController =
-      Get.put(GoogleMapViewController());
+  final RenterGoogleMapController googleMapViewController =
+      Get.put(RenterGoogleMapController());
   RenterHomePageView({
     Key? key,
   }) : super(key: key);
@@ -29,88 +37,84 @@ class RenterHomePageView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-      appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color.fromARGB(255, 161, 161, 161), // Orange color
-                Color.fromARGB(255, 246, 246, 246), // Light orange color
-              ],
-              begin: Alignment.centerRight,
-              end: Alignment.centerLeft,
-            ),
-          ),
-        ),
-        elevation: 0,
-        toolbarHeight: 100.0.h,
-        title: Row(
-          children: [
-            Stack(
-              children: [
-                CircleAvatar(
-                  radius: 35.0.r,
-                  backgroundImage: AssetImage(''), // Add your image path here
-                ),
-                Positioned(
-                  bottom: 2.h,
-                  right: 2.w,
-                  child: Container(
-                    width: 15.0.w,
-                    height: 15.0.h,
-                    decoration: BoxDecoration(
-                      color: Colors.green,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.white,
-                        width: 2.0.w,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(width: 10.w),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'عيسى علي',
-                  style: TextStyle(
-                    fontFamily: FontsFamilyAssetsConstants.extraBold,
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-                Text(
-                  StringAssetsConstants.driver,
-                  style: TextStyle(
-                    fontFamily: FontsFamilyAssetsConstants.bold,
-                    fontSize: 16.sp,
-                    color: Colors.white70,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
       body: Padding(
-        padding: EdgeInsets.all(2.0.r),
+        padding: EdgeInsets.all(0.0.r),
         child: Column(
           children: [
+            
+            Container(
+              height: 140.h,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color.fromARGB(255, 161, 161, 161), // Orange color
+                    Color.fromARGB(255, 246, 246, 246), // Light orange color
+                  ],
+                  begin: Alignment.centerRight,
+                  end: Alignment.centerLeft,
+                ),
+              ),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  SizedBox(width: 20.w,),
+                  Stack(
+                    children: [
+                      CircleAvatar(
+                        radius: 35.0.r,
+                        backgroundImage:
+                            AssetImage(''), // Add your image path here
+                      ),
+                      Positioned(
+                        bottom: 2.h,
+                        right: 2.w,
+                        child: Container(
+                          width: 15.0.w,
+                          height: 15.0.h,
+                          decoration: BoxDecoration(
+                            color: Colors.green,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Colors.white,
+                              width: 2.0.w,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(width: 10.w),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        'عيسى علي',
+                        style: TextStyle(
+                          fontFamily: FontsFamilyAssetsConstants.extraBold,
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                      Text(
+                        StringAssetsConstants.renter,
+                        style: TextStyle(
+                          fontFamily: FontsFamilyAssetsConstants.bold,
+                          fontSize: 16.sp,
+                          color: Colors.white70,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
             SizedBox(
               height: 50.h,
             ),
-            ReminderBox(
-                title: 'تذكير',
-                description: StringAssetsConstants.youHaveToAddYourPaper,
-                buttonText: StringAssetsConstants.completeFiles,
-                onClose: () {
-                  
-                }),
+           
             SizedBox(height: 16.h),
             Expanded(
               child: SingleChildScrollView(
@@ -120,23 +124,27 @@ class RenterHomePageView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         AnimationAllDirection(
-                          delay: 400,
+                          delay: 300,
                           direction: Direction.right,
                           child: NavigatorButton(
+                            height: 160.h,
+                            width: 180.w,
                               svgPath: IconsConstatns.MyTrip,
-                              indicatorText: StringAssetsConstants.myTrips,
+                              indicatorText: StringAssetsConstants.myOrders,
                               onTap: () {
-                                Get.to(MyTripView());
+                                Get.to(RenterMyOrderView());
                               }),
                         ),
-                        AnimationAllDirection(
-                          delay: 450,
+                        AnimationAllDirection(  
+                          delay: 250,
                           direction: Direction.right,
                           child: NavigatorButton(
+                            height: 160.h,
+                            width: 180.w,
                               svgPath: IconsConstatns.addTrip,
                               indicatorText: StringAssetsConstants.addTrip,
                               onTap: () {
-                                Get.to(AddTripView());
+                                Get.to(RenterTransportationTypeView());
                               }),
                         ),
                       ],
@@ -145,27 +153,44 @@ class RenterHomePageView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         AnimationAllDirection(
-delay: 550,
+                          delay: 400,
                           direction: Direction.right,
                           child: NavigatorButton(
-                              svgPath: IconsConstatns.seekHelp,
-                              indicatorText: StringAssetsConstants.seekHelp,
+                            height: 160.h,
+                            width: 180.w,
+                              svgPath: IconsConstatns.earth,
+                              indicatorText: StringAssetsConstants.followTrip,
                               onTap: () {
-                                Get.to(SeekHelpView());
+                                Get.to(RenterGoogleMapView());
                               }),
                         ),
                         AnimationAllDirection(
                           direction: Direction.right,
-                          delay: 500,
+                          delay: 350,
                           child: NavigatorButton(
+                            height: 160.h,
+                            width: 180.w,
                               svgPath: IconsConstatns.search,
-                              indicatorText: StringAssetsConstants.search,
+                              indicatorText: StringAssetsConstants.searchForVehical,
                               onTap: () {
-                                Get.to(SearchView());
+                                Get.to(RenterSearchVehicalView());
                               }),
                         ),
+
                       ],
-                    )
+                    ),
+                     AnimationAllDirection(
+                      delay: 450,
+                      direction: Direction.right,
+                       child: NavigatorButton(
+                              height: 160.h,
+                              width: 380.w,
+                                svgPath: IconsConstatns.seekHelp,
+                                indicatorText: StringAssetsConstants.seekHelp,
+                                onTap: () {
+                                  Get.to(RenterSeekHelpView());
+                                }),
+                     ),
                   ],
                 ),
               ),

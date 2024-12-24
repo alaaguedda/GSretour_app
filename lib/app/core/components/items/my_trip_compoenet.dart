@@ -87,10 +87,10 @@ class MyTripComponent extends StatelessWidget {
     final String stateText = _getStateText(state);
 
     return Container(
-      width: 380.w,
-      height: 395.h,
+      width: 390.w,
+      height: 375.h,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.0.r),
+        borderRadius: BorderRadius.circular(32.0.r),
         color: Color.fromARGB(255, 255, 255, 255),
         boxShadow: [
           BoxShadow(
@@ -106,13 +106,13 @@ class MyTripComponent extends StatelessWidget {
           // Top 20% with state color, locations, and dots
           Container(
             width: double.infinity,
-            height: 110.h, // 20% height for the top section
+            height: 95.h, // 20% height for the top section
             decoration: BoxDecoration(
               color: stateColor,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(32.0.r)),
             ),
             child: Padding(
-              padding: EdgeInsets.all(18.0).r,
+              padding: EdgeInsets.all(0.0).r,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -121,10 +121,11 @@ class MyTripComponent extends StatelessWidget {
                   // Right side: Start and End locations with dots
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       // Start Location
                       Container(
-                        padding: EdgeInsets.only(bottom: 0.0.h),
+                        padding: EdgeInsets.only(right: 22.0.w),
                         child: Row(
                           children: [
                             Container(
@@ -145,7 +146,7 @@ class MyTripComponent extends StatelessWidget {
                       ),
                       // Line
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 2.5.w),
+                        padding: EdgeInsets.symmetric(horizontal: 25.5.w),
                         child: Container(
                           width: 2.w,
                           height: 20.h,
@@ -154,7 +155,7 @@ class MyTripComponent extends StatelessWidget {
                       ),
                       // End Location
                       Container(
-                        padding: EdgeInsets.only(top: 0.0.h),
+                        padding: EdgeInsets.only(right: 22.0.w),
                         child: Row(
                           children: [
                             Container(
@@ -175,24 +176,27 @@ class MyTripComponent extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'الحالة: ${state == 1 ? 'مبدوء' : state == 2 ? 'جارِ' : 'مكتمل'}',
-                        style: TextStyle(
-                            color: MainColors.whiteColor,
-                            fontSize: 17.sp,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: FontsFamilyAssetsConstants.bold),
-                      ),
-                      Icon(
-                        stateIcon,
-                        size: 30.sp,
-                        color: MainColors.whiteColor,
-                      ),
-                    ],
+                  Padding(
+                    padding:  EdgeInsets.all(16.0).r,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'الحالة: ${state == 1 ? 'مبدوء' : state == 2 ? 'جارِ' : 'مكتمل'}',
+                          style: TextStyle(
+                              color: MainColors.whiteColor,
+                              fontSize: 17.sp,
+                              fontWeight: FontWeight.bold,
+                              fontFamily: FontsFamilyAssetsConstants.bold),
+                        ),
+                        Icon(
+                          stateIcon,
+                          size: 30.sp,
+                          color: MainColors.whiteColor,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

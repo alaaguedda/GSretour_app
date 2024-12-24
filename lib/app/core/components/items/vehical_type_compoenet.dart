@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/styles/animation_boom.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/add%20trip/controller/vehicle_type_controller.dart';
 
@@ -52,11 +55,13 @@ class VehicleTypeComponent extends StatelessWidget {
                 // Top 70%: SVG section
                 Expanded(
                   flex: 7, // 70% of the container's height
-                  child: Image.asset(
-                    svgAsset,
-                    width: 160.h,
-                    height: 160.h,
-                    
+                  child: BoomAnimation(
+                    child: Image.asset(
+                      svgAsset,
+                      width: 160.h,
+                      height: 160.h,
+                      
+                    ),
                   ),
                 ),
                 // Bottom 30%: Gradient and text
@@ -75,15 +80,17 @@ class VehicleTypeComponent extends StatelessWidget {
                       ),
                     ),
                     child: Center(
-                      child: Text(
+                      child: TypingText(
+                        text: 
                         bottomText,
                         style: TextStyle(
                           color: Colors.black,
                           fontSize:
                               19.sp, // Use ScreenUtil for responsive font size
                           fontWeight: FontWeight.bold,
+                          fontFamily: FontsFamilyAssetsConstants.bold
                         ),
-                        textAlign: TextAlign.center,
+                        
                       ),
                     ),
                   ),
