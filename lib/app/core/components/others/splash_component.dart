@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/sign_in_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
-import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
+import 'package:raynaa_app/app/core/constants/animation_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -17,9 +17,6 @@ import 'package:raynaa_app/app/modules/my%20wallet/views/my_wallet_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/mobile_signin_view.dart';
 import 'package:raynaa_app/main_page.dart';
 
-import 'package:flutter/material.dart';
-// ... (other imports remain the same)
-
 class SplashComponent extends StatefulWidget {
   @override
   _SplashSignInViewState createState() => _SplashSignInViewState();
@@ -28,9 +25,10 @@ class SplashComponent extends StatefulWidget {
 class _SplashSignInViewState extends State<SplashComponent>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
-  late Animation<double> _robotAnimation;
-  late Animation<Offset> _robotPositionAnimation;
+  late Animation<double> _svgAnimation;
+  late Animation<Offset> _svgPositionAnimation;
   late Animation<double> _opacityAnimation;
+  late Animation<double> _gifOpacityAnimation;
   bool _showSignIn = false;
 
   @override
@@ -42,56 +40,61 @@ class _SplashSignInViewState extends State<SplashComponent>
       vsync: this,
     );
 
-    // Robot animation sequence (0% - 75% of total duration)
-    _robotAnimation = TweenSequence<double>([
+    _svgAnimation = TweenSequence<double>([
       TweenSequenceItem(
         tween: Tween<double>(begin: 1.0, end: 1.0),
-        weight: 1.5,  // Hold for 1.5 seconds
+        weight: 3.0,
       ),
       TweenSequenceItem(
         tween: Tween<double>(begin: 1.0, end: 0.5),
-        weight: 1.5,  // Scale down for 1.5 seconds
+        weight: 2.0,
       ),
     ]).animate(CurvedAnimation(
       parent: _controller,
-      curve: Interval(0.0, 1.0, curve: Curves.easeInOut),  // Complete by 75%
+      curve: Interval(0.6, 1.0, curve: Curves.easeInOut),
     ));
 
-    _robotPositionAnimation = TweenSequence<Offset>([
+    _svgPositionAnimation = TweenSequence<Offset>([
       TweenSequenceItem(
         tween: Tween<Offset>(begin: Offset.zero, end: Offset.zero),
-        weight: 1.5,
+        weight: 3.0,
       ),
       TweenSequenceItem(
         tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, -0.4)),
-        weight: 1.5,
+        weight: 2.0,
       ),
     ]).animate(CurvedAnimation(
       parent: _controller,
-      curve: Interval(0.0, 1.0, curve: Curves.easeInOut),  // Complete by 75%
+      curve: Interval(0.6, 1.0, curve: Curves.easeInOut),
     ));
 
-    // Sign-in components fade in (starting at 75% of animation)
     _opacityAnimation = Tween<double>(
       begin: 0.0,
       end: 1.0,
     ).animate(CurvedAnimation(
       parent: _controller,
-      curve: Interval(0.75, 1.0, curve: Curves.easeIn),
+      curve: Interval(0.8, 1.0, curve: Curves.easeIn),
     ));
 
-    
+    _gifOpacityAnimation = Tween<double>(
+      begin: 1.0,
+      end: 0.0,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Interval(0.58, 0.6, curve: Curves.easeOut),
+    ));
 
-    // Add a listener to trigger sign-in visibility earlier
     _controller.addListener(() {
-      if (_controller.value >= 0.4 && !_showSignIn) {
+      if (_controller.value >= 0.7 && !_showSignIn) {
         setState(() {
           _showSignIn = true;
         });
       }
     });
 
-    _controller.forward();
+    Future.delayed(const Duration(milliseconds: 640), () {
+      _controller.forward();
+    });
   }
 
   @override
@@ -127,7 +130,6 @@ class _SplashSignInViewState extends State<SplashComponent>
           ),
           SizedBox(height: 40.h),
           _buildSignInButtons(),
-          
         ],
       ),
     );
@@ -137,8 +139,9 @@ class _SplashSignInViewState extends State<SplashComponent>
     return Column(
       children: [
         AnimationAllDirection(
-          direction: Direction.down,
-          delay: 600,
+          direction: Direction.right,
+          after: 1500,
+          delay: 400,
           child: SignInButtonComponent(
             height: 63.h,
             width: 350.w,
@@ -151,8 +154,9 @@ class _SplashSignInViewState extends State<SplashComponent>
         ),
         SizedBox(height: 20.h),
         AnimationAllDirection(
-          direction: Direction.down,
-          delay: 650,
+          direction: Direction.right,
+          after: 1500,
+          delay: 450,
           child: SignInButtonComponent(
             height: 63.h,
             width: 350.w,
@@ -165,8 +169,9 @@ class _SplashSignInViewState extends State<SplashComponent>
         ),
         SizedBox(height: 20.h),
         AnimationAllDirection(
-          direction: Direction.down,
-          delay: 700,
+          direction: Direction.right,
+          after: 1500,
+          delay: 500,
           child: SignInButtonComponent(
             height: 63.h,
             width: 350.w,
@@ -182,7 +187,7 @@ class _SplashSignInViewState extends State<SplashComponent>
           onTap: () => Get.to(MainPage()),
           child: AnimationAllDirection(
             delay: 900,
-            direction: Direction.down,
+            direction: Direction.right,
             child: Text(
               StringAssetsConstants.continueAsGuest,
               style: TextStyle(
@@ -218,24 +223,45 @@ class _SplashSignInViewState extends State<SplashComponent>
           ),
           Stack(
             children: [
-              // Animated Robot
-              AnimatedBuilder(
-                animation: _controller,
-                builder: (context, child) {
-                  return Positioned(
-                    left: 0,
-                    right: 0,
-                    top: MediaQuery.of(context).size.height *
-                        (0.32 + _robotPositionAnimation.value.dy),
-                    child: Transform.scale(
-                      scale: _robotAnimation.value,
-                      child: RobotLottieCompoenet(text: '', fontsize: 0.sp),
+              Center(
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    FadeTransition(
+                      opacity: _gifOpacityAnimation,
+                      child: Image.asset(
+                        AnimationAssetsConstants.gsRetour,
+                        height: 700.h,
+                        width: 700.w,
+                      ),
                     ),
-                  );
-                },
+                    AnimatedBuilder(
+                      animation: _controller,
+                      builder: (context, child) {
+                        return Opacity(
+                          opacity: 1 - _gifOpacityAnimation.value,
+                          child: Transform.translate(
+                            offset: Offset(
+                              0,
+                              MediaQuery.of(context).size.height *
+                                  _svgPositionAnimation.value.dy,
+                            ),
+                            child: Transform.scale(
+                              scale: _svgAnimation.value,
+                              child: SvgPicture.asset(
+                                ImagesConstants.gsSplash,
+                                height: 150.h,
+                                width: 150.w,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
-              if (_showSignIn)
-                Center(child: _buildSignInComponents()),
+              if (_showSignIn) Center(child: _buildSignInComponents()),
             ],
           ),
           if (_showSignIn)

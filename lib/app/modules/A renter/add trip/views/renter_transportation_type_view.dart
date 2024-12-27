@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
@@ -27,7 +26,7 @@ class RenterTransportationTypeView extends GetView<HomeController> {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
-        title: placeHolderText(text: 'اختر نوع النقل', fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold)
+        title: placeHolderText(text: StringAssetsConstants.chooseTransportationType, fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold)
       ),
       body: Expanded(
         child: SingleChildScrollView(
@@ -39,30 +38,21 @@ class RenterTransportationTypeView extends GetView<HomeController> {
                 SizedBox(
                   height: 50.h,
                 ),
-                AnimationAllDirection(
-                  child: TransportationTypeComponent(
-                    svgAsset: ImagesConstants.heavyTransportation,
-                  ),
+                TransportationTypeComponent(
+                  svgAsset: ImagesConstants.heavyTransportation,
                 ),
                 SizedBox(
                   height: 10.h,
                 ),
-                AnimationAllDirection(
-                  delay: 350,
-                  child: TransportationTypeComponent(
-                    svgAsset: ImagesConstants.heavyTransportation,
-                  ),
+                TransportationTypeComponent(
+                  svgAsset: ImagesConstants.lightTransportation,
                 ),
                 SizedBox(
                   height: 10.h,
                 ),
-                AnimationAllDirection(
-                  delay: 400,
-                  child: TransportationTypeComponent(
-                    svgAsset: ImagesConstants.heavyTransportation,
-                  ),
-                ),
-               
+                TransportationTypeComponent(
+                  svgAsset: ImagesConstants.peopleTransportation,
+                )
               ],
             ),
           ),

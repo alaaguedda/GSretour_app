@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
+import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class RenterOrderComponent extends StatelessWidget {
@@ -144,14 +147,20 @@ class RenterOrderComponent extends StatelessWidget {
                 // black background for the remaining space
                 child: Column(
                   children: [
+                    
                     // First indicator row
                    Row(
                       children: [
                         Padding(
                           padding: const EdgeInsets.all(2.0).r,
-                          child: SvgPicture.asset(
-                            IconsConstatns.truck,
-                            height: 24.h,
+                          child: AnimationAllDirection(
+                            
+                            direction: Get.locale?.languageCode == 'ar'?Direction.right:Direction.left,
+                            delay: 350,
+                            child: SvgPicture.asset(
+                              IconsConstatns.truck,
+                              height: 24.h,
+                            ),
                           ),
                         ),
                         Text(StringAssetsConstants.vehicalType,
@@ -176,9 +185,13 @@ class RenterOrderComponent extends StatelessWidget {
                       children: [
                         Padding(
                           padding: const EdgeInsets.all(2.0).r,
-                          child: SvgPicture.asset(
-                            IconsConstatns.calender,
-                            height: 24.h,
+                          child: AnimationAllDirection(
+                            direction: Get.locale?.languageCode == 'ar'?Direction.right:Direction.left,
+                            delay: 400,
+                            child: SvgPicture.asset(
+                              IconsConstatns.calender,
+                              height: 24.h,
+                            ),
                           ),
                         ),
                         Text(StringAssetsConstants.tripDate,
@@ -202,9 +215,13 @@ class RenterOrderComponent extends StatelessWidget {
                       children: [
                         Padding(
                           padding: const EdgeInsets.all(2.0).r,
-                          child: SvgPicture.asset(
-                            IconsConstatns.timer,
-                            height: 24.h,
+                          child: AnimationAllDirection(
+                            direction:Get.locale?.languageCode == 'ar'?Direction.right:Direction.left,
+                            delay: 450,
+                            child: SvgPicture.asset(
+                              IconsConstatns.timer,
+                              height: 24.h,
+                            ),
                           ),
                         ),
                         Text(StringAssetsConstants.waitTime,
@@ -259,7 +276,9 @@ Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
                                 fontWeight: FontWeight.bold,
                                 fontFamily:
                                     FontsFamilyAssetsConstants.extraBold)),
-                        Text('27000دج',
+                        TypingText(
+                          duration: Duration(milliseconds: 120),
+                          text: '27000دج',
                             style: TextStyle(
                                 color: MainColors.primaryColor,
                                 fontSize: 19.sp,

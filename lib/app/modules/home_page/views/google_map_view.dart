@@ -3,7 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
 
@@ -40,7 +42,6 @@ class GoogleMapView extends StatelessWidget {
                         position: controller.startSelectedLocation.value!,
                         infoWindow: InfoWindow(
                           title: 'Start Location',
-                          
                         ),
                       ),
                     if (controller.endSelectedLocation.value != null)
@@ -49,7 +50,6 @@ class GoogleMapView extends StatelessWidget {
                         position: controller.endSelectedLocation.value!,
                         infoWindow: InfoWindow(
                           title: 'End Location',
-                          
                         ),
                       ),
                   });
@@ -181,14 +181,17 @@ class GoogleMapView extends StatelessWidget {
             child: PrimaryButton(
               text: 'تاكيد الموقع',
               onPressed: () {
-                if (controller.selectedLocation.value != null &&
+                if (controller.selectedLocation.value != null ||
                     controller.selectedAddress.value.isNotEmpty) {
                   Get.back(result: {
                     'location': controller.selectedLocation.value,
                     'address': controller.selectedAddress.value,
                   });
                 } else {
-                  Get.snackbar('Error', 'Please select a location');
+                  SnackBarCustom(
+                          title: 'error',
+                          message: StringAssetsConstants.pleaseSelectLocation)
+                      .show();
                 }
               },
             ),

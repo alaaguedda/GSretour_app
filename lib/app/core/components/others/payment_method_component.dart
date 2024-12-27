@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -109,7 +110,7 @@ class PaymentMethodComponent extends StatelessWidget {
                     : null,
               ),
               SizedBox(width: 12.w),
-              SvgPicture.asset(svgPath, height: 28.h, width: 28.w),
+              Image.asset(svgPath, height: 28.h, width: 28.w),
               SizedBox(width: 12.w),
               Text(
                 text,

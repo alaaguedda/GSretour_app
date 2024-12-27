@@ -67,5 +67,18 @@ class IconsConstatns {
   static String timer = 'assets/icons/timer.svg';
   static String earth = 'assets/icons/earth.svg';
   static String mapMarker = 'assets/icons/map_marker.svg';
+  static String algeria = 'assets/icons/algeria_flag.svg';
+  static String france = 'assets/icons/france.svg';
+  static String baridymob = 'assets/icons/baridymob.png';
+  static String goldenCard = 'assets/icons/golden_card.png';
+  static String postAlgeria = 'assets/icons/post_algeria.png';
+  static String phoneCall = 'assets/icons/call_phone.svg';
+  static String onGoing = 'assets/icons/ongoing.svg';
+  static String gsNotification = 'assets/icons/gs_notification.svg';
+  static String language = 'assets/icons/language.svg';
+  static String aboutApp = 'assets/icons/about.svg';
+  static String shareApp = 'assets/icons/share.svg';
+  static String conditions = 'assets/icons/conditions.svg';
+  static String myOrders = 'assets/icons/talbati.svg';
   
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class SignInButtonComponent extends StatelessWidget {
@@ -58,6 +59,7 @@ class SignInButtonComponent extends StatelessWidget {
             Text(
               text,
               style: TextStyle(
+                fontFamily: FontsFamilyAssetsConstants.bold,
                 fontSize: textSize ?? 20.sp,
                 color: textColor ?? MainColors.blackColor, // Text color
               ),

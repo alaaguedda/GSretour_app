@@ -6,12 +6,14 @@ class AnimationAllDirection extends StatefulWidget {
   final int delay;
   final double howFar;
   final Direction direction;
+  final int after; // Specified in milliseconds
 
   AnimationAllDirection({
     required this.child,
     this.delay = 300,
     this.howFar = 350.0,
     this.direction = Direction.left,
+    this.after = 0, // Default to no delay
   });
 
   @override
@@ -62,8 +64,11 @@ class _AnimationAllDirectionState extends State<AnimationAllDirection>
       ),
     );
 
+    // Start animation after the specified delay
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _controller.forward();
+      Future.delayed(Duration(milliseconds: widget.after), () {
+        _controller.forward();
+      });
     });
   }
 

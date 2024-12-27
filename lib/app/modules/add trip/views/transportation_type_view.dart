@@ -26,7 +26,7 @@ class TransportationTypeView extends GetView<HomeController> {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
-        title: placeHolderText(text: 'اختر نوع النقل', fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold)
+        title: placeHolderText(text: StringAssetsConstants.chooseTransportationType, fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold)
       ),
       body: Expanded(
         child: SingleChildScrollView(
@@ -45,13 +45,13 @@ class TransportationTypeView extends GetView<HomeController> {
                   height: 10.h,
                 ),
                 TransportationTypeComponent(
-                  svgAsset: ImagesConstants.heavyTransportation,
+                  svgAsset: ImagesConstants.lightTransportation,
                 ),
                 SizedBox(
                   height: 10.h,
                 ),
                 TransportationTypeComponent(
-                  svgAsset: ImagesConstants.heavyTransportation,
+                  svgAsset: ImagesConstants.peopleTransportation,
                 )
               ],
             ),

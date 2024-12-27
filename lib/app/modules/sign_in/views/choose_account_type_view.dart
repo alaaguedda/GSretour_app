@@ -53,7 +53,7 @@ class ChooseAccountTypeView extends StatelessWidget {
                 // Driver Button
                 Obx(() => _buildSpecialButton(
                       title: StringAssetsConstants.signInAsDriver,
-                      svgPath: ImagesConstants.driver,
+                      svgPath: ImagesConstants.driverAccount,
                       isSelected: controller.selectedType.value == 1,
                       onTap: () => controller.chooseAccountType(1),
                     )),
@@ -61,7 +61,7 @@ class ChooseAccountTypeView extends StatelessWidget {
                 // Renter Button
                 Obx(() => _buildSpecialButton(
                       title: StringAssetsConstants.signInAsRenter,
-                      svgPath: ImagesConstants.renter,
+                      svgPath: ImagesConstants.renterAccount,
                       isSelected: controller.selectedType.value == 2,
                       onTap: () => controller.chooseAccountType(2),
                     )),
@@ -91,6 +91,9 @@ class ChooseAccountTypeView extends StatelessWidget {
     required bool isSelected,
     required VoidCallback onTap,
   }) {
+    // Check for current language direction (LTR or RTL)
+    bool isRtl = Get.locale?.languageCode == 'ar'; // Arabic is RTL, others are LTR
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -102,8 +105,8 @@ class ChooseAccountTypeView extends StatelessWidget {
             colors: isSelected
                 ? [MainColors.primaryColor, Colors.white] // Selected state
                 : [Colors.grey, Colors.white], // Default state
-            begin: Alignment.centerRight,
-            end: Alignment.centerLeft,
+            begin: isRtl ? Alignment.centerLeft : Alignment.centerRight,
+            end: isRtl ? Alignment.centerRight : Alignment.centerLeft,
           ),
           boxShadow: isSelected
               ? [
@@ -135,7 +138,8 @@ class ChooseAccountTypeView extends StatelessWidget {
             ),
             // Circle with SVG
             Positioned(
-              right: -40.w,
+              right: isRtl ? -40.w : null, // Mirror position based on language
+              left: isRtl ? null : -40.w,   // Mirror position based on language
               bottom: -10.h,
               top: -10.h,
               child: Container(
@@ -161,7 +165,7 @@ class ChooseAccountTypeView extends StatelessWidget {
                         ],
                 ),
                 child: Center(
-                  child: SvgPicture.asset(
+                  child: Image.asset(
                     svgPath,
                     width: 50.h,
                     height: 50.h,
@@ -175,3 +179,4 @@ class ChooseAccountTypeView extends StatelessWidget {
     );
   }
 }
+

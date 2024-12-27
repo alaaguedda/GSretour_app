@@ -11,5 +11,10 @@ class ImagesConstants{
   static String selfieWithCard = 'assets/images/selfie_with_card.svg';
   static String carPhotos = 'assets/images/car_photos.svg';
   static String addImage = 'assets/images/add_image.svg';
+  static String gsSplash = 'assets/images/gsretour_splash.svg';
+  static String peopleTransportation = 'assets/images/people_transportation.png';
+  static String lightTransportation = 'assets/images/light_transportaion.png';
+  static String driverAccount = 'assets/images/driver_account.png';
+  static String renterAccount = 'assets/images/renter_account.png';
   
 }

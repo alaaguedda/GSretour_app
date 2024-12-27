@@ -10,20 +10,25 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 class RobotLottieCompoenet extends StatelessWidget {
   final String? text;
   final double? fontsize;
-  RobotLottieCompoenet({required this.text,required this.fontsize, super.key});
+  RobotLottieCompoenet({required this.text, required this.fontsize, super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: 250.h,
+      width: 230.w,
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           LottieBuilder.asset(AnimationAssetsConstants.robot),
           placeHolderText(
-            textAlign: TextAlign.center,
+              textAlign: TextAlign.center,
               text: text!,
               fontSize: fontsize!,
-              fontFamily: FontsFamilyAssetsConstants.bold)
+              fontFamily: FontsFamilyAssetsConstants.bold),
+          SizedBox(
+            height: 250.h,
+          )
         ],
       ),
     );

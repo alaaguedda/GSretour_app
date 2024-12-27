@@ -1,6 +1,15 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+  static String get baridymob => "baridymob".tr;
+  static String get tripTime => "tripTime".tr;
+  static String get tripDate => "tripDate".tr;
+  static String get chooseTransportationType => "chooseTransportationType".tr;
+  static String get FAQ => "FAQ".tr;
+  static String get shareApp => "shareApp".tr;
+  static String get postAlgeria => "postAlgeria".tr;
+  static String get goldenCard => "goldenCard".tr;
+  static String get pleaseSelectLocation => "pleaseSelectLocation".tr;
   static String get followTrip => "followTrip".tr;
   static String get searchForVehical => "searchForVehical".tr;
   static String get myOrders => "myOrders".tr;
@@ -15,7 +24,7 @@ class StringAssetsConstants {
   static String get vehicalInformation => "vehicalPhotos".tr;
   static String get type => "type".tr;
   static String get vehicalModel => "vehicalModel".tr;
-  static String get vehicalNumber=> "vehicalNumber".tr;
+  static String get vehicalNumber => "vehicalNumber".tr;
   static String get photosAndPapers => "photosAndPapers".tr;
   static String get vehicalPhotos => "vehicalPhotos".tr;
   static String get greyCard => "greyCard".tr;
@@ -23,11 +32,11 @@ class StringAssetsConstants {
   static String get insuranceCertificate => "insuranceCertificate".tr;
   static String get scannerCertificate => "scannerCertificate".tr;
   static String get agencyPapers => "agencyPapers".tr;
-  
+
   static String get price => "price".tr;
 
   static String get editVehicalInformation => "editVehicalInformation".tr;
-  static String get termsOfCondition => "sendOtermsOfConditionrder".tr;
+  static String get termsOfCondition => "termsOfCondition".tr;
   static String get agree => "agree".tr;
   static String get decline => "decline".tr;
   static String get favoriteOffers => "favoriteOffers".tr;
@@ -211,6 +220,4 @@ class StringAssetsConstants {
   static String get notAllowedReview => "notAllowedReview".tr;
   static String get onUpdating => "onUpdating".tr;
   static String get userInfoUpdated => "userInfoUpdated".tr;
-  static String get tripTime => "tripTime".tr;
-  static String get tripDate => "tripDate".tr;
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
@@ -55,7 +56,7 @@ class NotificationCompoenent extends StatelessWidget {
                         ),
                       ],
               ),
-              padding: EdgeInsets.only(left: 8.r, right: 0), // Space for icon
+              padding: EdgeInsets.only(left: 0.r, right: 0), // Space for icon
               child: Row(
                 children: [
                   // Icon Container
@@ -82,9 +83,12 @@ class NotificationCompoenent extends StatelessWidget {
                                     .primaryColor, // Primary color gradient
                               ],
                             ),
-                      borderRadius: BorderRadius.only(
+                            
+                      borderRadius: Get.locale?.languageCode == 'ar'?BorderRadius.only(
                         topRight: Radius.circular(25.r),
-                        bottomRight: Radius.circular(25.r),
+                        bottomRight: Radius.circular(25.r)):BorderRadius.only(
+                        topLeft: Radius.circular(25.r),
+                        bottomLeft: Radius.circular(25.r)
                       ),
                     ),
                     child: Container(
@@ -92,8 +96,8 @@ class NotificationCompoenent extends StatelessWidget {
                       width: 50.w,
                       alignment: Alignment.center, // Center the icon
                       child: SvgPicture.asset(
-                        IconsConstatns.list, // Static icon path for this type
-                        color: Colors.white,
+                        IconsConstatns.gsNotification, // Static icon path for this type
+                        
                         height: 35.h, // Set a fixed size for the icon
                         width: 35.w, // Adjust width if necessary
                         fit: BoxFit
@@ -110,6 +114,7 @@ class NotificationCompoenent extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [

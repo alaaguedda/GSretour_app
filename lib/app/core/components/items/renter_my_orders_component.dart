@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/core/styles/floating_animation.dart';
 
 class RenterMyOrdersComponent extends StatelessWidget {
   final String startLocation;
@@ -125,7 +129,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
                     children: [
                       // Start Location
                       Container(
-                        padding: EdgeInsets.only(right: 22.0.w),
+                        padding: EdgeInsets.symmetric(horizontal: 22.0.w),
                         child: Row(
                           children: [
                             Container(
@@ -155,7 +159,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
                       ),
                       // End Location
                       Container(
-                        padding: EdgeInsets.only(right: 22.0.w),
+                        padding: EdgeInsets.symmetric(horizontal: 22.0.w),
                         child: Row(
                           children: [
                             Container(
@@ -190,10 +194,13 @@ class RenterMyOrdersComponent extends StatelessWidget {
                               fontWeight: FontWeight.bold,
                               fontFamily: FontsFamilyAssetsConstants.bold),
                         ),
-                        Icon(
-                          stateIcon,
-                          size: 30.sp,
-                          color: MainColors.whiteColor,
+                        FloatingAnimation(
+                        floatRange: 5.h,
+                          child: Icon(
+                            stateIcon,
+                            size: 30.sp,
+                            color: MainColors.whiteColor,
+                          ),
                         ),
                       ],
                     ),
@@ -220,9 +227,13 @@ class RenterMyOrdersComponent extends StatelessWidget {
                       children: [
                         Padding(
                           padding: const EdgeInsets.all(2.0).r,
-                          child: SvgPicture.asset(
-                            IconsConstatns.truck,
-                            height: 24.h,
+                          child: AnimationAllDirection(
+                            direction:Get.locale?.languageCode == 'ar'?Direction.right:Direction.left,
+                            delay: 350,
+                            child: SvgPicture.asset(
+                              IconsConstatns.truck,
+                              height: 24.h,
+                            ),
                           ),
                         ),
                         Text(StringAssetsConstants.vehicalType,
@@ -244,12 +255,17 @@ class RenterMyOrdersComponent extends StatelessWidget {
 
                     // Second indicator row
                     Row(
-                      children: [
+                    children: [
+                      
                         Padding(
                           padding: const EdgeInsets.all(2.0).r,
-                          child: SvgPicture.asset(
-                            IconsConstatns.calender,
-                            height: 24.h,
+                          child: AnimationAllDirection(
+                            direction:Get.locale?.languageCode == 'ar'?Direction.right:Direction.left,
+                            delay: 400,
+                            child: SvgPicture.asset(
+                              IconsConstatns.calender,
+                              height: 24.h,
+                            ),
                           ),
                         ),
                         Text(StringAssetsConstants.tripDate,
@@ -273,9 +289,13 @@ class RenterMyOrdersComponent extends StatelessWidget {
                       children: [
                         Padding(
                           padding: const EdgeInsets.all(2.0).r,
-                          child: SvgPicture.asset(
-                            IconsConstatns.timer,
-                            height: 24.h,
+                          child: AnimationAllDirection(
+                            direction:Get.locale?.languageCode == 'ar'?Direction.right:Direction.left,
+                            delay: 450,
+                            child: SvgPicture.asset(
+                              IconsConstatns.timer,
+                              height: 24.h,
+                            ),
                           ),
                         ),
                         Text(StringAssetsConstants.waitTime,
@@ -309,7 +329,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
                                 fontWeight: FontWeight.bold,
                                 fontFamily:
                                     FontsFamilyAssetsConstants.extraBold)),
-                        Text('27000دج',
+                        TypingText(text:'27000دج',
                             style: TextStyle(
                                 color: MainColors.primaryColor,
                                 fontSize: 19.sp,

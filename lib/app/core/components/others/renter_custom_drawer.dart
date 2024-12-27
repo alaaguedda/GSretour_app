@@ -7,6 +7,7 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/A%20renter/my%20orders/views/renter_my_order_view.dart';
 import 'package:raynaa_app/app/modules/my%20trips/views/my_trip_view.dart';
 import 'package:raynaa_app/app/modules/my%20wallet/views/my_wallet_view.dart';
 import 'package:raynaa_app/app/modules/profile/views/edit_vehical_information_view.dart';
@@ -85,36 +86,45 @@ class RenterCustomDrawer extends StatelessWidget {
                       text: StringAssetsConstants.profile,
                       onPressed: () {},
                     ),
+                    
                     _DrawerRowBuilder(
-                      svgIconPath: IconsConstatns.money,
-                      text: StringAssetsConstants.wallet,
+                      svgIconPath: IconsConstatns.myOrders,
+                      text:StringAssetsConstants.myOrders,
                       onPressed: () {
-                        Get.to(MyWalletView());
+                        Get.to(RenterMyOrderView());
                       },
                     ),
+                    
                     _DrawerRowBuilder(
-                      svgIconPath: IconsConstatns.map,
-                      text:StringAssetsConstants.myTrips,
-                      onPressed: () {
-                        Get.to(MyTripView());
-                      },
-                    ),
-                    _DrawerRowBuilder(
-                      svgIconPath: IconsConstatns.list,
-                      text: StringAssetsConstants.editVehicalInformation,
-                      onPressed: () {
-                       Get.to(EditVehicalInformationView());
-                      },
-                    ),
-                    _DrawerRowBuilder(
-                      svgIconPath: IconsConstatns.list,
+                      svgIconPath: IconsConstatns.conditions,
                       text: StringAssetsConstants.termsOfCondition,
                       onPressed: () {
-                        print('Help & Support pressed');
+                        
                       },
                     ),
                     _DrawerRowBuilder(
-                      svgIconPath: IconsConstatns.list,
+                      svgIconPath: IconsConstatns.about,
+                      text: StringAssetsConstants.aboutApp,
+                      onPressed: () {
+                        
+                      },
+                    ),
+                    _DrawerRowBuilder(
+                      svgIconPath: IconsConstatns.share,
+                      text: StringAssetsConstants.shareApp,
+                      onPressed: () {
+                        
+                      },
+                    ),
+                    _DrawerRowBuilder(
+                      svgIconPath: IconsConstatns.about,
+                      text: StringAssetsConstants.FAQ,
+                      onPressed: () {
+                        
+                      },
+                    ),
+                    _DrawerRowBuilder(
+                      svgIconPath: IconsConstatns.language,
                       text: StringAssetsConstants.changeLanguage,
                       onPressed: () {
                         showLanguageSelector(context);
