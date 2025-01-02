@@ -26,39 +26,36 @@ class VehicleTypeView extends StatelessWidget {
         backgroundColor: MainColors.whiteColor,
         title: placeHolderText(text: 'اختر نوع المركبة', fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold)
       ),
-      body: Padding(
-        padding: EdgeInsets.all(16.0.r),
-        child: Column(
-          children: [
-            // Expanded ensures the GridView takes up available space
-            Expanded(
-              child: GridView.builder(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2, // 2 items per row
-                  crossAxisSpacing: 16.0.h,
-                  mainAxisSpacing: 16.0.h,
-                  childAspectRatio: 1, // Square items
-                ),
-                itemCount: 4,
-                itemBuilder: (context, index) {
-                  
-                  return VehicleTypeComponent(
-                    svgAsset: ImagesConstants.carryingGmc,
-                    bottomText: 'truck',
-                    index: index, // Pass the index
-                  );
-                },
+      body: Column(
+        children: [
+          // Expanded ensures the GridView takes up available space
+          Expanded(
+            child: GridView.builder(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2, // 2 items per row
+                crossAxisSpacing: 16.0.h,
+                mainAxisSpacing: 16.0.h,
+                childAspectRatio: 1, // Square items
               ),
-            ),
-            SizedBox(height: 16.h), // Space between GridView and button
-            PrimaryButton(
-              text: 'التالي', // 'Next' in Arabic
-              onPressed: () {
-                Get.to(RenterAddTripView());
+              itemCount: 4,
+              itemBuilder: (context, index) {
+                
+                return VehicleTypeComponent(
+                  svgAsset: ImagesConstants.carryingGmc,
+                  bottomText: 'truck',
+                  index: index, // Pass the index
+                );
               },
             ),
-          ],
-        ),
+          ),
+          SizedBox(height: 16.h), // Space between GridView and button
+          PrimaryButton(
+            text: 'التالي', // 'Next' in Arabic
+            onPressed: () {
+              Get.to(RenterAddTripView());
+            },
+          ),
+        ],
       ),
     );
   }

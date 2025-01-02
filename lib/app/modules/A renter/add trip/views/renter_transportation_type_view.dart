@@ -28,33 +28,31 @@ class RenterTransportationTypeView extends GetView<HomeController> {
         backgroundColor: MainColors.whiteColor,
         title: placeHolderText(text: StringAssetsConstants.chooseTransportationType, fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold)
       ),
-      body: Expanded(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(
-                  height: 50.h,
-                ),
-                TransportationTypeComponent(
-                  svgAsset: ImagesConstants.heavyTransportation,
-                ),
-                SizedBox(
-                  height: 10.h,
-                ),
-                TransportationTypeComponent(
-                  svgAsset: ImagesConstants.lightTransportation,
-                ),
-                SizedBox(
-                  height: 10.h,
-                ),
-                TransportationTypeComponent(
-                  svgAsset: ImagesConstants.peopleTransportation,
-                )
-              ],
-            ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: 50.h,
+              ),
+              TransportationTypeComponent(
+                svgAsset: ImagesConstants.heavyTransportation,
+              ),
+              SizedBox(
+                height: 10.h,
+              ),
+              TransportationTypeComponent(
+                svgAsset: ImagesConstants.lightTransportation,
+              ),
+              SizedBox(
+                height: 10.h,
+              ),
+              TransportationTypeComponent(
+                svgAsset: ImagesConstants.peopleTransportation,
+              )
+            ],
           ),
         ),
       ),

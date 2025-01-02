@@ -54,6 +54,16 @@ class NormalButton extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            
+            Text(
+              text,
+              style: TextStyle(
+                fontFamily: FontsFamilyAssetsConstants.extraBold,
+                color: Colors.white,
+                fontSize: 17.sp,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
             if (icon != null) ...[
               Icon(
                 icon,
@@ -61,15 +71,6 @@ class NormalButton extends StatelessWidget {
               ),
               SizedBox(width: 8), // Space between icon and text
             ],
-            Text(
-              text,
-              style: TextStyle(
-                fontFamily: FontsFamilyAssetsConstants.extraBold,
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
           ],
         ),
       ),

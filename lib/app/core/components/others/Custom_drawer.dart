@@ -37,15 +37,15 @@ class CustomDrawer extends StatelessWidget {
           ),
           child: Column(
             children: [
-              SizedBox(height: 70.h),
+              SizedBox(height: 50.h),
               // User Info Section
               Padding(
-                padding: EdgeInsets.all(16.0),
+                padding: EdgeInsets.all(10.0),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CircleAvatar(
-                      radius: 60.r,
+                      radius: 55.r,
                       backgroundImage: AssetImage(avatarUrl), // Avatar image
                     ),
                     SizedBox(width: 16.w),
@@ -100,21 +100,42 @@ class CustomDrawer extends StatelessWidget {
                       },
                     ),
                     _DrawerRowBuilder(
-                      svgIconPath: IconsConstatns.list,
+                      svgIconPath: IconsConstatns.car,
                       text: StringAssetsConstants.editVehicalInformation,
                       onPressed: () {
                        Get.to(EditVehicalInformationView());
                       },
                     ),
-                    _DrawerRowBuilder(
-                      svgIconPath: IconsConstatns.list,
+                     _DrawerRowBuilder(
+                      svgIconPath: IconsConstatns.conditions,
                       text: StringAssetsConstants.termsOfCondition,
                       onPressed: () {
-                        print('Help & Support pressed');
+                        
                       },
                     ),
                     _DrawerRowBuilder(
-                      svgIconPath: IconsConstatns.list,
+                      svgIconPath: IconsConstatns.about,
+                      text: StringAssetsConstants.aboutApp,
+                      onPressed: () {
+                        
+                      },
+                    ),
+                    _DrawerRowBuilder(
+                      svgIconPath: IconsConstatns.share,
+                      text: StringAssetsConstants.shareApp,
+                      onPressed: () {
+                        
+                      },
+                    ),
+                    _DrawerRowBuilder(
+                      svgIconPath: IconsConstatns.about,
+                      text: StringAssetsConstants.FAQ,
+                      onPressed: () {
+                        
+                      },
+                    ),
+                    _DrawerRowBuilder(
+                      svgIconPath: IconsConstatns.language,
                       text: StringAssetsConstants.changeLanguage,
                       onPressed: () {
                         showLanguageSelector(context);
@@ -131,7 +152,7 @@ class CustomDrawer extends StatelessWidget {
                 height: 90.h,
                 color: MainColors.transparentColor,
                 child: _DrawerRowBuilder(
-                    svgIconPath: IconsConstatns.list,
+                    svgIconPath: IconsConstatns.signOut,
                     text: StringAssetsConstants.signout,
                     onPressed: () {}),
               )
@@ -159,7 +180,7 @@ class _DrawerRowBuilder extends StatelessWidget {
     return InkWell(
       onTap: onPressed, // Call the onPressed function when tapped
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 14.0.h, horizontal: 18.0.w),
+        padding: EdgeInsets.symmetric(vertical: 13.0.h, horizontal: 18.0.w),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

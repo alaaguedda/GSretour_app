@@ -1,6 +1,12 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+  static String get verifyPhoneNumber => "verifyPhoneNumber".tr;
+  static String get completed => "completed".tr;
+  static String get onWaiting => "onWaiting".tr;
+  static String get cancelled => "Cancelled".tr;
+  static String get accepted => "accepted".tr;
+  static String get onDoing => "onDoing".tr;
   static String get baridymob => "baridymob".tr;
   static String get tripTime => "tripTime".tr;
   static String get tripDate => "tripDate".tr;

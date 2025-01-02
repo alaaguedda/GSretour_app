@@ -98,8 +98,8 @@ class NotificationCompoenent extends StatelessWidget {
                       child: SvgPicture.asset(
                         IconsConstatns.gsNotification, // Static icon path for this type
                         
-                        height: 35.h, // Set a fixed size for the icon
-                        width: 35.w, // Adjust width if necessary
+                        height: 50.h, // Set a fixed size for the icon
+                        width: 50.w, // Adjust width if necessary
                         fit: BoxFit
                             .contain, // Scale the icon to fit the container
                       ),

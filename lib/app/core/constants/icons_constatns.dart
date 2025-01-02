@@ -1,8 +1,5 @@
 class IconsConstatns {
-  static String algerianFlag = 'assets/icons/algeria.png';
-  static String algerianBordred = 'assets/icons/algeriab.png';
-  static String frenchFlag = 'assets/icons/france.png';
-  static String frenchBordred = 'assets/icons/france_bordred.png';
+  
   static String home = 'assets/icons/home.svg';
   static String about = 'assets/icons/about.svg';
   static String addFilled = 'assets/icons/add_fill.svg';
@@ -67,8 +64,8 @@ class IconsConstatns {
   static String timer = 'assets/icons/timer.svg';
   static String earth = 'assets/icons/earth.svg';
   static String mapMarker = 'assets/icons/map_marker.svg';
-  static String algeria = 'assets/icons/algeria_flag.svg';
-  static String france = 'assets/icons/france.svg';
+  static String algeria = 'assets/icons/algeria.png';
+  static String france = 'assets/icons/france.png';
   static String baridymob = 'assets/icons/baridymob.png';
   static String goldenCard = 'assets/icons/golden_card.png';
   static String postAlgeria = 'assets/icons/post_algeria.png';
@@ -80,5 +77,7 @@ class IconsConstatns {
   static String shareApp = 'assets/icons/share.svg';
   static String conditions = 'assets/icons/conditions.svg';
   static String myOrders = 'assets/icons/talbati.svg';
+  static String doubleArrowLeft = 'assets/icons/double_arrow_left.svg';
+  static String signOut = 'assets/icons/sign_out.svg';
   
 }

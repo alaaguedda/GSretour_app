@@ -13,6 +13,7 @@ class MobileSigninView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         flexibleSpace: Container(
@@ -62,7 +63,7 @@ class MobileSigninView extends StatelessWidget {
             SizedBox(height: 60.h),
             // Big title
             TypingText(
-              text: 'التحقق من رقم هاتفك',
+              text: StringAssetsConstants.verifyPhoneNumber,
               style: TextStyle(
                 fontFamily: FontsFamilyAssetsConstants
                     .extraBold, // Replace with your font family

@@ -181,7 +181,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
                     ],
                   ),
                   Padding(
-                    padding:  EdgeInsets.all(16.0).r,
+                    padding: EdgeInsets.all(16.0).r,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -195,7 +195,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
                               fontFamily: FontsFamilyAssetsConstants.bold),
                         ),
                         FloatingAnimation(
-                        floatRange: 5.h,
+                          floatRange: 5.h,
                           child: Icon(
                             stateIcon,
                             size: 30.sp,
@@ -228,7 +228,9 @@ class RenterMyOrdersComponent extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.all(2.0).r,
                           child: AnimationAllDirection(
-                            direction:Get.locale?.languageCode == 'ar'?Direction.right:Direction.left,
+                            direction: Get.locale?.languageCode == 'ar'
+                                ? Direction.right
+                                : Direction.left,
                             delay: 350,
                             child: SvgPicture.asset(
                               IconsConstatns.truck,
@@ -241,7 +243,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('بعض التفاصيل عن الرحلة',
+                        Text('بعض التفاصيل  ',
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -255,12 +257,13 @@ class RenterMyOrdersComponent extends StatelessWidget {
 
                     // Second indicator row
                     Row(
-                    children: [
-                      
+                      children: [
                         Padding(
                           padding: const EdgeInsets.all(2.0).r,
                           child: AnimationAllDirection(
-                            direction:Get.locale?.languageCode == 'ar'?Direction.right:Direction.left,
+                            direction: Get.locale?.languageCode == 'ar'
+                                ? Direction.right
+                                : Direction.left,
                             delay: 400,
                             child: SvgPicture.asset(
                               IconsConstatns.calender,
@@ -273,10 +276,14 @@ class RenterMyOrdersComponent extends StatelessWidget {
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('مزيد من المعلومات عن الرحلة',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Container(
+                          width: 180.w,
+                          child: Text('بيانات إضافية',
+                              style: TextStyle(
+                                  overflow: TextOverflow.ellipsis,
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
                     Divider(
@@ -290,7 +297,9 @@ class RenterMyOrdersComponent extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.all(2.0).r,
                           child: AnimationAllDirection(
-                            direction:Get.locale?.languageCode == 'ar'?Direction.right:Direction.left,
+                            direction: Get.locale?.languageCode == 'ar'
+                                ? Direction.right
+                                : Direction.left,
                             delay: 450,
                             child: SvgPicture.asset(
                               IconsConstatns.timer,
@@ -303,10 +312,14 @@ class RenterMyOrdersComponent extends StatelessWidget {
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('بيانات إضافية',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Container(
+                          width: 190.w,
+                          child: Text('بيانات إضافية',
+                              style: TextStyle(
+                                  overflow: TextOverflow.ellipsis,
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
                     Divider(
@@ -314,10 +327,8 @@ class RenterMyOrdersComponent extends StatelessWidget {
                       indent: 25.w,
                       endIndent: 25.w,
                     ),
-                    
 
                     // Fourth indicator row
-                    
 
                     // Fifth indicator row
                     Row(
@@ -329,7 +340,8 @@ class RenterMyOrdersComponent extends StatelessWidget {
                                 fontWeight: FontWeight.bold,
                                 fontFamily:
                                     FontsFamilyAssetsConstants.extraBold)),
-                        TypingText(text:'27000دج',
+                        TypingText(
+                            text: '27000دج',
                             style: TextStyle(
                                 color: MainColors.primaryColor,
                                 fontSize: 19.sp,

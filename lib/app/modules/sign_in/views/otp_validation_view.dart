@@ -53,6 +53,7 @@ class _OtpValidationViewState extends State<OtpValidationView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         flexibleSpace: Container(

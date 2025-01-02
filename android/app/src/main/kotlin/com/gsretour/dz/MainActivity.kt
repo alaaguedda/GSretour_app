@@ -1,4 +1,4 @@
-package com.gsretour.gsretour_app
+package com.gsretour.dz
 
 import io.flutter.embedding.android.FlutterActivity
 

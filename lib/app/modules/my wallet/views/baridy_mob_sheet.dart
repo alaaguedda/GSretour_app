@@ -38,123 +38,121 @@ class BaridyMobSheet extends StatelessWidget {
           topRight: Radius.circular(30.r),
         ),
       ),
-      child: Expanded(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Title
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Title
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontFamily: FontsFamilyAssetsConstants.extraBold,
+                    fontSize: 22.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 22.h),
+      
+            // Wide Container with Numbers and Copy Icon
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey, width: 1.r),
+                borderRadius: BorderRadius.circular(15.r),
+                color: Colors.grey[100],
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    title,
+                    numbersToCopy,
                     style: TextStyle(
-                      fontFamily: FontsFamilyAssetsConstants.extraBold,
-                      fontSize: 22.sp,
+                      fontSize: 18.sp,
                       fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Clipboard.setData(ClipboardData(text: numbersToCopy));
+                      SnackBarCustom(
+                        gradient: LinearGradient(
+                          colors: [
+                            Color.fromARGB(255, 253, 181, 74), // Pale Orange
+                            MainColors.primaryColor, // Orange
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        title: 'تم',
+                        message: 'تم حفظ الرقم',
+                      ).show();
+                    },
+                    child: Icon(
+                      Icons.copy,
+                      size: 24.sp,
+                      color: Colors.orange,
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: 22.h),
-
-              // Wide Container with Numbers and Copy Icon
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey, width: 1.r),
-                  borderRadius: BorderRadius.circular(15.r),
-                  color: Colors.grey[100],
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      numbersToCopy,
-                      style: TextStyle(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        Clipboard.setData(ClipboardData(text: numbersToCopy));
-                        SnackBarCustom(
-                          gradient: LinearGradient(
-                            colors: [
-                              Color.fromARGB(255, 253, 181, 74), // Pale Orange
-                              MainColors.primaryColor, // Orange
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          title: 'تم',
-                          message: 'تم حفظ الرقم',
-                        ).show();
-                      },
-                      child: Icon(
-                        Icons.copy,
-                        size: 24.sp,
-                        color: Colors.orange,
-                      ),
-                    ),
-                  ],
+            ),
+            SizedBox(height: 32.h),
+      
+            // Text Below Numbers
+            Text(
+              'ادخل حسابك هنا',
+              style: TextStyle(
+                  fontSize: 16.sp,
+                  color: Colors.black,
+                  fontFamily: FontsFamilyAssetsConstants.bold),
+            ),
+            SizedBox(height: 8.h),
+      
+            // Numeric Text Field
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              decoration: BoxDecoration(
+                border: Border.all(
+                    color: const Color.fromARGB(255, 0, 0, 0), width: 1.r),
+                borderRadius: BorderRadius.circular(15.r),
+              ),
+              child: TextField(
+                controller: numericFieldController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  border: InputBorder.none,
                 ),
               ),
-              SizedBox(height: 32.h),
-
-              // Text Below Numbers
-              Text(
-                'ادخل حسابك هنا',
-                style: TextStyle(
-                    fontSize: 16.sp,
-                    color: Colors.black,
-                    fontFamily: FontsFamilyAssetsConstants.bold),
-              ),
-              SizedBox(height: 8.h),
-
-              // Numeric Text Field
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 12.w),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                      color: const Color.fromARGB(255, 0, 0, 0), width: 1.r),
-                  borderRadius: BorderRadius.circular(15.r),
-                ),
-                child: TextField(
-                  controller: numericFieldController,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(
-                    border: InputBorder.none,
-                  ),
-                ),
-              ),
-              SizedBox(height: 32.h),
-
-              // Text Below Numeric Field
-              Text(
-                'إرفع صورة الوصل هنا',
-                style: TextStyle(
-                    fontSize: 16.sp,
-                    color: Colors.black,
-                    fontFamily: FontsFamilyAssetsConstants.bold),
-              ),
-              SizedBox(height: 8.h),
-
-              // Image Picker Component
-              MultiImagePickerComponent(
-                initialSvg: ImagesConstants.addImage,
-                componentKey: 'bottom_sheet_image_picker',
-              ),
-              SizedBox(
-                height: 80.h,
-              ),
-              PrimaryButton(text: StringAssetsConstants.next, onPressed: (){})
-            ],
-          ),
+            ),
+            SizedBox(height: 32.h),
+      
+            // Text Below Numeric Field
+            Text(
+              'إرفع صورة الوصل هنا',
+              style: TextStyle(
+                  fontSize: 16.sp,
+                  color: Colors.black,
+                  fontFamily: FontsFamilyAssetsConstants.bold),
+            ),
+            SizedBox(height: 8.h),
+      
+            // Image Picker Component
+            MultiImagePickerComponent(
+              initialSvg: ImagesConstants.addImage,
+              componentKey: 'bottom_sheet_image_picker',
+            ),
+            SizedBox(
+              height: 80.h,
+            ),
+            PrimaryButton(text: StringAssetsConstants.next, onPressed: (){})
+          ],
         ),
       ),
     );

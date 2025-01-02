@@ -16,28 +16,23 @@ class MyTripView extends StatelessWidget {
         backgroundColor: MainColors.whiteColor,
         title: const Text('My Trip Details'),
       ),
-      body: Padding(
-        padding: EdgeInsets.all(0.0.r),
-        child: Expanded(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,  // Center vertically
-              crossAxisAlignment: CrossAxisAlignment.center,  // Center horizontally
-              children: [
-                // Wrap each MyTripComponent with a Center widget
-                Center(child: MyTripComponent(state: 1,)),
-                SizedBox(height: 16.h),  // Add some vertical spacing between components
-                Center(child: MyTripComponent(state: 2,)),
-                SizedBox(height: 16.h),
-                Center(child: MyTripComponent(state: 3,)),
-                SizedBox(height: 16.h),
-                Center(child: MyTripComponent(state: 5,)),
-                SizedBox(height: 16.h),
-                Center(child: MyTripComponent(state: 4,)),
-                SizedBox(height: 30.h),
-              ],
-            ),
-          ),
+      body: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,  // Center vertically
+          crossAxisAlignment: CrossAxisAlignment.center,  // Center horizontally
+          children: [
+            // Wrap each MyTripComponent with a Center widget
+            Center(child: MyTripComponent(state: 1,)),
+            SizedBox(height: 16.h),  // Add some vertical spacing between components
+            Center(child: MyTripComponent(state: 2,)),
+            SizedBox(height: 16.h),
+            Center(child: MyTripComponent(state: 3,)),
+            SizedBox(height: 16.h),
+            Center(child: MyTripComponent(state: 5,)),
+            SizedBox(height: 16.h),
+            Center(child: MyTripComponent(state: 4,)),
+            SizedBox(height: 30.h),
+          ],
         ),
       ),
     );

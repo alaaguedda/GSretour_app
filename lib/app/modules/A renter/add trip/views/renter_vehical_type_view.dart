@@ -7,6 +7,7 @@ import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_trip_view.dart';
 
@@ -22,7 +23,7 @@ class RenterVehicalTypeView extends StatelessWidget {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
-        title: placeHolderText(text: 'اختر نوع المركبة', fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold)
+        title: placeHolderText(text: StringAssetsConstants.chooseTransportationType, fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold)
       ),
       body: Padding(
         padding: EdgeInsets.all(16.0.r),

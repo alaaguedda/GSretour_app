@@ -1,41 +1,65 @@
 {
   "project_info": {
-    "project_number": "554085680275",
-    "project_id": "raynna-53fa3",
-    "storage_bucket": "raynna-53fa3.appspot.com"
+    "project_number": "66146581814",
+    "project_id": "gs-retour",
+    "storage_bucket": "gs-retour.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:554085680275:android:0bf52885e7d27bf21d3966",
+        "mobilesdk_app_id": "1:66146581814:android:6fcd4d033a7f55aa598797",
         "android_client_info": {
-          "package_name": "com.raynaa.raynaa_app"
+          "package_name": "com.gsretour.dz"
         }
       },
       "oauth_client": [
         {
-          "client_id": "554085680275-97rpk0u5ens2hjfhb5qpte6grvhp0i4n.apps.googleusercontent.com",
+          "client_id": "66146581814-5aujrsrstrl8spul6ahr0m5en4vg6cte.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.raynaa.raynaa_app",
+            "package_name": "com.gsretour.dz",
+            "certificate_hash": "54f0cf5b740f8b2b4148de1d5c4d63873435f58e"
+          }
+        },
+        {
+          "client_id": "66146581814-jb0ut4jbp4a3g40i26n31ch0aitlo6ib.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gsretour.dz",
             "certificate_hash": "c9f0903c91fa0f3a66fdaad2b8185ed18110ebf4"
           }
         },
         {
-          "client_id": "554085680275-4l708rfgke88rif7icf58dfv5kveooud.apps.googleusercontent.com",
+          "client_id": "66146581814-n0ip6ernpbiq9rc1ugv1l1fp64cra8oh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gsretour.dz",
+            "certificate_hash": "0768a7a51aeab8d9c360ae48d2e051452898484b"
+          }
+        },
+        {
+          "client_id": "66146581814-u89ov3re96q0mdh6n89g87ong5n1v142.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gsretour.dz",
+            "certificate_hash": "85227a879ec65acc46e905809bef7bb128216ecb"
+          }
+        },
+        {
+          "client_id": "66146581814-o6n1fhl9v56cgd6vrcnamhihjd50s2h2.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyC1BR8xyBsMoulnSUj6KEIZmzrYpPZ79pA"
+          "current_key": "AIzaSyCH9Cd6BQcOCfVEJEjMpaHi14MvMl0jytM"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "554085680275-4l708rfgke88rif7icf58dfv5kveooud.apps.googleusercontent.com",
+              "client_id": "66146581814-o6n1fhl9v56cgd6vrcnamhihjd50s2h2.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

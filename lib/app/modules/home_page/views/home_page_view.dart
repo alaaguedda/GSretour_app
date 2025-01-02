@@ -138,7 +138,7 @@ class HomeView extends StatelessWidget {
                               svgPath: IconsConstatns.addTrip,
                               indicatorText: StringAssetsConstants.addTrip,
                               onTap: () {
-                                Get.to(AddTripView());
+                                Get.to(TransportationTypeView());
                               }),
                         ),
                       ],

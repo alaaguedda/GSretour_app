@@ -3,7 +3,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:firebase_core/firebase_core.dart'; 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/services/local_notification_service.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
@@ -105,7 +105,8 @@ Future<void> fetchAndStoreUserLocation() async {
       type: DataTypes.string,
       value: jsonEncode({'lat': position.latitude, 'lng': position.longitude}),
     );
-    print('User location fetched and stored: ${position.latitude}, ${position.longitude}');
+    print(
+        'User location fetched and stored: ${position.latitude}, ${position.longitude}');
   } catch (e) {
     print('Failed to fetch user location: $e');
   }
@@ -118,10 +119,10 @@ void main() async {
   LocalNotificationService.initialize();
   await Firebase.initializeApp(
     options: const FirebaseOptions(
-      apiKey: "AIzaSyC1BR8xyBsMoulnSUj6KEIZmzrYpPZ79pA", // Your API Key
-      appId: "1:554085680275:android:0bf52885e7d27bf21d3966", // Your App ID
-      messagingSenderId: "554085680275", // Your Messaging Sender ID
-      projectId: "raynna-53fa3", // Your Project ID
+      apiKey: "AIzaSyCH9Cd6BQcOCfVEJEjMpaHi14MvMl0jytM", // Your API Key
+      appId: "1:66146581814:android:6fcd4d033a7f55aa598797", // Your App ID
+      messagingSenderId: "66146581814", // Your Messaging Sender ID
+      projectId: "gs-retour", // Your Project ID
     ),
   );
   await Geolocator.requestPermission()
@@ -149,10 +150,10 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return GetMaterialApp(
           onInit: () async {
-            print('this is current lang ::::::::::::::::::::::::::::::::' );
+            print('this is current lang ::::::::::::::::::::::::::::::::');
             print(await LocalStorageService.loadData(
                 key: StorageKeysConstants.localeLang, type: DataTypes.string));
-            print('this is current lang ::::::::::::::::::::::::::::::::' );
+            print('this is current lang ::::::::::::::::::::::::::::::::');
           },
           getPages: AppPages.routes,
           initialRoute: AppPages.INIITAL,

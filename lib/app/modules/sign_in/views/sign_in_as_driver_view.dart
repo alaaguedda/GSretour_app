@@ -197,7 +197,7 @@ class SignInAsDriverView extends StatelessWidget {
               height: 12.h,
             ),
             ImagePickerComponent(
-              initialSvg: ImagesConstants.idCard,
+              initialSvg: ImagesConstants.selfieWithCard,
               componentKey: 'selfie',
             ),
             SizedBox(

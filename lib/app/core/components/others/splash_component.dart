@@ -140,7 +140,7 @@ class _SplashSignInViewState extends State<SplashComponent>
       children: [
         AnimationAllDirection(
           direction: Direction.right,
-          after: 1500,
+          after: 800,
           delay: 400,
           child: SignInButtonComponent(
             height: 63.h,
@@ -155,7 +155,7 @@ class _SplashSignInViewState extends State<SplashComponent>
         SizedBox(height: 20.h),
         AnimationAllDirection(
           direction: Direction.right,
-          after: 1500,
+          after: 800,
           delay: 450,
           child: SignInButtonComponent(
             height: 63.h,
@@ -170,7 +170,7 @@ class _SplashSignInViewState extends State<SplashComponent>
         SizedBox(height: 20.h),
         AnimationAllDirection(
           direction: Direction.right,
-          after: 1500,
+          after: 800,
           delay: 500,
           child: SignInButtonComponent(
             height: 63.h,
@@ -250,8 +250,8 @@ class _SplashSignInViewState extends State<SplashComponent>
                               scale: _svgAnimation.value,
                               child: SvgPicture.asset(
                                 ImagesConstants.gsSplash,
-                                height: 150.h,
-                                width: 150.w,
+                                height: 145.h,
+                                width: 145.w,
                               ),
                             ),
                           ),

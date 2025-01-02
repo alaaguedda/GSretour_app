@@ -22,7 +22,7 @@ void showLanguageSelector(BuildContext context) {
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
           decoration: BoxDecoration(
-            color: MainColors.primaryColor,
+            color: Color.fromARGB(255, 255, 255, 255).withOpacity(0.9),
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(32.r),
             ),
@@ -43,7 +43,7 @@ void showLanguageSelector(BuildContext context) {
                 height: 4.h,
                 margin: EdgeInsets.only(bottom: 20.h),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.3),
+                  color: Colors.black.withOpacity(0.3),
                   borderRadius: BorderRadius.circular(2.r),
                 ),
               ),
@@ -51,7 +51,7 @@ void showLanguageSelector(BuildContext context) {
               Text(
                 'Select Language',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: Colors.black,
                   fontSize: 24.sp,
                   fontWeight: FontWeight.bold,
                   fontFamily: FontsFamilyAssetsConstants.extraBold,
@@ -129,10 +129,10 @@ Widget _buildLanguageOption({
           width: 150.w,
           padding: EdgeInsets.all(20.w),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.1),
+            color: Colors.black.withOpacity(0.08),
             borderRadius: BorderRadius.circular(24.r),
             border: Border.all(
-              color: Colors.white.withOpacity(0.5),
+              color: Colors.black.withOpacity(0.5),
               width: 2.h,
             ),
           ),
@@ -163,7 +163,7 @@ Widget _buildLanguageOption({
               Text(
                 languageName,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: Colors.black,
                   fontSize: 20.sp,
                   fontWeight: FontWeight.bold,
                   fontFamily: FontsFamilyAssetsConstants.bold,
@@ -173,7 +173,7 @@ Widget _buildLanguageOption({
               Text(
                 nativeName,
                 style: TextStyle(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.black.withOpacity(0.7),
                   fontSize: 14.sp,
                   fontFamily: FontsFamilyAssetsConstants.extraBold,
                 ),

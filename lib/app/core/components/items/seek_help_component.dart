@@ -119,10 +119,14 @@ class SeekHelpComponent extends StatelessWidget {
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('بعض التفاصيل عن الرحلة',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Container(
+                          width: 180.w,
+                          child: Text('بيانات إضافية',
+                              style: TextStyle(
+                                  overflow: TextOverflow.ellipsis,
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
                     Divider(
@@ -146,10 +150,14 @@ class SeekHelpComponent extends StatelessWidget {
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('مزيد من المعلومات عن الرحلة',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Container(
+                          width: 190.w,
+                          child: Text('بيانات إضافية',
+                              style: TextStyle(
+                                  overflow: TextOverflow.ellipsis,
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
                     Divider(
@@ -172,10 +180,14 @@ class SeekHelpComponent extends StatelessWidget {
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('بيانات إضافية',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Container(
+                          width: 180.w,
+                          child: Text('بيانات إضافية',
+                              style: TextStyle(
+                                  overflow: TextOverflow.ellipsis,
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
                     Divider(

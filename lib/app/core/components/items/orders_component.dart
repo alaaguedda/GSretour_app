@@ -159,10 +159,14 @@ class OrdersComponent extends StatelessWidget {
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('بعض التفاصيل عن الرحلة',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Container(
+                          width: 180.w,
+                          child: Text('بيانات إضافية',
+                              style: TextStyle(
+                                  overflow: TextOverflow.ellipsis,
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
                     Divider(
@@ -186,10 +190,14 @@ class OrdersComponent extends StatelessWidget {
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('مزيد من المعلومات عن الرحلة',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Container(
+                          width: 180.w,
+                          child: Text('بيانات إضافية',
+                              style: TextStyle(
+                                  overflow: TextOverflow.ellipsis,
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
                     Divider(
@@ -212,10 +220,14 @@ class OrdersComponent extends StatelessWidget {
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('بيانات إضافية',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Container(
+                          width: 180.w,
+                          child: Text('بيانات إضافية',
+                              style: TextStyle(
+                                  overflow: TextOverflow.ellipsis,
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
                     Divider(
@@ -251,6 +263,7 @@ class OrdersComponent extends StatelessWidget {
                         BoomAnimation(
                           duration: 450,
                           child: NormalButton(
+                            icon: Icons.double_arrow,
                             width: 200.w,
                             text:StringAssetsConstants.sendOrder,
                             onPressed: () {},

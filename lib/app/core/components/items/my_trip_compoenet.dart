@@ -5,6 +5,7 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/core/styles/floating_animation.dart';
 
 class MyTripComponent extends StatelessWidget {
   final String startLocation;
@@ -23,15 +24,15 @@ class MyTripComponent extends StatelessWidget {
   Color _getStateColor(int state) {
     switch (state) {
       case 1:
-        return Colors.green; // Started
+        return MainColors.green; // Started
       case 2:
-        return Colors.orange; // Ongoing
+        return MainColors.primaryColor; // Ongoing
       case 3:
-        return Colors.red; // Completed
+        return MainColors.red; // Completed
       case 4:
-        return Colors.blue; // Planned
+        return MainColors.blue; // Planned
       case 5:
-        return Colors.purple; // Pending
+        return Colors.grey; // Pending
       case 6:
         return Colors.grey; // Cancelled
       default:
@@ -43,13 +44,13 @@ class MyTripComponent extends StatelessWidget {
   IconData _getStateIcon(int state) {
     switch (state) {
       case 1:
-        return Icons.play_arrow; // Started
+        return Icons.check_circle; // Started
       case 2:
         return Icons.hourglass_bottom; // Ongoing
       case 3:
-        return Icons.check_circle; // Completed
+        return Icons.cancel; // Completed
       case 4:
-        return Icons.calendar_today; // Planned
+        return Icons.check_sharp; // Planned
       case 5:
         return Icons.pending; // Pending
       case 6:
@@ -63,17 +64,17 @@ class MyTripComponent extends StatelessWidget {
   String _getStateText(int state) {
     switch (state) {
       case 1:
-        return 'مبدوء'; // Started
+        return StringAssetsConstants.completed; // Started
       case 2:
-        return 'جارِ'; // Ongoing
+        return StringAssetsConstants.onWaiting; // Ongoing
       case 3:
-        return 'مكتمل'; // Completed
+        return StringAssetsConstants.cancelled; // Completed
       case 4:
-        return 'مخطط'; // Planned
+        return StringAssetsConstants.accepted; // Planned
       case 5:
         return 'معلق'; // Pending
       case 6:
-        return 'ملغى'; // Cancelled
+        return StringAssetsConstants.onDoing; // Cancelled
       default:
         return 'غير محدد'; // Undefined
     }
@@ -104,7 +105,7 @@ class MyTripComponent extends StatelessWidget {
       child: Column(
         children: [
           // Top 20% with state color, locations, and dots
-          Container(
+         Container(
             width: double.infinity,
             height: 95.h, // 20% height for the top section
             decoration: BoxDecoration(
@@ -125,7 +126,7 @@ class MyTripComponent extends StatelessWidget {
                     children: [
                       // Start Location
                       Container(
-                        padding: EdgeInsets.only(right: 22.0.w),
+                        padding: EdgeInsets.symmetric(horizontal: 22.0.w),
                         child: Row(
                           children: [
                             Container(
@@ -155,7 +156,7 @@ class MyTripComponent extends StatelessWidget {
                       ),
                       // End Location
                       Container(
-                        padding: EdgeInsets.only(right: 22.0.w),
+                        padding: EdgeInsets.symmetric(horizontal: 22.0.w),
                         child: Row(
                           children: [
                             Container(
@@ -190,10 +191,13 @@ class MyTripComponent extends StatelessWidget {
                               fontWeight: FontWeight.bold,
                               fontFamily: FontsFamilyAssetsConstants.bold),
                         ),
-                        Icon(
-                          stateIcon,
-                          size: 30.sp,
-                          color: MainColors.whiteColor,
+                        FloatingAnimation(
+                        floatRange: 5.h,
+                          child: Icon(
+                            stateIcon,
+                            size: 30.sp,
+                            color: MainColors.whiteColor,
+                          ),
                         ),
                       ],
                     ),
@@ -230,10 +234,14 @@ class MyTripComponent extends StatelessWidget {
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('بعض التفاصيل عن الرحلة',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Container(
+                          width: 190.w,
+                          child: Text('بعض التفاصيل  ',
+                              style: TextStyle(
+                                overflow: TextOverflow.ellipsis,
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
                     Divider(
@@ -257,10 +265,13 @@ class MyTripComponent extends StatelessWidget {
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('مزيد من المعلومات عن الرحلة',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Container(
+                          width: 190.w,
+                          child: Text('مزيد من المعلومات  ',
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
                     Divider(

@@ -210,7 +210,13 @@
   "FAQ": "الأسئلة الشائعة",
   "shareApp": "مشاركة التطبيق",
   "postAlgeria": "نشر في الجزائر",
-  "goldenCard": "البطاقة الذهبية"
+  "goldenCard": "البطاقة الذهبية",
+  "verifyPhoneNumber": "التحقق من رقم الهاتف",
+  "completed": "مكتمل",
+  "onWaiting": "قيد الانتظار",
+  "cancelled": "ملغي",
+  "accepted": "مقبول",
+  "onDoing": "قيد التنفيذ"
   
   
 }
