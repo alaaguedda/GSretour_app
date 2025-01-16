@@ -2,6 +2,8 @@ import 'package:flutter/material.dart' as materialColors;
 import 'package:flutter/material.dart';
 
 class MainColors {
+  static const Color dividerGrey =
+      materialColors.Color.fromARGB(255, 197, 196, 196);
   static const Color primaryColor =
       materialColors.Color(0xFFFF8001);
       

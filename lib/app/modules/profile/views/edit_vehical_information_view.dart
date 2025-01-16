@@ -11,6 +11,7 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/animation_boom.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 
 class EditVehicalInformationView extends StatelessWidget {
   final RxList<int> selectedIndexes = <int>[].obs;
@@ -32,13 +33,14 @@ class EditVehicalInformationView extends StatelessWidget {
               ),
               // Top Row with Back Arrow and Title
               Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   GestureDetector(
                     onTap: () => Get.back(),
                     child: Icon(Icons.arrow_back, size: 24.w),
                   ),
                   Text(
-                    "Edit Vehicle Information",
+                    StringAssetsConstants.editVehicalInformation,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 26.sp,
@@ -62,12 +64,13 @@ class EditVehicalInformationView extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: 26.h),
         
               // Orange Divider
-              Divider(
-                color: Colors.orange,
-                thickness: 2.h,
+              FadedDivider(
+                color: MainColors.primaryColor,
+                thickness: 3,
+                width: 390.w,
               ),
               SizedBox(height: 16.h),
         

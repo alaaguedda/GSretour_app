@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
+import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
@@ -21,7 +22,7 @@ class DriverOrderComponent extends StatelessWidget {
     // Get color, icon, and text based on state
 
     return Container(
-      width: 380.w,
+      width: 390.w,
       height: 470.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(26.0.r),
@@ -145,80 +146,105 @@ class DriverOrderComponent extends StatelessWidget {
                 child: Column(
                   children: [
                     // First indicator row
-                   Row(
+                    Row(
                       children: [
                         Padding(
-                          padding: const EdgeInsets.all(2.0).r,
+                          padding: EdgeInsets.all(0.0).r,
                           child: SvgPicture.asset(
                             IconsConstatns.truck,
                             height: 24.h,
                           ),
                         ),
-                        Text(StringAssetsConstants.vehicalType,
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('بعض التفاصيل عن الرحلة',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text(StringAssetsConstants.vehicalType,
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text('بعض التفاصيل عن الرحلة',
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
-                    Divider(
-                      color: Colors.grey,
-                      indent: 25.w,
-                      endIndent: 25.w,
+                    Padding(
+                      padding: EdgeInsets.all(10.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
                     ),
 
                     // Second indicator row
                     Row(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(2.0).r,
-                          child: SvgPicture.asset(
-                            IconsConstatns.calender,
-                            height: 24.h,
-                          ),
+                        SvgPicture.asset(
+                          IconsConstatns.calender,
+                          height: 24.h,
                         ),
-                        Text(StringAssetsConstants.tripDate,
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('مزيد من المعلومات عن الرحلة',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text(StringAssetsConstants.tripDate,
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text('مزيد من المعلومات عن الرحلة',
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
-                    Divider(
-                      color: Colors.grey,
-                      indent: 25.w,
-                      endIndent: 25.w,
+                    Padding(
+                      padding: EdgeInsets.all(10.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
                     ),
                     // Third indicator row
                     Row(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(2.0).r,
-                          child: SvgPicture.asset(
-                            IconsConstatns.timer,
-                            height: 24.h,
-                          ),
+                        SvgPicture.asset(
+                          IconsConstatns.timer,
+                          height: 24.h,
                         ),
-                        Text(StringAssetsConstants.waitTime,
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('بيانات إضافية',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text(StringAssetsConstants.waitTime,
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text('بيانات إضافية',
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
-Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
+                    Padding(
+                      padding: EdgeInsets.all(10.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
+                    ),
                     // Fourth indicator row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -248,7 +274,14 @@ Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
+                    Padding(
+                      padding: EdgeInsets.all(10.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
+                    ),
                     // Fifth indicator row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -273,7 +306,7 @@ Divider(color: Colors.grey,indent: 25.w,endIndent: 25.w,),
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         NormalButton(
-                          text:StringAssetsConstants.agree,
+                          text: StringAssetsConstants.agree,
                           onPressed: () {},
                           color1: Color.fromARGB(217, 95, 204, 99),
                           color2: Color.fromARGB(255, 23, 130, 29),

@@ -5,6 +5,7 @@ import 'package:raynaa_app/app/core/components/items/bill_component.dart';
 import 'package:raynaa_app/app/core/components/items/transaction_component.dart';
 import 'package:raynaa_app/app/core/components/others/my_wallet_component.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/my%20wallet/views/bill_details_view.dart';
@@ -22,7 +23,7 @@ class MyWalletView extends StatelessWidget {
         backgroundColor: MainColors.whiteColor,
         centerTitle: true,
         title: Text(
-          'المحفظة',
+          StringAssetsConstants.wallet,
           style: TextStyle(fontSize: 30.sp,fontFamily: FontsFamilyAssetsConstants.extraBold),
         ),
       ),
@@ -32,11 +33,11 @@ class MyWalletView extends StatelessWidget {
           // Non-scrollable MyWalletComponent at the top
           Center(
             child: MyWalletComponent(
-              title1: 'Wallet Balance',
+              title1: StringAssetsConstants.yourCurrentBalance,
               price1: '\$150.00',
-              title2: 'Pending Amount',
+              title2: StringAssetsConstants.adminstrationTax,
               price2: '\$20.00',
-              buttonText: 'Add Funds',
+              buttonText: StringAssetsConstants.addFunds,
             ),
           ),
           SizedBox(height: 16.h),
@@ -44,7 +45,7 @@ class MyWalletView extends StatelessWidget {
           Obx(
             () => Container(
               height: 60.h,
-              width: 240.w,
+              width: 390.w,
               margin: EdgeInsets.symmetric(horizontal: 16.w),
               padding: EdgeInsets.all(4.w),
               decoration: BoxDecoration(
@@ -58,7 +59,7 @@ class MyWalletView extends StatelessWidget {
                   GestureDetector(
                     onTap: () => controller.isBillsSelected.value = true,
                     child: Container(
-                      width: 110.w,
+                      width: 185.w,
                       height: 50.h,
                       decoration: BoxDecoration(
                         color: controller.isBillsSelected.value
@@ -68,7 +69,7 @@ class MyWalletView extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          'Bills',
+                          StringAssetsConstants.myTransactions,
                           style: TextStyle(
                             fontSize: 16.sp,
                             color: controller.isBillsSelected.value
@@ -84,7 +85,7 @@ class MyWalletView extends StatelessWidget {
                   GestureDetector(
                     onTap: () => controller.isBillsSelected.value = false,
                     child: Container(
-                      width: 110.w,
+                      width: 185.w,
                       height: 50.h,
                       decoration: BoxDecoration(
                         color: !controller.isBillsSelected.value
@@ -94,7 +95,7 @@ class MyWalletView extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          'transaction',
+                           StringAssetsConstants.myBills,
                           style: TextStyle(
                             fontSize: 16.sp,
                             color: !controller.isBillsSelected.value
@@ -127,11 +128,11 @@ class MyWalletView extends StatelessWidget {
                                 child: BillComponent(
                                   date: '20 Dec 2024',
                                   title: 'Electricity Bill',
-                                  description1: 'Usage Charges',
+                                  description1: StringAssetsConstants.AmountDue,
                                   price1: '\$50.00',
-                                  description2: 'Taxes & Fees',
+                                  description2: StringAssetsConstants.status,
                                   status: 'done',
-                                  buttonText: 'Pay Now',
+                                  buttonText: StringAssetsConstants.Pay,
                                   isPayed: false,
                                   
                                 ),
@@ -140,13 +141,13 @@ class MyWalletView extends StatelessWidget {
                             SizedBox(height: 16.h),
                             AnimationAllDirection(
                               child: BillComponent(
-                                date: '15 Dec 2024',
-                                title: 'Water Bill',
-                                description1: 'Water Usage',
-                                price1: '\$30.00',
-                                description2: 'Service Charges',
-                                status:'done',
-                                buttonText: 'Pay Now',
+                               date: '20 Dec 2024',
+                                  title: 'Electricity Bill',
+                                  description1: StringAssetsConstants.AmountDue,
+                                  price1: '\$50.00',
+                                  description2: StringAssetsConstants.status,
+                                  status: 'done',
+                                  buttonText: StringAssetsConstants.Pay,
                                 isPayed: true,
                                 
                               ),

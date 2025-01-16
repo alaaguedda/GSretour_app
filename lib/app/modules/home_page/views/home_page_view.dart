@@ -12,6 +12,7 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/add%20trip/views/add_trip_view.dart';
 import 'package:raynaa_app/app/modules/add%20trip/views/transportation_type_view.dart';
 import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
 import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
 import 'package:raynaa_app/app/modules/my%20trips/views/my_trip_view.dart';
 import 'package:raynaa_app/app/modules/my%20wallet/views/my_wallet_view.dart';
@@ -21,6 +22,7 @@ import 'package:raynaa_app/app/modules/seek%20help/seek_help_view.dart'; // For 
 class HomeView extends StatelessWidget {
   final GoogleMapViewController googleMapViewController =
       Get.put(GoogleMapViewController());
+  final HomeController homeController = Get.put(HomeController());
   HomeView({
     Key? key,
   }) : super(key: key);
@@ -104,11 +106,17 @@ class HomeView extends StatelessWidget {
             SizedBox(
               height: 50.h,
             ),
-            ReminderBox(
-                title: 'تذكير',
-                description: StringAssetsConstants.youHaveToAddYourPaper,
-                buttonText: StringAssetsConstants.completeFiles,
-                onClose: () {}),
+            Obx(() {
+              return homeController.isReminderVisible.value
+                  ? ReminderBox(
+                      title: 'تذكير',
+                      description: StringAssetsConstants.youHaveToAddYourPaper,
+                      buttonText: StringAssetsConstants.completeFiles,
+                      onClose: () {
+                        homeController.isReminderVisible.value = false;
+                      })
+                  : SizedBox();
+            }),
             SizedBox(height: 16.h),
             Expanded(
               child: SingleChildScrollView(

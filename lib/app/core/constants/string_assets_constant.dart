@@ -1,6 +1,31 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+  static String get tripSummary => "tripSummary".tr;
+  static String get selectDate => "selectDate".tr;
+  static String get selectDuration => "selectDuration".tr;
+  static String get orderVehical => "orderVehical".tr;
+  static String get astimatedDistance => "astimatedDistance".tr;
+  static String get bill => "bill".tr;
+  static String get favorite => "favorite".tr;
+  static String get orders => "orders".tr;
+  static String get main => "main".tr;
+  static String get yourBalanceInTheTrip => "yourBalanceInTheTrip".tr;
+  static String get Pay => "Pay".tr;
+  static String get status => "status".tr;
+  static String get AmountDue => "AmountDue".tr;
+  static String get myTransactions => "myTransactions".tr;
+  static String get myBills => "myBills".tr;
+  static String get addFunds => "addFunds".tr;
+  static String get adminstrationTax => "adminstrationTax".tr;
+  static String get yourCurrentBalance => "yourCurrentBalance".tr;
+  static String get noNeed => "noNeed".tr;
+  static String get notAvailable => "notAvailable".tr;
+  static String get available => "available".tr;
+  static String get writeShipmenType => "writeShipmenType".tr;
+  static String get writeOtherType => "writeOtherType".tr;
+  static String get astimatedDuration => "astimatedDuration".tr;
+
   static String get verifyPhoneNumber => "verifyPhoneNumber".tr;
   static String get completed => "completed".tr;
   static String get onWaiting => "onWaiting".tr;

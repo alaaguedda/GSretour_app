@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -75,7 +76,11 @@ class RenterCustomDrawer extends StatelessWidget {
                   ],
                 ),
               ),
-              Divider(color: Colors.white.withOpacity(0.4)), // Divider
+              FadedDivider(
+                color: Color.fromARGB(255, 255, 239, 192),
+                thickness: 2.3,
+                width: 350.w,
+              ), // Divider
 
               // Individually Added Rows
               Expanded(
@@ -133,9 +138,10 @@ class RenterCustomDrawer extends StatelessWidget {
                   ],
                 ),
               ),
-              Divider(
-                color: MainColors.whiteColor,
-                thickness: 0.5.w,
+              FadedDivider(
+                color: Color.fromARGB(255, 255, 239, 192),
+                thickness: 2.3,
+                width: 350.w,
               ),
               Container(
                 height: 90.h,

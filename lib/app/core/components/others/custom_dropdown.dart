@@ -3,6 +3,59 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 
+
+
+class CustomDropdown extends StatelessWidget {
+  final List<String> items;
+  final String hintText;
+  final CustomDropdownController controller =
+      Get.put(CustomDropdownController());
+  final GlobalKey buttonKey = GlobalKey();
+
+  CustomDropdown({Key? key, required this.items, required this.hintText})
+      : super(key: key) {
+    controller.dropdownItems = items;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      return GestureDetector(
+        onTap: () {
+          controller.isDropdownOpen.value
+              ? controller.closeDropdown()
+              : controller.openDropdown(buttonKey, context);
+        },
+        child: Container(
+          width: 380.w,
+          key: buttonKey,
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+          decoration: BoxDecoration(
+            border: Border.all(color: const Color.fromARGB(255, 188, 188, 188)),
+            borderRadius: BorderRadius.circular(16.r),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                controller.selectedValue.value.isEmpty
+                    ? hintText
+                    : controller.selectedValue.value,
+                style: TextStyle(color: Colors.black,fontFamily: FontsFamilyAssetsConstants.extraBold),
+              ),
+              AnimatedRotation(
+                turns: controller.isDropdownOpen.value ? 0.5 : 0,
+                duration: const Duration(milliseconds: 200),
+                child: const Icon(Icons.arrow_drop_down),
+              ),
+            ],
+          ),
+        ),
+      );
+    });
+  }
+}
+
 class CustomDropdownController extends GetxController {
   var selectedValue = ''.obs;
   var isDropdownOpen = false.obs;
@@ -129,55 +182,4 @@ class CustomDropdownController extends GetxController {
   }
 
   List<String> dropdownItems = [];
-}
-
-class CustomDropdown extends StatelessWidget {
-  final List<String> items;
-  final String hintText;
-  final CustomDropdownController controller =
-      Get.put(CustomDropdownController());
-  final GlobalKey buttonKey = GlobalKey();
-
-  CustomDropdown({Key? key, required this.items, required this.hintText})
-      : super(key: key) {
-    controller.dropdownItems = items;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Obx(() {
-      return GestureDetector(
-        onTap: () {
-          controller.isDropdownOpen.value
-              ? controller.closeDropdown()
-              : controller.openDropdown(buttonKey, context);
-        },
-        child: Container(
-          width: 380.w,
-          key: buttonKey,
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-          decoration: BoxDecoration(
-            border: Border.all(color: const Color.fromARGB(255, 188, 188, 188)),
-            borderRadius: BorderRadius.circular(16.r),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                controller.selectedValue.value.isEmpty
-                    ? hintText
-                    : controller.selectedValue.value,
-                style: TextStyle(color: Colors.black,fontFamily: FontsFamilyAssetsConstants.extraBold),
-              ),
-              AnimatedRotation(
-                turns: controller.isDropdownOpen.value ? 0.5 : 0,
-                duration: const Duration(milliseconds: 200),
-                child: const Icon(Icons.arrow_drop_down),
-              ),
-            ],
-          ),
-        ),
-      );
-    });
-  }
 }

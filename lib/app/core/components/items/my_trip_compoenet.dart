@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -223,87 +224,101 @@ class MyTripComponent extends StatelessWidget {
                     Row(
                       children: [
                         Padding(
-                          padding: const EdgeInsets.all(2.0).r,
+                          padding: EdgeInsets.all(0.0).r,
                           child: SvgPicture.asset(
                             IconsConstatns.truck,
                             height: 24.h,
                           ),
                         ),
-                        Text(StringAssetsConstants.vehicalType,
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Container(
-                          width: 190.w,
-                          child: Text('بعض التفاصيل  ',
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text(StringAssetsConstants.vehicalType,
                               style: TextStyle(
-                                overflow: TextOverflow.ellipsis,
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text('بعض التفاصيل عن الرحلة',
+                              style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
                         ),
                       ],
                     ),
-                    Divider(
-                      color: Colors.grey,
-                      indent: 25.w,
-                      endIndent: 25.w,
+                    Padding(
+                      padding: EdgeInsets.all(10.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
                     ),
 
                     // Second indicator row
                     Row(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(2.0).r,
-                          child: SvgPicture.asset(
-                            IconsConstatns.calender,
-                            height: 24.h,
-                          ),
+                        SvgPicture.asset(
+                          IconsConstatns.calender,
+                          height: 24.h,
                         ),
-                        Text(StringAssetsConstants.tripDate,
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Container(
-                          width: 190.w,
-                          child: Text('مزيد من المعلومات  ',
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text(StringAssetsConstants.tripDate,
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text('مزيد من المعلومات عن الرحلة',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
                         ),
                       ],
                     ),
-                    Divider(
-                      color: Colors.grey,
-                      indent: 25.w,
-                      endIndent: 25.w,
+                    Padding(
+                      padding: EdgeInsets.all(10.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
                     ),
                     // Third indicator row
                     Row(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(2.0).r,
-                          child: SvgPicture.asset(
-                            IconsConstatns.timer,
-                            height: 24.h,
-                          ),
+                        SvgPicture.asset(
+                          IconsConstatns.timer,
+                          height: 24.h,
                         ),
-                        Text(StringAssetsConstants.waitTime,
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('بيانات إضافية',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text(StringAssetsConstants.waitTime,
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text('بيانات إضافية',
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
                       ],
                     ),
-                    Divider(
-                      color: Colors.grey,
-                      indent: 25.w,
-                      endIndent: 25.w,
+                    Padding(
+                      padding: EdgeInsets.all(10.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
                     ),
                     
 
@@ -336,10 +351,13 @@ class MyTripComponent extends StatelessWidget {
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-                   Divider(
-                      color: Colors.grey,
-                      indent: 25.w,
-                      endIndent: 25.w,
+                   Padding(
+                      padding: EdgeInsets.all(10.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
                     ),
 
                     // Fifth indicator row

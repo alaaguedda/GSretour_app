@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/my%20wallet/views/payment_method_view.dart';
 
@@ -132,7 +133,7 @@ class TransactionComponent extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'رسوم الادارة',
+                StringAssetsConstants.adminstrationTax,
                 style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.black,
@@ -156,7 +157,7 @@ class TransactionComponent extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'رصيدك في الرحلة',
+                StringAssetsConstants.yourBalanceInTheTrip,
                 style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.black,

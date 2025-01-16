@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/others/Custom_drawer.dart';
+import 'package:raynaa_app/app/core/components/others/overlay_drawer.dart';
 import 'package:raynaa_app/app/core/components/others/renter_custom_drawer.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
@@ -27,7 +28,7 @@ class RenterMainPage extends StatelessWidget {
     RenterOrdersView(),
     RenterBookmarkView(),
     RenterNotificationView(),
-    RenterCustomDrawer(),
+    
   ];
 
   @override
@@ -256,7 +257,14 @@ class RenterMainPage extends StatelessWidget {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
-                              _controller.changePage(4);
+                              showDialog(
+                                context: context,
+                                barrierColor: Colors.black
+                                    .withOpacity(0.5), // Dimming effect
+                                barrierDismissible:
+                                    true, // Close on background tap
+                                builder: (context) =>  OverlayDrawer(),
+                              );
                             },
                             child: Container(
                               color: Colors.transparent, // Transparent tap area

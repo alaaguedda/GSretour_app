@@ -3,7 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/others/Custom_drawer.dart';
+import 'package:raynaa_app/app/core/components/others/drawer_test_page.dart';
+import 'package:raynaa_app/app/core/components/others/overlay_drawer.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/bookmark/views/bookmark_view.dart';
 import 'package:raynaa_app/app/modules/home_page/views/home_page_view.dart';
@@ -29,13 +34,16 @@ class MainPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(() {
       return Scaffold(
-        resizeToAvoidBottomInset: false, // Prevent the bottom nav from moving up when the keyboard appears
-        body: _pages[_controller.currentIndex.value], // Display the page based on the current index
+        resizeToAvoidBottomInset:
+            false, // Prevent the bottom nav from moving up when the keyboard appears
+        body: _pages[_controller
+            .currentIndex.value], // Display the page based on the current index
 
         bottomNavigationBar: SizedBox(
           height: 80.h,
           child: BottomAppBar(
-            color: Color.fromARGB(255, 255, 255, 255), // Set the BottomAppBar color
+            color: Color.fromARGB(
+                255, 255, 255, 255), // Set the BottomAppBar color
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 0),
               child: Stack(
@@ -64,12 +72,15 @@ class MainPage extends StatelessWidget {
                             const SizedBox(height: 4),
                             _controller.currentIndex.value == 0
                                 ? Container(
-                                    width: 18.w,
-                                    height: 5.h,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                      color: MainColors.primaryColor,
-                                    ),
+                                  height: 16.h,
+                                  
+                                    child: placeHolderText(
+                                        color: MainColors.primaryColor,
+                                        text:
+                                            StringAssetsConstants.main,
+                                        fontSize: 16.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold),
                                   )
                                 : const SizedBox.shrink(),
                           ],
@@ -95,12 +106,15 @@ class MainPage extends StatelessWidget {
                             const SizedBox(height: 4),
                             _controller.currentIndex.value == 1
                                 ? Container(
-                                    width: 18.w,
-                                    height: 5.h,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                      color: MainColors.primaryColor,
-                                    ),
+                                  height: 16.h,
+                                  
+                                    child: placeHolderText(
+                                        color: MainColors.primaryColor,
+                                        text:
+                                            StringAssetsConstants.orders,
+                                        fontSize: 16.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold),
                                   )
                                 : const SizedBox.shrink(),
                           ],
@@ -126,21 +140,24 @@ class MainPage extends StatelessWidget {
                             const SizedBox(height: 4),
                             _controller.currentIndex.value == 2
                                 ? Container(
-                                    width: 18.w,
-                                    height: 5.h,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                      color: MainColors.primaryColor,
-                                    ),
+                                  height: 16.h,
+                                  
+                                    child: placeHolderText(
+                                        color: MainColors.primaryColor,
+                                        text:
+                                            StringAssetsConstants.favorite,
+                                        fontSize: 16.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold),
                                   )
                                 : const SizedBox.shrink(),
                           ],
                         ),
                       ),
-                     
                       GestureDetector(
                         onTap: () {
-                          _controller.changePage(3); // Navigate to Notifications
+                          _controller
+                              .changePage(3); // Navigate to Notifications
                         },
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -155,15 +172,18 @@ class MainPage extends StatelessWidget {
                                   ? MainColors.primaryColor
                                   : Colors.black,
                             ),
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 0),
                             _controller.currentIndex.value == 3
                                 ? Container(
-                                    width: 18.w,
-                                    height: 5.h,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                      color: MainColors.primaryColor,
-                                    ),
+                                  height: 16.h,
+                                  
+                                    child: placeHolderText(
+                                        color: MainColors.primaryColor,
+                                        text:
+                                            StringAssetsConstants.notifications,
+                                        fontSize: 16.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold),
                                   )
                                 : const SizedBox.shrink(),
                           ],
@@ -172,7 +192,6 @@ class MainPage extends StatelessWidget {
                       GestureDetector(
                         onTap: () {
                           _controller.changePage(4); // Navigate to Profile
-                          
                         },
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -251,7 +270,14 @@ class MainPage extends StatelessWidget {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
-                              _controller.changePage(4);
+                              showDialog(
+                                context: context,
+                                barrierColor: Colors.black
+                                    .withOpacity(0.5), // Dimming effect
+                                barrierDismissible:
+                                    true, // Close on background tap
+                                builder: (context) => OverlayDrawer(),
+                              );
                             },
                             child: Container(
                               color: Colors.transparent, // Transparent tap area

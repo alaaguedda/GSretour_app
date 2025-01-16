@@ -53,7 +53,7 @@ class _DatePickerWidgetState extends State<DatePickerWidget> {
       onTap: _pickDate,
       child: Container(
         height: widget.height ?? 50.h,
-        width: widget.width ?? 180.w,
+        width: widget.width ?? 170.w,
         padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 12.h),
         decoration: BoxDecoration(
           border: Border.all(
