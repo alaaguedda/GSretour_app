@@ -22,18 +22,13 @@ class TransportationTypeComponent extends StatelessWidget {
     return ClipRRect(
       borderRadius:
           BorderRadius.circular(30.r), // Ensure the border radius is applied
-      child: GestureDetector(
-        onTap: () {
-          Get.to(RenterVehicalTypeView());
-        },
-        child: Container(
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r)),
-          height: height,
-          width: width,
-          child: Image.asset(
-            svgAsset,
-            fit: BoxFit.cover, // Adjust fit for better appearance
-          ),
+      child: Container(
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r)),
+        height: height,
+        width: width,
+        child: Image.asset(
+          svgAsset,
+          fit: BoxFit.cover, // Adjust fit for better appearance
         ),
       ),
     );

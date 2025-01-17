@@ -6,4 +6,6 @@ class AnimationAssetsConstants{
   static String manSmile = 'assets/animations/man_smile.json';
   static String robot = 'assets/animations/robot_happy.json';
   static String gsRetour = 'assets/animations/gsRetour.gif';
+  static String heartButton = 'assets/animations/heart_lottie.json';
+  static String pop = 'assets/animations/pop.json';
 }

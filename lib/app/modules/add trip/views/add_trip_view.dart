@@ -10,6 +10,7 @@ import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/add%20trip/views/trip_sammury_view.dart';
 import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
 
@@ -256,27 +257,37 @@ class AddTripView extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                placeHolderText(
-                    text:StringAssetsConstants.price,
-                    fontSize: 25.sp,
-                    fontFamily: FontsFamilyAssetsConstants.extraBold),
-                placeHolderText(
-                    color: MainColors.primaryColor,
-                    text: '2500 دج ',
-                    fontSize: 25.sp,
-                    fontFamily: FontsFamilyAssetsConstants.extraBold)
+                Padding(
+                  padding:  EdgeInsets.symmetric(horizontal: 18.r).r,
+                  child: placeHolderText(
+                      text:StringAssetsConstants.price,
+                      fontSize: 25.sp,
+                      fontFamily: FontsFamilyAssetsConstants.extraBold),
+                ),
+                Padding(
+                  padding:  EdgeInsets.symmetric(horizontal: 18.r).r,
+                  child: placeHolderText(
+                      color: MainColors.primaryColor,
+                      text: '2500 دج ',
+                      fontSize: 25.sp,
+                      fontFamily: FontsFamilyAssetsConstants.extraBold),
+                )
               ],
             ),
+            SizedBox(height: 10.h,),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                placeHolderText(
-                    text: StringAssetsConstants.tax
-                    ,
-                    fontSize: 25.sp,
-                    fontFamily: FontsFamilyAssetsConstants.extraBold),
                 Padding(
-                  padding: EdgeInsets.all(12.0.r),
+                  padding:  EdgeInsets.symmetric(horizontal: 18.r).r,
+                  child: placeHolderText(
+                      text: StringAssetsConstants.tax
+                      ,
+                      fontSize: 25.sp,
+                      fontFamily: FontsFamilyAssetsConstants.extraBold),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 18.r),
                   child: placeHolderText(
                       color: MainColors.primaryColor,
                       text: '500 دج ',
@@ -288,7 +299,7 @@ class AddTripView extends StatelessWidget {
             SizedBox(
               height: 90.h,
             ),
-            PrimaryButton(text:StringAssetsConstants.next, onPressed: () {}),
+            PrimaryButton(text:StringAssetsConstants.next, onPressed: () {Get.to(TripSammuryView());}),
           ],
         ),
       ),

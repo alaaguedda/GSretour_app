@@ -4,17 +4,21 @@ import 'package:raynaa_app/app/core/components/buttons/normal_button_component.d
 import 'package:raynaa_app/app/core/components/items/order_state_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class RenterOrderDetailsView extends StatelessWidget {
-   RenterOrderDetailsView({super.key});
+  final int orderState = 3;
+  RenterOrderDetailsView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       body: Padding(
-        padding:  EdgeInsets.symmetric(horizontal: 12.w),
+        padding: EdgeInsets.symmetric(horizontal: 12.w),
         child: Column(
           children: [
             SizedBox(
@@ -43,7 +47,7 @@ class RenterOrderDetailsView extends StatelessWidget {
                     SizedBox(
                       height: 0.h,
                     ),
-        
+
                     SizedBox(
                       height: 20.h,
                     ),
@@ -87,7 +91,8 @@ class RenterOrderDetailsView extends StatelessWidget {
                                   placeHolderText(
                                       text: 'username',
                                       fontSize: 20.sp,
-                                      fontFamily: FontsFamilyAssetsConstants.bold)
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold)
                                 ],
                               ),
                               Row(
@@ -145,22 +150,62 @@ class RenterOrderDetailsView extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        OrderStateComponent(
-                            text: 'مقبولة',
-                            icon: Icons.abc,
-                            circleColor: MainColors.primaryColor),
-                        OrderStateComponent(
-                            text: 'مقبولة',
-                            icon: Icons.abc,
-                            circleColor: MainColors.primaryColor),
-                        OrderStateComponent(
-                            text: 'مقبولة',
-                            icon: Icons.abc,
-                            circleColor: MainColors.primaryColor),
-                        OrderStateComponent(
-                            text: 'مقبولة',
-                            icon: Icons.abc,
-                            circleColor: MainColors.primaryColor),
+                        AnimationAllDirection(
+                          direction: Direction.right,
+                          delay: 450,
+                          child: OrderStateComponent(
+                            stateActivatable: orderState == 1,
+                            height: orderState == 1 ? 66.h : 50.h,
+                            width: orderState == 1 ? 66.w : 50.w,
+                            text: StringAssetsConstants.onWaiting,
+                            icon: IconsConstatns.clock,
+                            circleColor: orderState == 1
+                                ? MainColors.primaryColor
+                                : MainColors.grey,
+                          ),
+                        ),
+                        AnimationAllDirection(
+                          direction: Direction.right,
+                          delay: 400,
+                          child: OrderStateComponent(
+                            stateActivatable: orderState == 2,
+                            height: orderState == 2 ? 66.h : 50.h,
+                            width: orderState == 2 ? 66.w : 50.w,
+                            text: StringAssetsConstants.accepted,
+                            icon: IconsConstatns.doubleAccepted,
+                            circleColor: orderState == 2
+                                ? MainColors.primaryColor
+                                : MainColors.grey,
+                          ),
+                        ),
+                        AnimationAllDirection(
+                          direction: Direction.right,
+                          delay: 350,
+                          child: OrderStateComponent(
+                            stateActivatable: orderState == 3,
+                            height: orderState == 3 ? 66.h : 50.h,
+                            width: orderState == 3 ? 66.w : 50.w,
+                            text: StringAssetsConstants.onDoing,
+                            icon: IconsConstatns.onDoing,
+                            circleColor: orderState == 3
+                                ? MainColors.primaryColor
+                                : MainColors.grey,
+                          ),
+                        ),
+                        AnimationAllDirection(
+                          direction: Direction.right,
+                          delay: 300,
+                          child: OrderStateComponent(
+                            stateActivatable: orderState == 4,
+                            height: orderState == 4 ? 66.h : 50.h,
+                            width: orderState == 4 ? 66.w : 50.w,
+                            text: StringAssetsConstants.completed,
+                            icon: IconsConstatns.tickSquar,
+                            circleColor: orderState == 4
+                                ? MainColors.primaryColor
+                                : MainColors.grey,
+                          ),
+                        ),
                         NormalButton(
                           height: 50.h,
                           width: 140.w,
@@ -386,7 +431,7 @@ class RenterOrderDetailsView extends StatelessWidget {
                         ],
                       ),
                     ),
-        
+
                     // Fifth indicator row
                     Padding(
                       padding: const EdgeInsets.all(8.0),
@@ -417,15 +462,16 @@ class RenterOrderDetailsView extends StatelessWidget {
                               text: ' تقييم اليائق ',
                               fontSize: 20.sp,
                               fontFamily: FontsFamilyAssetsConstants.bold),
-                              Row(children: [
-                                Icon(Icons.star),
-                                Icon(Icons.star),
-                                Icon(Icons.star),
-                                Icon(Icons.star),
-                                Icon(Icons.star),
-                              ],)
+                          Row(
+                            children: [
+                              Icon(Icons.star),
+                              Icon(Icons.star),
+                              Icon(Icons.star),
+                              Icon(Icons.star),
+                              Icon(Icons.star),
+                            ],
+                          )
                         ],
-                      
                       ),
                     ),
                     SizedBox(

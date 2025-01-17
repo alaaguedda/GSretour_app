@@ -1,0 +1,306 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
+import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
+import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
+import 'package:raynaa_app/app/core/styles/colors.dart';
+
+class TripSummaryComponent extends StatelessWidget {
+  // Constructor with named parameters and default values
+  const TripSummaryComponent({
+    Key? key,
+  }) : super(key: key);
+
+  // Method to get state color
+
+  @override
+  Widget build(BuildContext context) {
+    // Get color, icon, and text based on state
+
+    return Container(
+      width: 400.w,
+      height: 410.h,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(40.0.r),
+        color: Color.fromARGB(255, 255, 255, 255),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.5), // Soft grey shadow
+            spreadRadius: 2,
+            blurRadius: 7,
+            offset: Offset(0, 3), // Shadow position: bottom right
+          ),
+        ], // Background color for the whole container
+      ),
+      child: Column(
+        children: [
+          // Top 20% with state color, locations, and dots
+          Container(
+            width: double.infinity,
+            height: 100.h, // 20% height for the top section
+            decoration: BoxDecoration(
+              color: MainColors.blackColor,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(40.0.r)),
+            ),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 40.r,vertical: 12.r),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  // Left side: State and Icon
+
+                  // Right side: Start and End locations with dots
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Start Location
+                      Container(
+                        padding: EdgeInsets.only(bottom: 0.0.h),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 8.w,
+                              height: 8.w,
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle, color: Colors.white),
+                            ),
+                            SizedBox(width: 8.w),
+                            Text('نيويورك سيتي',
+                                style: TextStyle(
+                                    color: MainColors.whiteColor,
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ],
+                        ),
+                      ),
+                      // Line
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 2.5.w),
+                        child: Container(
+                          width: 2.w,
+                          height: 20.h,
+                          color: Colors.white,
+                        ),
+                      ),
+                      // End Location
+                      Container(
+                        padding: EdgeInsets.only(top: 0.0.h),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 8.w,
+                              height: 8.w,
+                              decoration: BoxDecoration(
+                                  shape: BoxShape.circle, color: Colors.white),
+                            ),
+                            SizedBox(width: 8.w),
+                            Text('البياضة ، الوادي',
+                                style: TextStyle(
+                                    color: MainColors.whiteColor,
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  
+                ],
+              ),
+            ),
+          ),
+          // Bottom 80% with Arabic indicator texts
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(18.0).r,
+              child: Container(
+                decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(40.0.r),
+                        bottomRight: Radius.circular(40.0.r))),
+                // black background for the remaining space
+                child: Column(
+                  children: [
+                    // First indicator row
+                    Row(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.all(0.0).r,
+                          child: SvgPicture.asset(
+                            IconsConstatns.truck,
+                            height: 24.h,
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text(StringAssetsConstants.vehicalType,
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text('بعض التفاصيل عن الرحلة',
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(12.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
+                    ),
+
+                    // Second indicator row
+                    Row(
+                      children: [
+                        SvgPicture.asset(
+                          IconsConstatns.calender,
+                          height: 24.h,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text(StringAssetsConstants.tripDate,
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text('مزيد من المعلومات عن الرحلة',
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(12.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
+                    ),
+                    // Third indicator row
+                    Row(
+                      children: [
+                        SvgPicture.asset(
+                          IconsConstatns.timer,
+                          height: 24.h,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text(StringAssetsConstants.waitTime,
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.w),
+                          child: Text('بيانات إضافية',
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ),
+                      ],
+                    ),
+                    
+                    // Fourth indicator row
+                    
+                    
+                    Padding(
+                      padding: EdgeInsets.all(12.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
+                    ),
+                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(StringAssetsConstants.totalPrice,
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Text('25000دج',
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(StringAssetsConstants.tax,
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                        Text('2000دج',
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                      ],
+                    ),
+                    Padding(
+                      padding: EdgeInsets.all(12.0).r,
+                      child: FadedDivider(
+                        color: MainColors.dividerGrey,
+                        thickness: 1.2,
+                        width: 350.w,
+                      ),
+                    ),
+                    // Fifth indicator row
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(StringAssetsConstants.tripPrice,
+                            style: TextStyle(
+                                fontSize: 17.sp,
+                                fontWeight: FontWeight.bold,
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold)),
+                        TypingText(
+                            duration: Duration(milliseconds: 120),
+                            text: '27000دج',
+                            style: TextStyle(
+                                color: MainColors.primaryColor,
+                                fontSize: 19.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold)),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 8.h,
+                    ),
+                    
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -3,9 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
+import 'package:raynaa_app/app/core/components/others/waring_component.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
 
@@ -68,7 +72,10 @@ class GoogleMapView extends StatelessWidget {
                 children: [
                   AppBar(
                     centerTitle: true,
-                    title: Text("Select Location"),
+                    title: placeHolderText(
+                        text: StringAssetsConstants.addTrip,
+                        fontSize: 30.sp,
+                        fontFamily: FontsFamilyAssetsConstants.extraBold),
                     backgroundColor: MainColors.whiteColor,
                     elevation: 0,
                   ),
@@ -81,44 +88,87 @@ class GoogleMapView extends StatelessWidget {
                     padding: const EdgeInsets.all(15.0).r,
                     child: Row(
                       children: [
-                        // Small Outlined Box
-                        Column(
-                          children: [
-                            // "Start" text
-                            Text(
-                              'Start',
-                              style: TextStyle(
-                                fontFamily: FontsFamilyAssetsConstants.bold,
-                                fontSize: 14.sp,
-                                color: Colors.black,
-                              ),
-                            ),
-                            SizedBox(height: 8.h),
-
-                            // Outlined box
-                            Container(
-                              width: 15,
-                              height: 15,
-                              decoration: BoxDecoration(
-                                border: Border.all(color: Colors.grey),
-                                borderRadius: BorderRadius.circular(5),
-                              ),
-                            ),
-                            SizedBox(height: 8.h),
-
-                            // Non-connected vertical line (trace)
-                            SizedBox(
-                              height: 10.h,
-                              child: Center(
-                                child: Container(
-                                  width: 2,
-                                  height: double.infinity,
-                                  color: Colors.grey,
+                        Obx(() {
+                          if (controller.locationType.value == 0) {
+                            return Column(
+                              children: [
+                                // "Start" text
+                                Text(
+                                  StringAssetsConstants.from,
+                                  style: TextStyle(
+                                    fontFamily: FontsFamilyAssetsConstants.bold,
+                                    fontSize: 14.sp,
+                                    color: Colors.black,
+                                  ),
                                 ),
-                              ),
-                            ),
-                          ],
-                        ),
+                                SizedBox(height: 8.h),
+
+                                // Outlined box
+                                Container(
+                                  width: 17.w,
+                                  height: 17.h,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: const Color.fromARGB(255, 0, 0, 0),width:2.w ),
+                                    borderRadius: BorderRadius.circular(0),
+                                  ),
+                                ),
+                                SizedBox(height: 8.h),
+
+                                // Non-connected vertical line (trace)
+                                SizedBox(
+                                  height: 10.h,
+                                  child: Center(
+                                    child: Container(
+                                      width: 2,
+                                      height: double.infinity,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          } else {
+                            return Column(
+                              children: [
+                                SizedBox(
+                                  height: 10.h,
+                                  child: Center(
+                                    child: Container(
+                                      width: 2,
+                                      height: double.infinity,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                                ),
+                                // "Start" text
+
+                                SizedBox(height: 8.h),
+
+                                // Outlined box
+                                Container(
+                                  width: 17.w,
+                                  height: 17.h,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                        color: MainColors.primaryColor,
+                                        width: 2.w),
+                                    borderRadius: BorderRadius.circular(10).r,
+                                  ),
+                                ),
+                                SizedBox(height: 8.h),
+                                Text(
+                                  StringAssetsConstants.to,
+                                  style: TextStyle(
+                                    fontFamily: FontsFamilyAssetsConstants.bold,
+                                    fontSize: 14.sp,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                                // Non-connected vertical line (trace)
+                              ],
+                            );
+                          }
+                        }),
 
                         SizedBox(width: 10),
                         // Search TextField
@@ -134,7 +184,9 @@ class GoogleMapView extends StatelessWidget {
                                   fontFamily: FontsFamilyAssetsConstants.bold),
                               controller: controller.locationController,
                               decoration: InputDecoration(
-                                labelText: 'نقطة البداية',
+                                labelText: controller.locationType.value == 0
+                                    ? StringAssetsConstants.startLocation
+                                    : StringAssetsConstants.endLocation,
                                 labelStyle: TextStyle(
                                     fontFamily:
                                         FontsFamilyAssetsConstants.bold),
@@ -153,6 +205,32 @@ class GoogleMapView extends StatelessWidget {
               ),
             ),
           ),
+          Obx(() {
+            // Check if the popup should be visible
+            if (controller.isPopupVisible.value) {
+              return Positioned(
+                top: 240.0.h, // Replace with your responsive height
+                left: 20,
+                right: 20,
+                child: AnimationAllDirection(
+                  direction: Direction.left,
+                  child: WarningPopup(
+                    componentColor: MainColors.primaryColor.withOpacity(0.9),
+                    height: 120.0, // Replace with responsive height
+                    width: 390.0, // Replace with responsive width
+                    title: StringAssetsConstants.warning,
+                    text: StringAssetsConstants.pleaseSelectLocation,
+                    svgPath: IconsConstatns.warningSign,
+                    onClose: controller.closePopup, // Close action
+                  ),
+                ),
+              );
+            } else {
+              return Positioned(
+                  child:
+                      Container()); // Return an empty widget if popup is not visible
+            }
+          }),
           Positioned(
             bottom: 90.h,
             left: 20.w,

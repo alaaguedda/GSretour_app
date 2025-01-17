@@ -377,7 +377,7 @@ class RenterAddTripView extends StatelessWidget {
               SizedBox(
                 height: 90.h,
               ),
-              PrimaryButton(text: StringAssetsConstants.next, onPressed: () {}),
+              PrimaryButton(text: StringAssetsConstants.createOrder, onPressed: () {}),
               SizedBox(
                 height: 20.h,
               ),

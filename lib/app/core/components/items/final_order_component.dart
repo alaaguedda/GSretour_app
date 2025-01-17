@@ -25,8 +25,8 @@ class FinalOrderComponent extends StatelessWidget {
     // Get color, icon, and text based on state
 
     return Container(
-      width: 390.w,
-      height: 400.h,
+      width: 400.w,
+      height: 415.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(40.0.r),
         color: Color.fromARGB(255, 255, 255, 255),
@@ -113,24 +113,7 @@ class FinalOrderComponent extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        '2024-12-17',
-                        style: TextStyle(
-                            color: MainColors.whiteColor,
-                            fontSize: 17.sp,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: FontsFamilyAssetsConstants.bold),
-                      ),
-                      placeHolderText(
-                          text: '9:00',
-                          fontSize: 20.sp,
-                          fontFamily: FontsFamilyAssetsConstants.bold)
-                    ],
-                  ),
+                  
                 ],
               ),
             ),
@@ -255,13 +238,13 @@ class FinalOrderComponent extends StatelessWidget {
                         Padding(
                           padding: EdgeInsets.all(0.0).r,
                           child: SvgPicture.asset(
-                            IconsConstatns.truck,
+                            IconsConstatns.shipmentType,
                             height: 24.h,
                           ),
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text(StringAssetsConstants.vehicalType,
+                          child: Text(StringAssetsConstants.shipmentType,
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontWeight: FontWeight.bold,
@@ -269,7 +252,7 @@ class FinalOrderComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('بعض التفاصيل عن الرحلة',
+                          child: Text('بعض التفاصيل  ',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -289,13 +272,13 @@ class FinalOrderComponent extends StatelessWidget {
                         Padding(
                           padding: EdgeInsets.all(0.0).r,
                           child: SvgPicture.asset(
-                            IconsConstatns.truck,
+                            IconsConstatns.shipmentWeight,
                             height: 24.h,
                           ),
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text(StringAssetsConstants.vehicalType,
+                          child: Text(StringAssetsConstants.shipmentWeight,
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontWeight: FontWeight.bold,
@@ -303,7 +286,7 @@ class FinalOrderComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('بعض التفاصيل عن الرحلة',
+                          child: Text('بعض التفاصيل  ',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -338,7 +321,7 @@ class FinalOrderComponent extends StatelessWidget {
                       ],
                     ),
                     SizedBox(
-                      height: 18.h,
+                      height: 8.h,
                     ),
                     
                   ],

@@ -79,5 +79,13 @@ class IconsConstatns {
   static String myOrders = 'assets/icons/talbati.svg';
   static String doubleArrowLeft = 'assets/icons/double_arrow_left.svg';
   static String signOut = 'assets/icons/sign_out.svg';
+  static String shipmentWeight = 'assets/icons/shipment__weight.svg';
+  static String shipmentType = 'assets/icons/shipment_type.svg';
+  static String warningSign= 'assets/icons/warning_sign.svg';
+  static String clock = 'assets/icons/clock.svg';
+  static String tickSquar = 'assets/icons/tick-square.svg';
+  static String onDoing = 'assets/icons/on_doing.svg';
+  static String doubleAccepted = 'assets/icons/double_accepted.svg';
+  static String heartFilled = 'assets/icons/heart_filled.svg';
   
 }

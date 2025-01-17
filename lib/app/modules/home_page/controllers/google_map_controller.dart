@@ -19,6 +19,12 @@ class GoogleMapViewController extends GetxController {
   TextEditingController startLocationController = TextEditingController();
   TextEditingController endLocationController = TextEditingController();
   LatLng? initialPosition;
+   var isPopupVisible = true.obs;
+
+  // Function to close the popup
+  void closePopup() {
+    isPopupVisible.value = false;
+  }
 
   @override
   void onInit() {

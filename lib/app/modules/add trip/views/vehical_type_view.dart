@@ -7,13 +7,13 @@ import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_trip_view.dart';
-import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_transportation_type_view.dart';
-import 'package:raynaa_app/app/modules/add%20trip/views/transportation_type_view.dart';
+import 'package:raynaa_app/app/modules/add%20trip/views/add_trip_view.dart';
 
-class VehicleTypeView extends StatelessWidget {
-  VehicleTypeView({Key? key}) : super(key: key);
+class VehicalTypeView extends StatelessWidget {
+  VehicalTypeView({Key? key}) : super(key: key);
 
   // Sample data
   
@@ -24,38 +24,41 @@ class VehicleTypeView extends StatelessWidget {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
-        title: placeHolderText(text: 'اختر نوع المركبة', fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold)
+        title: placeHolderText(text: StringAssetsConstants.chooseTransportationType, fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold)
       ),
-      body: Column(
-        children: [
-          // Expanded ensures the GridView takes up available space
-          Expanded(
-            child: GridView.builder(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2, // 2 items per row
-                crossAxisSpacing: 16.0.h,
-                mainAxisSpacing: 16.0.h,
-                childAspectRatio: 1, // Square items
+      body: Padding(
+        padding: EdgeInsets.all(16.0.r),
+        child: Column(
+          children: [
+            // Expanded ensures the GridView takes up available space
+            Expanded(
+              child: GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2, // 2 items per row
+                  crossAxisSpacing: 16.0.h,
+                  mainAxisSpacing: 16.0.h,
+                  childAspectRatio: 1, // Square items
+                ),
+                itemCount: 4,
+                itemBuilder: (context, index) {
+                  
+                  return VehicleTypeComponent(
+                    svgAsset: ImagesConstants.carryingGmc,
+                    bottomText: 'حمل الثقيل',
+                    index: index, // Pass the index
+                  );
+                },
               ),
-              itemCount: 4,
-              itemBuilder: (context, index) {
-                
-                return VehicleTypeComponent(
-                  svgAsset: ImagesConstants.carryingGmc,
-                  bottomText: 'truck',
-                  index: index, // Pass the index
-                );
+            ),
+            SizedBox(height: 16.h), // Space between GridView and button
+            PrimaryButton(
+              text: 'التالي', // 'Next' in Arabic
+              onPressed: () {
+                Get.to(AddTripView());
               },
             ),
-          ),
-          SizedBox(height: 16.h), // Space between GridView and button
-          PrimaryButton(
-            text: 'التالي', // 'Next' in Arabic
-            onPressed: () {
-              Get.to(RenterAddTripView());
-            },
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

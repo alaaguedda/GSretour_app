@@ -21,7 +21,7 @@ class MainColors {
       
        //155EAD//559DCF
   static const Color shadeColor =
-      materialColors.Color.fromARGB(255, 253, 198, 60); //155EAD//559DCF
+      materialColors.Color.fromARGB(255, 237, 168, 28); //155EAD//559DCF
   static const Color whiteColor = materialColors.Colors.white;
   static const Color blackColor = materialColors.Color.fromARGB(255, 0, 0, 0);
   // f5f4f0

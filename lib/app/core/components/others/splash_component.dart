@@ -207,20 +207,45 @@ class _SplashSignInViewState extends State<SplashComponent>
     return Scaffold(
       body: Stack(
         children: [
+          // First Background: Gradient Colors
           Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
+                begin: Alignment.topRight,
+                end: Alignment.bottomLeft,
                 colors: [
+                  
                   MainColors.shadeColor,
                   MainColors.primaryColor,
-                  MainColors.primaryColor,
+                  MainColors.shadeColor,
                 ],
                 stops: [0.0, 0.5, 1.0],
               ),
             ),
           ),
+          // Second Background: Wheel Truck Splash SVG with fading opacity
+          TweenAnimationBuilder(
+            duration:
+                Duration(milliseconds: 1000), // Adjust duration for initial fade in
+            tween: Tween<double>(begin: 0.0, end: 1.0),
+            builder: (context, double initialOpacity, child) {
+              return FadeTransition(
+                opacity: _opacityAnimation.drive(
+                  Tween<double>(begin: 1.0, end: 0.0),
+                ),
+                child: Opacity(
+                  opacity: initialOpacity,
+                  child: SvgPicture.asset(
+                    ImagesConstants.wheelTruckSplash,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    height: double.infinity,
+                  ),
+                ),
+              );
+            },
+          ),
+          // Center Content
           Stack(
             children: [
               Center(

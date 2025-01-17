@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/components/items/driver_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/orders_component.dart';
+import 'package:raynaa_app/app/core/components/items/search_orders_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
@@ -31,7 +32,7 @@ class SearchView extends GetView<HomeController> {
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
         title: placeHolderText(
-            text: 'البخث عن طلبات',
+            text: StringAssetsConstants.searchForOrders,
             fontSize: 30.sp,
             fontFamily: FontsFamilyAssetsConstants.extraBold),
       ),
@@ -103,7 +104,7 @@ class SearchView extends GetView<HomeController> {
                                 ? Direction.left
                                 : Direction.left,
                             delay: index * 30 + 300,
-                            child: OrdersComponent()),
+                            child: SearchOrdersComponent()),
                         SizedBox(
                             height: 16.h), // Add spacing between components
                       ],

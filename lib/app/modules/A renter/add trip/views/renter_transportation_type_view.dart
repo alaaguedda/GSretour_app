@@ -13,6 +13,7 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
+import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_vehical_type_view.dart';
 
 import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
 
@@ -37,21 +38,36 @@ class RenterTransportationTypeView extends GetView<HomeController> {
               SizedBox(
                 height: 50.h,
               ),
-              TransportationTypeComponent(
-                svgAsset: ImagesConstants.heavyTransportation,
+              GestureDetector(
+                onTap: (){
+                  Get.to(RenterVehicalTypeView());
+                },
+                child: TransportationTypeComponent(
+                  svgAsset: ImagesConstants.heavyTransportation,
+                ),
               ),
               SizedBox(
                 height: 10.h,
               ),
-              TransportationTypeComponent(
-                svgAsset: ImagesConstants.lightTransportation,
+             GestureDetector(
+                onTap: (){
+                  Get.to(RenterVehicalTypeView());
+                },
+                child: TransportationTypeComponent(
+                  svgAsset: ImagesConstants.lightTransportation,
+                ),
               ),
               SizedBox(
                 height: 10.h,
               ),
-              TransportationTypeComponent(
-                svgAsset: ImagesConstants.peopleTransportation,
-              )
+              GestureDetector(
+                onTap: (){
+                  Get.to(RenterVehicalTypeView());
+                },
+                child: TransportationTypeComponent(
+                  svgAsset: ImagesConstants.peopleTransportation,
+                ),
+              ),
             ],
           ),
         ),
