@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/core/styles/floating_animation.dart';
 
 class OrderStateComponent extends StatelessWidget {
   final String text;
@@ -59,24 +60,27 @@ class OrderStateComponent extends StatelessWidget {
           SizedBox(height: 16.0.h),
           // New Container with gradient and text
           stateActivatable?
-          Container(
-            padding: EdgeInsets.symmetric(vertical: 6.0.h, horizontal: 16.0.w),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20.0.r),
-              gradient: LinearGradient(
-                colors: [MainColors.primaryColor, MainColors.shadeColor],
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
+          FloatingAnimation(
+            floatRange: 6.h,
+            child: Container(
+              padding: EdgeInsets.symmetric(vertical: 6.0.h, horizontal: 16.0.w),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20.0.r),
+                gradient: LinearGradient(
+                  colors: [MainColors.primaryColor, MainColors.shadeColor],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
               ),
-            ),
-            child: Center(
-              child: Text(
-               StringAssetsConstants.activate,
-                style: TextStyle(
-                  fontFamily: FontsFamilyAssetsConstants.bold,
-                  fontSize: 16.0.sp,
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
+              child: Center(
+                child: Text(
+                 StringAssetsConstants.activate,
+                  style: TextStyle(
+                    fontFamily: FontsFamilyAssetsConstants.bold,
+                    fontSize: 16.0.sp,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/favorite_toggle.dart';
 import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
@@ -163,7 +164,7 @@ class OrdersComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('بعض التفاصيل عن الرحلة',
+                          child: Text('carrying GMC',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -196,7 +197,7 @@ class OrdersComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('مزيد من المعلومات عن الرحلة',
+                          child: Text('2024-10-15',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -228,7 +229,7 @@ class OrdersComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('بيانات إضافية',
+                          child: Text('08:15:45 ',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -272,7 +273,7 @@ class OrdersComponent extends StatelessWidget {
                           duration: 450,
                           child: NormalButton(
                             icon: Icons.double_arrow,
-                            width: 200.w,
+                            width: Get.locale?.languageCode == 'ar'? 200.w:220.w,
                             text: StringAssetsConstants.sendOrder,
                             onPressed: () {},
                             color1: Color.fromARGB(207, 96, 194, 74),

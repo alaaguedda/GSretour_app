@@ -5,6 +5,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:http/http.dart' as http;
+import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 
 class GoogleMapViewController extends GetxController {
   GoogleMapController? mapController;
@@ -21,16 +22,27 @@ class GoogleMapViewController extends GetxController {
   LatLng? initialPosition;
    var isPopupVisible = true.obs;
 
+   BitmapDescriptor? customIcon;
+
   // Function to close the popup
   void closePopup() {
     isPopupVisible.value = false;
   }
+  Future<void> loadCustomMarker() async {
+  customIcon = await BitmapDescriptor.fromAssetImage(
+    ImageConfiguration(),
+    IconsConstatns.usaCircle,
+  );
+  update(); // This is GetX's equivalent of setState()
+}
 
   @override
-  void onInit() {
-    super.onInit();
-    determinePosition();
-  }
+void onInit() {
+  super.onInit();
+  loadCustomMarker();
+  determinePosition();
+}
+  
 
   Future<void> determinePosition() async {
     isFetchingLocation.value = true;

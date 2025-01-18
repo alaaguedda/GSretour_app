@@ -33,31 +33,29 @@ class MyTripComponent extends StatelessWidget {
       case 4:
         return MainColors.blue; // Planned
       case 5:
-        return Colors.grey; // Pending
-      case 6:
-        return Colors.grey; // Cancelled
+        return MainColors.grey; // Pending
+
       default:
         return Colors.grey; // Default state
     }
   }
 
   // Method to get state icon
-  IconData _getStateIcon(int state) {
+  String _getStateIcon(int state) {
     switch (state) {
       case 1:
-        return Icons.check_circle; // Started
+        return IconsConstatns.tickSquar; // Started
       case 2:
-        return Icons.hourglass_bottom; // Ongoing
+        return IconsConstatns.clock; // Ongoing
       case 3:
-        return Icons.cancel; // Completed
+        return IconsConstatns.cancelSign; // Completed
       case 4:
-        return Icons.check_sharp; // Planned
+        return IconsConstatns.doubleAccepted; // Planned
       case 5:
-        return Icons.pending; // Pending
-      case 6:
-        return Icons.cancel; // Cancelled
+        return IconsConstatns.onDoing; // Pending
+
       default:
-        return Icons.help_outline; // Default icon
+        return IconsConstatns.Facebook; // Default icon
     }
   }
 
@@ -73,9 +71,8 @@ class MyTripComponent extends StatelessWidget {
       case 4:
         return StringAssetsConstants.accepted; // Planned
       case 5:
-        return 'معلق'; // Pending
-      case 6:
-        return StringAssetsConstants.onDoing; // Cancelled
+        return StringAssetsConstants.onDoing; // Pending
+
       default:
         return 'غير محدد'; // Undefined
     }
@@ -85,12 +82,12 @@ class MyTripComponent extends StatelessWidget {
   Widget build(BuildContext context) {
     // Get color, icon, and text based on state
     final Color stateColor = _getStateColor(state);
-    final IconData stateIcon = _getStateIcon(state);
+    final String stateIcon = _getStateIcon(state);
     final String stateText = _getStateText(state);
 
     return Container(
       width: 390.w,
-      height: 375.h,
+      height: 360.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(32.0.r),
         color: Color.fromARGB(255, 255, 255, 255),
@@ -106,15 +103,15 @@ class MyTripComponent extends StatelessWidget {
       child: Column(
         children: [
           // Top 20% with state color, locations, and dots
-         Container(
+          Container(
             width: double.infinity,
-            height: 95.h, // 20% height for the top section
+            height: 88.h, // 20% height for the top section
             decoration: BoxDecoration(
               color: stateColor,
               borderRadius: BorderRadius.vertical(top: Radius.circular(32.0.r)),
             ),
             child: Padding(
-              padding: EdgeInsets.all(0.0).r,
+              padding: EdgeInsets.symmetric(horizontal: 24.w,vertical: 8.h),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -134,12 +131,14 @@ class MyTripComponent extends StatelessWidget {
                               width: 8.w,
                               height: 8.w,
                               decoration: BoxDecoration(
-                                  shape: BoxShape.circle, color: Colors.white),
+                                  shape: BoxShape.circle,
+                                  color:
+                                      state == 5 ? Colors.black : Colors.white),
                             ),
                             SizedBox(width: 8.w),
                             Text(startLocation,
                                 style: TextStyle(
-                                    color: MainColors.whiteColor,
+                                    color: state == 5 ?Colors.black: Colors.white,
                                     fontSize: 17.sp,
                                     fontFamily:
                                         FontsFamilyAssetsConstants.bold)),
@@ -151,8 +150,8 @@ class MyTripComponent extends StatelessWidget {
                         padding: EdgeInsets.symmetric(horizontal: 25.5.w),
                         child: Container(
                           width: 2.w,
-                          height: 20.h,
-                          color: Colors.white,
+                          height: 15.h,
+                          color: state == 5 ?Colors.black: Colors.white,
                         ),
                       ),
                       // End Location
@@ -164,12 +163,12 @@ class MyTripComponent extends StatelessWidget {
                               width: 8.w,
                               height: 8.w,
                               decoration: BoxDecoration(
-                                  shape: BoxShape.circle, color: Colors.white),
+                                  shape: BoxShape.circle, color: state == 5 ?Colors.black: Colors.white),
                             ),
                             SizedBox(width: 8.w),
                             Text(endLocation,
                                 style: TextStyle(
-                                    color: MainColors.whiteColor,
+                                    color: state == 5 ?Colors.black: Colors.white,
                                     fontSize: 17.sp,
                                     fontFamily:
                                         FontsFamilyAssetsConstants.bold)),
@@ -179,25 +178,26 @@ class MyTripComponent extends StatelessWidget {
                     ],
                   ),
                   Padding(
-                    padding:  EdgeInsets.all(16.0).r,
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 6.w, vertical: 8.h),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'الحالة: ${state == 1 ? 'مبدوء' : state == 2 ? 'جارِ' : 'مكتمل'}',
+                          stateText,
                           style: TextStyle(
-                              color: MainColors.whiteColor,
+                              color: state == 5 ?Colors.black: Colors.white,
                               fontSize: 17.sp,
                               fontWeight: FontWeight.bold,
                               fontFamily: FontsFamilyAssetsConstants.bold),
                         ),
                         FloatingAnimation(
-                        floatRange: 5.h,
-                          child: Icon(
+                          floatRange: 5.h,
+                          child: SvgPicture.asset(
                             stateIcon,
-                            size: 30.sp,
-                            color: MainColors.whiteColor,
+                            height: 30.sp,
+                            color: state == 5 ?Colors.black: Colors.white,
                           ),
                         ),
                       ],
@@ -240,7 +240,7 @@ class MyTripComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('بعض التفاصيل عن الرحلة',
+                          child: Text('carrying GMC',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -273,7 +273,7 @@ class MyTripComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('مزيد من المعلومات عن الرحلة',
+                          child: Text('2024-10-15',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -305,7 +305,7 @@ class MyTripComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('بيانات إضافية',
+                          child: Text('08:15:45 ',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -320,13 +320,12 @@ class MyTripComponent extends StatelessWidget {
                         width: 350.w,
                       ),
                     ),
-                    
 
                     // Fourth indicator row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('المؤشر 4:',
+                        Text(StringAssetsConstants.totalPrice,
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
@@ -340,7 +339,7 @@ class MyTripComponent extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('المؤشر 4:',
+                        Text(StringAssetsConstants.adminstrationTax,
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
@@ -351,7 +350,7 @@ class MyTripComponent extends StatelessWidget {
                                 fontFamily: FontsFamilyAssetsConstants.bold)),
                       ],
                     ),
-                   Padding(
+                    Padding(
                       padding: EdgeInsets.all(10.0).r,
                       child: FadedDivider(
                         color: MainColors.dividerGrey,
@@ -364,7 +363,7 @@ class MyTripComponent extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('المؤشر 5:',
+                        Text(StringAssetsConstants.tripPrice,
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,

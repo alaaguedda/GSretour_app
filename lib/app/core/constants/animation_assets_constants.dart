@@ -8,4 +8,5 @@ class AnimationAssetsConstants{
   static String gsRetour = 'assets/animations/gsRetour.gif';
   static String heartButton = 'assets/animations/heart_lottie.json';
   static String pop = 'assets/animations/pop.json';
+  static String success = 'assets/animations/success.json';
 }

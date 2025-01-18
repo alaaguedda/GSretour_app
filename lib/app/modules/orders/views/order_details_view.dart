@@ -31,7 +31,7 @@ class OrderDetailsView extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   GestureDetector(
                       onTap: () {
@@ -40,7 +40,7 @@ class OrderDetailsView extends StatelessWidget {
                       child: Icon(Icons.arrow_back)),
                   placeHolderText(
                       text: StringAssetsConstants.orderDetails,
-                      fontSize: 30.sp,
+                      fontSize: 28.sp,
                       fontFamily: FontsFamilyAssetsConstants.extraBold),
                   SizedBox(
                     width: 20.w,
@@ -88,7 +88,7 @@ class OrderDetailsView extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
                           AnimationAllDirection(
-                            direction: Direction.right,
+                            direction:Get.locale?.languageCode == 'ar'? Direction.right:Direction.left,
                                   delay: 500,
                             child: Container(
                               height: 80.r,
@@ -182,7 +182,7 @@ class OrderDetailsView extends StatelessWidget {
                           ),
                           AnimationAllDirection(
                             delay: 500,
-                            direction: Direction.left,
+                            direction: Get.locale?.languageCode == 'ar'? Direction.left:Direction.right,
                             child: Container(
                               width: 120.w,
                               child: NormalButton(
@@ -226,7 +226,7 @@ class OrderDetailsView extends StatelessWidget {
                       height: 6.sp,
                     ),
                     Padding(
-                      padding: const EdgeInsets.all(18.0).r,
+                      padding: const EdgeInsets.all(12.0).r,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -289,12 +289,13 @@ class OrderDetailsView extends StatelessWidget {
                         ],
                       ),
                     ),
+                    SizedBox(height: 10.h,),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         NormalButton(
                           height: 50.h,
-                          width: 140.w,
+                          width: 150.w,
                           text: StringAssetsConstants.cancelTrip,
                           onPressed: () {},
                           color1: Color.fromARGB(197, 244, 67, 54),

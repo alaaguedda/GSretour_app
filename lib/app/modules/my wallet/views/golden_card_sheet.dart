@@ -6,6 +6,7 @@ import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/others/image_with_title_component.dart';
 import 'package:raynaa_app/app/core/components/others/multi_image_picker.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
+import 'package:raynaa_app/app/core/components/others/success_sheet.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -111,7 +112,7 @@ class GoldenCardSheet extends StatelessWidget {
       
             // Text Below Numbers
             Text(
-              'ادخل حسابك هنا',
+              StringAssetsConstants.enterYourAccountHere,
               style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.black,
@@ -122,7 +123,7 @@ class GoldenCardSheet extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ImageWithTitleComponent(
-                    svgPath: ImagesConstants.fillForm, title: 'هنا كيفية '),
+                    svgPath: ImagesConstants.sheck, title: 'هنا كيفية '),
               ],
             )
       
@@ -133,7 +134,7 @@ class GoldenCardSheet extends StatelessWidget {
       
             // Text Below Numeric Field
             Text(
-              'إرفع صورة الوصل هنا',
+              StringAssetsConstants.uploadPostalRecieptPhotHere,
               style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.black,
@@ -149,7 +150,7 @@ class GoldenCardSheet extends StatelessWidget {
             SizedBox(
               height: 80.h,
             ),
-            PrimaryButton(text: StringAssetsConstants.next, onPressed: () {}),
+            PrimaryButton(text: StringAssetsConstants.finishOrder, onPressed: () {SuccessSheet.show(context);}),
             SizedBox(height: 20.sp,),
           ],
         ),

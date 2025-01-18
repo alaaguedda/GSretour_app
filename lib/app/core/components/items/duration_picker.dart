@@ -7,12 +7,10 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class DurationPickerWidget extends StatelessWidget {
-  
   final Function(Duration?)? onDurationPicked;
 
   DurationPickerWidget({
     Key? key,
-    
     this.onDurationPicked,
   }) : super(key: key);
 
@@ -25,7 +23,10 @@ class DurationPickerWidget extends StatelessWidget {
       onTap: () async {
         Duration? pickedDuration = await Get.dialog<Duration>(
           AlertDialog(
-            title:  placeHolderText(text: StringAssetsConstants.selectDuration, fontSize: 26.sp, fontFamily: FontsFamilyAssetsConstants.bold),
+            title: placeHolderText(
+                text: StringAssetsConstants.selectDuration,
+                fontSize: 26.sp,
+                fontFamily: FontsFamilyAssetsConstants.bold),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -94,7 +95,7 @@ class DurationPickerWidget extends StatelessWidget {
       child: Container(
         height: 50.h,
         width: 170.w,
-        padding:  EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
+        padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
         decoration: BoxDecoration(
           border: Border.all(color: MainColors.primaryColor, width: 1.w),
           borderRadius: BorderRadius.circular(20.r),
@@ -104,13 +105,16 @@ class DurationPickerWidget extends StatelessWidget {
           children: [
             Row(
               children: [
-                 Icon(Icons.timer, color: Colors.orange),
-                 SizedBox(width: 5.w),
+                Icon(Icons.timer, color: Colors.orange),
+                SizedBox(width: 5.w),
                 Obx(() => Text(
                       controller.selectedDuration.value != null
                           ? '${controller.selectedDuration.value!.inHours}h ${controller.selectedDuration.value!.inMinutes % 60}m'
                           : StringAssetsConstants.selectDuration,
-                      style:  TextStyle(fontSize: 18.sp, color: Colors.black),
+                      style: TextStyle(
+                          fontSize: 18.sp,
+                          color: Colors.black,
+                          fontFamily: FontsFamilyAssetsConstants.bold),
                     )),
               ],
             ),

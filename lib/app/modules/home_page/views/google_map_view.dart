@@ -47,6 +47,8 @@ class GoogleMapView extends StatelessWidget {
                         infoWindow: InfoWindow(
                           title: 'Start Location',
                         ),
+                        // icon: controller.customIcon ??
+                        //     BitmapDescriptor.defaultMarker,
                       ),
                     if (controller.endSelectedLocation.value != null)
                       Marker(
@@ -108,7 +110,10 @@ class GoogleMapView extends StatelessWidget {
                                   width: 17.w,
                                   height: 17.h,
                                   decoration: BoxDecoration(
-                                    border: Border.all(color: const Color.fromARGB(255, 0, 0, 0),width:2.w ),
+                                    border: Border.all(
+                                        color:
+                                            const Color.fromARGB(255, 0, 0, 0),
+                                        width: 2.w),
                                     borderRadius: BorderRadius.circular(0),
                                   ),
                                 ),
@@ -216,8 +221,8 @@ class GoogleMapView extends StatelessWidget {
                   direction: Direction.left,
                   child: WarningPopup(
                     componentColor: MainColors.primaryColor.withOpacity(0.9),
-                    height: 120.0, // Replace with responsive height
-                    width: 390.0, // Replace with responsive width
+                    height: 120.0.h, // Replace with responsive height
+                    width: 390.0.w, // Replace with responsive width
                     title: StringAssetsConstants.warning,
                     text: StringAssetsConstants.pleaseSelectLocation,
                     svgPath: IconsConstatns.warningSign,

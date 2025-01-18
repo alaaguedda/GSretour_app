@@ -7,7 +7,7 @@ class ImagesConstants{
   static String carryingGmc = 'assets/images/Gmc_png.png';
   static String truckExample= 'assets/images/truck_example.svg';
   static String idCard= 'assets/images/id_card.svg';
-  static String fillForm = 'assets/images/fillForm.svg';
+  static String fillForm = 'assets/images/sheck.png';
   static String selfieWithCard = 'assets/images/selfie_with_card.svg';
   static String carPhotos = 'assets/images/car_photos.svg';
   static String addImage = 'assets/images/add_image.svg';
@@ -18,5 +18,6 @@ class ImagesConstants{
   static String driverAccount = 'assets/images/driver_account.png';
   static String renterAccount = 'assets/images/renter_account.png';
   static String driverFace = 'assets/images/driver_face.png';
+  static String sheck = 'assets/images/sheck.png';
   
 }

@@ -12,7 +12,7 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_transportation_type_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_google_map_controller.dart';
-import 'package:raynaa_app/app/modules/A%20renter/home_page/views/renter_google_map_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/home_page/views/renter_follow_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/my%20orders/views/renter_my_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/search%20orders/renter_search_vehical_view.dart.dart';
 import 'package:raynaa_app/app/modules/A%20renter/seek%20help/renter_seek_help_view.dart';
@@ -25,6 +25,7 @@ import 'package:raynaa_app/app/modules/my%20trips/views/my_trip_view.dart';
 import 'package:raynaa_app/app/modules/my%20wallet/views/my_wallet_view.dart';
 import 'package:raynaa_app/app/modules/search%20orders/search_view.dart';
 import 'package:raynaa_app/app/modules/seek%20help/seek_help_view.dart'; // For SVG handling
+import 'package:raynaa_app/app/core/constants/images_constants.dart';
 
 class RenterHomePageView extends StatelessWidget {
   final RenterGoogleMapController googleMapViewController =
@@ -61,11 +62,16 @@ class RenterHomePageView extends StatelessWidget {
                   SizedBox(width: 20.w,),
                   Stack(
                     children: [
-                      CircleAvatar(
-                        radius: 35.0.r,
-                        backgroundImage:
-                            AssetImage(''), // Add your image path here
-                      ),
+                     Container(
+                              height: 60.r,
+                              width: 60.r,
+                              child: Image.asset(
+                                height: 60.h,
+                              ImagesConstants.driverFace,
+                                fit: BoxFit
+                                    .cover, // Ensure the image fits well within the CircleAvatar
+                              ),
+                            ),
                       Positioned(
                         bottom: 2.h,
                         right: 2.w,
@@ -161,7 +167,7 @@ class RenterHomePageView extends StatelessWidget {
                               svgPath: IconsConstatns.earth,
                               indicatorText: StringAssetsConstants.followTrip,
                               onTap: () {
-                                Get.to(RenterGoogleMapView());
+                                Get.to(RenterFolowTripView());
                               }),
                         ),
                         AnimationAllDirection(

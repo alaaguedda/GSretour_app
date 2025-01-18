@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class CustomTimePicker extends StatefulWidget {
   final TimeOfDay? initialTime; // Initial time to display
   final ValueChanged<TimeOfDay>
       onTimeSelected; // Callback to return the selected time
-  final String placeholder; // Placeholder text
+  final String initialText; // Placeholder text
 
   const CustomTimePicker({
     Key? key,
     this.initialTime,
     required this.onTimeSelected,
-    this.placeholder = 'Select Time',
+    this.initialText = 'Select Time',
   }) : super(key: key);
 
   @override
@@ -64,17 +65,20 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            Icon(Icons.access_time, color: MainColors.primaryColor),
+             SizedBox(width: 5.w,),
             Text(
               _selectedTime != null
                   ? _formatTime(_selectedTime!)
-                  : widget.placeholder,
+                  : widget.initialText,
               style:  TextStyle(
                 fontSize: 16,
                 color: Colors.black,
+                fontFamily: FontsFamilyAssetsConstants.bold
               ),
             ),
-            SizedBox(width: 5.w,),
-             Icon(Icons.access_time, color: MainColors.primaryColor),
+           
+             
           ],
         ),
       ),

@@ -20,7 +20,8 @@ void showLanguageSelector(BuildContext context) {
       return BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
+          width: double.infinity,
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
           decoration: BoxDecoration(
             color: Color.fromARGB(255, 255, 255, 255).withOpacity(0.9),
             borderRadius: BorderRadius.vertical(
@@ -60,22 +61,28 @@ void showLanguageSelector(BuildContext context) {
               SizedBox(height: 32.h),
               // Language options
               Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   _buildLanguageOption(
                     context: context,
-                    flagPath: IconsConstatns.algeria,
+                    flagPath: IconsConstatns.algeriaCircle,
                     languageName: 'العربية',
                     nativeName: 'Arabic',
                     locale: 'ar',
                   ),
-                  SizedBox(width: 20.w),
                   _buildLanguageOption(
                     context: context,
-                    flagPath: IconsConstatns.france,
+                    flagPath: IconsConstatns.franceCircle,
                     languageName: 'Français',
                     nativeName: 'French',
                     locale: 'fr',
+                  ),
+                  _buildLanguageOption(
+                    context: context,
+                    flagPath: IconsConstatns.usaCircle,
+                    languageName: 'English',
+                    nativeName: 'English',
+                    locale: 'en',
                   ),
                 ],
               ),
@@ -87,6 +94,7 @@ void showLanguageSelector(BuildContext context) {
     },
   );
 }
+
 
 Widget _buildLanguageOption({
   required BuildContext context,
@@ -110,23 +118,23 @@ Widget _buildLanguageOption({
         onTap: () async {
           // Add haptic feedback
           await HapticFeedback.mediumImpact();
-          
+
           // Save selected language
           await LocalStorageService.saveData(
             key: StorageKeysConstants.localeLang,
             value: locale,
             type: DataTypes.string,
           );
-          
+
           // Update locale
           Get.updateLocale(Locale(locale));
-          
+
           // Close bottom sheet with scale animation
           Navigator.of(context).pop();
         },
         borderRadius: BorderRadius.circular(24.r),
         child: Container(
-          width: 150.w,
+          width: 120.w,
           padding: EdgeInsets.all(20.w),
           decoration: BoxDecoration(
             color: Colors.black.withOpacity(0.08),
@@ -141,7 +149,7 @@ Widget _buildLanguageOption({
             children: [
               Container(
                 width: 60.w,
-                height: 60.w,
+                height: 60.w, 
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   boxShadow: [
@@ -164,7 +172,7 @@ Widget _buildLanguageOption({
                 languageName,
                 style: TextStyle(
                   color: Colors.black,
-                  fontSize: 20.sp,
+                  fontSize: 18.sp,
                   fontWeight: FontWeight.bold,
                   fontFamily: FontsFamilyAssetsConstants.bold,
                 ),

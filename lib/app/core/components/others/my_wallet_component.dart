@@ -6,6 +6,7 @@ import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/my%20wallet/views/payment_method_view.dart';
 
@@ -61,7 +62,8 @@ class MyWalletComponent extends StatelessWidget {
                     title1,
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 16,
+                      fontSize: 20.sp,
+                      fontFamily: FontsFamilyAssetsConstants.bold,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -71,7 +73,8 @@ class MyWalletComponent extends StatelessWidget {
                 price1,
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 16,
+                  fontSize: 20.sp,
+                  fontFamily: FontsFamilyAssetsConstants.bold,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -89,7 +92,8 @@ class MyWalletComponent extends StatelessWidget {
                     title2,
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 16,
+                      fontSize: 20.sp,
+                  fontFamily: FontsFamilyAssetsConstants.bold,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -99,9 +103,10 @@ class MyWalletComponent extends StatelessWidget {
                 price2,
                 style: TextStyle(
                     color: Colors.white,
-                    fontSize: 16,
+                    fontSize: 20.sp,
+                  fontFamily: FontsFamilyAssetsConstants.bold,
                     fontWeight: FontWeight.bold,
-                    fontFamily: FontsFamilyAssetsConstants.bold),
+                    ),
               ),
             ],
           ),
@@ -122,13 +127,13 @@ class MyWalletComponent extends StatelessWidget {
                     color: MainColors.whiteColor,
                   ),
                   height: 50.h,
-                  width: 160.w,
+                  width: 190.w,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.add),
                       placeHolderText(
-                          text: 'شحن رصيد',
+                          text: StringAssetsConstants.rechargeBalance,
                           fontSize: 20.sp,
                           fontFamily: FontsFamilyAssetsConstants.bold)
                     ],

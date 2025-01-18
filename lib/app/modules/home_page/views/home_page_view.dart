@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
 import 'package:raynaa_app/app/core/components/items/reminder_box.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
@@ -50,10 +51,16 @@ class HomeView extends StatelessWidget {
           children: [
             Stack(
               children: [
-                CircleAvatar(
-                  radius: 35.0.r,
-                  backgroundImage: AssetImage(''), // Add your image path here
-                ),
+                Container(
+                              height: 60.r,
+                              width: 60.r,
+                              child: Image.asset(
+                                height: 60.h,
+                              ImagesConstants.driverFace,
+                                fit: BoxFit
+                                    .cover, // Ensure the image fits well within the CircleAvatar
+                              ),
+                            ),
                 Positioned(
                   bottom: 2.h,
                   right: 2.w,

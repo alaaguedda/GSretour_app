@@ -168,7 +168,7 @@ class RenterOrderComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('بعض التفاصيل عن الرحلة',
+                          child: Text('carrying GMC',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -201,7 +201,7 @@ class RenterOrderComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('مزيد من المعلومات عن الرحلة',
+                          child: Text('2024-10-15',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -233,7 +233,7 @@ class RenterOrderComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('بيانات إضافية',
+                          child: Text('08:15:45 ',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),

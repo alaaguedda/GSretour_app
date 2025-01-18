@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/others/multi_image_picker.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
+import 'package:raynaa_app/app/core/components/others/success_sheet.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -151,7 +152,7 @@ class BaridyMobSheet extends StatelessWidget {
             SizedBox(
               height: 80.h,
             ),
-            PrimaryButton(text: StringAssetsConstants.next, onPressed: (){})
+            PrimaryButton(text: StringAssetsConstants.finishOrder, onPressed: (){SuccessSheet.show(context);})
           ],
         ),
       ),

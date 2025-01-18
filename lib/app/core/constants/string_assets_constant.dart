@@ -1,6 +1,13 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+static String get selectTime => "selectTime".tr;
+static String get rechargeBalance => "rechargeBalance".tr;
+static String get enterYourAccountHere => "enterYourAccountHere".tr;
+static String get uploadPostalRecieptPhotHere => "uploadPostalRecieptPhotHere".tr;
+
+  static String get operationCompletedSuccessfully =>
+      "operationCompletedSuccessfully".tr;
   static String get activate => "activate".tr;
   static String get searchForOrders => "searchForOrders".tr;
   static String get rateTheDriver => "rateTheDriver".tr;
@@ -130,89 +137,43 @@ class StringAssetsConstants {
   static String get insuranceEndDate => "insuranceEndDate".tr;
   static String get tryAnotherRating => "tryAnotherRating".tr;
 
-  static String get noRatingDataAvailable => "noRatingDataAvailable".tr;
-  static String get noReviewsForSelectedRating =>
-      "noReviewsForSelectedRating".tr;
-  static String get noReviewsAvailableInThisRating =>
-      "noReviewsAvailableInThisRating".tr;
-
   static String get welcome => "welcome".tr;
   static String get chooseLogin => "chooseLogin".tr;
-  static String get pickLogo => "pickLogo".tr;
+
   static String get next => "next".tr;
   static String get chooseLocation => "chooseLocation".tr;
-  static String get writeCompanyName => "writeCompanyName".tr;
-  static String get pickImages => "pickImages".tr;
+
   static String get submit => "submit".tr;
-  static String get writeLocation => "writeLocation".tr;
+
   static String get back => "back".tr;
-  static String get mayInterestYou => "mayInterestYou".tr;
+
   static String get more => "more".tr;
-  static String get aboutStore => "aboutStore".tr;
-  static String get myrating => "myrating".tr;
-  static String get trustedStore => "trustedStore".tr;
-  static String get stars => "stars".tr;
-  static String get fiveStars => "fiveStars".tr;
-  static String get fourStars => "fourStars".tr;
-  static String get threeStars => "threeStars".tr;
-  static String get twoStars => "twoStars".tr;
-  static String get oneStar => "oneStar".tr;
-  static String get ratings => "ratings".tr;
-  static String get rateExperience => "rateExperience".tr;
-  static String get leaveReview => "leaveReview".tr;
-  static String get describeExperience => "describeExperience".tr;
-  static String get addPhotos => "addPhotos".tr;
+
   static String get send => "send".tr;
 
-  static String get categories => "categories".tr;
   static String get cantAddFour => "cantAddFour".tr;
-  static String get restaurants => "restaurants".tr;
-  static String get travelAgencies => "travelAgencies".tr;
-  static String get banks => "banks".tr;
-  static String get clothingStores => "clothingStores".tr;
-  static String get gyms => "gyms".tr;
-  static String get jewelryStores => "jewelryStores".tr;
-  static String get hotels => "hotels".tr;
-  static String get electronicsStores => "electronicsStores".tr;
-  static String get furnitureStores => "furnitureStores".tr;
-  static String get carRentals => "carRentals".tr;
-  static String get realEstateAgencies => "realEstateAgencies".tr;
-  static String get medicalClinics => "medicalClinics".tr;
-  static String get advancedSearch => "advancedSearch".tr;
-  static String get allRatings => "allRatings".tr;
-  static String get replyToComment => "replyToComment".tr;
-  static String get raynaalik => "raynaalik".tr;
-  static String get tryItAndReview => "tryItAndReview".tr;
+
   static String get notifications => "notifications".tr;
-  static String get seeReviews => "seeReviews".tr;
-  static String get watchReviewsAndShare => "watchReviewsAndShare".tr;
-  static String get exploreCategories => "exploreCategories".tr;
-  static String get addLocation => "addLocation".tr;
-  static String get writeName => "writeName".tr;
-  static String get addImages => "addImages".tr;
+
   static String get share => "share".tr;
   static String get accountInformation => "accountInformation".tr;
   static String get username => "username".tr;
   static String get phoneNumber => "phoneNumber".tr;
   static String get image => "image".tr;
-  static String get myPosts => "myPosts".tr;
+
   static String get changeLanguage => "changeLanguage".tr;
   static String get selectLanguage => "selectLanguage".tr;
   static String get signin => "signin".tr;
   static String get signout => "signout".tr;
   static String get bookmark => "bookmark".tr;
-  static String get tryItLeaveOpinion => "tryItLeaveOpinion".tr;
-  static String get chooseCategory => "chooseCategory".tr;
-  static String get mostRated => "mostRated".tr;
-  static String get shareCompany => "shareCompany".tr;
-  static String get name => "name".tr;
+
   static String get enterYourName => "enterYourName".tr;
   static String get enterYourPhoneNumber => "enterYourPhoneNumber".tr;
   static String get callUs => "callUs".tr;
   static String get aboutApp => "aboutApp".tr;
   static String get cancel => "cancel".tr;
   static String get confirm => "confirm".tr;
-  static String get see => "see".tr;
+
   static String get male => "male".tr;
   static String get female => "female".tr;
   static String get selectGender => "selectGender".tr;
@@ -222,18 +183,9 @@ class StringAssetsConstants {
   static String get noDataSelected => "noDataSelected".tr;
   static String get EditProfile => "EditProfile".tr;
   // Text below images
-  static String get textBelowImages => "textBelowImages".tr;
-  static String get replytoComment => "replytoComment".tr;
-  static String get noBookmarkedCompanies => "noBookmarkedCompanies".tr;
+
   static String get noNotificationsForNow => "noNotificationsForNow".tr;
-  static String get noReviewsAvailable => "noReviewsAvailable".tr;
-  static String get noCategoriesAvailable => "noCategoriesAvailable".tr;
-  static String get selectCategory => "selectCategory".tr;
-  static String get noCompaniesAvailable => "noCompaniesAvailable".tr;
-  static String get noCompaniesInCategory => "noCompaniesInCategory".tr;
-  static String get noCompanyDetailsAvailable => "noCompanyDetailsAvailable".tr;
-  static String get tryAnotherCategory => "tryAnotherCategory".tr;
-  static String get youMightBeInterested => "youMightBeInterested".tr;
+
   static String get EDIT => "EDIT".tr;
   static String get DELETE => "DELETE".tr;
   static String get optional => "optional".tr;
@@ -252,21 +204,10 @@ class StringAssetsConstants {
   static String get instagram => "instagram".tr;
   static String get numberLabel => "numberLabel".tr;
 
-  static String get domainLabel => "domainLabel".tr;
-  static String get domain => "domain".tr;
-  static String get submitting => "submitting".tr;
-  static String get verified => "verified".tr;
-  static String get pleaseAddLogo => "pleaseAddLogo".tr;
-  static String get updating => "updating".tr;
-  static String get areYouSureLogOut => "areYouSureLogOut".tr;
   static String get areYouSureDeleteAccount => "areYouSureDeleteAccount".tr;
-  static String get replied => "replied".tr;
   static String get searchPage => "SearchPage".tr;
-  static String get reviewSubmitted => "reviewSubmitted".tr;
-  static String get replySubmitted => "replySubmitted".tr;
-  static String get noCompaniesMatchSearch => "noCompaniesMatchSearch".tr;
+
   static String get notAllowed => "notAllowed".tr;
-  static String get notAllowedReview => "notAllowedReview".tr;
-  static String get onUpdating => "onUpdating".tr;
+
   static String get userInfoUpdated => "userInfoUpdated".tr;
 }

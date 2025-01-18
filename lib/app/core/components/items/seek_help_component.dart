@@ -206,7 +206,7 @@ class SeekHelpComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('بعض التفاصيل عن الرحلة',
+                          child: Text('carrying GMC',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),

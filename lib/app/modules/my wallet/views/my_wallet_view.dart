@@ -71,7 +71,8 @@ class MyWalletView extends StatelessWidget {
                         child: Text(
                           StringAssetsConstants.myTransactions,
                           style: TextStyle(
-                            fontSize: 16.sp,
+                            fontFamily: FontsFamilyAssetsConstants.extraBold,
+                            fontSize: 18.sp,
                             color: controller.isBillsSelected.value
                                 ? Colors.white
                                 : Colors.black,
@@ -97,7 +98,8 @@ class MyWalletView extends StatelessWidget {
                         child: Text(
                            StringAssetsConstants.myBills,
                           style: TextStyle(
-                            fontSize: 16.sp,
+                            fontFamily: FontsFamilyAssetsConstants.extraBold,
+                            fontSize: 18.sp,
                             color: !controller.isBillsSelected.value
                                 ? Colors.white
                                 : Colors.black,

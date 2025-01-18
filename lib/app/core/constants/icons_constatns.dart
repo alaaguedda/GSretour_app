@@ -87,5 +87,9 @@ class IconsConstatns {
   static String onDoing = 'assets/icons/on_doing.svg';
   static String doubleAccepted = 'assets/icons/double_accepted.svg';
   static String heartFilled = 'assets/icons/heart_filled.svg';
+  static String cancelSign = 'assets/icons/cancel_sign.svg';
+  static String algeriaCircle = 'assets/icons/algeria_circle.png';
+  static String franceCircle = 'assets/icons/france_circle.png';
+  static String usaCircle = 'assets/icons/usa_circle.png';
   
 }

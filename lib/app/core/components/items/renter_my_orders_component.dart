@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
-import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
-import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/styles/floating_animation.dart';
 
@@ -28,39 +25,37 @@ class RenterMyOrdersComponent extends StatelessWidget {
   Color _getStateColor(int state) {
     switch (state) {
       case 1:
-        return const Color.fromARGB(255, 43, 142, 46); // Started
+        return MainColors.green; // Started
       case 2:
-        return Color(0xFFFF8001); // Ongoing
+        return MainColors.primaryColor; // Ongoing
       case 3:
-        return Color(0xFFD70B0B); // Completed
+        return MainColors.red; // Completed
       case 4:
-        return Colors.blue; // Planned
+        return MainColors.blue; // Planned
       case 5:
-        return Colors.purple; // Pending
-      case 6:
-        return Colors.grey; // Cancelled
+        return MainColors.grey; // Pending
+
       default:
         return Colors.grey; // Default state
     }
   }
 
   // Method to get state icon
-  IconData _getStateIcon(int state) {
+  String _getStateIcon(int state) {
     switch (state) {
       case 1:
-        return Icons.play_arrow; // Started
+        return IconsConstatns.tickSquar; // Started
       case 2:
-        return Icons.hourglass_bottom; // Ongoing
+        return IconsConstatns.clock; // Ongoing
       case 3:
-        return Icons.check_circle; // Completed
+        return IconsConstatns.cancelSign; // Completed
       case 4:
-        return Icons.calendar_today; // Planned
+        return IconsConstatns.doubleAccepted; // Planned
       case 5:
-        return Icons.pending; // Pending
-      case 6:
-        return Icons.cancel; // Cancelled
+        return IconsConstatns.onDoing; // Pending
+
       default:
-        return Icons.help_outline; // Default icon
+        return IconsConstatns.Facebook; // Default icon
     }
   }
 
@@ -68,17 +63,16 @@ class RenterMyOrdersComponent extends StatelessWidget {
   String _getStateText(int state) {
     switch (state) {
       case 1:
-        return 'مبدوء'; // Started
+        return StringAssetsConstants.completed; // Started
       case 2:
-        return 'جارِ'; // Ongoing
+        return StringAssetsConstants.onWaiting; // Ongoing
       case 3:
-        return 'مكتمل'; // Completed
+        return StringAssetsConstants.cancelled; // Completed
       case 4:
-        return 'مخطط'; // Planned
+        return StringAssetsConstants.accepted; // Planned
       case 5:
-        return 'معلق'; // Pending
-      case 6:
-        return 'ملغى'; // Cancelled
+        return StringAssetsConstants.onDoing; // Pending
+
       default:
         return 'غير محدد'; // Undefined
     }
@@ -88,12 +82,12 @@ class RenterMyOrdersComponent extends StatelessWidget {
   Widget build(BuildContext context) {
     // Get color, icon, and text based on state
     final Color stateColor = _getStateColor(state);
-    final IconData stateIcon = _getStateIcon(state);
+    final String stateIcon = _getStateIcon(state);
     final String stateText = _getStateText(state);
 
     return Container(
       width: 390.w,
-      height: 325.h,
+      height: 300.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(32.0.r),
         color: Color.fromARGB(255, 255, 255, 255),
@@ -111,13 +105,13 @@ class RenterMyOrdersComponent extends StatelessWidget {
           // Top 20% with state color, locations, and dots
           Container(
             width: double.infinity,
-            height: 95.h, // 20% height for the top section
+            height: 88.h, // 20% height for the top section
             decoration: BoxDecoration(
               color: stateColor,
               borderRadius: BorderRadius.vertical(top: Radius.circular(32.0.r)),
             ),
             child: Padding(
-              padding: EdgeInsets.all(0.0).r,
+              padding: EdgeInsets.symmetric(horizontal: 24.w,vertical: 8.h),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -137,12 +131,14 @@ class RenterMyOrdersComponent extends StatelessWidget {
                               width: 8.w,
                               height: 8.w,
                               decoration: BoxDecoration(
-                                  shape: BoxShape.circle, color: Colors.white),
+                                  shape: BoxShape.circle,
+                                  color:
+                                      state == 5 ? Colors.black : Colors.white),
                             ),
                             SizedBox(width: 8.w),
                             Text(startLocation,
                                 style: TextStyle(
-                                    color: MainColors.whiteColor,
+                                    color: state == 5 ?Colors.black: Colors.white,
                                     fontSize: 17.sp,
                                     fontFamily:
                                         FontsFamilyAssetsConstants.bold)),
@@ -154,8 +150,8 @@ class RenterMyOrdersComponent extends StatelessWidget {
                         padding: EdgeInsets.symmetric(horizontal: 25.5.w),
                         child: Container(
                           width: 2.w,
-                          height: 20.h,
-                          color: Colors.white,
+                          height: 15.h,
+                          color: state == 5 ?Colors.black: Colors.white,
                         ),
                       ),
                       // End Location
@@ -167,12 +163,12 @@ class RenterMyOrdersComponent extends StatelessWidget {
                               width: 8.w,
                               height: 8.w,
                               decoration: BoxDecoration(
-                                  shape: BoxShape.circle, color: Colors.white),
+                                  shape: BoxShape.circle, color: state == 5 ?Colors.black: Colors.white),
                             ),
                             SizedBox(width: 8.w),
                             Text(endLocation,
                                 style: TextStyle(
-                                    color: MainColors.whiteColor,
+                                    color: state == 5 ?Colors.black: Colors.white,
                                     fontSize: 17.sp,
                                     fontFamily:
                                         FontsFamilyAssetsConstants.bold)),
@@ -182,25 +178,26 @@ class RenterMyOrdersComponent extends StatelessWidget {
                     ],
                   ),
                   Padding(
-                    padding: EdgeInsets.all(16.0).r,
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 6.w, vertical: 8.h),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'الحالة: ${state == 1 ? 'مبدوء' : state == 2 ? 'جارِ' : 'مكتمل'}',
+                          stateText,
                           style: TextStyle(
-                              color: MainColors.whiteColor,
+                              color: state == 5 ?Colors.black: Colors.white,
                               fontSize: 17.sp,
                               fontWeight: FontWeight.bold,
                               fontFamily: FontsFamilyAssetsConstants.bold),
                         ),
                         FloatingAnimation(
                           floatRange: 5.h,
-                          child: Icon(
+                          child: SvgPicture.asset(
                             stateIcon,
-                            size: 30.sp,
-                            color: MainColors.whiteColor,
+                            height: 30.sp,
+                            color: state == 5 ?Colors.black: Colors.white,
                           ),
                         ),
                       ],
@@ -243,7 +240,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('بعض التفاصيل عن الرحلة',
+                          child: Text('carrying GMC',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -276,7 +273,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('مزيد من المعلومات عن الرحلة',
+                          child: Text('2024-10-15',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -308,7 +305,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('بيانات إضافية',
+                          child: Text('08:15:45 ',
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -325,19 +322,19 @@ class RenterMyOrdersComponent extends StatelessWidget {
                     ),
 
                     // Fourth indicator row
+                   
 
                     // Fifth indicator row
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('المؤشر 5:',
+                        Text(StringAssetsConstants.tripPrice,
                             style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.bold,
                                 fontFamily:
                                     FontsFamilyAssetsConstants.extraBold)),
-                        TypingText(
-                            text: '27000دج',
+                        Text('27000دج',
                             style: TextStyle(
                                 color: MainColors.primaryColor,
                                 fontSize: 19.sp,
