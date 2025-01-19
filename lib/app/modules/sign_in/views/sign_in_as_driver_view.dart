@@ -151,14 +151,26 @@ class SignInAsDriverView extends StatelessWidget {
               height: 10.h,
             ),
             Column(
-              children: List.generate(4, (index) {
-                return Padding(
-                    padding: EdgeInsets.only(bottom: 25.h),
-                    child: CustomTextField(
-                      labelText: StringAssetsConstants.password,
-                    ));
-              }),
+              children: [
+                Padding(
+                  padding:  EdgeInsets.symmetric(vertical: 12.h),
+                  child: CustomTextField(labelText: StringAssetsConstants.fullName),
+                ),
+                Padding(
+                  padding:  EdgeInsets.symmetric(vertical: 12.h),
+                  child: CustomTextField(labelText: StringAssetsConstants.phoneNumber),
+                ),
+                Padding(
+                  padding:  EdgeInsets.symmetric(vertical: 12.h),
+                  child: CustomTextField(labelText: StringAssetsConstants.password),
+                ),
+                Padding(
+                  padding:  EdgeInsets.symmetric(vertical: 12.h),
+                  child: CustomTextField(labelText: StringAssetsConstants.confirmPassword),
+                ),
+              ],
             ),
+            SizedBox(height: 16.h,),
             Row(
               children: [
                 SizedBox(
@@ -188,7 +200,7 @@ class SignInAsDriverView extends StatelessWidget {
                 ),
                 placeHolderText(
                     color: MainColors.greyColor,
-                    text:StringAssetsConstants.selfie,
+                    text: StringAssetsConstants.selfieWithIdCard,
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.bold)
               ],
@@ -217,7 +229,7 @@ class SignInAsDriverView extends StatelessWidget {
           children: [
             CustomDropdown(
                 items: ['نقل ركاب', 'شحن', 'توصيل', 'اشغال'],
-                hintText: 'select'),
+                hintText: StringAssetsConstants.vehicalType),
             SizedBox(
               height: 32.h,
             ),
@@ -241,7 +253,7 @@ class SignInAsDriverView extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            CustomTextField(labelText: 'عدد الركاب'),
+            CustomTextField(labelText: StringAssetsConstants.RegisterNumber),
             SizedBox(
               height: 32.h,
             ),
@@ -252,7 +264,7 @@ class SignInAsDriverView extends StatelessWidget {
                 ),
                 placeHolderText(
                     color: MainColors.greyColor,
-                    text: 'رفع بطاقة الهوية ',
+                    text: StringAssetsConstants.greyCard,
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.bold)
               ],
@@ -261,7 +273,7 @@ class SignInAsDriverView extends StatelessWidget {
               height: 12.h,
             ),
             ImagePickerComponent(
-                initialSvg: ImagesConstants.idCard, componentKey: 'greycard'),
+                initialSvg: ImagesConstants.document, componentKey: 'greycard'),
             SizedBox(
               height: 32.h,
             ),
@@ -272,7 +284,7 @@ class SignInAsDriverView extends StatelessWidget {
                 ),
                 placeHolderText(
                     color: MainColors.greyColor,
-                    text: 'رفع بطاقة الهوية ',
+                    text: StringAssetsConstants.drivingLicense,
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.bold)
               ],
@@ -302,18 +314,23 @@ class SignInAsDriverView extends StatelessWidget {
                 SizedBox(
                   width: 26.w,
                 ),
+               Row(
+              children: [
+                
                 placeHolderText(
                     color: MainColors.greyColor,
-                    text: 'رفع بطاقة الهوية ',
+                    text: StringAssetsConstants.insuranceCertificate,
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.bold)
+              ],
+            ),
               ],
             ),
             SizedBox(
               height: 12.h,
             ),
             ImagePickerComponent(
-                initialSvg: ImagesConstants.idCard, componentKey: 'greycard'),
+                initialSvg: ImagesConstants.document, componentKey: 'insuranceCertificate'),
             SizedBox(
               height: 32.h,
             ),
@@ -334,7 +351,7 @@ class SignInAsDriverView extends StatelessWidget {
                 ),
                 placeHolderText(
                     color: MainColors.greyColor,
-                    text: StringAssetsConstants.addIdCard,
+                    text: StringAssetsConstants.PeriodicMonitoringCertificate,
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.bold)
               ],
@@ -343,13 +360,13 @@ class SignInAsDriverView extends StatelessWidget {
               height: 12.h,
             ),
             ImagePickerComponent(
-                initialSvg: ImagesConstants.idCard,
-                componentKey: 'drivelicense'),
+                initialSvg: ImagesConstants.document,
+                componentKey: 'periodicMonitoring'),
             SizedBox(
               height: 32.h,
             ),
             DatePickerWidget(
-              initialDateText: StringAssetsConstants.insuranceEndDate,
+              initialDateText: StringAssetsConstants.dateOfNextPeriodicMonitoring,
               height: 70.h,
               width: 400.w,
               borderColor: Colors.grey,
@@ -372,6 +389,19 @@ class SignInAsDriverView extends StatelessWidget {
             SizedBox(
               height: 12.h,
             ),
+            Row(
+              children: [
+                SizedBox(
+                  width: 26.w,
+                ),
+                placeHolderText(
+                    color: MainColors.greyColor,
+                    text: StringAssetsConstants.vehicalPhotos,
+                    fontSize: 20.sp,
+                    fontFamily: FontsFamilyAssetsConstants.bold),
+              ],
+            ),
+            SizedBox(height: 6.h,),
             MultiImagePickerComponent(
                 initialSvg: ImagesConstants.carPhotos,
                 componentKey: 'vihecalphotos'),
@@ -382,7 +412,7 @@ class SignInAsDriverView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text(
-                  StringAssetsConstants.iReadTheTerms,
+                  StringAssetsConstants.isTheVehicalRelatedToACertainAgency,
                   style: TextStyle(
                       fontSize: 16.sp,
                       fontFamily: FontsFamilyAssetsConstants.bold),
@@ -402,7 +432,7 @@ class SignInAsDriverView extends StatelessWidget {
                               width: 2.w),
                           borderRadius: BorderRadius.circular(4.r),
                         ),
-                        child: controller.confirmation.value
+                        child: controller.vihecalConfirmation.value
                             ? Center(
                                 child: Container(
                                   width: 20.w,
@@ -418,6 +448,19 @@ class SignInAsDriverView extends StatelessWidget {
             SizedBox(
               height: 60.h,
             ),
+            Row(
+              children: [
+                SizedBox(
+                  width: 26.w,
+                ),
+                placeHolderText(
+                    color: MainColors.greyColor,
+                    text: StringAssetsConstants.agencyDocuments,
+                    fontSize: 20.sp,
+                    fontFamily: FontsFamilyAssetsConstants.bold),
+              ],
+            ),
+            SizedBox(height: 6.h,),
             MultiImagePickerComponent(
                 initialSvg: ImagesConstants.idCard,
                 componentKey: 'paperPhotos'),
@@ -436,7 +479,7 @@ class SignInAsDriverView extends StatelessWidget {
       children: [
         // Top Text
         placeHolderText(
-            text: 'شروط الإستخدام',
+            text:StringAssetsConstants.termsOfCondition,
             fontSize: 20.sp,
             fontFamily: FontsFamilyAssetsConstants.bold),
         SizedBox(height: 20.h),
@@ -466,7 +509,7 @@ class SignInAsDriverView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Text(
-              'أقر بأنني قرأت الشروط والأحكام',
+              StringAssetsConstants.iReadAndAgreeToTheTerms,
               style: TextStyle(
                   fontSize: 16.sp, fontFamily: FontsFamilyAssetsConstants.bold),
             ),

@@ -19,5 +19,6 @@ class ImagesConstants{
   static String renterAccount = 'assets/images/renter_account.png';
   static String driverFace = 'assets/images/driver_face.png';
   static String sheck = 'assets/images/sheck.png';
+  static String document= 'assets/images/document.svg';
   
 }

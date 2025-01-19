@@ -39,8 +39,17 @@ class MainPage extends StatelessWidget {
         body: _pages[_controller
             .currentIndex.value], // Display the page based on the current index
 
-        bottomNavigationBar: SizedBox(
-          height: 80.h,
+        bottomNavigationBar: Container(
+          height: 82.h,
+          decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.25),
+                blurRadius: 6.0,
+                offset: const Offset(0, 0),
+              ),
+            ],
+          ),
           child: BottomAppBar(
             color: Color.fromARGB(
                 255, 255, 255, 255), // Set the BottomAppBar color
@@ -63,24 +72,21 @@ class MainPage extends StatelessWidget {
                                 height: _controller.currentIndex.value == 0
                                     ? 4.h
                                     : 9.h),
-                            SvgPicture.asset(
-                              IconsConstatns.home, // Home icon
-                              color: _controller.currentIndex.value == 0
-                                  ? MainColors.primaryColor
-                                  : Colors.black,
-                            ),
-                            const SizedBox(height: 4),
+                            SvgPicture.asset(_controller.currentIndex.value == 0
+                                    ? IconsConstatns.homeOrange
+                                    : IconsConstatns.home // Notification icon
+
+                                ),
+                             SizedBox(height: 1.8.h),
                             _controller.currentIndex.value == 0
                                 ? Container(
-                                  height: 16.h,
-                                  
+                                    height: 18.h,
                                     child: placeHolderText(
                                         color: MainColors.primaryColor,
-                                        text:
-                                            StringAssetsConstants.main,
+                                        text: StringAssetsConstants.main,
                                         fontSize: 16.sp,
-                                        fontFamily:
-                                            FontsFamilyAssetsConstants.bold),
+                                        fontFamily: FontsFamilyAssetsConstants
+                                            .extraBold),
                                   )
                                 : const SizedBox.shrink(),
                           ],
@@ -97,24 +103,21 @@ class MainPage extends StatelessWidget {
                                 height: _controller.currentIndex.value == 1
                                     ? 4.h
                                     : 9.h),
-                            SvgPicture.asset(
-                              IconsConstatns.orders, // Orders icon
-                              color: _controller.currentIndex.value == 1
-                                  ? MainColors.primaryColor
-                                  : Colors.black,
-                            ),
-                            const SizedBox(height: 4),
+                            SvgPicture.asset(_controller.currentIndex.value == 1
+                                    ? IconsConstatns.orderOrange
+                                    : IconsConstatns.orders // Notification icon
+
+                                ),
+                            SizedBox(height: 1.8.h),
                             _controller.currentIndex.value == 1
                                 ? Container(
-                                  height: 16.h,
-                                  
+                                    height: 18.h,
                                     child: placeHolderText(
                                         color: MainColors.primaryColor,
-                                        text:
-                                            StringAssetsConstants.orders,
+                                        text: StringAssetsConstants.orders,
                                         fontSize: 16.sp,
-                                        fontFamily:
-                                            FontsFamilyAssetsConstants.bold),
+                                        fontFamily: FontsFamilyAssetsConstants
+                                            .extraBold),
                                   )
                                 : const SizedBox.shrink(),
                           ],
@@ -131,24 +134,21 @@ class MainPage extends StatelessWidget {
                                 height: _controller.currentIndex.value == 2
                                     ? 4.h
                                     : 9.h),
-                            SvgPicture.asset(
-                              IconsConstatns.favorite, // Bookmark icon
-                              color: _controller.currentIndex.value == 2
-                                  ? MainColors.primaryColor
-                                  : Colors.black,
-                            ),
-                            const SizedBox(height: 4),
+                            SvgPicture.asset(_controller.currentIndex.value == 2
+                                    ? IconsConstatns.heartOrange
+                                    : IconsConstatns.favorite // Notification icon
+
+                                ),
+                            SizedBox(height: 1.8.h),
                             _controller.currentIndex.value == 2
                                 ? Container(
-                                  height: 16.h,
-                                  
+                                    height: 18.h,
                                     child: placeHolderText(
                                         color: MainColors.primaryColor,
-                                        text:
-                                            StringAssetsConstants.favorite,
+                                        text: StringAssetsConstants.favorite,
                                         fontSize: 16.sp,
-                                        fontFamily:
-                                            FontsFamilyAssetsConstants.bold),
+                                        fontFamily: FontsFamilyAssetsConstants
+                                            .extraBold),
                                   )
                                 : const SizedBox.shrink(),
                           ],
@@ -166,24 +166,23 @@ class MainPage extends StatelessWidget {
                                 height: _controller.currentIndex.value == 3
                                     ? 4.h
                                     : 9.h),
-                            SvgPicture.asset(
-                              IconsConstatns.notification, // Notification icon
-                              color: _controller.currentIndex.value == 3
-                                  ? MainColors.primaryColor
-                                  : Colors.black,
-                            ),
-                            const SizedBox(height: 0),
+                            SvgPicture.asset(_controller.currentIndex.value == 3
+                                    ? IconsConstatns.notificationOrange
+                                    : IconsConstatns
+                                        .notification // Notification icon
+
+                                ),
+                            SizedBox(height: 1.8.h),
                             _controller.currentIndex.value == 3
                                 ? Container(
-                                  height: 16.h,
-                                  
+                                    height: 18.h,
                                     child: placeHolderText(
                                         color: MainColors.primaryColor,
                                         text:
                                             StringAssetsConstants.notifications,
                                         fontSize: 16.sp,
-                                        fontFamily:
-                                            FontsFamilyAssetsConstants.bold),
+                                        fontFamily: FontsFamilyAssetsConstants
+                                            .extraBold),
                                   )
                                 : const SizedBox.shrink(),
                           ],
@@ -191,7 +190,7 @@ class MainPage extends StatelessWidget {
                       ),
                       GestureDetector(
                         onTap: () {
-                          _controller.changePage(4); // Navigate to Profile
+                          
                         },
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -200,13 +199,12 @@ class MainPage extends StatelessWidget {
                                 height: _controller.currentIndex.value == 4
                                     ? 4.h
                                     : 9.h),
-                            SvgPicture.asset(
-                              IconsConstatns.list, // Profile icon
-                              color: _controller.currentIndex.value == 4
-                                  ? MainColors.primaryColor
-                                  : Colors.black,
-                            ),
-                            const SizedBox(height: 4),
+                            SvgPicture.asset(_controller.currentIndex.value == 4
+                                    ? IconsConstatns.list
+                                    : IconsConstatns.list // Notification icon
+
+                                ),
+                            SizedBox(height: 1.8.h),
                             _controller.currentIndex.value == 4
                                 ? Container(
                                     width: 18.w,

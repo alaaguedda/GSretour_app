@@ -57,6 +57,7 @@ class NavigatorButton extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             mainAxisSize: MainAxisSize.min,
             children: [
+              SizedBox(height: 18.h,),
               FloatingAnimation(
                 floatRange: 8.h,
                 child: SvgPicture.asset(

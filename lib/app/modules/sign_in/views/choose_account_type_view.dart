@@ -167,8 +167,8 @@ class ChooseAccountTypeView extends StatelessWidget {
                 child: Center(
                   child: Image.asset(
                     svgPath,
-                    width: 100.w,
-                    height: 100.h,
+                    width: 108.w,
+                    height: 108.h,
                   ),
                 ),
               ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 // Controller
@@ -41,7 +42,7 @@ class CheckBoxOption extends StatelessWidget {
               width: 24.w,
               height: 24.h,
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.black, width: 2),
+                border: Border.all(color: Colors.black, width: 2.w),
               ),
               child: isSelected
                   ? Container(
@@ -53,10 +54,10 @@ class CheckBoxOption extends StatelessWidget {
                   : null,
             );
           }),
-          const SizedBox(width: 8),
+           SizedBox(width: 8.w),
           Text(
             text,
-            style: const TextStyle(fontSize: 16),
+            style:  TextStyle(fontSize: 16.sp,fontFamily: FontsFamilyAssetsConstants.bold),
           ),
         ],
       ),

@@ -91,5 +91,9 @@ class IconsConstatns {
   static String algeriaCircle = 'assets/icons/algeria_circle.png';
   static String franceCircle = 'assets/icons/france_circle.png';
   static String usaCircle = 'assets/icons/usa_circle.png';
+  static String orderOrange = 'assets/icons/order_orange.svg';
+  static String notificationOrange = 'assets/icons/notification_orange.svg';
+  static String homeOrange = 'assets/icons/home_orange.svg';
+  static String heartOrange = 'assets/icons/heart_orange.svg';
   
 }

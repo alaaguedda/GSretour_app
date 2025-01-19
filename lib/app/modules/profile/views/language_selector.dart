@@ -10,6 +10,7 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/core/styles/floating_animation.dart';
 
 void showLanguageSelector(BuildContext context) {
   showModalBottomSheet(
@@ -134,6 +135,7 @@ Widget _buildLanguageOption({
         },
         borderRadius: BorderRadius.circular(24.r),
         child: Container(
+          height: 160.h,
           width: 120.w,
           padding: EdgeInsets.all(20.w),
           decoration: BoxDecoration(
@@ -147,27 +149,29 @@ Widget _buildLanguageOption({
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 60.w,
-                height: 60.w, 
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.2),
-                      blurRadius: 8,
-                      offset: Offset(0, 4),
+              FloatingAnimation(
+                child: Container(
+                  width: 60.w,
+                  height: 60.w, 
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        blurRadius: 8,
+                        offset: Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: ClipOval(
+                    child: Image.asset(
+                      flagPath,
+                      fit: BoxFit.cover,
                     ),
-                  ],
-                ),
-                child: ClipOval(
-                  child: Image.asset(
-                    flagPath,
-                    fit: BoxFit.cover,
                   ),
                 ),
               ),
-              SizedBox(height: 16.h),
+              SizedBox(height: 0.h),
               Text(
                 languageName,
                 style: TextStyle(

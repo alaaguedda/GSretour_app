@@ -1,6 +1,16 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+static String get PeriodicMonitoringCertificate => "PeriodicMonitoringCertificate".tr;
+static String get dateOfNextPeriodicMonitoring => "dateOfNextPeriodicMonitoring".tr;
+static String get isTheVehicalRelatedToACertainAgency => "isTheVehicalRelatedToACertainAgency".tr;
+static String get iReadAndAgreeToTheTerms => "iReadAndAgreeToTheTerms".tr;
+static String get RegisterNumber => "RegisterNumber".tr;
+  static String get agencyDocuments => "agencyDocuments".tr;
+
+
+
+
 static String get selectTime => "selectTime".tr;
 static String get rechargeBalance => "rechargeBalance".tr;
 static String get enterYourAccountHere => "enterYourAccountHere".tr;
@@ -87,7 +97,6 @@ static String get uploadPostalRecieptPhotHere => "uploadPostalRecieptPhotHere".t
   static String get drivingLicense => "drivingLicense".tr;
   static String get insuranceCertificate => "insuranceCertificate".tr;
   static String get scannerCertificate => "scannerCertificate".tr;
-  static String get agencyPapers => "agencyPapers".tr;
 
   static String get price => "price".tr;
 
@@ -111,7 +120,7 @@ static String get uploadPostalRecieptPhotHere => "uploadPostalRecieptPhotHere".t
   static String get vehicalWeight => "vehicalWeight".tr;
   static String get vehicalType => "vehicalType".tr;
   static String get numberOfRiders => "numberOfRiders".tr;
-  static String get selfie => "selfie".tr;
+  static String get selfieWithIdCard => "selfieWithIdCard".tr;
   static String get signInSteps => "signInSteps".tr;
   static String get signInAsRenter => "signInAsRenter".tr;
   static String get signInAsDriver => "signInAsDriver".tr;

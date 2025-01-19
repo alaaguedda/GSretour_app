@@ -141,7 +141,7 @@ class EditVehicalInformationView extends StatelessWidget {
               _buildFeatureRow(2, StringAssetsConstants.drivingLicense),
               _buildFeatureRow(3, StringAssetsConstants.insuranceCertificate),
               _buildFeatureRow(4, StringAssetsConstants.scannerCertificate),
-              _buildFeatureRow(5, StringAssetsConstants.agencyPapers),
+              _buildFeatureRow(5, StringAssetsConstants.agencyDocuments),
               SizedBox(height: 36.h),
         
               // Empty Container

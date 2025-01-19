@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -8,80 +9,82 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ImagePickerComponent extends StatelessWidget {
   final String initialSvg;
-  final String componentKey; // Add a key to uniquely identify each component
+  final String componentKey;
 
-  ImagePickerComponent({Key? key, required this.initialSvg, required this.componentKey}) : super(key: key);
+  ImagePickerComponent(
+      {Key? key, required this.initialSvg, required this.componentKey})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    // Use Get.put() with a unique key for each instance
-    final ImagePickerController controller = Get.put(ImagePickerController(), tag: componentKey);
+    final ImagePickerController controller =
+        Get.put(ImagePickerController(), tag: componentKey);
 
     return Obx(() {
       return GestureDetector(
         onTap: controller.pickImage,
-        child: Container(
-          height: 180.h,
-          width: 390.w,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(30.r),
-            border: Border(
-              top: _createDashedBorder(controller.borderColor.value),
-              bottom: _createDashedBorder(controller.borderColor.value),
-              left: _createDashedBorder(controller.borderColor.value),
-              right: _createDashedBorder(controller.borderColor.value),
-            ),
+        child: CustomPaint(
+          painter: DashedBorderPainter(
+            color: controller.borderColor.value,
+            strokeWidth: 1.8.r,
+            gap: 7.0,
           ),
-          child: Center(
-            child: Container(
-              height: 150.h,
-              width: 150.w,
-              child: Stack(
-                children: [
-                  // Show SVG or Image
-                  Center(
-                    child: controller.selectedImage.value == null
-                        ? SvgPicture.asset(initialSvg, height: 80.h, width: 80.w)
-                        : Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(
-                                  20.r), // Add border radius to the image
-                            ),
-                            height: 150.h,
-                            width: 150.w,
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(
-                                  20.r), // Apply rounded corners
-                              child: Image.file(
-                                controller.selectedImage.value!,
-                                fit: BoxFit.cover,
+          child: Container(
+            height: 180.h,
+            width: 390.w,
+            child: Center(
+              child: Container(
+                height: 150.h,
+                width: 150.w,
+                child: Stack(
+                  children: [
+                    // Show SVG or Image
+                    Center(
+                      child: controller.selectedImage.value == null
+                          ? SvgPicture.asset(
+                              initialSvg,
+                              height: 110.h,
+                              width: 110.w,
+                            )
+                          : Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(20.r),
+                              ),
+                              height: 150.h,
+                              width: 150.w,
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(20.r),
+                                child: Image.file(
+                                  controller.selectedImage.value!,
+                                  fit: BoxFit.cover,
+                                ),
                               ),
                             ),
-                          ),
-                  ),
-            
-                  // Trash icon to delete the image
-                  if (controller.selectedImage.value != null)
-                    Positioned(
-                      top: 8.h, // Position relative to the image
-                      right: 8.w, // Position relative to the image
-                      child: GestureDetector(
-                        onTap: controller.removeImage,
-                        child: Container(
-                          padding: EdgeInsets.all(4.sp),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Colors.red.withOpacity(0.7),
-                          ),
-                          child: Icon(
-                            Icons.delete,
-                            size: 20.sp,
-                            color: Colors.white,
+                    ),
+
+                    // Trash icon to delete the image
+                    if (controller.selectedImage.value != null)
+                      Positioned(
+                        top: 8.h,
+                        right: 8.w,
+                        child: GestureDetector(
+                          onTap: controller.removeImage,
+                          child: Container(
+                            padding: EdgeInsets.all(4.sp),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.red.withOpacity(0.7),
+                            ),
+                            child: Icon(
+                              Icons.delete,
+                              size: 20.sp,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -89,13 +92,53 @@ class ImagePickerComponent extends StatelessWidget {
       );
     });
   }
+}
 
-  BorderSide _createDashedBorder(Color color) {
-    return BorderSide(
-      color: color,
-      style: BorderStyle.solid,
-      width: 1.r,
-    );
+// Custom painter for dashed border
+class DashedBorderPainter extends CustomPainter {
+  final Color color;
+  final double strokeWidth;
+  final double gap;
+
+  DashedBorderPainter({
+    required this.color,
+    required this.strokeWidth,
+    required this.gap,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    Paint paint = Paint()
+      ..color = color
+      ..strokeWidth = strokeWidth
+      ..style = PaintingStyle.stroke;
+
+    Path path = Path();
+    path.addRRect(RRect.fromRectAndRadius(
+      Rect.fromLTWH(0, 0, size.width, size.height),
+      Radius.circular(30),
+    ));
+
+    Path dashPath = Path();
+    double distance = 0.0;
+    for (PathMetric pathMetric in path.computeMetrics()) {
+      while (distance < pathMetric.length) {
+        dashPath.addPath(
+          pathMetric.extractPath(distance, distance + 7.w),
+          Offset.zero,
+        );
+        distance += 5 + gap;
+      }
+    }
+
+    canvas.drawPath(dashPath, paint);
+  }
+
+  @override
+  bool shouldRepaint(DashedBorderPainter oldDelegate) {
+    return oldDelegate.color != color ||
+        oldDelegate.strokeWidth != strokeWidth ||
+        oldDelegate.gap != gap;
   }
 }
 

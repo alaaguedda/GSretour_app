@@ -179,7 +179,7 @@ class MyTripComponent extends StatelessWidget {
                   ),
                   Padding(
                     padding:
-                        EdgeInsets.symmetric(horizontal: 6.w, vertical: 8.h),
+                        EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -192,7 +192,9 @@ class MyTripComponent extends StatelessWidget {
                               fontWeight: FontWeight.bold,
                               fontFamily: FontsFamilyAssetsConstants.bold),
                         ),
+                        SizedBox(height: 4.h,),
                         FloatingAnimation(
+                          showShadow: false,
                           floatRange: 5.h,
                           child: SvgPicture.asset(
                             stateIcon,
