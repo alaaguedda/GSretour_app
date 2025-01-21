@@ -17,8 +17,8 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 
-import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
-import 'package:raynaa_app/app/modules/orders/views/order_details_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_details_view.dart';
 
 class RenterBookmarkView extends GetView<HomeController> {
   RenterBookmarkView({Key? key}) : super(key: key);

@@ -13,11 +13,11 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/profile/controllers/date_picker_controller.dart';
-import 'package:raynaa_app/app/modules/profile/controllers/gender_selection_controler.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/date_picker_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/gender_selection_controler.dart';
 import 'package:raynaa_app/app/core/components/others/gender_selection_component.dart';
-import 'package:raynaa_app/app/modules/profile/controllers/account_info_controller.dart';
-import 'package:raynaa_app/app/modules/profile/controllers/user_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/account_info_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/user_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
 
 class AccountInfoPage extends StatelessWidget {

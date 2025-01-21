@@ -4,8 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
-import 'package:raynaa_app/app/modules/my%20wallet/views/baridy_mob_sheet.dart';
-import 'package:raynaa_app/app/modules/my%20wallet/views/golden_card_sheet.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/baridy_mob_sheet.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/golden_card_sheet.dart';
 
 class PaymentMethodController extends GetxController {
   var selectedIndex = (-1).obs;

@@ -261,7 +261,8 @@ class SeekHelpComponent extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         NormalButton(
-                          icon: Icons.call,
+                          iconHeight: 26.h,
+                          icon: IconsConstatns.phoneCalling,
                           width: 200.w,
                           text: StringAssetsConstants.call,
                           onPressed: () {},

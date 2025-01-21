@@ -147,6 +147,7 @@ class RenterFolowTripView extends StatelessWidget {
                   children: [
                     // Start Location
                     FloatingAnimation(
+                      showShadow: false,
                       floatRange: 7.h,
                       child: Container(
                          padding: EdgeInsets.symmetric(horizontal: 22.w),

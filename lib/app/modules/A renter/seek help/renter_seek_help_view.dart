@@ -19,7 +19,7 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_home_page_controller.dart';
 
-import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
 
 class RenterSeekHelpView extends GetView<RenterHomePageController> {
   RenterSeekHelpView({Key? key}) : super(key: key);

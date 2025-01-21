@@ -272,7 +272,8 @@ class OrdersComponent extends StatelessWidget {
                         BoomAnimation(
                           duration: 450,
                           child: NormalButton(
-                            icon: Icons.double_arrow,
+                            iconHeight: 18.h,
+                            icon: IconsConstatns.arrowDouble,
                             width: Get.locale?.languageCode == 'ar'? 200.w:220.w,
                             text: StringAssetsConstants.sendOrder,
                             onPressed: () {},

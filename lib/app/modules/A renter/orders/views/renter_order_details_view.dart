@@ -119,8 +119,9 @@ class RenterOrderDetailsView extends StatelessWidget {
                         Container(
                           width: 140.w,
                           child: NormalButton(
+                            iconHeight: 26.h,
                             height: 50.h,
-                            icon: Icons.call,
+                            icon: IconsConstatns.phoneCalling,
                             width: 200.w,
                             text: 'اتصال',
                             onPressed: () {},

@@ -306,6 +306,7 @@ class DriverOrderComponent extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         NormalButton(
+                          iconHeight: 18.h,
                           text: StringAssetsConstants.agree,
                           onPressed: () {},
                           color1: Color.fromARGB(217, 95, 204, 99),

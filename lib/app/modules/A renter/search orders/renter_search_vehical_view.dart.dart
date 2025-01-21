@@ -18,8 +18,8 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_home_page_controller.dart';
 
-import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
-import 'package:raynaa_app/app/modules/orders/views/order_filter_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_filter_view.dart';
 
 class RenterSearchVehicalView extends GetView<RenterHomePageController> {
   RenterSearchVehicalView({Key? key}) : super(key: key);

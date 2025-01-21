@@ -8,10 +8,10 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/my%20trips/views/my_trip_view.dart';
-import 'package:raynaa_app/app/modules/my%20wallet/views/my_wallet_view.dart';
-import 'package:raynaa_app/app/modules/profile/views/edit_vehical_information_view.dart';
-import 'package:raynaa_app/app/modules/profile/views/language_selector.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/my_trip_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/views/edit_vehical_information_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/views/language_selector.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';

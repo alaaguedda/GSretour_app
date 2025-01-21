@@ -11,8 +11,8 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/notification_compoenet.dart';
 
-import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
-import 'package:raynaa_app/app/modules/home_page/views/home_page_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/views/home_page_view.dart';
 import 'package:raynaa_app/app/routes/app_pages.dart';
 
 class RenterNotificationView extends GetView<HomeController> {

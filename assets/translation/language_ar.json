@@ -208,7 +208,13 @@
   "selectTime": "اختر الوقت",
   "rechargeBalance": "شحن الرصيد",
   "enterYourAccountHere": "أدخل حسابك هنا",
-  "uploadPostalRecieptPhotHere": "قم بتحميل صورة إيصال البريد هنا"
+  "uploadPostalRecieptPhotHere": "قم بتحميل صورة إيصال البريد هنا",
+  "PeriodicMonitoringCertificate": "شهادة المراقبة الدورية",
+  "dateOfNextPeriodicMonitoring": "تاريخ المراقبة الدورية القادمة",
+  "isTheVehicalRelatedToACertainAgency": "هل السيارة مرتبطة بوكالة معينة؟",
+  "iReadAndAgreeToTheTerms": "لقد قرأت وأوافق على الشروط",
+  "RegisterNumber": "رقم التسجيل",
+  "agencyDocuments": "وثائق الوكالة"
   
   
   

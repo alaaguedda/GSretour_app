@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_vehical_type_view.dart';
-import 'package:raynaa_app/app/modules/add%20trip/views/vehical_type_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/vehical_type_view.dart';
 
 class TransportationTypeComponent extends StatelessWidget {
   final String svgAsset;

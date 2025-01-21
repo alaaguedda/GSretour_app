@@ -15,7 +15,7 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_vehical_type_view.dart';
 
-import 'package:raynaa_app/app/modules/home_page/controllers/home_page_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
 
 class RenterTransportationTypeView extends GetView<HomeController> {
   RenterTransportationTypeView({Key? key}) : super(key: key);

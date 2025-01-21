@@ -15,8 +15,8 @@ import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
-import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
 
 class RenterAddTripView extends StatelessWidget {
   final GoogleMapViewController controller = Get.put(GoogleMapViewController());

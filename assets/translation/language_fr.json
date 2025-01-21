@@ -104,7 +104,7 @@
   "waitTime": "Temps d'attente",
   "rentersOrders": "Commandes des locataires",
   "search": "Rechercher",
-  "seekHelp": "Demander de l'aide",
+  "seekHelp": "Demander l'aide",
   "addTrip": "Ajouter un trajet",
   "myTrips": "Mes trajets",
   "completeFiles": "Complétion des fichiers",
@@ -192,5 +192,12 @@
   "selectTime": "l'heure",
   "rechargeBalance": "Recharger le solde",
   "enterYourAccountHere": "Entrez votre compte ici",
-  "uploadPostalRecieptPhotHere": "Télécharger la photo du reçu postal ici"
+  "uploadPostalRecieptPhotHere": "Télécharger la photo du reçu postal ici",
+  "PeriodicMonitoringCertificate": "Certificat de surveillance périodique",
+  "dateOfNextPeriodicMonitoring": "Date de la prochaine surveillance périodique",
+  "isTheVehicalRelatedToACertainAgency": "Le véhicule est-il lié à une certaine agence ?",
+  "iReadAndAgreeToTheTerms": "J'ai lu et j'accepte les conditions",
+  "RegisterNumber": "Numéro d'immatriculation",
+  "agencyDocuments": "Documents de l'agence"
+
 }

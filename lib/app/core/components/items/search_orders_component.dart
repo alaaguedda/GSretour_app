@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/favorite_toggle.dart';
 import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
@@ -361,8 +362,9 @@ class SearchOrdersComponent extends StatelessWidget {
                         BoomAnimation(
                           duration: 450,
                           child: NormalButton(
-                            icon: Icons.double_arrow,
-                            width: 200.w,
+                            iconHeight: 18.h,
+                            icon:IconsConstatns.arrowDouble,
+                            width: Get.locale?.languageCode == 'fr'? 230.w:200.w,
                             text: StringAssetsConstants.sendOrder,
                             onPressed: () {},
                             color1: Color.fromARGB(207, 96, 194, 74),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 
 class NormalButton extends StatelessWidget {
@@ -8,9 +9,10 @@ class NormalButton extends StatelessWidget {
   final Color color1;
   final Color color2;
   final Color shadowColor;
-  final IconData? icon;
+  final String? icon;
   final double? width;
   final double? height;
+  final double? iconHeight;
 
   const NormalButton({
     Key? key,
@@ -22,6 +24,7 @@ class NormalButton extends StatelessWidget {
     this.icon,
     this.width,
     this.height,
+    this.iconHeight,
   }) : super(key: key);
 
   @override
@@ -58,18 +61,22 @@ class NormalButton extends StatelessWidget {
             Text(
               text,
               style: TextStyle(
-                fontFamily: FontsFamilyAssetsConstants.extraBold,
+                fontFamily: FontsFamilyAssetsConstants.bold,
                 color: Colors.white,
-                fontSize: 17.sp,
+                fontSize: 18.sp,
                 fontWeight: FontWeight.w600,
               ),
             ),
             if (icon != null) ...[
-              Icon(
-                icon,
-                color: Colors.white,
+              Padding(
+                padding:  EdgeInsets.symmetric(horizontal: 10.w),
+                child: SvgPicture.asset(
+                  height: iconHeight,
+                  icon!,
+                  color: Colors.white,
+                ),
               ),
-              SizedBox(width: 8), // Space between icon and text
+              SizedBox(width: 0), // Space between icon and text
             ],
           ],
         ),

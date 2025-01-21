@@ -311,6 +311,7 @@ class RenterOrderComponent extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
                         NormalButton(
+                          
                           text: StringAssetsConstants.agree,
                           onPressed: () {},
                           color1: Color.fromARGB(217, 95, 204, 99),

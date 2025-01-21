@@ -11,9 +11,9 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/utils/translation_util.dart';
 import 'package:raynaa_app/app/modules/A%20renter/notification/controllers/renter_notifications_controller.dart';
-import 'package:raynaa_app/app/modules/notification/controllers/notifications_controller.dart';
-import 'package:raynaa_app/app/modules/notification/views/notification_card_component.dart';
-import 'package:raynaa_app/app/modules/notification/views/notifications_shimmer_component.dart';
+import 'package:raynaa_app/app/modules/A%20driver/notification/controllers/notifications_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/notification/views/notification_card_component.dart';
+import 'package:raynaa_app/app/modules/A%20driver/notification/views/notifications_shimmer_component.dart';
 
 class RenterNotificationYacineView extends GetView<RenterNotificationsController> {
   final RenterNotificationsController  controller = Get.put(RenterNotificationsController());

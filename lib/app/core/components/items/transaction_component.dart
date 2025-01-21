@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/my%20wallet/views/payment_method_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/payment_method_view.dart';
 
 class TransactionComponent extends StatelessWidget {
   final String date;

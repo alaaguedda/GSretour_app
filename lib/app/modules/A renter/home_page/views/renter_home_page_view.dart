@@ -16,15 +16,15 @@ import 'package:raynaa_app/app/modules/A%20renter/home_page/views/renter_follow_
 import 'package:raynaa_app/app/modules/A%20renter/my%20orders/views/renter_my_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/search%20orders/renter_search_vehical_view.dart.dart';
 import 'package:raynaa_app/app/modules/A%20renter/seek%20help/renter_seek_help_view.dart';
-import 'package:raynaa_app/app/modules/add%20trip/views/add_trip_view.dart';
-import 'package:raynaa_app/app/modules/add%20trip/views/transportation_type_view.dart';
-import 'package:raynaa_app/app/modules/add%20trip/views/vehical_type_view.dart';
-import 'package:raynaa_app/app/modules/home_page/controllers/google_map_controller.dart';
-import 'package:raynaa_app/app/modules/home_page/views/google_map_view.dart';
-import 'package:raynaa_app/app/modules/my%20trips/views/my_trip_view.dart';
-import 'package:raynaa_app/app/modules/my%20wallet/views/my_wallet_view.dart';
-import 'package:raynaa_app/app/modules/search%20orders/search_view.dart';
-import 'package:raynaa_app/app/modules/seek%20help/seek_help_view.dart'; // For SVG handling
+import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/add_trip_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/transportation_type_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/vehical_type_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/my_trip_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/search%20orders/search_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/seek%20help/seek_help_view.dart'; // For SVG handling
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 
 class RenterHomePageView extends StatelessWidget {
@@ -133,7 +133,7 @@ class RenterHomePageView extends StatelessWidget {
                           delay: 300,
                           direction: Direction.right,
                           child: NavigatorButton(
-                            height: 160.h,
+                            height: 176.h,
                             width: 180.w,
                               svgPath: IconsConstatns.MyTrip,
                               indicatorText: StringAssetsConstants.myOrders,
@@ -145,7 +145,7 @@ class RenterHomePageView extends StatelessWidget {
                           delay: 250,
                           direction: Direction.right,
                           child: NavigatorButton(
-                            height: 160.h,
+                            height: 176.h,
                             width: 180.w,
                               svgPath: IconsConstatns.addTrip,
                               indicatorText: StringAssetsConstants.addTrip,
@@ -162,7 +162,7 @@ class RenterHomePageView extends StatelessWidget {
                           delay: 400,
                           direction: Direction.right,
                           child: NavigatorButton(
-                            height: 160.h,
+                            height: 176.h,
                             width: 180.w,
                               svgPath: IconsConstatns.earth,
                               indicatorText: StringAssetsConstants.followTrip,
@@ -174,7 +174,7 @@ class RenterHomePageView extends StatelessWidget {
                           direction: Direction.right,
                           delay: 350,
                           child: NavigatorButton(
-                            height: 160.h,
+                            height: 176.h,
                             width: 180.w,
                               svgPath: IconsConstatns.search,
                               indicatorText: StringAssetsConstants.searchForVehical,
@@ -189,7 +189,7 @@ class RenterHomePageView extends StatelessWidget {
                       delay: 450,
                       direction: Direction.right,
                        child: NavigatorButton(
-                              height: 160.h,
+                              height: 176.h,
                               width: 380.w,
                                 svgPath: IconsConstatns.seekHelp,
                                 indicatorText: StringAssetsConstants.seekHelp,

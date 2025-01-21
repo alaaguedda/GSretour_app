@@ -10,12 +10,12 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/bookmark/views/bookmark_view.dart';
-import 'package:raynaa_app/app/modules/home_page/views/home_page_view.dart';
-import 'package:raynaa_app/app/modules/notification/views/notification_view.dart';
-import 'package:raynaa_app/app/modules/orders/views/orders_view.dart';
-import 'package:raynaa_app/app/modules/profile/controllers/user_controller.dart';
-import 'package:raynaa_app/app/modules/profile/views/profile_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/bookmark/views/bookmark_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/views/home_page_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/notification/views/notification_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/orders/views/orders_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/user_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/views/profile_view.dart';
 import 'package:raynaa_app/main_page_controller.dart';
 
 class MainPage extends StatelessWidget {
