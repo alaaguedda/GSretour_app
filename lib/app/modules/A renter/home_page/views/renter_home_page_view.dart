@@ -7,6 +7,7 @@ import 'package:raynaa_app/app/core/components/items/reminder_box.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/services/firebase_real_time.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_trip_view.dart';
@@ -30,6 +31,7 @@ import 'package:raynaa_app/app/core/constants/images_constants.dart';
 class RenterHomePageView extends StatelessWidget {
   final RenterGoogleMapController googleMapViewController =
       Get.put(RenterGoogleMapController());
+  final FirebaseRealTimeService firebaseRealTimeService = FirebaseRealTimeService();
   RenterHomePageView({
     Key? key,
   }) : super(key: key);
@@ -42,7 +44,6 @@ class RenterHomePageView extends StatelessWidget {
         padding: EdgeInsets.all(0.0.r),
         child: Column(
           children: [
-            
             Container(
               height: 140.h,
               decoration: const BoxDecoration(
@@ -59,19 +60,21 @@ class RenterHomePageView extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  SizedBox(width: 20.w,),
+                  SizedBox(
+                    width: 20.w,
+                  ),
                   Stack(
                     children: [
-                     Container(
-                              height: 60.r,
-                              width: 60.r,
-                              child: Image.asset(
-                                height: 60.h,
-                              ImagesConstants.driverFace,
-                                fit: BoxFit
-                                    .cover, // Ensure the image fits well within the CircleAvatar
-                              ),
-                            ),
+                      Container(
+                        height: 60.r,
+                        width: 60.r,
+                        child: Image.asset(
+                          height: 60.h,
+                          ImagesConstants.driverFace,
+                          fit: BoxFit
+                              .cover, // Ensure the image fits well within the CircleAvatar
+                        ),
+                      ),
                       Positioned(
                         bottom: 2.h,
                         right: 2.w,
@@ -120,7 +123,6 @@ class RenterHomePageView extends StatelessWidget {
             SizedBox(
               height: 50.h,
             ),
-           
             SizedBox(height: 16.h),
             Expanded(
               child: SingleChildScrollView(
@@ -133,20 +135,20 @@ class RenterHomePageView extends StatelessWidget {
                           delay: 300,
                           direction: Direction.right,
                           child: NavigatorButton(
-                            height: 176.h,
-                            width: 180.w,
+                              height: 176.h,
+                              width: 180.w,
                               svgPath: IconsConstatns.MyTrip,
                               indicatorText: StringAssetsConstants.myOrders,
                               onTap: () {
                                 Get.to(RenterMyOrderView());
                               }),
                         ),
-                        AnimationAllDirection(  
+                        AnimationAllDirection(
                           delay: 250,
                           direction: Direction.right,
                           child: NavigatorButton(
-                            height: 176.h,
-                            width: 180.w,
+                              height: 176.h,
+                              width: 180.w,
                               svgPath: IconsConstatns.addTrip,
                               indicatorText: StringAssetsConstants.addTrip,
                               onTap: () {
@@ -162,8 +164,8 @@ class RenterHomePageView extends StatelessWidget {
                           delay: 400,
                           direction: Direction.right,
                           child: NavigatorButton(
-                            height: 176.h,
-                            width: 180.w,
+                              height: 176.h,
+                              width: 180.w,
                               svgPath: IconsConstatns.earth,
                               indicatorText: StringAssetsConstants.followTrip,
                               onTap: () {
@@ -174,29 +176,31 @@ class RenterHomePageView extends StatelessWidget {
                           direction: Direction.right,
                           delay: 350,
                           child: NavigatorButton(
-                            height: 176.h,
-                            width: 180.w,
+                              height: 176.h,
+                              width: 180.w,
                               svgPath: IconsConstatns.search,
-                              indicatorText: StringAssetsConstants.searchForVehical,
+                              indicatorText:
+                                  StringAssetsConstants.searchForVehical,
                               onTap: () {
                                 Get.to(RenterSearchVehicalView());
                               }),
                         ),
-
                       ],
                     ),
-                     AnimationAllDirection(
+                    AnimationAllDirection(
                       delay: 450,
                       direction: Direction.right,
-                       child: NavigatorButton(
-                              height: 176.h,
-                              width: 380.w,
-                                svgPath: IconsConstatns.seekHelp,
-                                indicatorText: StringAssetsConstants.seekHelp,
-                                onTap: () {
-                                  Get.to(RenterSeekHelpView());
-                                }),
-                     ),
+                      child: NavigatorButton(
+                          height: 176.h,
+                          width: 380.w,
+                          svgPath: IconsConstatns.seekHelp,
+                          indicatorText: StringAssetsConstants.seekHelp,
+                          onTap: () {
+                            firebaseRealTimeService.getCurrentLocation();
+                            firebaseRealTimeService.listenToLocation("alaa");
+                            // Get.to(RenterSeekHelpView());
+                          }),
+                    ),
                   ],
                 ),
               ),

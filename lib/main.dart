@@ -7,6 +7,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/services/local_notification_service.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
+import 'package:raynaa_app/app/core/services/location_tracker_service.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/utils/translation_util.dart';
 import 'package:raynaa_app/app/core/utils/translations/translation.dart';
@@ -125,12 +126,16 @@ void main() async {
       projectId: "gs-retour", // Your Project ID
     ),
   );
+  // Start tracking location
   await Geolocator.requestPermission()
       .then((value) {})
       .onError((error, stackTrace) async {
     await Geolocator.requestPermission();
     print("ERROR" + error.toString());
   });
+
+  final LocationTracker locationTracker = LocationTracker();
+  locationTracker.startTracking(); 
 
   // Perform initialization
   await TranslationsAssetsReader.initialize();

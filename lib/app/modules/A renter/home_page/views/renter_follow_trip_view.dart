@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/services/firebase_real_time.dart';
+import 'package:raynaa_app/app/core/services/location_tracker_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/styles/floating_animation.dart';
 
 class RenterFolowTripView extends StatelessWidget {
+  final FirebaseRealTimeService firebaseRealTimeService =
+      FirebaseRealTimeService();
+  final LocationTracker locationTracker = Get.put(LocationTracker());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,25 +32,44 @@ class RenterFolowTripView extends StatelessWidget {
           // Map (Bottom 70%)
           Positioned.fill(
             top: MediaQuery.of(context).size.height * 0.10,
-            child: GoogleMap(
-              initialCameraPosition: CameraPosition(
-                target: LatLng(33.3683, 6.8675), // El Oued city coordinates
-                zoom: 14,
-              ),
-              markers: {
-                Marker(
-                  markerId: MarkerId('truck-location'),
-                  position: LatLng(33.3683, 6.8675), // Static truck location
-                  icon:
-                      BitmapDescriptor.defaultMarker, // Placeholder for the SVG
-                  infoWindow: InfoWindow(
-                    title: 'Truck Location',
+            child: Obx(() {
+              final position =
+                  locationTracker.position.value; // Get reactive position
+
+              if (position == null) {
+                // Show a loading indicator while waiting for position
+                return Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
+
+              return GoogleMap(
+                initialCameraPosition: CameraPosition(
+                  target: LatLng(
+                    position.latitude, // Use the position values when available
+                    position.longitude,
                   ),
+                  zoom: 14,
                 ),
-              },
-              zoomControlsEnabled: false, // Disables zoom in/out buttons
-              onMapCreated: (mapController) {},
-            ),
+                markers: {
+                  Marker(
+                    markerId: MarkerId('truck-location'),
+                    position: LatLng(position.latitude, position.longitude),
+                    icon: BitmapDescriptor.defaultMarker,
+                    infoWindow: InfoWindow(title: 'Truck Location'),
+                  ),
+                },
+                zoomControlsEnabled: false,
+                onMapCreated: (mapController) {
+                  // Move the camera to the updated position
+                  mapController.animateCamera(
+                    CameraUpdate.newLatLng(
+                      LatLng(position.latitude, position.longitude),
+                    ),
+                  );
+                },
+              );
+            }),
           ),
 
           // Top Gradient Row
@@ -97,7 +122,7 @@ class RenterFolowTripView extends StatelessWidget {
                   ),
                   // End Location
                   Container(
-                     padding: EdgeInsets.symmetric(horizontal: 22.w),
+                    padding: EdgeInsets.symmetric(horizontal: 22.w),
                     child: Row(
                       children: [
                         Container(
@@ -150,7 +175,7 @@ class RenterFolowTripView extends StatelessWidget {
                       showShadow: false,
                       floatRange: 7.h,
                       child: Container(
-                         padding: EdgeInsets.symmetric(horizontal: 22.w),
+                        padding: EdgeInsets.symmetric(horizontal: 22.w),
                         child: Row(
                           children: [
                             Container(
@@ -181,7 +206,7 @@ class RenterFolowTripView extends StatelessWidget {
                     ),
                     // End Location
                     Container(
-                       padding: EdgeInsets.symmetric(horizontal: 22.w),
+                      padding: EdgeInsets.symmetric(horizontal: 22.w),
                       child: Row(
                         children: [
                           Container(
