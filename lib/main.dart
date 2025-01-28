@@ -127,15 +127,15 @@ void main() async {
     ),
   );
   // Start tracking location
-  await Geolocator.requestPermission()
-      .then((value) {})
-      .onError((error, stackTrace) async {
-    await Geolocator.requestPermission();
-    print("ERROR" + error.toString());
-  });
+  // await Geolocator.requestPermission()
+  //     .then((value) {})
+  //     .onError((error, stackTrace) async {
+  //   await Geolocator.requestPermission();
+  //   print("ERROR" + error.toString());
+  // });
 
-  final LocationTracker locationTracker = LocationTracker();
-  locationTracker.startTracking(); 
+  // final LocationTracker locationTracker = LocationTracker();
+  // locationTracker.startTracking(); 
 
   // Perform initialization
   await TranslationsAssetsReader.initialize();

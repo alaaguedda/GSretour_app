@@ -3,8 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/others/calculate_animation.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
+import 'package:raynaa_app/app/core/components/others/raynaa_wait_animation.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/components/others/waring_component.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
@@ -26,39 +29,41 @@ class GoogleMapView extends StatelessWidget {
             top: MediaQuery.of(context).size.height * 0.25,
             child: Obx(() {
               return GoogleMap(
-                  initialCameraPosition: CameraPosition(
-                    target:
-                        controller.initialPosition ?? LatLng(36.7372, 3.0866),
-                    zoom: 14,
-                  ),
-                  onMapCreated: (mapController) =>
-                      controller.mapController = mapController,
-                  onTap: (location) {
-                    controller.locationType == 0
-                        ? controller.startSelectedLocation.value = location
-                        : controller.endSelectedLocation.value = location;
-                    controller.fetchAddress(location);
-                  },
-                  markers: {
-                    if (controller.startSelectedLocation.value != null)
-                      Marker(
-                        markerId: MarkerId('start-location'),
-                        position: controller.startSelectedLocation.value!,
-                        infoWindow: InfoWindow(
-                          title: 'Start Location',
-                        ),
-                        // icon: controller.customIcon ??
-                        //     BitmapDescriptor.defaultMarker,
+                initialCameraPosition: CameraPosition(
+                  target: controller.initialPosition ?? LatLng(36.7372, 3.0866),
+                  zoom: 11,
+                ),
+                onMapCreated: (mapController) =>
+                    controller.mapController = mapController,
+                onTap: (location) {
+                  controller.locationType == 0
+                      ? controller.startSelectedLocation.value = location
+                      : controller.endSelectedLocation.value = location;
+                  controller.fetchAddress(location);
+                  controller.drawPolylines();
+                },
+                markers: {
+                  if (controller.startSelectedLocation.value != null)
+                    Marker(
+                      markerId: MarkerId('start-location'),
+                      position: controller.startSelectedLocation.value!,
+                      infoWindow: InfoWindow(
+                        title: 'Start Location',
                       ),
-                    if (controller.endSelectedLocation.value != null)
-                      Marker(
-                        markerId: MarkerId('end-location'),
-                        position: controller.endSelectedLocation.value!,
-                        infoWindow: InfoWindow(
-                          title: 'End Location',
-                        ),
+                      // icon: controller.customIcon ??
+                      //     BitmapDescriptor.defaultMarker,
+                    ),
+                  if (controller.endSelectedLocation.value != null)
+                    Marker(
+                      markerId: MarkerId('end-location'),
+                      position: controller.endSelectedLocation.value!,
+                      infoWindow: InfoWindow(
+                        title: 'End Location',
                       ),
-                  });
+                    ),
+                },
+                polylines: controller.polylines.toSet(),
+              );
             }),
           ),
 
@@ -181,13 +186,19 @@ class GoogleMapView extends StatelessWidget {
                           child: Obx(() {
                             if (controller.isFetchingLocation.value ||
                                 controller.isLoading.value) {
-                              controller.locationController.text =
+                                  controller.locationType.value == 0
+                                  ?
+                              controller.startLocationController.text =
+                                  'جاري البحث...':
+                              controller.endLocationController.text =
                                   'جاري البحث...';
                             }
                             return TextField(
                               style: TextStyle(
                                   fontFamily: FontsFamilyAssetsConstants.bold),
-                              controller: controller.locationController,
+                              controller: controller.locationType.value == 0
+                                  ? controller.startLocationController
+                                  : controller.endLocationController,
                               decoration: InputDecoration(
                                 labelText: controller.locationType.value == 0
                                     ? StringAssetsConstants.startLocation
@@ -256,6 +267,116 @@ class GoogleMapView extends StatelessWidget {
               ),
             ),
           ),
+          Obx(() {
+            return Positioned(
+                bottom: 90.h,
+                right: 80.w,
+                left: 80.w,
+                child: Container(
+                  width: 100.w,
+                  height: 100.h,
+                  decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                            color: MainColors.blackColor.withOpacity(0.3),
+                            blurRadius: 8,
+                            spreadRadius: 1,
+                            offset: Offset(1, 2)),
+                      ],
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20)),
+                  child: Padding(
+                    padding: EdgeInsets.all(4.0).r,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 12, vertical: 2)
+                                  .r,
+                          child: Container(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                placeHolderText(
+                                  text: StringAssetsConstants.distance,
+                                  fontSize: 26.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold,
+                                ),
+                                controller.onFetchingDistance.value
+                                    ? CalculateAnimation(
+                                        type: " كم",
+                                      )
+                                    : Row(
+                                        children: [
+                                          placeHolderText(
+                                            text: controller.distance.value
+                                                .toString(),
+                                            fontSize: 26.sp,
+                                            fontFamily:
+                                                FontsFamilyAssetsConstants.bold,
+                                            color: MainColors.primaryColor,
+                                          ),
+                                          placeHolderText(
+                                            text: " كم",
+                                            fontSize: 26.sp,
+                                            fontFamily:
+                                                FontsFamilyAssetsConstants.bold,
+                                            color: MainColors.primaryColor,
+                                          ),
+                                        ],
+                                      ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 12, vertical: 2)
+                                  .r,
+                          child: Container(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                placeHolderText(
+                                    text: StringAssetsConstants.price,
+                                    fontSize: 26.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold),
+                                controller.onFetchingDistance.value
+                                    ? CalculateAnimation(
+                                        type: " دج",
+                                      )
+                                    : Row(
+                                        children: [
+                                          placeHolderText(
+                                            text:
+                                                (controller.distance.value * 20)
+                                                    .toInt()
+                                                    .toString(),
+                                            fontSize: 26.sp,
+                                            fontFamily:
+                                                FontsFamilyAssetsConstants.bold,
+                                            color: MainColors.primaryColor,
+                                          ),
+                                          placeHolderText(
+                                            text: " دج",
+                                            fontSize: 26.sp,
+                                            fontFamily:
+                                                FontsFamilyAssetsConstants.bold,
+                                            color: MainColors.primaryColor,
+                                          ),
+                                        ],
+                                      )
+                              ],
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ));
+          }),
           // Floating Button
           Positioned(
             bottom: 20.h,

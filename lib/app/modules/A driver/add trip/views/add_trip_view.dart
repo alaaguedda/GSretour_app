@@ -44,7 +44,9 @@ class AddTripView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   AnimationAllDirection(
-                    direction: Get.locale?.languageCode == 'ar'? Direction.right:Direction.left,
+                    direction: Get.locale?.languageCode == 'ar'
+                        ? Direction.right
+                        : Direction.left,
                     child: Column(
                       children: [
                         SizedBox(
@@ -80,7 +82,9 @@ class AddTripView extends StatelessWidget {
                   SizedBox(width: 8.w), // Space between box and TextField
                   Expanded(
                     child: AnimationAllDirection(
-                      direction: Get.locale?.languageCode == 'ar'? Direction.left:Direction.right,
+                      direction: Get.locale?.languageCode == 'ar'
+                          ? Direction.left
+                          : Direction.right,
                       delay: 350,
                       child: TextField(
                         style: TextStyle(
@@ -98,8 +102,10 @@ class AddTripView extends StatelessWidget {
                           ),
                         ),
                         onTap: () {
-                          controller.locationType.value =
-                              0; // Set type to start location
+                          controller.locationType.value = 0;
+                          controller.initialPosition =
+                              controller.startSelectedLocation.value;
+                          // Set type to start location
                           Get.to(() => GoogleMapView());
                         },
                       ),
@@ -119,7 +125,9 @@ class AddTripView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   AnimationAllDirection(
-                    direction: Get.locale?.languageCode == 'ar'? Direction.right:Direction.left,
+                    direction: Get.locale?.languageCode == 'ar'
+                        ? Direction.right
+                        : Direction.left,
                     child: Column(
                       children: [
                         Column(
@@ -163,7 +171,9 @@ class AddTripView extends StatelessWidget {
                   SizedBox(width: 8.w), // Space between circle and TextField
                   Expanded(
                     child: AnimationAllDirection(
-                      direction: Get.locale?.languageCode == 'ar'? Direction.left:Direction.right,
+                      direction: Get.locale?.languageCode == 'ar'
+                          ? Direction.left
+                          : Direction.right,
                       delay: 400,
                       child: TextField(
                         style: TextStyle(
@@ -182,7 +192,9 @@ class AddTripView extends StatelessWidget {
                         ),
                         onTap: () {
                           controller.locationType.value =
-                              1; // Set type to end location
+                              1;
+                               controller.initialPosition =
+                              controller.endSelectedLocation.value; // Set type to end location
                           Get.to(() => GoogleMapView());
                         },
                       ),
@@ -298,7 +310,9 @@ class AddTripView extends StatelessWidget {
               children: [
                 AnimationAllDirection(
                   delay: 500,
-                  direction: Get.locale?.languageCode == 'ar'? Direction.right:Direction.left,
+                  direction: Get.locale?.languageCode == 'ar'
+                      ? Direction.right
+                      : Direction.left,
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 18.r).r,
                     child: placeHolderText(
@@ -308,7 +322,9 @@ class AddTripView extends StatelessWidget {
                   ),
                 ),
                 AnimationAllDirection(
-                  direction: Get.locale?.languageCode == 'ar'? Direction.left:Direction.right,
+                  direction: Get.locale?.languageCode == 'ar'
+                      ? Direction.left
+                      : Direction.right,
                   delay: 500,
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 18.r).r,
@@ -329,7 +345,9 @@ class AddTripView extends StatelessWidget {
               children: [
                 AnimationAllDirection(
                   delay: 530,
-                  direction: Get.locale?.languageCode == 'ar'? Direction.right:Direction.left,
+                  direction: Get.locale?.languageCode == 'ar'
+                      ? Direction.right
+                      : Direction.left,
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 18.r).r,
                     child: placeHolderText(
@@ -339,7 +357,9 @@ class AddTripView extends StatelessWidget {
                   ),
                 ),
                 AnimationAllDirection(
-                  direction: Get.locale?.languageCode == 'ar'? Direction.left:Direction.right,
+                  direction: Get.locale?.languageCode == 'ar'
+                      ? Direction.left
+                      : Direction.right,
                   delay: 550,
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 18.r),

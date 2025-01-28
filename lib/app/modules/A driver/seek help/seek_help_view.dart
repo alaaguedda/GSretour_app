@@ -9,7 +9,7 @@ import 'package:raynaa_app/app/core/components/items/seek_help_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
-import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
+import 'package:raynaa_app/app/core/components/others/raynaa_wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
