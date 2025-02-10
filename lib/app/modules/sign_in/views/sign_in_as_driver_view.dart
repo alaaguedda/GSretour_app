@@ -7,6 +7,7 @@ import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
 import 'package:raynaa_app/app/core/components/others/image_picker_component.dart';
 import 'package:raynaa_app/app/core/components/others/multi_image_picker.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/constants/endpoint_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -15,12 +16,14 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_driver_controller.dart';
+import 'package:raynaa_app/app/settings/app_setting_controller.dart';
 
 class SignInAsDriverView extends StatelessWidget {
   // Instantiate the controller
   final SigninAsDriverController controller =
       Get.put(SigninAsDriverController());
-
+  final AppSettingController appSettingController =
+      Get.put(AppSettingController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -110,7 +113,17 @@ class SignInAsDriverView extends StatelessWidget {
               child: Obx(
                 () {
                   // Based on current step, show the respective content
-                  if (controller.currentStep.value == 0) {
+                  if (appSettingController.onLoadingAppSettings.value) {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                            height: 150.h,
+                            width: 150.w,
+                            child: CircularProgressIndicator()),
+                      ],
+                    );
+                  } else if (controller.currentStep.value == 0) {
                     return _buildStep1();
                   } else if (controller.currentStep.value == 1) {
                     return _buildStep2();
@@ -153,24 +166,33 @@ class SignInAsDriverView extends StatelessWidget {
             Column(
               children: [
                 Padding(
-                  padding:  EdgeInsets.symmetric(vertical: 12.h),
-                  child: CustomTextField(labelText: StringAssetsConstants.fullName),
+                  padding: EdgeInsets.symmetric(vertical: 12.h),
+                  child: CustomTextField(
+                      onChanged: (value) {
+                        controller.fullName.value = value;
+                      },
+                      labelText: StringAssetsConstants.fullName),
                 ),
                 Padding(
-                  padding:  EdgeInsets.symmetric(vertical: 12.h),
-                  child: CustomTextField(labelText: StringAssetsConstants.phoneNumber),
+                  padding: EdgeInsets.symmetric(vertical: 12.h),
+                  child: CustomTextField(
+                      labelText: StringAssetsConstants.phoneNumber),
                 ),
                 Padding(
-                  padding:  EdgeInsets.symmetric(vertical: 12.h),
-                  child: CustomTextField(labelText: StringAssetsConstants.password),
+                  padding: EdgeInsets.symmetric(vertical: 12.h),
+                  child: CustomTextField(
+                      labelText: StringAssetsConstants.password),
                 ),
                 Padding(
-                  padding:  EdgeInsets.symmetric(vertical: 12.h),
-                  child: CustomTextField(labelText: StringAssetsConstants.confirmPassword),
+                  padding: EdgeInsets.symmetric(vertical: 12.h),
+                  child: CustomTextField(
+                      labelText: StringAssetsConstants.confirmPassword),
                 ),
               ],
             ),
-            SizedBox(height: 16.h,),
+            SizedBox(
+              height: 16.h,
+            ),
             Row(
               children: [
                 SizedBox(
@@ -253,7 +275,11 @@ class SignInAsDriverView extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            CustomTextField(labelText: StringAssetsConstants.RegisterNumber),
+            appSettingController.serialNumberSettings.value !=
+                    EndpointConstants.sometimes
+                ? CustomTextField(
+                    labelText: StringAssetsConstants.RegisterNumber)
+                : SizedBox(),
             SizedBox(
               height: 32.h,
             ),
@@ -263,10 +289,11 @@ class SignInAsDriverView extends StatelessWidget {
                   width: 26.w,
                 ),
                 placeHolderText(
-                    color: MainColors.greyColor,
-                    text: StringAssetsConstants.greyCard,
-                    fontSize: 20.sp,
-                    fontFamily: FontsFamilyAssetsConstants.bold)
+                  color: MainColors.greyColor,
+                  text: StringAssetsConstants.greyCard,
+                  fontSize: 20.sp,
+                  fontFamily: FontsFamilyAssetsConstants.bold,
+                )
               ],
             ),
             SizedBox(
@@ -314,23 +341,23 @@ class SignInAsDriverView extends StatelessWidget {
                 SizedBox(
                   width: 26.w,
                 ),
-               Row(
-              children: [
-                
-                placeHolderText(
-                    color: MainColors.greyColor,
-                    text: StringAssetsConstants.insuranceCertificate,
-                    fontSize: 20.sp,
-                    fontFamily: FontsFamilyAssetsConstants.bold)
-              ],
-            ),
+                Row(
+                  children: [
+                    placeHolderText(
+                        color: MainColors.greyColor,
+                        text: StringAssetsConstants.insuranceCertificate,
+                        fontSize: 20.sp,
+                        fontFamily: FontsFamilyAssetsConstants.bold)
+                  ],
+                ),
               ],
             ),
             SizedBox(
               height: 12.h,
             ),
             ImagePickerComponent(
-                initialSvg: ImagesConstants.document, componentKey: 'insuranceCertificate'),
+                initialSvg: ImagesConstants.document,
+                componentKey: 'insuranceCertificate'),
             SizedBox(
               height: 32.h,
             ),
@@ -366,7 +393,8 @@ class SignInAsDriverView extends StatelessWidget {
               height: 32.h,
             ),
             DatePickerWidget(
-              initialDateText: StringAssetsConstants.dateOfNextPeriodicMonitoring,
+              initialDateText:
+                  StringAssetsConstants.dateOfNextPeriodicMonitoring,
               height: 70.h,
               width: 400.w,
               borderColor: Colors.grey,
@@ -401,7 +429,9 @@ class SignInAsDriverView extends StatelessWidget {
                     fontFamily: FontsFamilyAssetsConstants.bold),
               ],
             ),
-            SizedBox(height: 6.h,),
+            SizedBox(
+              height: 6.h,
+            ),
             MultiImagePickerComponent(
                 initialSvg: ImagesConstants.carPhotos,
                 componentKey: 'vihecalphotos'),
@@ -460,7 +490,9 @@ class SignInAsDriverView extends StatelessWidget {
                     fontFamily: FontsFamilyAssetsConstants.bold),
               ],
             ),
-            SizedBox(height: 6.h,),
+            SizedBox(
+              height: 6.h,
+            ),
             MultiImagePickerComponent(
                 initialSvg: ImagesConstants.idCard,
                 componentKey: 'paperPhotos'),
@@ -479,7 +511,7 @@ class SignInAsDriverView extends StatelessWidget {
       children: [
         // Top Text
         placeHolderText(
-            text:StringAssetsConstants.termsOfCondition,
+            text: StringAssetsConstants.termsOfCondition,
             fontSize: 20.sp,
             fontFamily: FontsFamilyAssetsConstants.bold),
         SizedBox(height: 20.h),

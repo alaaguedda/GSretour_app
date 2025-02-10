@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -74,7 +75,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
         return StringAssetsConstants.onDoing; // Pending
 
       default:
-        return 'غير محدد'; // Undefined
+        return ''; // Undefined
     }
   }
 
@@ -111,7 +112,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
               borderRadius: BorderRadius.vertical(top: Radius.circular(32.0.r)),
             ),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24.w,vertical: 8.h),
+              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -138,7 +139,9 @@ class RenterMyOrdersComponent extends StatelessWidget {
                             SizedBox(width: 8.w),
                             Text(startLocation,
                                 style: TextStyle(
-                                    color: state == 5 ?Colors.black: Colors.white,
+                                    color: state == 5
+                                        ? Colors.black
+                                        : Colors.white,
                                     fontSize: 17.sp,
                                     fontFamily:
                                         FontsFamilyAssetsConstants.bold)),
@@ -151,7 +154,7 @@ class RenterMyOrdersComponent extends StatelessWidget {
                         child: Container(
                           width: 2.w,
                           height: 15.h,
-                          color: state == 5 ?Colors.black: Colors.white,
+                          color: state == 5 ? Colors.black : Colors.white,
                         ),
                       ),
                       // End Location
@@ -163,12 +166,16 @@ class RenterMyOrdersComponent extends StatelessWidget {
                               width: 8.w,
                               height: 8.w,
                               decoration: BoxDecoration(
-                                  shape: BoxShape.circle, color: state == 5 ?Colors.black: Colors.white),
+                                  shape: BoxShape.circle,
+                                  color:
+                                      state == 5 ? Colors.black : Colors.white),
                             ),
                             SizedBox(width: 8.w),
                             Text(endLocation,
                                 style: TextStyle(
-                                    color: state == 5 ?Colors.black: Colors.white,
+                                    color: state == 5
+                                        ? Colors.black
+                                        : Colors.white,
                                     fontSize: 17.sp,
                                     fontFamily:
                                         FontsFamilyAssetsConstants.bold)),
@@ -180,30 +187,62 @@ class RenterMyOrdersComponent extends StatelessWidget {
                   Padding(
                     padding:
                         EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          stateText,
-                          style: TextStyle(
-                              color: state == 5 ?Colors.black: Colors.white,
-                              fontSize: 17.sp,
-                              fontWeight: FontWeight.bold,
-                              fontFamily: FontsFamilyAssetsConstants.bold),
-                        ),
-                        SizedBox(height: 4.h,),
-                        FloatingAnimation(
-                          showShadow: false,
-                          floatRange: 5.h,
-                          child: SvgPicture.asset(
-                            stateIcon,
-                            height: 30.sp,
-                            color: state == 5 ?Colors.black: Colors.white,
+                    child: state > 5
+                        ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                height: 49.h,
+                                child: Column(
+                                  children: [
+                                    placeHolderText(
+                                        color: MainColors.whiteColor,
+                                        text: '2024-12-12',
+                                        fontSize: 20.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold),
+                                    placeHolderText(
+                                        color: MainColors.whiteColor,
+                                        text: '9:00',
+                                        fontSize: 20.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold),
+                                  ],
+                                ),
+                              )
+                            ],
+                          )
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                stateText,
+                                style: TextStyle(
+                                    color: state == 5
+                                        ? Colors.black
+                                        : Colors.white,
+                                    fontSize: 17.sp,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold),
+                              ),
+                              SizedBox(
+                                height: 4.h,
+                              ),
+                              FloatingAnimation(
+                                showShadow: false,
+                                floatRange: 5.h,
+                                child: SvgPicture.asset(
+                                  stateIcon,
+                                  height: 30.sp,
+                                  color:
+                                      state == 5 ? Colors.black : Colors.white,
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
-                    ),
                   ),
                 ],
               ),
@@ -324,7 +363,6 @@ class RenterMyOrdersComponent extends StatelessWidget {
                     ),
 
                     // Fourth indicator row
-                   
 
                     // Fifth indicator row
                     Row(

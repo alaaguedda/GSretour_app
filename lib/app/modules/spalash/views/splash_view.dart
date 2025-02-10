@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
-import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/user_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/driver_user_controller.dart';
+import 'package:raynaa_app/app/user_controller.dart';
 import '../../../core/components/others/splash_component.dart';
 
 

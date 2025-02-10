@@ -17,8 +17,9 @@ import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/date_picke
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/gender_selection_controler.dart';
 import 'package:raynaa_app/app/core/components/others/gender_selection_component.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/account_info_controller.dart';
-import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/user_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/driver_user_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
+import 'package:raynaa_app/app/user_controller.dart';
 
 class AccountInfoPage extends StatelessWidget {
   final GoogleSignInService _googleSignInService = GoogleSignInService();
@@ -158,7 +159,7 @@ class AccountInfoPage extends StatelessWidget {
                         return placeHolderText(
                             color: MainColors.primaryColor,
                             text:
-                                '${userController.currentUser.value?.username ?? ''}',
+                                '${userController.currentUser.value?.name ?? ''}',
                             fontSize: 20.sp,
                             fontFamily: FontsFamilyAssetsConstants.bold);
                       }),
@@ -228,7 +229,7 @@ class AccountInfoPage extends StatelessWidget {
                                   },
                                   decoration: InputDecoration(
                                     hintText:
-                                        '${userController.currentUser.value?.username ?? StringAssetsConstants.enterYourName}',
+                                        '${userController.currentUser.value?.name ?? StringAssetsConstants.enterYourName}',
                                     hintStyle: TextStyle(
                                         fontFamily:
                                             FontsFamilyAssetsConstants.bold,
@@ -295,7 +296,7 @@ class AccountInfoPage extends StatelessWidget {
                                 keyboardType: TextInputType.phone,
                                 decoration: InputDecoration(
                                   hintText:
-                                      '${userController.currentUser.value?.mobile ?? StringAssetsConstants.enterYourPhoneNumber}',
+                                      '${userController.currentUser.value?.phone ?? StringAssetsConstants.enterYourPhoneNumber}',
                                   hintStyle: TextStyle(
                                       fontFamily:
                                           FontsFamilyAssetsConstants.bold,

@@ -9,7 +9,7 @@ import 'package:raynaa_app/app/models/user_model.dart'; // Update the path accor
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/date_picker_controller.dart';
 import 'package:raynaa_app/app/providers/user_provider.dart';
 
-class UserController extends GetxController {
+class DriverUserController extends GetxController {
   final DatePickerController datePickerController =
       Get.put(DatePickerController());
   var selectedGender = ''.obs;
@@ -85,10 +85,10 @@ class UserController extends GetxController {
       print('we found a user :::::::::::::::::::::::::::::::');
       // Directly use the UserModel returned from the provider
       currentUser.value = fetchedUser;
-      selectedGender.value = fetchedUser.gender ?? '';
-      datePickerController.formattedDate.value = fetchedUser.dateOfBirth ?? '';
-      userName.value = fetchedUser.username;
-      mobile.value = fetchedUser.mobile;
+      
+      
+      userName.value = fetchedUser.name;
+      mobile.value = fetchedUser.phone;
     } else {
       print('No user fetched');
     }

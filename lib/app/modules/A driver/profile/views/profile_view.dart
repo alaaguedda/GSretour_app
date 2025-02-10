@@ -19,7 +19,7 @@ import 'package:raynaa_app/app/core/styles/animation_left.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/home_page_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/account_info_controller.dart';
-import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/user_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/driver_user_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/account_info_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/language_selector.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';

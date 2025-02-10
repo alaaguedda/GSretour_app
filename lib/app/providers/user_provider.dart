@@ -83,8 +83,8 @@ class UserProvider {
     required Function onLoading,
     required Function onFinal,
   }) async {
-    final response = await HttpClientService.sendRequest(
-      endPoint: '/me', // Replace with your actual user API endpoint
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/account/get', // Replace with your actual user API endpoint
       requestType: HttpRequestTypes.get,
       onLoading: onLoading,
       onFinal: onFinal,

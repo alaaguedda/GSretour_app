@@ -35,22 +35,20 @@ class GoogleSignInService {
       if (firebaseUser != null) {
         final String uid = firebaseUser.uid;
         final String fcmToken = await LocalStorageService.loadData(
-          key: StorageKeysConstants.fcmToken, type: DataTypes.string);
+            key: StorageKeysConstants.fcmToken, type: DataTypes.string);
 
         // Request the Bearer token from your backend
         final response = await HttpClientService.sendRequest(
-          endPoint: '/login',
+          endPoint: '/auth/login',
           requestType: HttpRequestTypes.post,
-          data: {'uid': uid,
-          'fcm_token': fcmToken},
+          data: {'uid': uid, 'fcm_token': fcmToken},
         );
         print('this is fcmToken ::::::::::::::::::::::$fcmToken');
 
         if (response?.statusCode == 200) {
-          final String? bearerToken = response?.body['token'];
-          
-          final int? userId = response?.body['data']['id'];
-          
+          final String? bearerToken = response?.body['data']['token'];
+          final int? userId = response?.body['data']['user']['id'];
+          final String? userRole = response?.body['data']['user']['role'];
 
           // Save the Bearer token to local storage
           if (bearerToken != null) {
@@ -58,15 +56,19 @@ class GoogleSignInService {
                 key: StorageKeysConstants.userToken,
                 value: bearerToken,
                 type: DataTypes.string);
-            
           }
           if (userId != null) {
             await LocalStorageService.saveData(
                 key: StorageKeysConstants.userId,
                 value: userId,
                 type: DataTypes.int);
-            
           }
+          if (userRole != null) {
+            await LocalStorageService.saveData(
+                key: StorageKeysConstants.userRole,
+                value: userRole,
+                type: DataTypes.int);
+          } 
         } else {
           print('Failed to retrieve Bearer token from backend.');
         }

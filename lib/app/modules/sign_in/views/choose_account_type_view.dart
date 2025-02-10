@@ -11,10 +11,13 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/choose_account_type_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_renter_view.dart';
+import 'package:raynaa_app/app/settings/app_setting_controller.dart';
 
 class ChooseAccountTypeView extends StatelessWidget {
   final ChooseAccountTypeController controller =
       Get.put(ChooseAccountTypeController());
+  final AppSettingController appSettingController =
+      Get.put(AppSettingController());
 
   @override
   Widget build(BuildContext context) {
@@ -29,10 +32,9 @@ class ChooseAccountTypeView extends StatelessWidget {
             Text(
               StringAssetsConstants.chooseAccountType,
               style: TextStyle(
-                fontSize: 24.sp,
-                fontWeight: FontWeight.bold,
-                fontFamily: FontsFamilyAssetsConstants.extraBold
-              ),
+                  fontSize: 24.sp,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: FontsFamilyAssetsConstants.extraBold),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 10.h),
@@ -40,10 +42,9 @@ class ChooseAccountTypeView extends StatelessWidget {
             Text(
               StringAssetsConstants.signInBasedOnServiceType,
               style: TextStyle(
-                fontSize: 16.sp,
-                color: const Color.fromARGB(255, 117, 117, 117),
-                fontFamily: FontsFamilyAssetsConstants.light
-              ),
+                  fontSize: 16.sp,
+                  color: const Color.fromARGB(255, 117, 117, 117),
+                  fontFamily: FontsFamilyAssetsConstants.light),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 210.h),
@@ -73,11 +74,15 @@ class ChooseAccountTypeView extends StatelessWidget {
             PrimaryButton(
                 text: StringAssetsConstants.next,
                 onPressed: () {
-                  controller.selectedType.value == 0? 
-                  SnackBarCustom(title: 'خطا  ', message:  'يجب اختيار صنف').show():
-                  controller.selectedType.value == 1?
-                  Get.to(SignInAsDriverView()):
-                  Get.to(SignInAsRenterView());
+                  appSettingController.fetchAppSettings();
+
+                  controller.selectedType.value == 0
+                      ? SnackBarCustom(
+                              title: 'خطا  ', message: 'يجب اختيار صنف')
+                          .show()
+                      : controller.selectedType.value == 1
+                          ? Get.to(SignInAsDriverView())
+                          : Get.to(SignInAsRenterView());
                 })
           ],
         ),
@@ -92,7 +97,8 @@ class ChooseAccountTypeView extends StatelessWidget {
     required VoidCallback onTap,
   }) {
     // Check for current language direction (LTR or RTL)
-    bool isRtl = Get.locale?.languageCode == 'ar'; // Arabic is RTL, others are LTR
+    bool isRtl =
+        Get.locale?.languageCode == 'ar'; // Arabic is RTL, others are LTR
 
     return GestureDetector(
       onTap: onTap,
@@ -139,7 +145,7 @@ class ChooseAccountTypeView extends StatelessWidget {
             // Circle with SVG
             Positioned(
               right: isRtl ? -40.w : null, // Mirror position based on language
-              left: isRtl ? null : -40.w,   // Mirror position based on language
+              left: isRtl ? null : -40.w, // Mirror position based on language
               bottom: -10.h,
               top: -10.h,
               child: Container(
@@ -179,4 +185,3 @@ class ChooseAccountTypeView extends StatelessWidget {
     );
   }
 }
-
