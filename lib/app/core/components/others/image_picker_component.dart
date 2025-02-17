@@ -10,15 +10,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ImagePickerComponent extends StatelessWidget {
   final String initialSvg;
   final String componentKey;
+  final void Function(File?) onImagePicked; // Callback function
 
-  ImagePickerComponent(
-      {Key? key, required this.initialSvg, required this.componentKey})
-      : super(key: key);
+  ImagePickerComponent({
+    Key? key,
+    required this.initialSvg,
+    required this.componentKey,
+    required this.onImagePicked, // Required parameter
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     final ImagePickerController controller =
-        Get.put(ImagePickerController(), tag: componentKey);
+        Get.put(ImagePickerController(onImagePicked), tag: componentKey);
 
     return Obx(() {
       return GestureDetector(
@@ -94,6 +98,34 @@ class ImagePickerComponent extends StatelessWidget {
   }
 }
 
+class ImagePickerController extends GetxController {
+  final Rx<File?> selectedImage = Rx<File?>(null);
+  final borderColor = Colors.grey.obs;
+  final ImagePicker _picker = ImagePicker();
+  final void Function(File?) onImagePicked; // Store callback
+
+  ImagePickerController(this.onImagePicked); // Constructor
+
+  Future<void> pickImage() async {
+    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      File imageFile = File(pickedFile.path);
+      selectedImage.value = imageFile;
+      borderColor.value = Colors.orange;
+
+      onImagePicked(imageFile); // Pass the picked image to the callback
+    }
+  }
+
+  void removeImage() {
+    selectedImage.value = null;
+    borderColor.value = Colors.grey;
+
+    onImagePicked(null); // Notify that the image is removed
+  }
+}
+
+
 // Custom painter for dashed border
 class DashedBorderPainter extends CustomPainter {
   final Color color;
@@ -142,23 +174,3 @@ class DashedBorderPainter extends CustomPainter {
   }
 }
 
-class ImagePickerController extends GetxController {
-  final Rx<File?> selectedImage = Rx<File?>(null);
-  final borderColor = Colors.grey.obs;
-
-  final ImagePicker _picker = ImagePicker();
-
-  Future<void> pickImage() async {
-    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
-    if (pickedFile != null) {
-      selectedImage.value = File(pickedFile.path);
-      borderColor.value =
-          Colors.orange; // Change border color when an image is selected
-    }
-  }
-
-  void removeImage() {
-    selectedImage.value = null;
-    borderColor.value = Colors.grey; // Reset border color
-  }
-}

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -148,6 +150,9 @@ class BaridyMobSheet extends StatelessWidget {
             MultiImagePickerComponent(
               initialSvg: ImagesConstants.addImage,
               componentKey: 'bottom_sheet_image_picker',
+              onImagesPicked: (List<File> images) {
+               
+              },
             ),
             SizedBox(
               height: 80.h,

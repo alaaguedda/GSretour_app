@@ -1,37 +1,40 @@
 import 'dart:io';
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/core/components/others/image_picker_component.dart';
 
 class MultiImagePickerComponent extends StatelessWidget {
   final String initialSvg;
-  final String componentKey; // Add a key to uniquely identify each component
+  final String componentKey;
+  final Function(List<File>) onImagesPicked;
 
   MultiImagePickerComponent({
     Key? key,
     required this.initialSvg,
     required this.componentKey,
+    required this.onImagesPicked,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    // Use Get.put() with a unique tag for each instance
     final MultiImagePickerController controller =
         Get.put(MultiImagePickerController(), tag: componentKey);
 
     return Obx(() {
       return GestureDetector(
-        onTap: controller.pickImage,
+        onTap: () async {
+          await controller.pickImage();
+          onImagesPicked(controller.selectedImages);
+        },
         child: CustomPaint(
           painter: DashedBorderPainter(
-              color: controller.borderColor.value,
-              strokeWidth: 1.8.r,
-              gap: 7.0),
+            color: controller.borderColor.value,
+            strokeWidth: 1.8.r,
+            gap: 7.0,
+          ),
           child: Container(
             height: 180.h,
             width: 390.w,
@@ -70,7 +73,10 @@ class MultiImagePickerComponent extends StatelessWidget {
                                 top: 5.h,
                                 right: 5.w,
                                 child: GestureDetector(
-                                  onTap: () => controller.removeImage(index),
+                                  onTap: () {
+                                    controller.removeImage(index);
+                                    onImagesPicked(controller.selectedImages);
+                                  },
                                   child: Container(
                                     padding: EdgeInsets.all(4.sp),
                                     decoration: BoxDecoration(
@@ -97,53 +103,6 @@ class MultiImagePickerComponent extends StatelessWidget {
   }
 }
 
-class DashedBorderPainter extends CustomPainter {
-  final Color color;
-  final double strokeWidth;
-  final double gap;
-
-  DashedBorderPainter({
-    required this.color,
-    required this.strokeWidth,
-    required this.gap,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    Paint paint = Paint()
-      ..color = color
-      ..strokeWidth = strokeWidth
-      ..style = PaintingStyle.stroke;
-
-    Path path = Path();
-    path.addRRect(RRect.fromRectAndRadius(
-      Rect.fromLTWH(0, 0, size.width, size.height),
-      Radius.circular(30),
-    ));
-
-    Path dashPath = Path();
-    double distance = 0.0;
-    for (PathMetric pathMetric in path.computeMetrics()) {
-      while (distance < pathMetric.length) {
-        dashPath.addPath(
-          pathMetric.extractPath(distance, distance + 7.w),
-          Offset.zero,
-        );
-        distance += 5 + gap;
-      }
-    }
-
-    canvas.drawPath(dashPath, paint);
-  }
-
-  @override
-  bool shouldRepaint(DashedBorderPainter oldDelegate) {
-    return oldDelegate.color != color ||
-        oldDelegate.strokeWidth != strokeWidth ||
-        oldDelegate.gap != gap;
-  }
-}
-
 class MultiImagePickerController extends GetxController {
   final RxList<File> selectedImages = <File>[].obs;
   final borderColor = Colors.grey.obs;
@@ -151,13 +110,12 @@ class MultiImagePickerController extends GetxController {
   final ImagePicker _picker = ImagePicker();
 
   Future<void> pickImage() async {
-    if (selectedImages.length >= 3) return; // Limit to 3 images
+    if (selectedImages.length >= 3) return;
 
     final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {
       selectedImages.add(File(pickedFile.path));
-      borderColor.value =
-          Colors.orange; // Change border color when an image is added
+      borderColor.value = Colors.orange;
     }
   }
 
@@ -165,8 +123,7 @@ class MultiImagePickerController extends GetxController {
     if (index < selectedImages.length) {
       selectedImages.removeAt(index);
       if (selectedImages.isEmpty) {
-        borderColor.value =
-            Colors.grey; // Reset border color if no images remain
+        borderColor.value = Colors.grey;
       }
     }
   }

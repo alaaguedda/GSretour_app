@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -146,6 +148,9 @@ class GoldenCardSheet extends StatelessWidget {
             MultiImagePickerComponent(
               initialSvg: ImagesConstants.addImage,
               componentKey: StorageKeysConstants.goldenCardImagePicker,
+              onImagesPicked: (List<File> images) {
+                
+              },
             ),
             SizedBox(
               height: 80.h,

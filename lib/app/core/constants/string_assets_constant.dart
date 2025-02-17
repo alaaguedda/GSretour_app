@@ -1,20 +1,23 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
-static String get PeriodicMonitoringCertificate => "PeriodicMonitoringCertificate".tr;
-static String get dateOfNextPeriodicMonitoring => "dateOfNextPeriodicMonitoring".tr;
-static String get isTheVehicalRelatedToACertainAgency => "isTheVehicalRelatedToACertainAgency".tr;
-static String get iReadAndAgreeToTheTerms => "iReadAndAgreeToTheTerms".tr;
-static String get RegisterNumber => "RegisterNumber".tr;
+  static String get logoutSeccesfull => "logoutSeccesfull".tr;
+
+
+  static String get PeriodicMonitoringCertificate =>
+      "PeriodicMonitoringCertificate".tr;
+  static String get dateOfNextPeriodicMonitoring =>
+      "dateOfNextPeriodicMonitoring".tr;
+  static String get isTheVehicalRelatedToACertainAgency =>
+      "isTheVehicalRelatedToACertainAgency".tr;
+  static String get iReadAndAgreeToTheTerms => "iReadAndAgreeToTheTerms".tr;
+  static String get serialNumber => "RegisterNumber".tr;
   static String get agencyDocuments => "agencyDocuments".tr;
-
-
-
-
-static String get selectTime => "selectTime".tr;
-static String get rechargeBalance => "rechargeBalance".tr;
-static String get enterYourAccountHere => "enterYourAccountHere".tr;
-static String get uploadPostalRecieptPhotHere => "uploadPostalRecieptPhotHere".tr;
+  static String get selectTime => "selectTime".tr;
+  static String get rechargeBalance => "rechargeBalance".tr;
+  static String get enterYourAccountHere => "enterYourAccountHere".tr;
+  static String get uploadPostalRecieptPhotHere =>
+      "uploadPostalRecieptPhotHere".tr;
 
   static String get operationCompletedSuccessfully =>
       "operationCompletedSuccessfully".tr;

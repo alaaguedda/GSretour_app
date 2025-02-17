@@ -8,6 +8,7 @@ import 'package:http/http.dart';
 import 'package:raynaa_app/app/core/components/buttons/sign_in_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/constants/animation_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/endpoint_constants.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -17,14 +18,16 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/empty_page.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/home_page_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/notification/views/notification_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_view.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/choose_account_type_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/mobile_signin_view.dart';
 import 'package:raynaa_app/app/settings/app_setting_controller.dart';
+import 'package:raynaa_app/app/user_controller.dart';
 import 'package:raynaa_app/main_page.dart';
 
 class SplashComponent extends StatefulWidget {
-  
   @override
   _SplashSignInViewState createState() => _SplashSignInViewState();
 }
@@ -39,88 +42,88 @@ class _SplashSignInViewState extends State<SplashComponent>
   bool _showSignIn = false;
 
   @override
-void initState() {
-  super.initState();
+  void initState() {
+    super.initState();
 
-  // Simulating a user check (Replace this with actual user check)
-  bool userExist = checkIfUserExists(); // Implement this function
-  
-  
+    // Simulating a user check (Replace this with actual user check)
+    bool userExist = checkIfUserExists(); // Implement this function
 
-  _controller = AnimationController(
-    duration: const Duration(seconds: 4),
-    vsync: this,
-  );
+    _controller = AnimationController(
+      duration: const Duration(seconds: 4),
+      vsync: this,
+    );
 
-  _svgAnimation = TweenSequence<double>([
-    TweenSequenceItem(
-      tween: Tween<double>(begin: 1.0, end: 1.0),
-      weight: 3.0,
-    ),
-    TweenSequenceItem(
-      tween: Tween<double>(begin: 1.0, end: 0.5),
-      weight: 2.0,
-    ),
-  ]).animate(CurvedAnimation(
-    parent: _controller,
-    curve: Interval(0.6, 1.0, curve: Curves.easeInOut),
-  ));
+    _svgAnimation = TweenSequence<double>([
+      TweenSequenceItem(
+        tween: Tween<double>(begin: 1.0, end: 1.0),
+        weight: 3.0,
+      ),
+      TweenSequenceItem(
+        tween: Tween<double>(begin: 1.0, end: 0.5),
+        weight: 2.0,
+      ),
+    ]).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Interval(0.6, 1.0, curve: Curves.easeInOut),
+    ));
 
-  _svgPositionAnimation = TweenSequence<Offset>([
-    TweenSequenceItem(
-      tween: Tween<Offset>(begin: Offset.zero, end: Offset.zero),
-      weight: 3.0,
-    ),
-    TweenSequenceItem(
-      tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, -0.4)),
-      weight: 2.0,
-    ),
-  ]).animate(CurvedAnimation(
-    parent: _controller,
-    curve: Interval(0.6, 1.0, curve: Curves.easeInOut),
-  ));
+    _svgPositionAnimation = TweenSequence<Offset>([
+      TweenSequenceItem(
+        tween: Tween<Offset>(begin: Offset.zero, end: Offset.zero),
+        weight: 3.0,
+      ),
+      TweenSequenceItem(
+        tween: Tween<Offset>(begin: Offset.zero, end: Offset(0, -0.4)),
+        weight: 2.0,
+      ),
+    ]).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Interval(0.6, 1.0, curve: Curves.easeInOut),
+    ));
 
-  _opacityAnimation = Tween<double>(
-    begin: 0.0,
-    end: 1.0,
-  ).animate(CurvedAnimation(
-    parent: _controller,
-    curve: Interval(0.8, 1.0, curve: Curves.easeIn),
-  ));
+    _opacityAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Interval(0.8, 1.0, curve: Curves.easeIn),
+    ));
 
-  _gifOpacityAnimation = Tween<double>(
-    begin: 1.0,
-    end: 0.0,
-  ).animate(CurvedAnimation(
-    parent: _controller,
-    curve: Interval(0.58, 0.6, curve: Curves.easeOut),
-  ));
+    _gifOpacityAnimation = Tween<double>(
+      begin: 1.0,
+      end: 0.0,
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Interval(0.58, 0.6, curve: Curves.easeOut),
+    ));
 
-  _controller.addListener(() {
-    if (_controller.value >= 0.7) {
-      if (userExist) {
-        
-        _controller.stop();
+    _controller.addListener(() {
+      if (_controller.value >= 0.7) {
+        if (userExist) {
+          _controller.stop();
 
-        Get.offAll(EmptyPage()); // Redirect user to another page if they exist
-      } else if (!_showSignIn) {
-        setState(() {
-          _showSignIn = true; // Continue normally to part 2
-        });
+          Get.offAll(
+              EmptyPage()); // Redirect user to another page if they exist
+        } else if (!_showSignIn) {
+          setState(() {
+            _showSignIn = true; // Continue normally to part 2
+          });
+        }
       }
-    }
-  });
+    });
 
-  Future.delayed(const Duration(milliseconds: 640), () {
-    _controller.forward();
-  });
-}
+    Future.delayed(const Duration(milliseconds: 640), () {
+      _controller.forward();
+    });
+  }
 
-bool checkIfUserExists() {
-  final user = FirebaseAuth.instance.currentUser;
-  return user!= null; // Change to true to simulate an existing user
-}
-
+  bool checkIfUserExists() {
+    final user = FirebaseAuth.instance.currentUser;
+    print('======================== from firebase $user');
+    return user != null;
+    
+    // Change to true to simulate an existing user
+  }
 
   @override
   void dispose() {
@@ -162,7 +165,9 @@ bool checkIfUserExists() {
 
   Widget _buildSignInButtons() {
     final GoogleSignInService _googleSignInService = GoogleSignInService();
-    final AppSettingController appSettingController = Get.put(AppSettingController());
+    final AppSettingController appSettingController =
+        Get.put(AppSettingController());
+    final UserController userController = Get.put(UserController());
     return Column(
       children: [
         AnimationAllDirection(
@@ -177,34 +182,52 @@ bool checkIfUserExists() {
             text: StringAssetsConstants.continueWithGoogle,
             borderRadius: 40.r,
             onPressed: () async {
-                      // Show progress indicator while signing in
-                      showDialog(
-                        context: context,
-                        barrierDismissible: false,
-                        builder: (context) =>
-                            Center(child: CircularProgressIndicator()),
-                      );
+  // Show progress indicator
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) => Center(child: CircularProgressIndicator()),
+  );
 
-                      // Perform Google Sign-In
-                      final user =
-                          await _googleSignInService.signInWithGoogle();
+  // Perform Google Sign-In
+  final user = await _googleSignInService.signInWithGoogle();
 
-                      // Hide progress indicator
-                      Navigator.of(context).pop();
+  if (user != null) {
+    await userController.fetchUser(); // ✅ Now correctly updates role before navigation
 
-                      if (user != null) {
-                        // Successful sign-in, redirect to Main Page or Splash Screen
-                        Get.offAll(MainPage()); // Adjust to your splash screen widget
-                      } else {
-                        // Handle sign-in failure
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                          content: Text('Sign-In Failed. Please try again.'),
-                          duration: Duration(seconds: 3), // Customize duration
-                        ));
-                      }
-                    },
-        ),),
+    // Hide progress indicator
+    Navigator.of(context).pop();
 
+    print('Final role value: ${userController.role.value}'); // Debug print
+
+    // ✅ Now role.value is updated before checking it
+    if (userController.role.value == EndpointConstants.driver) {
+      Get.offAll(MainPage());
+    } else if (userController.role.value == EndpointConstants.renter) {
+      Get.offAll(RenterMainPage());
+    } else if (userController.role.value == null) {
+      Get.offAll(ChooseAccountTypeView());
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Sign-In Failed. Please try again.'),
+          duration: Duration(seconds: 3),
+        ),
+      );
+    }
+  } else {
+    Navigator.of(context).pop(); // Hide progress indicator if sign-in fails
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Sign-In Failed. Please try again.'),
+        duration: Duration(seconds: 3),
+      ),
+    );
+  }
+}
+
+          ),
+        ),
         SizedBox(height: 20.h),
         AnimationAllDirection(
           direction: Direction.right,
@@ -267,7 +290,6 @@ bool checkIfUserExists() {
                 begin: Alignment.topRight,
                 end: Alignment.bottomLeft,
                 colors: [
-                  
                   MainColors.shadeColor,
                   MainColors.primaryColor,
                   MainColors.shadeColor,
@@ -278,8 +300,8 @@ bool checkIfUserExists() {
           ),
           // Second Background: Wheel Truck Splash SVG with fading opacity
           TweenAnimationBuilder(
-            duration:
-                Duration(milliseconds: 1000), // Adjust duration for initial fade in
+            duration: Duration(
+                milliseconds: 1000), // Adjust duration for initial fade in
             tween: Tween<double>(begin: 0.0, end: 1.0),
             builder: (context, double initialOpacity, child) {
               return FadeTransition(

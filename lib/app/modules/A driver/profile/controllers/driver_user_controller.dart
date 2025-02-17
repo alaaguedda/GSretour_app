@@ -44,13 +44,11 @@ class DriverUserController extends GetxController {
         .updateUser(
       onLoading: () => onLoadingUpdateUser(true),
       onFinal: () => onLoadingUpdateUser(false),
-      firstname: '',
-      lastname: '',
-      dateOfBirth: datePickerController.formattedDate.value,
-      mobile: mobile.value,
-      gender: selectedGender.value,
-      username: userName.value,
-      image: pickedFile.value,
+      
+      
+      phoneNumber: mobile.value,
+      
+     
     )
         .then((value) {
       if (value) {

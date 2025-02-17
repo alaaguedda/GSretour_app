@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'dart:io';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
@@ -126,7 +127,10 @@ class SignInAsRenterView extends StatelessWidget {
         ),
         ImagePickerComponent(
             initialSvg: ImagesConstants.idCard,
-            componentKey: StorageKeysConstants.renterIdCard),
+            componentKey: StorageKeysConstants.renterIdCard,
+            onImagePicked: (File? images) {
+               
+              },),
         SizedBox(
           height: 32.h,
         ),
@@ -147,7 +151,10 @@ class SignInAsRenterView extends StatelessWidget {
         ),
         ImagePickerComponent(
             initialSvg: ImagesConstants.selfieWithCard,
-            componentKey: StorageKeysConstants.renterSelfie),
+            componentKey: StorageKeysConstants.renterSelfie,
+             onImagePicked: (File? images) {
+               
+              },),
         SizedBox(
           height: 32.h,
         ),

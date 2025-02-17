@@ -10,26 +10,23 @@ import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/date_picke
 import 'package:raynaa_app/app/providers/user_provider.dart';
 
 class UserController extends GetxController {
-  final DatePickerController datePickerController =
-      Get.put(DatePickerController());
   var selectedGender = ''.obs;
   var userName = RxnString();
   var role = RxnString();
   var mobile = RxnString();
   RxBool isLoadingUser = false.obs;
+  RxBool isLoadingLogoutUser = false.obs;
   Rx<UserModel?> currentUser = Rx<UserModel?>(null);
   var pickedFile = Rxn<File>();
 
   @override
   void onInit() {
     super.onInit();
-    
   }
 
   void updateImage(File file) {
-  pickedFile.value = file;
-}
-
+    pickedFile.value = file;
+  }
 
   // Function to set gender
   void selectGender(String gender) {
@@ -37,27 +34,64 @@ class UserController extends GetxController {
   }
 ///////////////
 
+  Future<void> logoutUser() async {
+    // Check if domainText is empty, and if so, set it to an empty string
+
+    UserProvider()
+        .logoutUser(
+      onLoading: () => isLoadingLogoutUser(true),
+      onFinal: () => isLoadingLogoutUser(false),
+    )
+        .then((value) {
+      if (value) {
+        print(
+            'request of logout sentSeccesfull **************************************************** sent success');
+        showSuccessLogoutDialog();
+      } else {
+        print('request not sent');
+      }
+    });
+  }
+
+  void showSuccessLogoutDialog() {
+    fetchUser();
+    Get.dialog(
+      SubmitSuccessDialog(
+        successText: StringAssetsConstants.logoutSeccesfull,
+      ),
+      barrierDismissible: false,
+    );
+  }
+
+//////// UPDATE USER
+
+  var fullName = RxnString();
+  var phoneNumber = RxnString();
+  var password = RxnString();
+  var confirmPassword= RxnString();
+
+  var IdCard = Rxn<File>();
+  var selfieIdCard = Rxn<File>();
+
   RxBool onLoadingUpdateUser = false.obs;
   void updateUser() {
     // Check if domainText is empty, and if so, set it to an empty string
 
     UserProvider()
         .updateUser(
+      fullName: fullName.value,
+      phoneNumber: phoneNumber.value,
+      password: password.value,
+      confirmPassword: confirmPassword.value,
+      IdCard: File('path'),
+      selfieIdCard: File('path'),
       onLoading: () => onLoadingUpdateUser(true),
       onFinal: () => onLoadingUpdateUser(false),
-      firstname: '',
-      lastname: '',
-      dateOfBirth: datePickerController.formattedDate.value,
-      mobile: mobile.value,
-      gender: selectedGender.value,
-      username: userName.value,
-      image: pickedFile.value,
     )
         .then((value) {
       if (value) {
         print('request sent success');
         showSuccessDialog();
-        
       } else {
         print('request not sent');
       }
@@ -72,31 +106,37 @@ class UserController extends GetxController {
       ),
       barrierDismissible: false,
     );
-    
   }
 
   ///
 
- void fetchUser() {
-  UserProvider().fetchUser(
-    onLoading: () => isLoadingUser(true),
-    onFinal: () => isLoadingUser(false),
-  ).then((fetchedUser) {
-    if (fetchedUser != null) {
-      print('we found a user :::::::::::::::::::::::::::::::');
-      // Directly use the UserModel returned from the provider
-      currentUser.value = fetchedUser;
-      
-      userName.value = fetchedUser.name;
-      mobile.value = fetchedUser.phone;
-      role.value = fetchedUser.role;
-    } else {
-      print('No user fetched');
+  Future<void> fetchUser() async {
+    try {
+      isLoadingUser.value = true; // Start loading
+
+      // 🛑 Await the provider call so it completes before moving forward
+      final fetchedUser = await UserProvider().fetchUser(
+        onLoading: () => isLoadingUser(true),
+        onFinal: () => isLoadingUser(false),
+      );
+
+      if (fetchedUser != null) {
+        print('we found a user ::::::::::::::::::::::::::::::: ');
+
+        // ✅ Ensure role updates before navigation logic
+        currentUser.value = fetchedUser;
+        userName.value = fetchedUser.name;
+        mobile.value = fetchedUser.phone;
+
+        role.value = null;
+        // role.value = fetchedUser.role;
+      } else {
+        print('No user fetched');
+      }
+    } catch (error) {
+      print('Error fetching user: $error');
+    } finally {
+      isLoadingUser.value = false; // End loading
     }
-  }).catchError((error) {
-    print('Error fetching user: $error');
-  });
-}
-
-
+  }
 }

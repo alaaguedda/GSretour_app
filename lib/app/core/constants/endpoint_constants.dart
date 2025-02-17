@@ -5,4 +5,7 @@ class EndpointConstants {
   static const String required = 'required';
   static const String sometimes = 'sometimes';
   static const String missing = 'missing';
+  static const String driver = 'driver';
+  static const String renter = 'renter';
+  
 }

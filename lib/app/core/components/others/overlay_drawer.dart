@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -22,7 +23,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
+import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
+import 'package:raynaa_app/app/user_controller.dart';
+
 class OverlayDrawer extends StatelessWidget {
+  final GoogleSignInService googleSignInService = GoogleSignInService();
+  final UserController userController = Get.put(UserController());
   final String avatarUrl = IconsConstatns.list; // Example Avatar URL
   final String userName = 'عيسى علي'; // Example User Name
   final String userType = 'سائق';
@@ -39,19 +45,23 @@ class OverlayDrawer extends StatelessWidget {
     final paddingTop = MediaQuery.of(context).padding.top;
 
     return GestureDetector(
-      onTap: () => Navigator.of(context).pop(), // Dismiss dialog when tapping outside
+      onTap: () =>
+          Navigator.of(context).pop(), // Dismiss dialog when tapping outside
       child: Stack(
         children: [
           // The transparent backdrop
           Container(
-            color: Colors.black.withOpacity(0.0), // Transparent background color
+            color:
+                Colors.black.withOpacity(0.0), // Transparent background color
           ),
           // The dialog
           AnimationAllDirection(
             direction: isArabic ? Direction.right : Direction.left,
             child: Dialog(
-              backgroundColor: Colors.transparent, // Make the dialog background transparent
-              insetPadding: EdgeInsets.zero, // Remove padding to make it full screen
+              backgroundColor:
+                  Colors.transparent, // Make the dialog background transparent
+              insetPadding:
+                  EdgeInsets.zero, // Remove padding to make it full screen
               child: Align(
                 alignment: alignment, // Align container based on language
                 child: Container(
@@ -74,14 +84,16 @@ class OverlayDrawer extends StatelessWidget {
                   height: double.infinity,
                   // Add padding to make the container extend beyond the safe area
                   child: Padding(
-                    padding: EdgeInsets.only(top: paddingTop), // Adjust for the status bar
+                    padding: EdgeInsets.only(
+                        top: paddingTop), // Adjust for the status bar
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Padding(
                           padding: EdgeInsets.all(8.0.r),
                           child: IconButton(
-                            onPressed: () => Navigator.of(context).pop(), // Close dialog
+                            onPressed: () =>
+                                Navigator.of(context).pop(), // Close dialog
                             icon: Icon(
                               Icons.close,
                               size: 24.sp,
@@ -96,16 +108,16 @@ class OverlayDrawer extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                               Container(
-                              height: 100.r,
-                              width: 100.r,
-                              child: Image.asset(
-                                height: 100.h,
-                              ImagesConstants.driverFace,
-                                fit: BoxFit
-                                    .cover, // Ensure the image fits well within the CircleAvatar
+                              Container(
+                                height: 100.r,
+                                width: 100.r,
+                                child: Image.asset(
+                                  height: 100.h,
+                                  ImagesConstants.driverFace,
+                                  fit: BoxFit
+                                      .cover, // Ensure the image fits well within the CircleAvatar
+                                ),
                               ),
-                            ),
                               SizedBox(width: 16.w),
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,7 +125,8 @@ class OverlayDrawer extends StatelessWidget {
                                   Text(
                                     userName,
                                     style: TextStyle(
-                                      fontFamily: FontsFamilyAssetsConstants.extraBold,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.extraBold,
                                       color: Colors.white,
                                       fontSize: 22.sp,
                                       fontWeight: FontWeight.bold,
@@ -122,7 +135,8 @@ class OverlayDrawer extends StatelessWidget {
                                   Text(
                                     userType,
                                     style: TextStyle(
-                                      fontFamily: FontsFamilyAssetsConstants.bold,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold,
                                       color: Colors.white.withOpacity(0.7),
                                       fontSize: 16.sp,
                                     ),
@@ -164,7 +178,8 @@ class OverlayDrawer extends StatelessWidget {
                               ),
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.car,
-                                text: StringAssetsConstants.editVehicalInformation,
+                                text: StringAssetsConstants
+                                    .editVehicalInformation,
                                 onPressed: () {
                                   Get.to(EditVehicalInformationView());
                                 },
@@ -210,7 +225,15 @@ class OverlayDrawer extends StatelessWidget {
                           child: _DrawerRowBuilder(
                               svgIconPath: IconsConstatns.signOut,
                               text: StringAssetsConstants.signout,
-                              onPressed: () {}),
+                              onPressed: () async {
+                                try {
+                                  await googleSignInService.signOut();
+                                  await userController.logoutUser();
+                                  Get.offAll(SplashView());
+                                } catch (e) {
+                                  print('Error during login');
+                                }
+                              }),
                         )
                       ],
                     ),
@@ -224,8 +247,6 @@ class OverlayDrawer extends StatelessWidget {
     );
   }
 }
-
-
 
 class _DrawerRowBuilder extends StatelessWidget {
   final String svgIconPath; // Path for the SVG icon

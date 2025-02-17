@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
@@ -16,10 +18,14 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_driver_controller.dart';
+import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/settings/app_setting_controller.dart';
+import 'package:raynaa_app/app/user_controller.dart';
 
 class SignInAsDriverView extends StatelessWidget {
   // Instantiate the controller
+
+  final TruckController truckController = Get.put(TruckController());
   final SigninAsDriverController controller =
       Get.put(SigninAsDriverController());
   final AppSettingController appSettingController =
@@ -176,16 +182,25 @@ class SignInAsDriverView extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
                   child: CustomTextField(
+                      onChanged: (value) {
+                        controller.phoneNumber.value = value;
+                      },
                       labelText: StringAssetsConstants.phoneNumber),
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
                   child: CustomTextField(
+                      onChanged: (value) {
+                        controller.password.value = value;
+                      },
                       labelText: StringAssetsConstants.password),
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
                   child: CustomTextField(
+                      onChanged: (value) {
+                        controller.confirmPassword.value = value;
+                      },
                       labelText: StringAssetsConstants.confirmPassword),
                 ),
               ],
@@ -211,6 +226,11 @@ class SignInAsDriverView extends StatelessWidget {
             ImagePickerComponent(
               initialSvg: ImagesConstants.idCard,
               componentKey: 'idcard',
+              onImagePicked: (File? image) {
+                if (image != null) {
+                  controller.IdCard.value = image;
+                }
+              },
             ),
             SizedBox(
               height: 20.h,
@@ -233,6 +253,13 @@ class SignInAsDriverView extends StatelessWidget {
             ImagePickerComponent(
               initialSvg: ImagesConstants.selfieWithCard,
               componentKey: 'selfie',
+
+              ////
+              onImagePicked: (File? image) {
+                if (image != null) {
+                  controller.selfieIdCard.value = image;
+                }
+              },
             ),
             SizedBox(
               height: 60.h,
@@ -247,25 +274,40 @@ class SignInAsDriverView extends StatelessWidget {
   Widget _buildStep2() {
     return Expanded(
       child: SingleChildScrollView(
-        child: Column(
-          children: [
-            CustomDropdown(
-                items: ['نقل ركاب', 'شحن', 'توصيل', 'اشغال'],
-                hintText: StringAssetsConstants.vehicalType),
-            SizedBox(
-              height: 32.h,
-            ),
-            CustomTextField(labelText: StringAssetsConstants.numberOfRiders),
-            SizedBox(
-              height: 32.h,
-            ),
-            CustomTextField(labelText: StringAssetsConstants.vehicalType),
-            SizedBox(
-              height: 32.h,
-            ),
-            CustomTextField(labelText: StringAssetsConstants.vehicalWeight),
-          ],
-        ),
+        child: Obx(() {
+          return Column(
+            children: [
+              CustomDropdown(
+                  items: ['نقل ركاب', 'شحن', 'توصيل', 'اشغال'],
+                  hintText: StringAssetsConstants.vehicalType),
+              SizedBox(
+                height: 32.h,
+              ),
+              CustomTextField(
+                  onChanged: (value) {
+                    truckController.numberOfRiders.value = value;
+                  },
+                  labelText: StringAssetsConstants.numberOfRiders),
+              SizedBox(
+                height: 32.h,
+              ),
+              CustomTextField(
+                  onChanged: (value) {
+                    truckController.vehicalType.value =
+                        int.tryParse(value) ?? -1;
+                  },
+                  labelText: StringAssetsConstants.vehicalType),
+              SizedBox(
+                height: 32.h,
+              ),
+              CustomTextField(
+                  onChanged: (value) {
+                    truckController.vehicalWeight.value = value;
+                  },
+                  labelText: StringAssetsConstants.vehicalWeight),
+            ],
+          );
+        }),
       ),
     );
   }
@@ -273,57 +315,80 @@ class SignInAsDriverView extends StatelessWidget {
   Widget _buildStep3() {
     return Expanded(
       child: SingleChildScrollView(
-        child: Column(
-          children: [
-            appSettingController.serialNumberSettings.value !=
-                    EndpointConstants.sometimes
-                ? CustomTextField(
-                    labelText: StringAssetsConstants.RegisterNumber)
-                : SizedBox(),
-            SizedBox(
-              height: 32.h,
-            ),
-            Row(
-              children: [
-                SizedBox(
-                  width: 26.w,
-                ),
-                placeHolderText(
-                  color: MainColors.greyColor,
-                  text: StringAssetsConstants.greyCard,
-                  fontSize: 20.sp,
-                  fontFamily: FontsFamilyAssetsConstants.bold,
-                )
-              ],
-            ),
-            SizedBox(
-              height: 12.h,
-            ),
-            ImagePickerComponent(
-                initialSvg: ImagesConstants.document, componentKey: 'greycard'),
-            SizedBox(
-              height: 32.h,
-            ),
-            Row(
-              children: [
-                SizedBox(
-                  width: 26.w,
-                ),
-                placeHolderText(
+        child: Obx(() {
+          return Column(
+            children: [
+              appSettingController.serialNumberSettings.value !=
+                      EndpointConstants.missing
+                  ? CustomTextField(
+                      onChanged: (value) {
+                        truckController.serialNumber.value = value;
+                      },
+                      labelText: StringAssetsConstants.serialNumber)
+                  : SizedBox(),
+              SizedBox(
+                height: 32.h,
+              ),
+              Row(
+                children: [
+                  SizedBox(
+                    width: 26.w,
+                  ),
+                  placeHolderText(
                     color: MainColors.greyColor,
-                    text: StringAssetsConstants.drivingLicense,
+                    text: StringAssetsConstants.greyCard,
                     fontSize: 20.sp,
-                    fontFamily: FontsFamilyAssetsConstants.bold)
-              ],
-            ),
-            SizedBox(
-              height: 12.h,
-            ),
-            ImagePickerComponent(
-                initialSvg: ImagesConstants.idCard,
-                componentKey: 'drivelicense'),
-          ],
-        ),
+                    fontFamily: FontsFamilyAssetsConstants.bold,
+                  )
+                ],
+              ),
+              SizedBox(
+                height: 12.h,
+              ),
+              appSettingController.grayCardSettings.value !=
+                      EndpointConstants.missing
+                  ? ImagePickerComponent(
+                      initialSvg: ImagesConstants.document,
+                      componentKey: 'greycard',
+                      onImagePicked: (File? image) {
+                        if (image != null) {
+                          truckController.grayCard.value = image;
+                        }
+                      },
+                    )
+                  : Container(),
+              SizedBox(
+                height: 32.h,
+              ),
+              Row(
+                children: [
+                  SizedBox(
+                    width: 26.w,
+                  ),
+                  placeHolderText(
+                      color: MainColors.greyColor,
+                      text: StringAssetsConstants.drivingLicense,
+                      fontSize: 20.sp,
+                      fontFamily: FontsFamilyAssetsConstants.bold)
+                ],
+              ),
+              SizedBox(
+                height: 12.h,
+              ),
+              appSettingController.drivingLicenseSettings.value !=
+                      EndpointConstants.missing
+                  ? ImagePickerComponent(
+                      initialSvg: ImagesConstants.idCard,
+                      componentKey: 'drivelicense',
+                      onImagePicked: (File? image) {
+                        if (image != null) {
+                          truckController.drivingLicense.value = image;
+                        }
+                      })
+                  : Container(),
+            ],
+          );
+        }),
       ),
     );
   }
@@ -355,19 +420,30 @@ class SignInAsDriverView extends StatelessWidget {
             SizedBox(
               height: 12.h,
             ),
-            ImagePickerComponent(
-                initialSvg: ImagesConstants.document,
-                componentKey: 'insuranceCertificate'),
+            appSettingController.insuranceCertificateSettings.value !=
+                    EndpointConstants.missing
+                ? ImagePickerComponent(
+                    initialSvg: ImagesConstants.document,
+                    componentKey: 'insuranceCertificate',
+                    onImagePicked: (File? image) {
+                      if (image != null) {
+                        truckController.insuranceCertificate.value = image;
+                      }
+                    })
+                : Container(),
             SizedBox(
               height: 32.h,
             ),
-            DatePickerWidget(
-              initialDateText: StringAssetsConstants.insuranceEndDate,
-              height: 70.h,
-              width: 400.w,
-              borderColor: Colors.grey,
-              iconColor: Colors.black,
-            ),
+            appSettingController.insuranceExpiryDateSettings.value !=
+                    EndpointConstants.missing
+                ? DatePickerWidget(
+                    initialDateText: StringAssetsConstants.insuranceEndDate,
+                    height: 70.h,
+                    width: 400.w,
+                    borderColor: Colors.grey,
+                    iconColor: Colors.black,
+                  )
+                : Container(),
             SizedBox(
               height: 50.h,
             ),
@@ -386,20 +462,31 @@ class SignInAsDriverView extends StatelessWidget {
             SizedBox(
               height: 12.h,
             ),
-            ImagePickerComponent(
-                initialSvg: ImagesConstants.document,
-                componentKey: 'periodicMonitoring'),
+            appSettingController.inspectionCertificateSettings.value !=
+                    EndpointConstants.missing
+                ? ImagePickerComponent(
+                    initialSvg: ImagesConstants.document,
+                    componentKey: 'periodicMonitoring',
+                    onImagePicked: (File? image) {
+                      if (image != null) {
+                        truckController.inspectionCertificate.value = image;
+                      }
+                    })
+                : Container(),
             SizedBox(
               height: 32.h,
             ),
-            DatePickerWidget(
-              initialDateText:
-                  StringAssetsConstants.dateOfNextPeriodicMonitoring,
-              height: 70.h,
-              width: 400.w,
-              borderColor: Colors.grey,
-              iconColor: Colors.black,
-            ),
+            appSettingController.nextInspectionDateSettings.value !=
+                    EndpointConstants.missing
+                ? DatePickerWidget(
+                    initialDateText:
+                        StringAssetsConstants.dateOfNextPeriodicMonitoring,
+                    height: 70.h,
+                    width: 400.w,
+                    borderColor: Colors.grey,
+                    iconColor: Colors.black,
+                  )
+                : Container(),
             SizedBox(
               height: 50.h,
             )
@@ -433,8 +520,12 @@ class SignInAsDriverView extends StatelessWidget {
               height: 6.h,
             ),
             MultiImagePickerComponent(
-                initialSvg: ImagesConstants.carPhotos,
-                componentKey: 'vihecalphotos'),
+              initialSvg: ImagesConstants.carPhotos,
+              componentKey: 'vihecalphotos',
+              onImagesPicked: (List<File> images) {
+                truckController.truckImages.value = images;
+              },
+            ),
             SizedBox(
               height: 20.h,
             ),
@@ -493,9 +584,16 @@ class SignInAsDriverView extends StatelessWidget {
             SizedBox(
               height: 6.h,
             ),
-            MultiImagePickerComponent(
-                initialSvg: ImagesConstants.idCard,
-                componentKey: 'paperPhotos'),
+            appSettingController.affiliatedWithAgencySettings.value !=
+                    EndpointConstants.missing
+                ? MultiImagePickerComponent(
+                    initialSvg: ImagesConstants.idCard,
+                    componentKey: 'agencyDocument',
+                    onImagesPicked: (List<File> images) {
+                      truckController.agencyDocument.value = images;
+                    },
+                  )
+                : Container(),
           ],
         ),
       ),

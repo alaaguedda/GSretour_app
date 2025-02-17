@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/_http/interface/request_base.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
@@ -18,48 +19,61 @@ import 'package:raynaa_app/app/models/user_model.dart';
 // Update the path according to your project structure
 
 class UserProvider {
+  Future<bool> logoutUser({
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    final ApiResponse? response = await HttpClientService.sendRequest(
+        endPoint: "/auth/logout",
+        requestType: HttpRequestTypes.get,
+        onLoading: onLoading,
+        onFinal: onFinal);
+    if (response != null && response.body['data'] != null) {
+      return true;
+    } else {
+      return false; // Handle the case where user data is not fetched
+    }
+  }
+
   Future<bool> updateUser({
-    String? firstname,
-    String? lastname,
-    String? mobile,
-    String? username,
-    File? image,
-    String? gender,
-    String? dateOfBirth,
+    String? fullName,
+    
+    String? phoneNumber,
+    String? password,
+    String? confirmPassword,
+    File? IdCard,
+    File? selfieIdCard,
+    
     required Function onLoading,
     required Function onFinal,
   }) async {
     // Log the input data before building the request
     print('Preparing to update user...');
-    print('firstname: $firstname');
-    print('lastname: $lastname');
-    print('mobile: $mobile');
-    print('username: $username');
-    print('gender: $gender');
-    print('dateOfBirth: $dateOfBirth');
-    print('image: ${image != null ? image.path : 'No image provided'}');
+   
+    
+    print('mobile: $phoneNumber');
+   
+    
+    print('image: ${IdCard != null ? IdCard.path : 'No image provided'}');
 
     // Construct the FormData
 
     // Log the FormData to see what is being sent
 
     // Send the request
-    print('Sending request to /user/profile/update...');
+    print('Sending request to /user/update...');
     final ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/user/profile/update',
+      endPoint: '/user/update',
       requestType: HttpRequestTypes.post,
       onLoading: onLoading,
       onFinal: onFinal,
       data: dio.FormData.fromMap({
-        if (mobile != null && mobile.isNotEmpty) 'mobile': mobile,
-        if (username != null && username.isNotEmpty) 'username': username,
-        if (gender != null && gender.isNotEmpty) 'gender': gender,
-        if (dateOfBirth != null && dateOfBirth.isNotEmpty)
-          'date_of_birth': dateOfBirth,
-        if (image != null)
+        if (phoneNumber != null && phoneNumber.isNotEmpty) 'mobile': phoneNumber,
+        
+        if (IdCard != null)
           'image': await dio.MultipartFile.fromFile(
-            image.path,
-            filename: image.path.split('/').last,
+            IdCard.path,
+            filename: IdCard.path.split('/').last,
           ),
       }),
     );
