@@ -1,23 +1,52 @@
+import 'dart:ffi';
+
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/others/gender_selection_component.dart';
 import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'dart:io';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
+import 'package:raynaa_app/app/models/truck_model.dart';
 import 'package:raynaa_app/app/models/user_model.dart'; // Update the path according to your project structure
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/date_picker_controller.dart';
+import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
+import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/providers/user_provider.dart';
+import 'package:raynaa_app/main_page.dart';
 
 class UserController extends GetxController {
+  final TruckController truckController = Get.put(TruckController());
   var selectedGender = ''.obs;
   var userName = RxnString();
+  var chosenRole = RxnString();
   var role = RxnString();
   var mobile = RxnString();
   RxBool isLoadingUser = false.obs;
   RxBool isLoadingLogoutUser = false.obs;
   Rx<UserModel?> currentUser = Rx<UserModel?>(null);
   var pickedFile = Rxn<File>();
+
+  var currentStep = 0.obs;
+  var vihecalConfirmation = false.obs;
+  var confirmation = false.obs;
+
+  Future<void> nextStep() async {
+    if (currentStep == 0) {
+      checkStep1();
+    } else if (1 <= currentStep.value && currentStep.value < 5) {
+      currentStep++;
+    } else if (currentStep.value == 5) {
+      truckController.submitTruck();
+    }
+  }
+
+  void previousStep() {
+    if (currentStep > 0) {
+      currentStep--;
+    }
+  }
 
   @override
   void onInit() {
@@ -35,8 +64,6 @@ class UserController extends GetxController {
 ///////////////
 
   Future<void> logoutUser() async {
-    // Check if domainText is empty, and if so, set it to an empty string
-
     UserProvider()
         .logoutUser(
       onLoading: () => isLoadingLogoutUser(true),
@@ -68,8 +95,8 @@ class UserController extends GetxController {
   var fullName = RxnString();
   var phoneNumber = RxnString();
   var password = RxnString();
-  var confirmPassword= RxnString();
-
+  var confirmPassword = RxnString();
+  var truck = Rxn<TruckModel>();
   var IdCard = Rxn<File>();
   var selfieIdCard = Rxn<File>();
 
@@ -83,8 +110,9 @@ class UserController extends GetxController {
       phoneNumber: phoneNumber.value,
       password: password.value,
       confirmPassword: confirmPassword.value,
-      IdCard: File('path'),
-      selfieIdCard: File('path'),
+      role: chosenRole.value,
+      IdCard: IdCard.value,
+      selfieIdCard: selfieIdCard.value,
       onLoading: () => onLoadingUpdateUser(true),
       onFinal: () => onLoadingUpdateUser(false),
     )
@@ -92,6 +120,8 @@ class UserController extends GetxController {
       if (value) {
         print('request sent success');
         showSuccessDialog();
+        fetchUser();
+        currentStep++;
       } else {
         print('request not sent');
       }
@@ -99,13 +129,17 @@ class UserController extends GetxController {
   }
 
   void showSuccessDialog() {
-    fetchUser();
     Get.dialog(
       SubmitSuccessDialog(
         successText: StringAssetsConstants.userInfoUpdated,
       ),
       barrierDismissible: false,
-    );
+    ).then((_) {
+    if(chosenRole.value == "renter"){
+      Get.offAll(RenterMainPage());
+    }
+    
+  });
   }
 
   ///
@@ -121,15 +155,15 @@ class UserController extends GetxController {
       );
 
       if (fetchedUser != null) {
-        print('we found a user ::::::::::::::::::::::::::::::: ');
+        print(
+            'we found a user from UserController ::::::::::::::::::::::::::::::: ');
 
         // ✅ Ensure role updates before navigation logic
         currentUser.value = fetchedUser;
         userName.value = fetchedUser.name;
         mobile.value = fetchedUser.phone;
-
-        role.value = null;
-        // role.value = fetchedUser.role;
+        truck.value = fetchedUser.truck;
+        role.value = fetchedUser.role;
       } else {
         print('No user fetched');
       }
@@ -137,6 +171,22 @@ class UserController extends GetxController {
       print('Error fetching user: $error');
     } finally {
       isLoadingUser.value = false; // End loading
+    }
+  }
+
+  void checkStep1() {
+    if (fullName.value == null || fullName.value!.isEmpty) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.youHaveToAddName)
+          .show();
+    } else if (phoneNumber.value == null || phoneNumber.value!.length != 10) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.phoneNumberMustBe10Degits)
+          .show();
+    } else {
+      updateUser();
     }
   }
 }

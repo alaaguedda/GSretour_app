@@ -37,44 +37,43 @@ class UserProvider {
 
   Future<bool> updateUser({
     String? fullName,
-    
     String? phoneNumber,
     String? password,
     String? confirmPassword,
+    String? role,
     File? IdCard,
     File? selfieIdCard,
-    
     required Function onLoading,
     required Function onFinal,
   }) async {
     // Log the input data before building the request
     print('Preparing to update user...');
-   
-    
+
     print('mobile: $phoneNumber');
-   
-    
+
     print('image: ${IdCard != null ? IdCard.path : 'No image provided'}');
 
-    // Construct the FormData
-
-    // Log the FormData to see what is being sent
-
-    // Send the request
     print('Sending request to /user/update...');
     final ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/user/update',
+      endPoint: '/account/update',
       requestType: HttpRequestTypes.post,
       onLoading: onLoading,
       onFinal: onFinal,
       data: dio.FormData.fromMap({
-        if (phoneNumber != null && phoneNumber.isNotEmpty) 'mobile': phoneNumber,
-        
+        'name': fullName,
+        if (phoneNumber != null && phoneNumber.isNotEmpty) 'phone': phoneNumber,
+        if (password != null && password.isNotEmpty) 'password': password,
         if (IdCard != null)
-          'image': await dio.MultipartFile.fromFile(
+          'id_card': await dio.MultipartFile.fromFile(
             IdCard.path,
             filename: IdCard.path.split('/').last,
           ),
+        if (selfieIdCard != null)
+          'id_card_selfie': await dio.MultipartFile.fromFile(
+            selfieIdCard.path,
+            filename: selfieIdCard.path.split('/').last,
+          ),
+        'role': role,
       }),
     );
 

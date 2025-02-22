@@ -19,7 +19,7 @@ class GoogleMapViewController extends GetxController {
   RxString selectedAddress = ''.obs;
   RxBool isLoading = false.obs;
   RxBool isFetchingLocation = true.obs;
-  RxBool onFetchingDistance= false.obs;
+  RxBool onFetchingDistance = false.obs;
   TextEditingController locationController = TextEditingController();
   TextEditingController startLocationController = TextEditingController();
   TextEditingController endLocationController = TextEditingController();
@@ -58,7 +58,8 @@ class GoogleMapViewController extends GetxController {
       selectedLocation.value = initialPosition;
       mapController?.animateCamera(CameraUpdate.newLatLng(initialPosition!));
       await fetchAddress(initialPosition!);
-      fetchRoutePoints(startSelectedLocation.value!, endSelectedLocation.value!);
+      fetchRoutePoints(
+          startSelectedLocation.value!, endSelectedLocation.value!);
     } catch (e) {
       print('Failed to fetch position: $e');
       isFetchingLocation.value = false;
@@ -79,6 +80,13 @@ class GoogleMapViewController extends GetxController {
             data['address']['town'] ??
             data['address']['village'];
         String? country = data['address']['country'];
+        String? postalCode = data['address']['postcode'];
+
+        // Get the first two digits if postal code exists and has at least 2 characters
+        String? wilayaCode;
+        if (postalCode != null && postalCode.length >= 2) {
+          wilayaCode = postalCode.substring(0, 2);
+        }
 
         selectedAddress.value = _formatAddress(baladia, city, country);
         locationController.text = selectedAddress.value;
@@ -102,7 +110,7 @@ class GoogleMapViewController extends GetxController {
     if (city != null) parts.add(city);
     if (country != null) parts.add(country);
     return parts.join(', ');
-  }
+  }   
 
   Future<void> searchLocation(String query) async {
     try {
@@ -126,65 +134,66 @@ class GoogleMapViewController extends GetxController {
   RxSet<Polyline> polylines = <Polyline>{}.obs;
 
   Future<void> fetchRoutePoints(LatLng start, LatLng end) async {
-  // Set onFetchingDistance to true when fetching starts
-  onFetchingDistance.value = true;
+    // Set onFetchingDistance to true when fetching starts
+    onFetchingDistance.value = true;
 
-  try {
-    if (startSelectedLocation.value != null && endSelectedLocation.value != null) {
-      final String url =
-          'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?overview=full';
+    try {
+      if (startSelectedLocation.value != null &&
+          endSelectedLocation.value != null) {
+        final String url =
+            'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?overview=full';
 
-      final response = await http.get(Uri.parse(url));
+        final response = await http.get(Uri.parse(url));
 
-      if (response.statusCode == 200) {
-        final Map<String, dynamic> data = json.decode(response.body);
-        final List<dynamic> routes = data['routes'];
+        if (response.statusCode == 200) {
+          final Map<String, dynamic> data = json.decode(response.body);
+          final List<dynamic> routes = data['routes'];
 
-        if (routes.isNotEmpty) {
-          // Update the distance
-          distance.value = double.parse((routes[0]['distance'] / 1000).toStringAsFixed(1)); // Distance in kilometers
+          if (routes.isNotEmpty) {
+            // Update the distance
+            distance.value = double.parse((routes[0]['distance'] / 1000)
+                .toStringAsFixed(1)); // Distance in kilometers
 
-          // Decode the polyline
-          final String encodedPolyline = routes[0]['geometry'];
-          final List<LatLng> routePoints = decodePolyline(encodedPolyline);
+            // Decode the polyline
+            final String encodedPolyline = routes[0]['geometry'];
+            final List<LatLng> routePoints = decodePolyline(encodedPolyline);
 
-          // Clear previous polylines
-          polylines.clear();
+            // Clear previous polylines
+            polylines.clear();
 
-          // Add new polyline
-          polylines.add(
-            Polyline(
-              polylineId: PolylineId('route'),
-              points: routePoints,
-              color: MainColors.primaryColor,
-              width: 4,
-              patterns: [
-                PatternItem.dash(20),
-                PatternItem.gap(10),
-              ],
-              geodesic: true,
-              zIndex: 1,
-              visible: true,
-            ),
-          );
+            // Add new polyline
+            polylines.add(
+              Polyline(
+                polylineId: PolylineId('route'),
+                points: routePoints,
+                color: MainColors.primaryColor,
+                width: 4,
+                patterns: [
+                  PatternItem.dash(20),
+                  PatternItem.gap(10),
+                ],
+                geodesic: true,
+                zIndex: 1,
+                visible: true,
+              ),
+            );
 
-          // Print the fetched distance
-          print("This is the distance: ${distance.value} km");
+            // Print the fetched distance
+            print("This is the distance: ${distance.value} km");
+          }
+        } else {
+          throw Exception('Failed to load route');
         }
-      } else {
-        throw Exception('Failed to load route');
       }
+      //  await Future.delayed(const Duration(milliseconds: 1000));
+    } catch (e) {
+      // Handle any exceptions
+      print("Error fetching route points: $e");
+    } finally {
+      // Set onFetchingDistance to false when fetching is complete
+      onFetchingDistance.value = false;
     }
-    //  await Future.delayed(const Duration(milliseconds: 1000));
-  } catch (e) {
-    // Handle any exceptions
-    print("Error fetching route points: $e");
-  } finally {
-    // Set onFetchingDistance to false when fetching is complete
-    onFetchingDistance.value = false;
   }
-}
-
 
   List<LatLng> decodePolyline(String encoded) {
     List<LatLng> points = [];

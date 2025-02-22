@@ -15,11 +15,14 @@ import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/models/truck_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
+import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 
 class RenterAddTripView extends StatelessWidget {
   final GoogleMapViewController controller = Get.put(GoogleMapViewController());
+  final TruckController truckController = Get.put(TruckController());
 
   @override
   Widget build(BuildContext context) {
@@ -302,9 +305,19 @@ class RenterAddTripView extends StatelessWidget {
                   color: MainColors.dividerGrey,
                 ),
               ),
-              CustomDropdown(
-                  items: ['Gms', 'truck'],
-                  hintText: StringAssetsConstants.vehicalType),
+              CustomDropdown<CategoryModel>(
+                unClickable: truckController.onLoadingcategories.value,
+                dropdownKey: "category",
+                hintText: "Select Category",
+                items: truckController.fetchedCategoryList.value?.data ?? [],
+                getName: (category) => category.name,
+                getId: (category) => category.id,
+                onChanged: (selectedCategory) {
+                  truckController.categoryId.value = selectedCategory.id;
+                  truckController.chosenCategoryName.value.value =
+                      selectedCategory.name;
+                },
+              ),
               SizedBox(
                 height: 20.h,
               ),
@@ -377,7 +390,8 @@ class RenterAddTripView extends StatelessWidget {
               SizedBox(
                 height: 90.h,
               ),
-              PrimaryButton(text: StringAssetsConstants.createOrder, onPressed: () {}),
+              PrimaryButton(
+                  text: StringAssetsConstants.createOrder, onPressed: () {}),
               SizedBox(
                 height: 20.h,
               ),

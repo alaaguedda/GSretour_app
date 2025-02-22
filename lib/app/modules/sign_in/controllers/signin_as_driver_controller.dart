@@ -3,36 +3,37 @@ import 'dart:io';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/providers/user_provider.dart';
 import 'package:raynaa_app/main_page.dart';
 
 class SigninAsDriverController extends GetxController {
+  final TruckController truckController = Get.put(TruckController());
   var fullName = RxnString();
   var phoneNumber = RxnString();
   var password = RxnString();
   var confirmPassword = RxnString();
-  
 
   //// local logic
   var currentStep = 0.obs;
   var vihecalConfirmation = false.obs;
   var confirmation = false.obs;
 
-  void nextStep() {
-    if (currentStep < 5) {
-      currentStep++;
-    } else {
-      Get.to(MainPage());
-    }
+  Future<void> nextStep() async {
+  if (currentStep < 5) {
+    currentStep++;
+  } else {
+    // await truckController.submitTruck();
+    updateUser();
   }
+}
+
 
   void previousStep() {
     if (currentStep > 0) {
       currentStep--;
     }
   }
-
-  
 
   var IdCard = Rxn<File>();
   var selfieIdCard = Rxn<File>();
@@ -63,7 +64,6 @@ class SigninAsDriverController extends GetxController {
   }
 
   void showSuccessDialog() {
-    
     Get.dialog(
       SubmitSuccessDialog(
         successText: StringAssetsConstants.userInfoUpdated,

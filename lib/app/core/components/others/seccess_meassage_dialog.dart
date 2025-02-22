@@ -51,7 +51,7 @@ class _SubmitSuccessDialogState extends State<SubmitSuccessDialog>
     // Wait for the exit animation to complete and then dismiss the dialog
     await Future.delayed(Duration(milliseconds: 300)); // Delay before dismissing
     Get.back(); 
-    Get.back(); 
+    // Get.back(); 
   }
 
   @override

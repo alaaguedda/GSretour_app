@@ -15,12 +15,13 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_driver_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_renter_controller.dart';
+import 'package:raynaa_app/app/user_controller.dart';
 import 'package:raynaa_app/main_page.dart';
 
 class SignInAsRenterView extends StatelessWidget {
   // Instantiate the controller
-  final SigninAsRenterController controller =
-      Get.put(SigninAsRenterController());
+  final UserController controller =
+      Get.put(UserController());
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +76,9 @@ class SignInAsRenterView extends StatelessWidget {
               text: 'التالي',
               width: double.infinity,
               height: 60.h,
-              onPressed: () {Get.to(RenterMainPage());},
+              onPressed: () {
+                controller.updateUser();
+              },
             ),
           ],
         ),

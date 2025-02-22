@@ -1,6 +1,9 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+  static String get youHaveToAddName => "youHaveToAddName".tr;
+  static String get phoneNumberMustBe10Degits => "phoneNumberMustBe10Degits".tr;
+  static String get inputError => "inputError".tr;
   static String get logoutSeccesfull => "logoutSeccesfull".tr;
 
 

@@ -26,9 +26,8 @@ class DriverUserController extends GetxController {
   }
 
   void updateImage(File file) {
-  pickedFile.value = file;
-}
-
+    pickedFile.value = file;
+  }
 
   // Function to set gender
   void selectGender(String gender) {
@@ -44,17 +43,12 @@ class DriverUserController extends GetxController {
         .updateUser(
       onLoading: () => onLoadingUpdateUser(true),
       onFinal: () => onLoadingUpdateUser(false),
-      
-      
       phoneNumber: mobile.value,
-      
-     
     )
         .then((value) {
       if (value) {
         print('request sent success');
         showSuccessDialog();
-        
       } else {
         print('request not sent');
       }
@@ -69,31 +63,29 @@ class DriverUserController extends GetxController {
       ),
       barrierDismissible: false,
     );
-    
   }
 
   ///
 
- void fetchUser() {
-  UserProvider().fetchUser(
-    onLoading: () => isLoadingUser(true),
-    onFinal: () => isLoadingUser(false),
-  ).then((fetchedUser) {
-    if (fetchedUser != null) {
-      print('we found a user :::::::::::::::::::::::::::::::');
-      // Directly use the UserModel returned from the provider
-      currentUser.value = fetchedUser;
-      
-      
-      userName.value = fetchedUser.name;
-      mobile.value = fetchedUser.phone;
-    } else {
-      print('No user fetched');
-    }
-  }).catchError((error) {
-    print('Error fetching user: $error');
-  });
-}
+  void fetchUser() {
+    UserProvider()
+        .fetchUser(
+      onLoading: () => isLoadingUser(true),
+      onFinal: () => isLoadingUser(false),
+    )
+        .then((fetchedUser) {
+      if (fetchedUser != null) {
+        print('we found a user :::::::::::::::::::::::::::::::');
+        // Directly use the UserModel returned from the provider
+        currentUser.value = fetchedUser;
 
-
+        userName.value = fetchedUser.name;
+        mobile.value = fetchedUser.phone;
+      } else {
+        print('No user fetched');
+      }
+    }).catchError((error) {
+      print('Error fetching user: $error');
+    });
+  }
 }

@@ -12,11 +12,14 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/models/truck_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
+import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 
 class OrderFilterView extends StatelessWidget {
   final GoogleMapViewController controller = Get.put(GoogleMapViewController());
+  final TruckController truckController = Get.put(TruckController());
 
   @override
   Widget build(BuildContext context) {
@@ -205,9 +208,19 @@ class OrderFilterView extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    CustomDropdown(
-                      items: ['Option 1', 'Option 2', 'Option 3', 'Option 4'],
-                      hintText: 'Select an option',
+                    CustomDropdown<CategoryModel>(
+                      unClickable: truckController.onLoadingcategories.value,
+                      dropdownKey: "category",
+                      hintText: "Select Category",
+                      items:
+                          truckController.fetchedCategoryList.value?.data ?? [],
+                      getName: (category) => category.name,
+                      getId: (category) => category.id,
+                      onChanged: (selectedCategory) {
+                        truckController.categoryId.value = selectedCategory.id;
+                        truckController.chosenCategoryName.value.value =
+                            selectedCategory.name;
+                      },
                     ),
                   ],
                 ),

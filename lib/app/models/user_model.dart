@@ -1,3 +1,5 @@
+import 'package:raynaa_app/app/models/truck_model.dart';
+
 class UserModel {
   final int id;
   final String name;
@@ -9,6 +11,7 @@ class UserModel {
   final String role;
   final String status;
   final String? deviceToken;
+  final TruckModel? truck;
 
   UserModel({
     required this.id,
@@ -21,6 +24,7 @@ class UserModel {
     required this.role,
     required this.status,
     this.deviceToken,
+    this.truck,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -35,6 +39,7 @@ class UserModel {
       role: json['role'],
       status: json['status'],
       deviceToken: json['device_token'],
+      truck: json['truck'] != null ? TruckModel.fromJson(json['truck']) : null,
     );
   }
 }

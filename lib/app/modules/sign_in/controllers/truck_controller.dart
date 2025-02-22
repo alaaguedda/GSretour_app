@@ -8,6 +8,7 @@ import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.da
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/truck_model.dart';
 import 'package:raynaa_app/app/providers/A%20driver/truck_provider.dart';
+import 'package:raynaa_app/main_page.dart';
 
 class TruckController extends GetxController {
 //////////////      GATEGORY
@@ -22,10 +23,10 @@ class TruckController extends GetxController {
       if (categoriesScrollController.offset > maxScroll * 0.99) {
         if (!onLoadingcategories()) {
           if (currentPageCategories <
-              (fetchedCategoyList()?.meta?.lastPage ?? 0)) {
+              (fetchedCategoryList()?.meta?.lastPage ?? 0)) {
             print('this is current page: $currentPageCategories');
             print(
-                'this is meta lastPage: ${fetchedCategoyList()?.meta?.lastPage}');
+                'this is meta lastPage: ${fetchedCategoryList()?.meta?.lastPage}');
             currentPageCategories++;
             fetchcategories();
           }
@@ -34,8 +35,9 @@ class TruckController extends GetxController {
     });
   }
 
-  ///
-  Rx<PaginationModel<CategoryModel>?> fetchedCategoyList =
+  var chosenCategoryName = RxnString().obs;
+
+  Rx<PaginationModel<CategoryModel>?> fetchedCategoryList =
       PaginationModel<CategoryModel>().obs;
 
   Future<void> fetchcategories() async {
@@ -50,15 +52,16 @@ class TruckController extends GetxController {
     )
         .then((Category) {
       if (Category != null) {
+        subcategoryId.value = null;
         if (currentPageCategories == 1) {
           // Reset the list when refreshing (only the first time)
-          fetchedCategoyList(Category);
+          fetchedCategoryList(Category);
           print(
               'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes  :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
         } else {
           // Append the new data for pagination
-          fetchedCategoyList()?.data?.addAll(Category.data ?? []);
-          fetchedCategoyList.refresh();
+          fetchedCategoryList()?.data?.addAll(Category.data ?? []);
+          fetchedCategoryList.refresh();
         }
       } else {
         print(
@@ -84,22 +87,24 @@ class TruckController extends GetxController {
             print(
                 'this is meta lastPage: ${fetchedsubcategoryList()?.meta?.lastPage}');
             currentPageSubcategories++;
-            fetchSubcategories();
+            fetchSubcategories(categoryId.value!);
           }
         }
       }
     });
   }
 
+  var chosenSubCategoryName = RxnString().obs;
   Rx<PaginationModel<SubcategoryModel>?> fetchedsubcategoryList =
       PaginationModel<SubcategoryModel>().obs;
 
-  Future<void> fetchSubcategories() async {
+  Future<void> fetchSubcategories(int categoryId) async {
     print(
         'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading Subcategories :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
 
     await TruckProvider()
         .fetchSubCategories(
+      categoryId: categoryId,
       page: currentPageSubcategories,
       onLoading: () => onLoadingSubcategories(true),
       onFinal: () => onLoadingSubcategories(false),
@@ -140,22 +145,24 @@ class TruckController extends GetxController {
             print(
                 'this is meta lastPage: ${fetchedTruckTypeList()?.meta?.lastPage}');
             currentPageTruckType++;
-            fetchTruckTypes();
+            fetchTruckTypes(subcategoryId.value!);
           }
         }
       }
     });
   }
 
+  var chosenTruckTypeName = RxnString().obs;
   Rx<PaginationModel<TruckTypeModel>?> fetchedTruckTypeList =
       PaginationModel<TruckTypeModel>().obs;
 
-  Future<void> fetchTruckTypes() async {
+  Future<void> fetchTruckTypes(int subCategoryId) async {
     print(
         'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading TruckTypes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
 
     await TruckProvider()
         .fetchTruckType(
+      subCategory: subCategoryId,
       page: currentPageTruckType,
       onLoading: () => onLoadingTruckType(true),
       onFinal: () => onLoadingTruckType(false),
@@ -181,61 +188,63 @@ class TruckController extends GetxController {
 
 //////////   CREATE TRUCK
 
-var categoryId = RxnInt();
-var subcategoryId = RxnInt();
-var truckTypeId = RxnInt();
-var serialNumber = RxnString();
-var numberOfRiders = RxnString();
-var vehicalType = RxnInt();
-var vehicalWeight = RxnString();
-var insuranceExpiryDate = RxnString();
-var nextInspectionDate = RxnString();
-var affiliatedWithAgency = RxnInt();
-var agencyDocument = <File>[].obs;
-var drivingLicense = Rxn<File>();
-var grayCard = Rxn<File>();
-var inspectionCertificate = Rxn<File>();
-var insuranceCertificate = Rxn<File>();
+  var categoryId = RxnInt();
+  var subcategoryId = RxnInt();
+  var truckTypeId = RxnInt();
+  var serialNumber = RxnString();
+  var numberOfRiders = RxnString();
+  var vehicalType = RxnInt();
+  var vehicalWeight = RxnString();
+  var insuranceExpiryDate = RxnString();
+  var nextInspectionDate = RxnString();
+  var affiliatedWithAgency = RxnInt();
+  var agencyDocument = Rxn<File>();
+  var drivingLicense = Rxn<File>();
+  var grayCard = Rxn<File>();
+  var inspectionCertificate = Rxn<File>();
+  var insuranceCertificate = Rxn<File>();
 
-var truckImages = <File>[].obs;
-
-
+  var truckImages = <File>[].obs;
 
   RxBool onLoadingSubmitTruck = false.obs;
-  void submitTruck() {
-    TruckProvider()
-        .createTruck(
-      categoryId: 1,
-      subcategoryId: 1,
-      truckTypeId: 1,
-      serialNumber: '',
-      insuranceExpiryDate: 'insuranceExpiryDate',
-      nextInspectionDate: 'nextInspectionDate',
-      affiliatedWithAgency: 1,
-      agencyDocument: '',
-      drivingLicense: '',
-      grayCard: '',
-      inspectionCertificate: '',
-      insuranceCertificate:'' ,
-      images: [],
-      onLoading: () => onLoadingSubmitTruck(true),
-      onFinal: () => onLoadingSubmitTruck(false),
 
-    )
-        .then((value) {
-      if (value) {
-        print('Truck Creat Seccess');
-        showSuccessDialog();
-      }
-    });
-  }
 
-  void showSuccessDialog() {
-    Get.dialog(
-      SubmitSuccessDialog(
-        successText: 'truck created seccefully',
-      ),
-      barrierDismissible: false,
-    );
-  }
+  Future<void> submitTruck() async {
+  TruckProvider()
+      .createTruck(
+    categoryId: categoryId.value,
+    subcategoryId: subcategoryId.value,
+    truckTypeId: truckTypeId.value,
+    serialNumber: serialNumber.value,
+    insuranceExpiryDate: insuranceExpiryDate.value,
+    nextInspectionDate: nextInspectionDate.value,
+    affiliatedWithAgency: affiliatedWithAgency.value,
+    agencyDocument: agencyDocument.value,
+    drivingLicense: drivingLicense.value,
+    grayCard: grayCard.value,
+    inspectionCertificate: inspectionCertificate.value,
+    insuranceCertificate: insuranceCertificate.value,
+    images: truckImages.isNotEmpty ? truckImages : null,
+    onLoading: () => onLoadingSubmitTruck(true),
+    onFinal: () => onLoadingSubmitTruck(false),
+  ).then((value) {
+    if (value) {
+      print('Truck Created Successfully');
+      showSuccessDialog();
+    }
+  });
+}
+
+void showSuccessDialog() {
+  Get.dialog(
+    SubmitSuccessDialog(
+      successText: 'Truck created successfully',
+    ),
+    barrierDismissible: false,
+  ).then((_) {
+    // This will execute after the dialog is dismissed
+    Get.offAll(MainPage());
+  });
+}
+
 }

@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -9,13 +10,17 @@ import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/choose_account_type_controller.dart';
+import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_renter_view.dart';
 import 'package:raynaa_app/app/settings/app_setting_controller.dart';
+import 'package:raynaa_app/app/user_controller.dart';
 
 class ChooseAccountTypeView extends StatelessWidget {
+  final UserController userController = Get.put(UserController());
   final ChooseAccountTypeController controller =
       Get.put(ChooseAccountTypeController());
+      final TruckController truckController = Get.put(TruckController());
   final AppSettingController appSettingController =
       Get.put(AppSettingController());
 
@@ -75,15 +80,19 @@ class ChooseAccountTypeView extends StatelessWidget {
                 text: StringAssetsConstants.next,
                 onPressed: () {
                   appSettingController.fetchAppSettings();
+                  truckController.fetchcategories();
 
-                  controller.selectedType.value == 0
-                      ? SnackBarCustom(
-                              title: 'خطا  ', message: 'يجب اختيار صنف')
-                          .show()
-                      : controller.selectedType.value == 1
-                          ? Get.to(SignInAsDriverView())
-                          : Get.to(SignInAsRenterView());
-                })
+                  if (controller.selectedType.value == 0) {
+                    SnackBarCustom(title: 'خطا', message: 'يجب اختيار صنف')
+                        .show();
+                  } else if (controller.selectedType.value == 1) {
+                    userController.chosenRole.value = "driver";
+                    Get.to(SignInAsDriverView());
+                  } else {
+                    userController.chosenRole.value = "renter";
+                    Get.to(SignInAsRenterView());
+                  }
+                }),
           ],
         ),
       ),

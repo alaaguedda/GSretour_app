@@ -7,6 +7,7 @@ import 'package:raynaa_app/app/core/components/items/date_picker_widget.dart';
 import 'package:raynaa_app/app/core/components/others/custom_dropdown.dart';
 import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
 import 'package:raynaa_app/app/core/components/others/image_picker_component.dart';
+import 'package:raynaa_app/app/core/components/others/input_page_shimmer.dart';
 import 'package:raynaa_app/app/core/components/others/multi_image_picker.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/endpoint_constants.dart';
@@ -17,6 +18,7 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/models/truck_model.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_driver_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/settings/app_setting_controller.dart';
@@ -26,8 +28,7 @@ class SignInAsDriverView extends StatelessWidget {
   // Instantiate the controller
 
   final TruckController truckController = Get.put(TruckController());
-  final SigninAsDriverController controller =
-      Get.put(SigninAsDriverController());
+  final UserController controller = Get.put(UserController());
   final AppSettingController appSettingController =
       Get.put(AppSettingController());
   @override
@@ -121,12 +122,8 @@ class SignInAsDriverView extends StatelessWidget {
                   // Based on current step, show the respective content
                   if (appSettingController.onLoadingAppSettings.value) {
                     return Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Container(
-                            height: 150.h,
-                            width: 150.w,
-                            child: CircularProgressIndicator()),
+                        Container(child: InputPageShimmer()),
                       ],
                     );
                   } else if (controller.currentStep.value == 0) {
@@ -148,12 +145,20 @@ class SignInAsDriverView extends StatelessWidget {
               ),
             ),
 
-            PrimaryButton(
-              text: StringAssetsConstants.next,
-              width: double.infinity,
-              height: 60.h,
-              onPressed: controller.nextStep,
-            ),
+            Obx(() {
+              return PrimaryButton(
+                text: controller.onLoadingUpdateUser.value
+                    ? "updating user ..."
+                    : truckController.onLoadingSubmitTruck.value
+                        ? "updating Truck ..."
+                        : controller.currentStep.value == 5
+                            ? StringAssetsConstants.confirm
+                            : StringAssetsConstants.next,
+                width: double.infinity,
+                height: 60.h,
+                onPressed: controller.nextStep,
+              );
+            }),
           ],
         ),
       ),
@@ -272,31 +277,89 @@ class SignInAsDriverView extends StatelessWidget {
 
   // Step 2: Radio Buttons
   Widget _buildStep2() {
+    final List<CategoryModel> staticCategories = List.generate(
+      20, // Change this number to make the list longer
+      (index) => CategoryModel(id: index + 1, name: "Category ${index + 1}"),
+    );
     return Expanded(
       child: SingleChildScrollView(
         child: Obx(() {
           return Column(
             children: [
-              CustomDropdown(
-                  items: ['نقل ركاب', 'شحن', 'توصيل', 'اشغال'],
-                  hintText: StringAssetsConstants.vehicalType),
+              // TODO  : categories from endpoint
+              // choose category and send it to endpoint in category variable
+              CustomDropdown<CategoryModel>(
+                unClickable: truckController.onLoadingcategories.value,
+                dropdownKey: "category",
+                hintText: "Select Category",
+                resetKey: "subCategory",
+                items: truckController.fetchedCategoryList.value?.data ?? [],
+                getName: (category) => category.name,
+                getId: (category) => category.id,
+                onChanged: (selectedCategory) {
+                  truckController.categoryId.value = selectedCategory.id;
+                  truckController.chosenCategoryName.value.value =
+                      selectedCategory.name;
+
+                  print(
+                      'this is the selcted category id ${truckController.categoryId.value}');
+                  truckController.fetchSubcategories(selectedCategory.id);
+                },
+              ),
+
               SizedBox(
                 height: 32.h,
               ),
-              CustomTextField(
-                  onChanged: (value) {
-                    truckController.numberOfRiders.value = value;
+
+              Obx(() {
+                return CustomDropdown<SubcategoryModel>(
+                  unClickable: truckController.onLoadingSubcategories.value,
+                  dropdownKey: "subcategory",
+                  hintText: truckController.onLoadingSubcategories.value
+                      ? "......"
+                      : "Select SubCategory",
+                  items:
+                      truckController.fetchedsubcategoryList.value?.data ?? [],
+                  getName: (Subcategory) => Subcategory.name,
+                  getId: (Subcategory) => Subcategory.id,
+                  onChanged: (selectedSubcategory) {
+                    truckController.subcategoryId.value =
+                        selectedSubcategory.id;
+                    truckController.chosenSubCategoryName.value.value =
+                        selectedSubcategory.name;
+                    print(
+                        'this is the selcted Subcategory id ${truckController.subcategoryId.value}');
+                    truckController.fetchTruckTypes(selectedSubcategory.id);
                   },
-                  labelText: StringAssetsConstants.numberOfRiders),
+                );
+              }),
               SizedBox(
                 height: 32.h,
               ),
-              CustomTextField(
-                  onChanged: (value) {
-                    truckController.vehicalType.value =
-                        int.tryParse(value) ?? -1;
-                  },
-                  labelText: StringAssetsConstants.vehicalType),
+
+              // TODO choose from dropdown   after sending the category and subcategory
+              Obx(() {
+                return truckController.onLoadingTruckType.value
+                    ? CircularProgressIndicator()
+                    : CustomDropdown<TruckTypeModel>(
+                        unClickable: truckController.onLoadingTruckType.value,
+                        dropdownKey: "trucktype",
+                        hintText: "Select truck Type",
+                        items:
+                            truckController.fetchedTruckTypeList.value?.data ??
+                                [],
+                        getName: (TruckType) => TruckType.name,
+                        getId: (TruckType) => TruckType.id,
+                        onChanged: (selectedTruckType) {
+                          truckController.truckTypeId.value =
+                              selectedTruckType.id;
+                          truckController.chosenTruckTypeName.value.value =
+                              selectedTruckType.name;
+                          print(
+                              'this is the selcted truck type id ${truckController.truckTypeId.value}');
+                        },
+                      );
+              }),
               SizedBox(
                 height: 32.h,
               ),
@@ -541,8 +604,9 @@ class SignInAsDriverView extends StatelessWidget {
                 SizedBox(width: 10.w),
                 Obx(() => GestureDetector(
                       onTap: () {
-                        controller.vihecalConfirmation.value =
-                            !controller.vihecalConfirmation.value;
+                        truckController.affiliatedWithAgency.value == 1
+                            ? truckController.affiliatedWithAgency.value = 0
+                            : truckController.affiliatedWithAgency.value = 1;
                       },
                       child: Container(
                         width: 30.w,
@@ -553,7 +617,7 @@ class SignInAsDriverView extends StatelessWidget {
                               width: 2.w),
                           borderRadius: BorderRadius.circular(4.r),
                         ),
-                        child: controller.vihecalConfirmation.value
+                        child: truckController.affiliatedWithAgency.value == 1
                             ? Center(
                                 child: Container(
                                   width: 20.w,
@@ -585,14 +649,23 @@ class SignInAsDriverView extends StatelessWidget {
               height: 6.h,
             ),
             appSettingController.affiliatedWithAgencySettings.value !=
-                    EndpointConstants.missing
-                ? MultiImagePickerComponent(
-                    initialSvg: ImagesConstants.idCard,
+                        EndpointConstants.missing &&
+                    truckController.affiliatedWithAgency.value == 1
+                ? ImagePickerComponent(
+                    initialSvg: ImagesConstants.document,
                     componentKey: 'agencyDocument',
-                    onImagesPicked: (List<File> images) {
-                      truckController.agencyDocument.value = images;
-                    },
-                  )
+                    onImagePicked: (File? image) {
+                      if (image != null) {
+                        truckController.agencyDocument.value = image;
+                      }
+                    })
+                // ? MultiImagePickerComponent(
+                //     initialSvg: ImagesConstants.idCard,
+                //     componentKey: 'agencyDocument',
+                //     onImagesPicked: (List<File> images) {
+                //       truckController.agencyDocument.value = images;
+                //     },
+                //   )
                 : Container(),
           ],
         ),
