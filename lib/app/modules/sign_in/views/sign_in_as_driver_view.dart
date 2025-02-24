@@ -10,6 +10,7 @@ import 'package:raynaa_app/app/core/components/others/image_picker_component.dar
 import 'package:raynaa_app/app/core/components/others/input_page_shimmer.dart';
 import 'package:raynaa_app/app/core/components/others/multi_image_picker.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/text_field_shimmer.dart';
 import 'package:raynaa_app/app/core/constants/endpoint_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -277,100 +278,105 @@ class SignInAsDriverView extends StatelessWidget {
 
   // Step 2: Radio Buttons
   Widget _buildStep2() {
-    final List<CategoryModel> staticCategories = List.generate(
-      20, // Change this number to make the list longer
-      (index) => CategoryModel(id: index + 1, name: "Category ${index + 1}"),
-    );
+    // final List<CategoryModel> staticCategories = List.generate(
+    //   20, // Change this number to make the list longer
+    //   (index) => CategoryModel(id: index + 1, name: "Category ${index + 1}"),
+    // );
     return Expanded(
       child: SingleChildScrollView(
-        child: Obx(() {
-          return Column(
-            children: [
-              // TODO  : categories from endpoint
-              // choose category and send it to endpoint in category variable
-              CustomDropdown<CategoryModel>(
-                unClickable: truckController.onLoadingcategories.value,
-                dropdownKey: "category",
-                hintText: "Select Category",
-                resetKey: "subCategory",
-                items: truckController.fetchedCategoryList.value?.data ?? [],
-                getName: (category) => category.name,
-                getId: (category) => category.id,
-                onChanged: (selectedCategory) {
-                  truckController.categoryId.value = selectedCategory.id;
-                  truckController.chosenCategoryName.value.value =
-                      selectedCategory.name;
+        child: Column(
+          children: [
+            // TODO  : categories from endpoint
+            // choose category and send it to endpoint in category variable
+            Obx(() {
+              return truckController.onLoadingcategories.value
+                  ? TextFieldShimmer()
+                  : CustomDropdown<CategoryModel>(
+                      unClickable: truckController.onLoadingcategories.value,
+                      dropdownKey: "category",
+                      hintText: "Select Category",
+                      resetKey: "subCategory",
+                      items:
+                          truckController.fetchedCategoryList.value?.data ?? [],
+                      getName: (category) => category.name,
+                      getId: (category) => category.id,
+                      onChanged: (selectedCategory) {
+                        truckController.categoryId.value = selectedCategory.id;
+                        truckController.chosenCategoryName.value =
+                            selectedCategory.name;
 
-                  print(
-                      'this is the selcted category id ${truckController.categoryId.value}');
-                  truckController.fetchSubcategories(selectedCategory.id);
+                        print(
+                            'this is the selected category id ${truckController.categoryId.value}');
+                        truckController.fetchSubcategories(selectedCategory.id);
+                      },
+                    );
+            }),
+
+            SizedBox(
+              height: 32.h,
+            ),
+
+            Obx(() {
+              return truckController.onLoadingSubcategories.value
+                  ? TextFieldShimmer()
+                  : CustomDropdown<SubcategoryModel>(
+                      unClickable: truckController.onLoadingSubcategories.value,
+                      dropdownKey: "subcategory",
+                      hintText: truckController.onLoadingSubcategories.value
+                          ? "......"
+                          : "Select SubCategory",
+                      items:
+                          truckController.fetchedsubcategoryList.value?.data ??
+                              [],
+                      getName: (Subcategory) => Subcategory.name,
+                      getId: (Subcategory) => Subcategory.id,
+                      onChanged: (selectedSubcategory) {
+                        truckController.subcategoryId.value =
+                            selectedSubcategory.id;
+                        truckController.chosenSubCategoryName.value =
+                            selectedSubcategory.name;
+                        print(
+                            'this is the selected Subcategory id ${truckController.subcategoryId.value}');
+                        truckController.fetchTruckTypes(selectedSubcategory.id);
+                      },
+                    );
+            }),
+            SizedBox(
+              height: 32.h,
+            ),
+
+            // TODO choose from dropdown   after sending the category and subcategory
+            Obx(() {
+              return truckController.onLoadingTruckType.value
+                  ? TextFieldShimmer()
+                  : CustomDropdown<TruckTypeModel>(
+                      unClickable: truckController.onLoadingTruckType.value,
+                      dropdownKey: "trucktype",
+                      hintText: "Select truck Type",
+                      items: truckController.fetchedTruckTypeList.value?.data ??
+                          [],
+                      getName: (TruckType) => TruckType.name,
+                      getId: (TruckType) => TruckType.id,
+                      onChanged: (selectedTruckType) {
+                        truckController.truckTypeId.value =
+                            selectedTruckType.id;
+                        truckController.chosenTruckTypeName.value =
+                            selectedTruckType.name;
+                        print(
+                            'this is the selected truck type id ${truckController.truckTypeId.value}');
+                      },
+                    );
+            }),
+            SizedBox(
+              height: 32.h,
+            ),
+            CustomTextField(
+                onChanged: (value) {
+                  truckController.vehicalWeight.value = value;
                 },
-              ),
-
-              SizedBox(
-                height: 32.h,
-              ),
-
-              Obx(() {
-                return CustomDropdown<SubcategoryModel>(
-                  unClickable: truckController.onLoadingSubcategories.value,
-                  dropdownKey: "subcategory",
-                  hintText: truckController.onLoadingSubcategories.value
-                      ? "......"
-                      : "Select SubCategory",
-                  items:
-                      truckController.fetchedsubcategoryList.value?.data ?? [],
-                  getName: (Subcategory) => Subcategory.name,
-                  getId: (Subcategory) => Subcategory.id,
-                  onChanged: (selectedSubcategory) {
-                    truckController.subcategoryId.value =
-                        selectedSubcategory.id;
-                    truckController.chosenSubCategoryName.value.value =
-                        selectedSubcategory.name;
-                    print(
-                        'this is the selcted Subcategory id ${truckController.subcategoryId.value}');
-                    truckController.fetchTruckTypes(selectedSubcategory.id);
-                  },
-                );
-              }),
-              SizedBox(
-                height: 32.h,
-              ),
-
-              // TODO choose from dropdown   after sending the category and subcategory
-              Obx(() {
-                return truckController.onLoadingTruckType.value
-                    ? CircularProgressIndicator()
-                    : CustomDropdown<TruckTypeModel>(
-                        unClickable: truckController.onLoadingTruckType.value,
-                        dropdownKey: "trucktype",
-                        hintText: "Select truck Type",
-                        items:
-                            truckController.fetchedTruckTypeList.value?.data ??
-                                [],
-                        getName: (TruckType) => TruckType.name,
-                        getId: (TruckType) => TruckType.id,
-                        onChanged: (selectedTruckType) {
-                          truckController.truckTypeId.value =
-                              selectedTruckType.id;
-                          truckController.chosenTruckTypeName.value.value =
-                              selectedTruckType.name;
-                          print(
-                              'this is the selcted truck type id ${truckController.truckTypeId.value}');
-                        },
-                      );
-              }),
-              SizedBox(
-                height: 32.h,
-              ),
-              CustomTextField(
-                  onChanged: (value) {
-                    truckController.vehicalWeight.value = value;
-                  },
-                  labelText: StringAssetsConstants.vehicalWeight),
-            ],
-          );
-        }),
+                labelText: StringAssetsConstants.vehicalWeight),
+          ],
+        ),
       ),
     );
   }
@@ -606,7 +612,8 @@ class SignInAsDriverView extends StatelessWidget {
                       onTap: () {
                         truckController.affiliatedWithAgency.value == 1
                             ? truckController.affiliatedWithAgency.value = 0
-                            : truckController.affiliatedWithAgency.value = 1;
+                            : truckController.agencyDocument.value = null;
+                        truckController.affiliatedWithAgency.value = 1;
                       },
                       child: Container(
                         width: 30.w,
@@ -633,32 +640,36 @@ class SignInAsDriverView extends StatelessWidget {
             SizedBox(
               height: 60.h,
             ),
-            Row(
-              children: [
-                SizedBox(
-                  width: 26.w,
-                ),
-                placeHolderText(
-                    color: MainColors.greyColor,
-                    text: StringAssetsConstants.agencyDocuments,
-                    fontSize: 20.sp,
-                    fontFamily: FontsFamilyAssetsConstants.bold),
-              ],
-            ),
-            SizedBox(
-              height: 6.h,
-            ),
             appSettingController.affiliatedWithAgencySettings.value !=
                         EndpointConstants.missing &&
                     truckController.affiliatedWithAgency.value == 1
-                ? ImagePickerComponent(
-                    initialSvg: ImagesConstants.document,
-                    componentKey: 'agencyDocument',
-                    onImagePicked: (File? image) {
-                      if (image != null) {
-                        truckController.agencyDocument.value = image;
-                      }
-                    })
+                ? Column(
+                    children: [
+                      Row(
+                        children: [
+                          SizedBox(
+                            width: 26.w,
+                          ),
+                          placeHolderText(
+                              color: MainColors.greyColor,
+                              text: StringAssetsConstants.agencyDocuments,
+                              fontSize: 20.sp,
+                              fontFamily: FontsFamilyAssetsConstants.bold),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 6.h,
+                      ),
+                      ImagePickerComponent(
+                          initialSvg: ImagesConstants.document,
+                          componentKey: 'agencyDocument',
+                          onImagePicked: (File? image) {
+                            if (image != null) {
+                              truckController.agencyDocument.value = image;
+                            }
+                          }),
+                    ],
+                  )
                 // ? MultiImagePickerComponent(
                 //     initialSvg: ImagesConstants.idCard,
                 //     componentKey: 'agencyDocument',

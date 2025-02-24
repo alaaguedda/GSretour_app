@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AnimationAllDirection extends StatefulWidget {
   final Widget child;
@@ -26,6 +25,7 @@ class _AnimationAllDirectionState extends State<AnimationAllDirection>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<Offset> _animation;
+  late Animation<double> _opacityAnimation;
 
   @override
   void initState() {
@@ -64,6 +64,17 @@ class _AnimationAllDirectionState extends State<AnimationAllDirection>
       ),
     );
 
+    _opacityAnimation = Tween<double>(
+      begin: 0, // Start completely transparent
+      end: 1,   // Fully visible
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Interval(0.2, 1, curve: Curves.easeIn), 
+        // Stays at low opacity for 50% of the animation time, then fades in
+      ),
+    );
+
     // Start animation after the specified delay
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Future.delayed(Duration(milliseconds: widget.after), () {
@@ -81,11 +92,14 @@ class _AnimationAllDirectionState extends State<AnimationAllDirection>
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: _animation,
+      animation: _controller,
       builder: (context, child) {
         return Transform.translate(
           offset: _animation.value,
-          child: widget.child,
+          child: Opacity(
+            opacity: _opacityAnimation.value,
+            child: widget.child,
+          ),
         );
       },
     );

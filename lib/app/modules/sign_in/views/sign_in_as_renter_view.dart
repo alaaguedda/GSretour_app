@@ -72,13 +72,17 @@ class SignInAsRenterView extends StatelessWidget {
               child: SingleChildScrollView(child: _buildStep()),
             ),
 
-            PrimaryButton(
-              text: 'التالي',
-              width: double.infinity,
-              height: 60.h,
-              onPressed: () {
-                controller.updateUser();
-              },
+            Obx((){
+              return PrimaryButton(
+                text: controller.onLoadingUpdateUser.value?'updating user ...': 'التالي',
+                width: double.infinity,
+                height: 60.h,
+                onPressed: () {
+                  controller.nextStep();
+                },
+              );
+            }
+              
             ),
           ],
         ),
@@ -102,12 +106,18 @@ class SignInAsRenterView extends StatelessWidget {
         ),
         // Top Text
         CustomTextField(
+          onChanged: (value) {
+                        controller.fullName.value = value;
+                      },
           labelText: StringAssetsConstants.fullName,
         ),
         SizedBox(
           height: 15.h,
         ),
         CustomTextField(
+          onChanged: (value) {
+                        controller.phoneNumber.value = value;
+                      },
           labelText: StringAssetsConstants.phoneNumber,
         ),
         SizedBox(
@@ -131,8 +141,10 @@ class SignInAsRenterView extends StatelessWidget {
         ImagePickerComponent(
             initialSvg: ImagesConstants.idCard,
             componentKey: StorageKeysConstants.renterIdCard,
-            onImagePicked: (File? images) {
-               
+            onImagePicked: (File? image) {
+               if (image != null) {
+                  controller.IdCard.value = image;
+                }
               },),
         SizedBox(
           height: 32.h,
@@ -155,8 +167,10 @@ class SignInAsRenterView extends StatelessWidget {
         ImagePickerComponent(
             initialSvg: ImagesConstants.selfieWithCard,
             componentKey: StorageKeysConstants.renterSelfie,
-             onImagePicked: (File? images) {
-               
+             onImagePicked: (File? image) {
+               if (image != null) {
+                  controller.selfieIdCard.value = image;
+                }
               },),
         SizedBox(
           height: 32.h,

@@ -35,7 +35,7 @@ class TruckController extends GetxController {
     });
   }
 
-  var chosenCategoryName = RxnString().obs;
+  var chosenCategoryName = RxnString();
 
   Rx<PaginationModel<CategoryModel>?> fetchedCategoryList =
       PaginationModel<CategoryModel>().obs;
@@ -94,7 +94,7 @@ class TruckController extends GetxController {
     });
   }
 
-  var chosenSubCategoryName = RxnString().obs;
+  var chosenSubCategoryName = RxnString();
   Rx<PaginationModel<SubcategoryModel>?> fetchedsubcategoryList =
       PaginationModel<SubcategoryModel>().obs;
 
@@ -152,7 +152,7 @@ class TruckController extends GetxController {
     });
   }
 
-  var chosenTruckTypeName = RxnString().obs;
+  var chosenTruckTypeName = RxnString();
   Rx<PaginationModel<TruckTypeModel>?> fetchedTruckTypeList =
       PaginationModel<TruckTypeModel>().obs;
 
@@ -208,43 +208,78 @@ class TruckController extends GetxController {
 
   RxBool onLoadingSubmitTruck = false.obs;
 
-
   Future<void> submitTruck() async {
-  TruckProvider()
-      .createTruck(
-    categoryId: categoryId.value,
-    subcategoryId: subcategoryId.value,
-    truckTypeId: truckTypeId.value,
-    serialNumber: serialNumber.value,
-    insuranceExpiryDate: insuranceExpiryDate.value,
-    nextInspectionDate: nextInspectionDate.value,
-    affiliatedWithAgency: affiliatedWithAgency.value,
-    agencyDocument: agencyDocument.value,
-    drivingLicense: drivingLicense.value,
-    grayCard: grayCard.value,
-    inspectionCertificate: inspectionCertificate.value,
-    insuranceCertificate: insuranceCertificate.value,
-    images: truckImages.isNotEmpty ? truckImages : null,
-    onLoading: () => onLoadingSubmitTruck(true),
-    onFinal: () => onLoadingSubmitTruck(false),
-  ).then((value) {
-    if (value) {
-      print('Truck Created Successfully');
-      showSuccessDialog();
-    }
-  });
-}
+    TruckProvider()
+        .createTruck(
+      categoryId: categoryId.value,
+      subcategoryId: subcategoryId.value,
+      truckTypeId: truckTypeId.value,
+      serialNumber: serialNumber.value,
+      insuranceExpiryDate: insuranceExpiryDate.value,
+      nextInspectionDate: nextInspectionDate.value,
+      affiliatedWithAgency: affiliatedWithAgency.value,
+      agencyDocument: agencyDocument.value,
+      drivingLicense: drivingLicense.value,
+      grayCard: grayCard.value,
+      inspectionCertificate: inspectionCertificate.value,
+      insuranceCertificate: insuranceCertificate.value,
+      images: truckImages.isNotEmpty ? truckImages : null,
+      onLoading: () => onLoadingSubmitTruck(true),
+      onFinal: () => onLoadingSubmitTruck(false),
+    )
+        .then((value) {
+      if (value) {
+        print('Truck Created Successfully');
+        Get.dialog(
+      SubmitSuccessDialog(
+        successText: 'Truck created successfully',
+      ),
+      barrierDismissible: false,
+    ).then((_) {
+      // This will execute after the dialog is dismissed
+      Get.offAll(MainPage());
+    });
+      }
+    });
+  }
 
-void showSuccessDialog() {
-  Get.dialog(
-    SubmitSuccessDialog(
-      successText: 'Truck created successfully',
-    ),
-    barrierDismissible: false,
-  ).then((_) {
-    // This will execute after the dialog is dismissed
-    Get.offAll(MainPage());
-  });
-}
+  
 
+  RxBool onLoadingUpdateTruck = false.obs;
+
+  Future<void> updateTruck() async {
+    TruckProvider()
+        .updateTruck(
+      categoryId: categoryId.value,
+      subcategoryId: subcategoryId.value,
+      truckTypeId: truckTypeId.value,
+      serialNumber: serialNumber.value,
+      insuranceExpiryDate: insuranceExpiryDate.value,
+      nextInspectionDate: nextInspectionDate.value,
+      affiliatedWithAgency: affiliatedWithAgency.value,
+      agencyDocument: agencyDocument.value,
+      drivingLicense: drivingLicense.value,
+      grayCard: grayCard.value,
+      inspectionCertificate: inspectionCertificate.value,
+      insuranceCertificate: insuranceCertificate.value,
+      images: truckImages.isNotEmpty ? truckImages : null,
+      onLoading: () => onLoadingSubmitTruck(true),
+      onFinal: () => onLoadingSubmitTruck(false),
+    )
+        .then((value) {
+      if (value) {
+        print('Truck updated Successfully');
+
+        Get.dialog(
+          SubmitSuccessDialog(
+            successText: 'Truck updated successfully',
+          ),
+          barrierDismissible: false,
+        ).then((_) {
+          // This will execute after the dialog is dismissed
+          Get.back();
+        });
+      }
+    });
+  }
 }

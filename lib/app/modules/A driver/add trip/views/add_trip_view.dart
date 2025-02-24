@@ -15,9 +15,12 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/trip_sammury_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 
 class AddTripView extends StatelessWidget {
-  final GoogleMapViewController controller = Get.put(GoogleMapViewController());
+  final GoogleMapViewController googleMapViewController =
+      Get.put(GoogleMapViewController());
+  final TripController tripController = Get.put(TripController());
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +93,8 @@ class AddTripView extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: FontsFamilyAssetsConstants.bold,
                         ),
-                        controller: controller.startLocationController,
+                        controller:
+                            googleMapViewController.startLocationController,
                         readOnly: true,
                         decoration: InputDecoration(
                           labelText: StringAssetsConstants.startLocation,
@@ -102,9 +106,10 @@ class AddTripView extends StatelessWidget {
                           ),
                         ),
                         onTap: () {
-                          controller.locationType.value = 0;
-                          controller.initialPosition =
-                              controller.startSelectedLocation.value;
+                          googleMapViewController.locationType.value = 0;
+                          googleMapViewController.initialPosition =
+                              googleMapViewController
+                                  .startSelectedLocation.value;
                           // Set type to start location
                           Get.to(() => GoogleMapView());
                         },
@@ -179,7 +184,8 @@ class AddTripView extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: FontsFamilyAssetsConstants.bold,
                         ),
-                        controller: controller.endLocationController,
+                        controller:
+                            googleMapViewController.endLocationController,
                         readOnly: true,
                         decoration: InputDecoration(
                           labelText: StringAssetsConstants.endLocation,
@@ -191,10 +197,10 @@ class AddTripView extends StatelessWidget {
                           ),
                         ),
                         onTap: () {
-                          controller.locationType.value =
-                              1;
-                               controller.initialPosition =
-                              controller.endSelectedLocation.value; // Set type to end location
+                          googleMapViewController.locationType.value = 1;
+                          googleMapViewController.initialPosition =
+                              googleMapViewController.endSelectedLocation
+                                  .value; // Set type to end location
                           Get.to(() => GoogleMapView());
                         },
                       ),
@@ -254,6 +260,10 @@ class AddTripView extends StatelessWidget {
                         height: 10.h,
                       ),
                       DatePickerWidget(
+                        onDatePicked: (pickedDate) {
+                          tripController.selectedDate.value = pickedDate;
+                          tripController.updateStartsAt();
+                        },
                         initialDateText: StringAssetsConstants.selectDate,
                       ),
                       SizedBox(
@@ -281,7 +291,13 @@ class AddTripView extends StatelessWidget {
                       SizedBox(
                         height: 10.h,
                       ),
-                      DurationPickerWidget(),
+                      DurationPickerWidget(
+                        onDurationPicked: (pickedDuration) {
+                          tripController.selectedDuration.value =
+                              pickedDuration;
+                              tripController.updateStartsAt();
+                        },
+                      ),
                       SizedBox(
                         height: 100.h,
                       )
@@ -378,7 +394,8 @@ class AddTripView extends StatelessWidget {
             PrimaryButton(
                 text: StringAssetsConstants.next,
                 onPressed: () {
-                  Get.to(TripSammuryView());
+                  // Get.to(TripSammuryView());
+                  tripController.submitTrip();
                 }),
           ],
         ),

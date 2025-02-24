@@ -26,6 +26,11 @@ class GoogleMapViewController extends GetxController {
   LatLng? initialPosition;
   var isPopupVisible = true.obs;
 
+  var startWilaya = RxnString();
+  var endWilaya = RxnString();
+  var startWilayaCode = RxnInt();
+  var endWilayaCode = RxnInt();
+
   BitmapDescriptor? customIcon;
 
   // Function to close the popup
@@ -83,16 +88,25 @@ class GoogleMapViewController extends GetxController {
         String? postalCode = data['address']['postcode'];
 
         // Get the first two digits if postal code exists and has at least 2 characters
-        String? wilayaCode;
-        if (postalCode != null && postalCode.length >= 2) {
-          wilayaCode = postalCode.substring(0, 2);
-        }
+        
+        
 
         selectedAddress.value = _formatAddress(baladia, city, country);
         locationController.text = selectedAddress.value;
-        locationType == 0
-            ? startLocationController.text = selectedAddress.value
-            : endLocationController.text = selectedAddress.value;
+        if (locationType.value == 0) {
+          startWilaya.value = city;
+          startLocationController.text = selectedAddress.value;
+          if (postalCode != null && postalCode.length >= 2) {
+          startWilayaCode.value = int.tryParse(postalCode.substring(0, 2)) ?? 0;
+        }
+        } else {
+          endWilaya.value = city;
+          endLocationController.text = selectedAddress.value;
+          if (postalCode != null && postalCode.length >= 2) {
+          endWilayaCode.value = int.tryParse(postalCode.substring(0, 2)) ?? 0;
+        }
+        }
+
         isLoading.value = false;
       } else {
         selectedAddress.value = 'Address not found';
@@ -110,7 +124,7 @@ class GoogleMapViewController extends GetxController {
     if (city != null) parts.add(city);
     if (country != null) parts.add(country);
     return parts.join(', ');
-  }   
+  }
 
   Future<void> searchLocation(String query) async {
     try {

@@ -77,7 +77,8 @@ class DurationPickerWidget extends StatelessWidget {
                 onPressed: () => Navigator.of(context).pop(
                   Duration(
                       hours: controller.selectedHours.value,
-                      minutes: controller.selectedMinutes.value),
+                      minutes: controller.selectedMinutes.value,
+                      seconds: 00),
                 ),
                 child: const Text('OK'),
               ),
@@ -128,5 +129,6 @@ class DurationPickerWidget extends StatelessWidget {
 class DurationPickerController extends GetxController {
   var selectedHours = 0.obs;
   var selectedMinutes = 0.obs;
+  var selectedSeconds = 0.obs;
   var selectedDuration = Rx<Duration?>(null);
 }

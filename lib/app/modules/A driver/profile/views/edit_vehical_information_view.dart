@@ -12,8 +12,13 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/animation_boom.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
+import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
+import 'package:raynaa_app/app/user_controller.dart';
 
 class EditVehicalInformationView extends StatelessWidget {
+  final TruckController truckController = Get.put(TruckController());
+  final UserController userController = Get.put(UserController());
   final RxList<int> selectedIndexes = <int>[].obs;
 
   EditVehicalInformationView({Key? key}) : super(key: key);
@@ -52,7 +57,7 @@ class EditVehicalInformationView extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 24.h),
-        
+
               // Big PNG Image
               BoomAnimation(
                 child: Center(
@@ -65,7 +70,7 @@ class EditVehicalInformationView extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 26.h),
-        
+
               // Orange Divider
               FadedDivider(
                 color: MainColors.primaryColor,
@@ -73,7 +78,7 @@ class EditVehicalInformationView extends StatelessWidget {
                 width: 390.w,
               ),
               SizedBox(height: 16.h),
-        
+
               // First Row with Text
               Row(
                 children: [
@@ -88,7 +93,7 @@ class EditVehicalInformationView extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 16.h),
-        
+
               // First Row with Two Texts
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -112,19 +117,18 @@ class EditVehicalInformationView extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 4.h),
-        
+
               // Similar Rows
               _buildDetailRow(StringAssetsConstants.vehicalModel, "Corolla"),
               _buildDetailRow(StringAssetsConstants.vehicalWeight, "2022"),
               _buildDetailRow(StringAssetsConstants.vehicalNumber, "White"),
               SizedBox(height: 16.h),
-        
+
               // Section Header
               Row(
                 children: [
                   TypingText(
-                    text :
-                    StringAssetsConstants.photosAndPapers,
+                    text: StringAssetsConstants.photosAndPapers,
                     style: TextStyle(
                       fontSize: 20.sp,
                       fontWeight: FontWeight.w600,
@@ -134,7 +138,7 @@ class EditVehicalInformationView extends StatelessWidget {
                 ],
               ),
               SizedBox(height: 16.h),
-        
+
               // Feature Rows with Checkboxes
               _buildFeatureRow(0, StringAssetsConstants.vehicalPhotos),
               _buildFeatureRow(1, StringAssetsConstants.greyCard),
@@ -143,9 +147,16 @@ class EditVehicalInformationView extends StatelessWidget {
               _buildFeatureRow(4, StringAssetsConstants.scannerCertificate),
               _buildFeatureRow(5, StringAssetsConstants.agencyDocuments),
               SizedBox(height: 36.h),
-        
+
               // Empty Container
-              Center(child: PrimaryButton(text: 'تاكيد', onPressed: () {}))
+              Center(
+                  child: PrimaryButton(
+                      text: 'تاكيد',
+                      onPressed: () {
+                        userController.updateTruckState.value = true;
+                        print("this is the step ${userController.currentStep.value}");
+                        Get.to(SignInAsDriverView());
+                      }))
             ],
           ),
         ),

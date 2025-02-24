@@ -11,9 +11,10 @@ class ShimmerComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: MainColors.disableColor(context)!,
-      highlightColor: Colors.grey[400]!,
+      baseColor: MainColors.disableColor(context) ?? Colors.grey[300]!, // Provide a default color
+      highlightColor: Color.fromARGB(255, 232, 231, 231)!,
       child: child,
     );
   }
 }
+

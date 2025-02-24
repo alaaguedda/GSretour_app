@@ -218,7 +218,7 @@ class OrderFilterView extends StatelessWidget {
                       getId: (category) => category.id,
                       onChanged: (selectedCategory) {
                         truckController.categoryId.value = selectedCategory.id;
-                        truckController.chosenCategoryName.value.value =
+                        truckController.chosenCategoryName.value =
                             selectedCategory.name;
                       },
                     ),

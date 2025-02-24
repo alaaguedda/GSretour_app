@@ -15,12 +15,14 @@ import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/transportatio
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/my_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/search%20orders/search_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/seek%20help/seek_help_view.dart'; // For SVG handling
 
 class HomeView extends StatelessWidget {
+ final TripController tripController = Get.put(TripController());
   final GoogleMapViewController googleMapViewController =
       Get.put(GoogleMapViewController());
   final HomeController homeController = Get.put(HomeController());
@@ -141,6 +143,7 @@ class HomeView extends StatelessWidget {
                               svgPath: IconsConstatns.MyTrip,
                               indicatorText: StringAssetsConstants.myTrips,
                               onTap: () {
+                                tripController.fetchtrips();
                                 Get.to(MyTripView());
                               }),
                         ),

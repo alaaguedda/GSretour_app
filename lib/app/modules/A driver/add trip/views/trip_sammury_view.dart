@@ -17,8 +17,10 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 
 class TripSammuryView extends GetView<HomeController> {
+  final TripController tripController = Get.put(TripController());
   TripSammuryView({Key? key}) : super(key: key);
 
   @override
@@ -45,7 +47,7 @@ class TripSammuryView extends GetView<HomeController> {
             PrimaryButton(
                 text: StringAssetsConstants.finishOrder,
                 onPressed: () {
-                  Get.to(TripSammuryView());
+                 tripController.submitTrip();
                 }),
           ],
         ),

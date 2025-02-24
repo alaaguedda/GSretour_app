@@ -18,6 +18,7 @@ import 'package:raynaa_app/main_page.dart';
 
 class UserController extends GetxController {
   final TruckController truckController = Get.put(TruckController());
+
   var selectedGender = ''.obs;
   var userName = RxnString();
   var chosenRole = RxnString();
@@ -27,30 +28,47 @@ class UserController extends GetxController {
   RxBool isLoadingLogoutUser = false.obs;
   Rx<UserModel?> currentUser = Rx<UserModel?>(null);
   var pickedFile = Rxn<File>();
-
   var currentStep = 0.obs;
   var vihecalConfirmation = false.obs;
   var confirmation = false.obs;
-
-  Future<void> nextStep() async {
-    if (currentStep == 0) {
-      checkStep1();
-    } else if (1 <= currentStep.value && currentStep.value < 5) {
-      currentStep++;
-    } else if (currentStep.value == 5) {
-      truckController.submitTruck();
-    }
-  }
-
-  void previousStep() {
-    if (currentStep > 0) {
-      currentStep--;
-    }
-  }
+  var updateTruckState = false.obs; // Ensure this exists in your controller
 
   @override
   void onInit() {
     super.onInit();
+    
+    // Listen for changes in updateTruckState and update currentStep dynamically
+    ever(updateTruckState, (value) {
+      if (value) {
+        currentStep.value = 1;
+      }
+    });
+  }
+
+  Future<void> nextStep() async {
+    if (currentStep.value == 0 || chosenRole.value == "renter") {
+      checkStep1();
+    } else if (1 <= currentStep.value && currentStep.value < 5) {
+      currentStep.value++;
+    } else if (currentStep.value == 5 && !updateTruckState.value) {
+      truckController.submitTruck();
+    }else if(currentStep.value == 5 && updateTruckState.value){
+      truckController.updateTruck();
+    }
+  }
+
+  void previousStep() {
+    if (updateTruckState.value) {
+      // Prevent going below step 1
+      if (currentStep.value > 1) {
+        currentStep.value--;
+      }
+    } else {
+      // Normal flow
+      if (currentStep.value > 0) {
+        currentStep.value--;
+      }
+    }
   }
 
   void updateImage(File file) {
@@ -61,6 +79,8 @@ class UserController extends GetxController {
   void selectGender(String gender) {
     selectedGender.value = gender;
   }
+
+
 ///////////////
 
   Future<void> logoutUser() async {
@@ -164,6 +184,7 @@ class UserController extends GetxController {
         mobile.value = fetchedUser.phone;
         truck.value = fetchedUser.truck;
         role.value = fetchedUser.role;
+         
       } else {
         print('No user fetched');
       }
