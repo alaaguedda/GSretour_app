@@ -1,5 +1,6 @@
 class TruckModel {
   final int id;
+  final String? truckType;
   final int truckTypeId;
   final int subcategoryId;
   final int categoryId;
@@ -7,15 +8,16 @@ class TruckModel {
   final String? grayCard;
   final String? drivingLicense;
   final String? insuranceCertificate;
-  final String insuranceExpiryDate;
+  final String? insuranceExpiryDate; // Now nullable
   final String? inspectionCertificate;
-  final String nextInspectionDate;
+  final String? nextInspectionDate; // Now nullable
   final int affiliatedWithAgency;
   final String? agencyDocument;
   final List<String> images;
 
   TruckModel({
     required this.id,
+     this.truckType,
     required this.truckTypeId,
     required this.subcategoryId,
     required this.categoryId,
@@ -23,9 +25,9 @@ class TruckModel {
     this.grayCard,
     this.drivingLicense,
     this.insuranceCertificate,
-    required this.insuranceExpiryDate,
+    this.insuranceExpiryDate,
     this.inspectionCertificate,
-    required this.nextInspectionDate,
+    this.nextInspectionDate,
     required this.affiliatedWithAgency,
     this.agencyDocument,
     required this.images,
@@ -34,6 +36,7 @@ class TruckModel {
   factory TruckModel.fromJson(Map<String, dynamic> json) {
     return TruckModel(
       id: json['id'],
+      truckType: json['truck_type'],
       truckTypeId: json['truck_type_id'],
       subcategoryId: json['subcategory_id'],
       categoryId: json['category_id'],
@@ -46,27 +49,27 @@ class TruckModel {
       nextInspectionDate: json['next_inspection_date'],
       affiliatedWithAgency: json['affiliated_with_agency'],
       agencyDocument: json['agency_document'],
-      images: List<String>.from(json['images']),
+      images: json['images'] != null ? List<String>.from(json['images']) : [],
     );
   }
 
   Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['id'] = id;
-    data['truck_type_id'] = truckTypeId;
-    data['subcategory_id'] = subcategoryId;
-    data['category_id'] = categoryId;
-    data['serial_number'] = serialNumber;
-    data['gray_card'] = grayCard;
-    data['driving_license'] = drivingLicense;
-    data['insurance_certificate'] = insuranceCertificate;
-    data['insurance_expiry_date'] = insuranceExpiryDate;
-    data['inspection_certificate'] = inspectionCertificate;
-    data['next_inspection_date'] = nextInspectionDate;
-    data['affiliated_with_agency'] = affiliatedWithAgency;
-    data['agency_document'] = agencyDocument;
-    data['images'] = images;
-    return data;
+    return {
+      'id': id,
+      'truck_type_id': truckTypeId,
+      'subcategory_id': subcategoryId,
+      'category_id': categoryId,
+      'serial_number': serialNumber,
+      'gray_card': grayCard,
+      'driving_license': drivingLicense,
+      'insurance_certificate': insuranceCertificate,
+      'insurance_expiry_date': insuranceExpiryDate,
+      'inspection_certificate': inspectionCertificate,
+      'next_inspection_date': nextInspectionDate,
+      'affiliated_with_agency': affiliatedWithAgency,
+      'agency_document': agencyDocument,
+      'images': images,
+    };
   }
 }
 
@@ -100,7 +103,12 @@ class SubcategoryModel {
   final String name;
   final String? image;
 
-  SubcategoryModel({required this.id, required this.categoryId, required this.name, this.image});
+  SubcategoryModel({
+    required this.id,
+    required this.categoryId,
+    required this.name,
+    this.image,
+  });
 
   factory SubcategoryModel.fromJson(Map<String, dynamic> json) {
     return SubcategoryModel(

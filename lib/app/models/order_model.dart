@@ -1,85 +1,75 @@
-class OrderList {
-  List<OrderModel>? companyItems;
-
-  OrderList({this.companyItems});
-
-  factory OrderList.fromJson(Map<String, dynamic> json) {
-    final companiesJson = json['data']['data'] as List<dynamic>?;
-
-    return OrderList(
-      companyItems: companiesJson?.map((companyJson) {
-        return OrderModel.fromJson(companyJson);
-      }).toList(),
-    );
-  }
-}
+import 'package:intl/intl.dart';
+import 'package:raynaa_app/app/models/truck_model.dart';
 
 class OrderModel {
-  final int companyId;
-  final String name;
-  final String? description;
-  final String address;
-  final int maxPerStar;
-  final String? avgRating;
-  final int categoryId;
-  final int companyStatus;
-  final int status;
-  final bool isBookmarked;
-  final bool isSpiecial;
-  final String logoPath;
-  final List<String> avatars;
+  final String orderId;
+  final String startingWilaya;
+  final String arrivalWilaya;
+  final int startingWilayaId;
+  final int arrivalWilayaId;
+  final double startingPointLongitude;
+  final double startingPointLatitude;
+  final double arrivalPointLongitude;
+  final double arrivalPointLatitude;
+  final TruckModel truck;
+  final double distance;
+  final String startsAt;
+  final String startAtDate;
+  final String startAtTime;
 
   OrderModel({
-    required this.companyId,
-    required this.name,
-    this.description,
-    required this.address,
-    required this.maxPerStar,
-    this.avgRating,
-    required this.categoryId,
-    required this.companyStatus,
-    required this.status,
-    required this.isBookmarked,
-    required this.isSpiecial,
-    required this.logoPath,
-    required this.avatars,
-  });
+    required this.orderId,
+    required this.startingWilaya,
+    required this.arrivalWilaya,
+    required this.startingWilayaId,
+    required this.arrivalWilayaId,
+    required this.startingPointLongitude,
+    required this.startingPointLatitude,
+    required this.arrivalPointLongitude,
+    required this.arrivalPointLatitude,
+    required this.truck,
+    required this.distance,
+    required this.startsAt,
+  })  : startAtDate = DateFormat('yyyy-MM-dd').format(DateTime.parse(startsAt)),
+        startAtTime = DateFormat('HH:mm:ss').format(DateTime.parse(startsAt));
 
   factory OrderModel.fromJson(Map<String, dynamic> json) {
-    return OrderModel(
-      companyId: json['id'] ?? -1,
-      name: json['name'] ?? '',
-      description: json['description'],
-      address: json['address'] ?? '',
-      maxPerStar: (json['MaxPercStar'] == null || json['MaxPercStar'] == 0)
-          ? 2
-          : json['MaxPercStar'],
-      avgRating: json['avg_rating']?.toString() ?? '0.0',
-      categoryId: json['category_id'] ?? 0,
-      companyStatus: json['company_status'] ?? 2,
-      status: json['status'] ?? 0,
-      isBookmarked: json['is_bookmarked'] ?? false,
-      isSpiecial: json['is_special_calc'] ?? false,
-      logoPath: json['image'] ?? '',
-      avatars: List<String>.from(json['avatars'] ?? []),
-    );
+  double parseDouble(dynamic value) {
+    if (value == null) return 0.0;
+    if (value is num) return value.toDouble();
+    if (value is String) return double.tryParse(value) ?? 0.0;
+    return 0.0;
   }
 
+  return OrderModel(
+    orderId: json['id'] ?? '',
+    startingWilaya: json['starting_wilaya'] ?? '',
+    arrivalWilaya: json['arrival_wilaya'] ?? '',
+    startingWilayaId: json['starting_wilaya_id'] ?? 0,
+    arrivalWilayaId: json['arrival_wilaya_id'] ?? 0,
+    startingPointLongitude: parseDouble(json['starting_point_longitude']),
+    startingPointLatitude: parseDouble(json['starting_point_latitude']),
+    arrivalPointLongitude: parseDouble(json['arrival_point_longitude']),
+    arrivalPointLatitude: parseDouble(json['arrival_point_latitude']),
+    truck:  TruckModel.fromJson(json['truck']),
+    distance: parseDouble(json['distance']),
+    startsAt: json['starts_at'] ?? '',
+  );
+}
+
+
+
+
   Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['id'] = companyId;
-    data['name'] = name;
-    data['description'] = description;
-    data['address'] = address;
-    data['MaxPercStar'] = maxPerStar;
-    data['avg_rating'] = avgRating;
-    data['category_id'] = categoryId;
-    data['company_status'] = companyStatus;
-    data['status'] = status;
-    data['is_bookmarked'] = isBookmarked;
-    data['is_special_calc'] = isSpiecial;
-    data['image'] = logoPath;
-    data['avatars'] = avatars;
-    return data;
+    return {
+      'starting_wilaya_id': startingWilayaId,
+      'arrival_wilaya_id': arrivalWilayaId,
+      'starting_point_longitude': startingPointLongitude,
+      'starting_point_latitude': startingPointLatitude,
+      'arrival_point_longitude': arrivalPointLongitude,
+      'arrival_point_latitude': arrivalPointLatitude,
+      'distance': distance,
+      'starts_at': startsAt,
+    };
   }
 }

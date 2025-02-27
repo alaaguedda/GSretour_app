@@ -13,146 +13,117 @@ import 'package:raynaa_app/app/models/api_respoces.dart';
 import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 
-
-class CompanyProvider {
+class ShipmentProvider {
   /////////////////////
-  Future<bool> submitCompany({
-    int? categoryId = 0,
-    String? companyName,
-    String? description,
-    String? address,
-    String? domain,
-    String? email,
-    String? facebook,
-    String? instagram,
-    String? mobile,
-    File? image,
-    List<File>? pictures,
+  ///
+
+  Future<bool> LinkTripWithShipment({
+    int? shipmentId,
+    int? TripId,
     required Function onLoading,
     required Function onFinal,
   }) async {
-    List<dio.MultipartFile>? pictureFiles;
-
-    // If pictures is not null and contains files, convert them to MultipartFile
-    if (pictures != null && pictures.isNotEmpty) {
-      // Use await to get the list of MultipartFile
-      pictureFiles = await Future.wait(pictures.map((file) async {
-        return dio.MultipartFile.fromFile(file.path, filename: file.path);
-      })).then(
-          (value) => value.toList()); // Ensuring we get a List<MultipartFile>
-    }
-    print(await LocalStorageService.loadData(
-        key: StorageKeysConstants.userToken, type: DataTypes.string));
-    print('the values $categoryId , $companyName , $description , $image');
-    pictures!.forEach((element) {
-      print(element);
-    });
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/company/store',
+      endPoint: '/order/link',
       requestType: HttpRequestTypes.post,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
       data: dio.FormData.fromMap({
-        'name': companyName,
-        'category_id': categoryId, // Nullable
-        'description': description, // Nullable
-        'address': address, // Address is null for now
-        'email': 'email@example.com',
-        if (domain != null && domain.isNotEmpty) 'domain': domain,
-        'facebook_username': facebook,
-        'instagram_username': instagram,
-        'mobile': mobile,
-        if (image != null)
-          'image': await dio.MultipartFile.fromFile(image.path,
-              filename: image!.path), // Uploading the logo
-
-        for (int i = 0; i < pictures.length; i++)
-          'pictures[$i]': await dio.MultipartFile.fromFile(pictures[i].path,
-              filename: pictures[i].path),
+        'order_id': shipmentId,
+        'trip_id': TripId,
       }),
     );
 
-    print('okokok::: ${response?.body["company"]}');
-    if (response?.body != null) {
-      return true;
-    } else {
-      return false;
-    }
+    print('order response::: ${response?.body}');
+    return response?.body != null;
+  }
+
+  //////////////////////////
+
+  Future<bool> submitShipment({
+    int? startingWilayaId,
+    int? arrivalWilayaId,
+    double? startingPointLongitude,
+    double? startingPointLatitude,
+    double? arrivalPointLongitude,
+    double? arrivalPointLatitude,
+    double? distance,
+    String? startsAt,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    print(await LocalStorageService.loadData(
+        key: StorageKeysConstants.userToken, type: DataTypes.string));
+    print(
+        'Trip details: $startingWilayaId, $arrivalWilayaId, $startingPointLongitude, $startingPointLatitude, $arrivalPointLongitude, $arrivalPointLatitude, $distance, $startsAt');
+
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/order/create',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        'starting_wilaya_id': startingWilayaId,
+        'arrival_wilaya_id': arrivalWilayaId,
+        'starting_point_longitude': startingPointLongitude,
+        'starting_point_latitude': startingPointLatitude,
+        'arrival_point_longitude': arrivalPointLongitude,
+        'arrival_point_latitude': arrivalPointLatitude,
+        'distance': distance,
+        'starts_at': startsAt,
+      }),
+    );
+
+    print('order response::: ${response?.body}');
+    return response?.body != null;
   }
   /////////////////////////////////////
 
-  Future<bool> UpdateCompany({
-    int? categoryId = 0,
-    int? companyId = -1,
-    String? companyName,
-    String? description,
-    String? address,
-    String? domain,
-    String? email,
-    String? facebook,
-    String? instagram,
-    String? mobile,
-    File? image,
-    List<File>? pictures,
+//////////////////
+  Future<bool> Updateorder({
+    int? startingWilayaId,
+    int? arrivalWilayaId,
+    double? startingPointLongitude,
+    double? startingPointLatitude,
+    double? arrivalPointLongitude,
+    double? arrivalPointLatitude,
+    double? distance,
+    String? startsAt,
     required Function onLoading,
     required Function onFinal,
   }) async {
-    List<dio.MultipartFile>? pictureFiles;
+    print(await LocalStorageService.loadData(
+        key: StorageKeysConstants.userToken, type: DataTypes.string));
+    print(
+        'Trip details: $startingWilayaId, $arrivalWilayaId, $startingPointLongitude, $startingPointLatitude, $arrivalPointLongitude, $arrivalPointLatitude, $distance, $startsAt');
 
-    // If pictures is not null and contains files, convert them to MultipartFile
-    // if (pictures != null && pictures.isNotEmpty) {
-    //   // Use await to get the list of MultipartFile
-    //   pictureFiles = await Future.wait(pictures.map((file) async {
-    //     return dio.MultipartFile.fromFile(file.path, filename: file.path);
-    //   })).then(
-    //       (value) => value.toList()); // Ensuring we get a List<MultipartFile>
-    // }
-    // print(await LocalStorageService.loadData(
-    //     key: StorageKeysConstants.userToken, type: DataTypes.string));
-    // print('the values $categoryId , $companyName , $description , $image');
-    // pictures!.forEach((element) {
-    //   print(element);
-    // });
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/company/update',
+      endPoint: '/order/update',
       requestType: HttpRequestTypes.post,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
       data: dio.FormData.fromMap({
-        'company_id': companyId,
-        'name': companyName,
-        'category_id': categoryId, // Nullable
-        'description': description, // Nullable
-        'address': address, // Address is null for now
-        'email': 'email@example.com',
-        'domain': domain,
-        'facebook_username': facebook,
-        'instagram_username': instagram,
-        'mobile': mobile,
-        // if (image != null)
-        //   'image': await dio.MultipartFile.fromFile(image.path,
-        //       filename: image!.path), // Uploading the logo
-
-        // for (int i = 0; i < pictures.length; i++)
-        //   'pictures[$i]': await dio.MultipartFile.fromFile(pictures[i].path,
-        //       filename: pictures[i].path),
+        'starting_wilaya_id': startingWilayaId,
+        'arrival_wilaya_id': arrivalWilayaId,
+        'starting_point_longitude': startingPointLongitude,
+        'starting_point_latitude': startingPointLatitude,
+        'arrival_point_longitude': arrivalPointLongitude,
+        'arrival_point_latitude': arrivalPointLatitude,
+        'distance': distance,
+        'starts_at': startsAt,
       }),
     );
 
-    print('okokok::: ${response?.body["company"]}');
-    if (response?.body != null) {
-      return true;
-    } else {
-      return false;
-    }
+    print('order response::: ${response?.body}');
+    return response?.body != null;
   }
 
 //////////////////////////////////
-  Future<PaginationModel<OrderModel>?> fetchCompanyList({
+  Future<PaginationModel<OrderModel>?> fetchOrderList({
     int? page,
     int? categoryId,
     String? searchText,
-    String? companyType,
+    String? orderType,
     required Function onLoading,
     required Function onFinal,
   }) async {
@@ -164,20 +135,20 @@ class CompanyProvider {
     //     ? {print('this is search  ::::::::: $searchText')}
     //     : {print('no seach :::::::::::')};
     ApiResponse? response = await HttpClientService.sendRequest(
-        endPoint: '/company/get?page=$page',
+        endPoint: '/order/get?page=$page',
         requestType: HttpRequestTypes.post,
         onLoading: () => onLoading(),
         onFinal: () => onFinal(),
         data: dio.FormData.fromMap({
           if (categoryId != 0) 'category_id': categoryId,
           if (searchText != '') 'search': searchText,
-          if (companyType != null && companyType.isNotEmpty)
-            'type': companyType, // Improved condition
+          if (orderType != null && orderType.isNotEmpty)
+            'type': orderType, // Improved condition
         }));
     print('API Response: ${response?.body}');
     if (response != null && response.body['data'] != null) {
       print(
-          'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: fetchCompanyList :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+          'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: fetchorderList :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
       return PaginationModel.fromJson(
           response.body['data'], OrderModel.fromJson);
     } else {
@@ -187,7 +158,7 @@ class CompanyProvider {
     }
   }
 
-  Future<OrderModel?> fetchMyCompanyList({
+  Future<OrderModel?> fetchMyorderList({
     int? categoryId,
     String? searchText,
     required Function onLoading,
@@ -199,7 +170,7 @@ class CompanyProvider {
     ;
 
     ApiResponse? response = await HttpClientService.sendRequest(
-        endPoint: '/company/my',
+        endPoint: '/order/my',
         requestType: HttpRequestTypes.post,
         onLoading: () => onLoading(),
         onFinal: () => onFinal(),
@@ -215,18 +186,61 @@ class CompanyProvider {
     }
   }
 
-  Future<bool> DeleteCompany({
-    required companyId,
+  /////////
+
+  Future<PaginationModel<OrderModel>?> fetchRecievedOrderList({
+    int? page,
+    int? categoryId,
+    String? searchText,
+    String? orderType,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    if (categoryId != 0) {
+      print(' category id ::::::::::: $categoryId');
+    }
+    ;
+    // searchText != null || searchText != ''
+    //     ? {print('this is search  ::::::::: $searchText')}
+    //     : {print('no seach :::::::::::')};
+    ApiResponse? response = await HttpClientService.sendRequest(
+        endPoint: '/order/get?page=$page',
+        requestType: HttpRequestTypes.post,
+        onLoading: () => onLoading(),
+        onFinal: () => onFinal(),
+        data: dio.FormData.fromMap({
+          if (categoryId != 0) 'category_id': categoryId,
+          if (searchText != '') 'search': searchText,
+          if (orderType != null && orderType.isNotEmpty)
+            'type': orderType, // Improved condition
+        }));
+    print('API Response: ${response?.body}');
+    if (response != null && response.body['data'] != null) {
+      print(
+          'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: fetchorderList :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+      return PaginationModel.fromJson(
+          response.body['data'], OrderModel.fromJson);
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+
+      return null;
+    }
+  }
+
+  ///
+
+  Future<bool> Deleteorder({
+    required orderId,
     required Function onLoading,
     required Function onFinal,
   }) async {
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/company/delete',
+      endPoint: '/order/delete',
       requestType: HttpRequestTypes.post,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
       data: {
-        'company_id': companyId,
+        'order_id': orderId,
       },
     );
 

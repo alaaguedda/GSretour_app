@@ -165,35 +165,50 @@ class UserController extends GetxController {
   ///
 
   Future<void> fetchUser() async {
-    try {
-      isLoadingUser.value = true; // Start loading
+  try {
+    isLoadingUser.value = true; // Start loading
 
-      // 🛑 Await the provider call so it completes before moving forward
-      final fetchedUser = await UserProvider().fetchUser(
-        onLoading: () => isLoadingUser(true),
-        onFinal: () => isLoadingUser(false),
-      );
+    print('Fetching user data...');
 
-      if (fetchedUser != null) {
-        print(
-            'we found a user from UserController ::::::::::::::::::::::::::::::: ');
+    // Await the provider call so it completes before moving forward
+    final fetchedUser = await UserProvider().fetchUser(
+      onLoading: () {
+        isLoadingUser(true);
+        print('User fetch in progress...');
+      },
+      onFinal: () {
+        isLoadingUser(false);
+        print('User fetch process completed.');
+      },
+    );
 
-        // ✅ Ensure role updates before navigation logic
-        currentUser.value = fetchedUser;
-        userName.value = fetchedUser.name;
-        mobile.value = fetchedUser.phone;
-        truck.value = fetchedUser.truck;
-        role.value = fetchedUser.role;
-         
-      } else {
-        print('No user fetched');
-      }
-    } catch (error) {
-      print('Error fetching user: $error');
-    } finally {
-      isLoadingUser.value = false; // End loading
+    if (fetchedUser != null) {
+      print('✅ User fetched successfully:');
+      print('ID: ${fetchedUser.id}');
+      print('Name: ${fetchedUser.name}');
+      print('Email: ${fetchedUser.email}');
+      print('Phone: ${fetchedUser.phone ?? "N/A"}');
+      print('Role: ${fetchedUser.role ?? "NULL (Possible issue)"}');
+      print('Status: ${fetchedUser.status ?? "NULL (Possible issue)"}');
+      print('Truck: ${fetchedUser.truck != null ? "Assigned" : "None"}');
+
+      // ✅ Ensure role updates before navigation logic
+      currentUser.value = fetchedUser;
+      userName.value = fetchedUser.name;
+      mobile.value = fetchedUser.phone;
+      truck.value = fetchedUser.truck;
+      role.value = fetchedUser.role;
+    } else {
+      print('⚠️ No user data received from API.');
     }
+  } catch (error, stackTrace) {
+    print('❌ Error fetching user: $error');
+    print('📌 Stack trace: $stackTrace');
+  } finally {
+    isLoadingUser.value = false; // End loading
   }
+}
+
 
   void checkStep1() {
     if (fullName.value == null || fullName.value!.isEmpty) {

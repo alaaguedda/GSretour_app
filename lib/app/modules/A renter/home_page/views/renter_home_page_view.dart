@@ -10,6 +10,7 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/firebase_real_time.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_transportation_type_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_google_map_controller.dart';
@@ -29,6 +30,8 @@ import 'package:raynaa_app/app/modules/A%20driver/seek%20help/seek_help_view.dar
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 
 class RenterHomePageView extends StatelessWidget {
+    final TripController tripController = Get.put(TripController());
+
   final RenterGoogleMapController googleMapViewController =
       Get.put(RenterGoogleMapController());
   final FirebaseRealTimeService firebaseRealTimeService = FirebaseRealTimeService();
@@ -182,6 +185,7 @@ class RenterHomePageView extends StatelessWidget {
                               indicatorText:
                                   StringAssetsConstants.searchForVehical,
                               onTap: () {
+                                tripController.fetchtrips();
                                 Get.to(RenterSearchVehicalView());
                               }),
                         ),
