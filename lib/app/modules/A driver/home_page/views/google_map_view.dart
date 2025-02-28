@@ -22,6 +22,7 @@ class GoogleMapView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+       resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           // Map (Bottom 70%)
@@ -40,10 +41,12 @@ class GoogleMapView extends StatelessWidget {
                       ? controller.startSelectedLocation.value = location
                       : controller.endSelectedLocation.value = location;
                   controller.fetchAddress(location);
-                  controller.drawPolylines();
+                  
                 },
                 markers: {
-                  if (controller.startSelectedLocation.value != null)
+                  if (controller.startSelectedLocation.value != null &&
+                      controller.startCodePostal.value != null &&
+                      !controller.isLoadingStartAdress.value)
                     Marker(
                       markerId: MarkerId('start-location'),
                       position: controller.startSelectedLocation.value!,
@@ -53,7 +56,9 @@ class GoogleMapView extends StatelessWidget {
                       // icon: controller.customIcon ??
                       //     BitmapDescriptor.defaultMarker,
                     ),
-                  if (controller.endSelectedLocation.value != null)
+                  if (controller.endSelectedLocation.value != null &&
+                      controller.endCodePostal.value != null &&
+                      !controller.isLoadingEndAdress.value)
                     Marker(
                       markerId: MarkerId('end-location'),
                       position: controller.endSelectedLocation.value!,
@@ -184,15 +189,22 @@ class GoogleMapView extends StatelessWidget {
                         // Search TextField
                         Expanded(
                           child: Obx(() {
-                            if (controller.isFetchingLocation.value ||
-                                controller.isLoading.value) {
-                                  controller.locationType.value == 0
-                                  ?
-                              controller.startLocationController.text =
-                                  'جاري البحث...':
-                              controller.endLocationController.text =
-                                  'جاري البحث...';
+                            if (controller.locationType.value == 0) {
+                              // Focusing on the start location
+                              if (controller.isFetchingLocation.value ||
+                                  controller.isLoadingStartAdress.value) {
+                                controller.startLocationController.text =
+                                    'جاري البحث...';
+                              }
+                            } else {
+                              // Focusing on the end location
+                              if (controller.isFetchingLocation.value ||
+                                  controller.isLoadingEndAdress.value) {
+                                controller.endLocationController.text =
+                                    'جاري البحث...';
+                              }
                             }
+
                             return TextField(
                               style: TextStyle(
                                   fontFamily: FontsFamilyAssetsConstants.bold),
@@ -350,10 +362,7 @@ class GoogleMapView extends StatelessWidget {
                                     : Row(
                                         children: [
                                           placeHolderText(
-                                            text:
-                                                (controller.distance.value * 20)
-                                                    .toInt()
-                                                    .toString(),
+                                            text: controller.calculateTripPrice(controller.distance.value).toStringAsFixed(2),
                                             fontSize: 26.sp,
                                             fontFamily:
                                                 FontsFamilyAssetsConstants.bold,
@@ -385,12 +394,36 @@ class GoogleMapView extends StatelessWidget {
             child: PrimaryButton(
               text: 'تاكيد الموقع',
               onPressed: () {
-                if (controller.selectedLocation.value != null ||
-                    controller.selectedAddress.value.isNotEmpty) {
-                  Get.back(result: {
-                    'location': controller.selectedLocation.value,
-                    'address': controller.selectedAddress.value,
-                  });
+                if (controller.locationType.value == 0) {
+                  if (controller.selectedAddress.value.isNotEmpty &&
+                      controller.startCodePostal.value != null &&
+                      !controller.isFetchingLocation.value &&
+                      !controller.isLoadingStartAdress.value) {
+                    Get.back(result: {
+                      'location': controller.selectedLocation.value,
+                      'address': controller.selectedAddress.value,
+                    });
+                  } else{
+                     SnackBarCustom(
+                          title: 'error',
+                          message: StringAssetsConstants.pleaseSelectLocation)
+                      .show();
+                  }
+                } else if (controller.locationType.value == 1) {
+                  if (controller.selectedAddress.value.isNotEmpty &&
+                      controller.endCodePostal.value != null &&
+                      !controller.isFetchingLocation.value &&
+                      !controller.isLoadingEndAdress.value) {
+                    Get.back(result: {
+                      'location': controller.selectedLocation.value,
+                      'address': controller.selectedAddress.value,
+                    });
+                  }else{
+                    SnackBarCustom(
+                          title: 'error',
+                          message: StringAssetsConstants.pleaseSelectLocation)
+                      .show();
+                  }
                 } else {
                   SnackBarCustom(
                           title: 'error',

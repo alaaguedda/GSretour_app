@@ -5,10 +5,9 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class CustomTimePicker extends StatefulWidget {
-  final TimeOfDay? initialTime; // Initial time to display
-  final ValueChanged<TimeOfDay>
-      onTimeSelected; // Callback to return the selected time
-  final String initialText; // Placeholder text
+  final DateTime? initialTime; // Now accepts DateTime
+  final ValueChanged<DateTime> onTimeSelected;
+  final String initialText;
 
   const CustomTimePicker({
     Key? key,
@@ -22,7 +21,7 @@ class CustomTimePicker extends StatefulWidget {
 }
 
 class _CustomTimePickerState extends State<CustomTimePicker> {
-  TimeOfDay? _selectedTime;
+  DateTime? _selectedTime;
 
   @override
   void initState() {
@@ -33,7 +32,9 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
   Future<void> _pickTime(BuildContext context) async {
     final TimeOfDay? pickedTime = await showTimePicker(
       context: context,
-      initialTime: _selectedTime ?? TimeOfDay.now(),
+      initialTime: _selectedTime != null
+          ? TimeOfDay(hour: _selectedTime!.hour, minute: _selectedTime!.minute)
+          : TimeOfDay.now(),
       builder: (context, child) {
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
@@ -42,11 +43,22 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
       },
     );
 
-    if (pickedTime != null && pickedTime != _selectedTime) {
+    if (pickedTime != null) {
+      final now = DateTime.now();
+      final selectedDateTime = DateTime(
+        now.year,
+        now.month,
+        now.day,
+        pickedTime.hour,
+        pickedTime.minute,
+        0, // Seconds set to 00
+      );
+
       setState(() {
-        _selectedTime = pickedTime;
+        _selectedTime = selectedDateTime;
       });
-      widget.onTimeSelected(pickedTime);
+
+      widget.onTimeSelected(selectedDateTime);
     }
   }
 
@@ -66,34 +78,20 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.access_time, color: MainColors.primaryColor),
-             SizedBox(width: 5.w,),
+            SizedBox(width: 5.w),
             Text(
               _selectedTime != null
-                  ? _formatTime(_selectedTime!)
+                  ? DateFormat.jm().format(_selectedTime!)
                   : widget.initialText,
-              style:  TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 color: Colors.black,
-                fontFamily: FontsFamilyAssetsConstants.bold
+                fontFamily: FontsFamilyAssetsConstants.bold,
               ),
             ),
-           
-             
           ],
         ),
       ),
     );
-  }
-
-  String _formatTime(TimeOfDay time) {
-    final now = DateTime.now();
-    final dateTime = DateTime(
-      now.year,
-      now.month,
-      now.day,
-      time.hour,
-      time.minute,
-    );
-    return DateFormat.jm().format(dateTime); // Use intl for formatting
   }
 }

@@ -249,65 +249,59 @@ class AddTripView extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      placeHolderText(
-                          text: StringAssetsConstants.tripDate,
-                          fontSize: 20.sp,
-                          fontFamily: FontsFamilyAssetsConstants.bold),
-                      SizedBox(
-                        height: 10.h,
-                      ),
-                      DatePickerWidget(
-                        onDatePicked: (pickedDate) {
-                          tripController.selectedDate.value = pickedDate;
-                          tripController.updateStartsAt();
-                        },
-                        initialDateText: StringAssetsConstants.selectDate,
-                      ),
-                      SizedBox(
-                        height: 20.h,
-                      ),
-                      placeHolderText(
-                          text: StringAssetsConstants.tripTime,
-                          fontSize: 20.sp,
-                          fontFamily: FontsFamilyAssetsConstants.bold),
-                      CustomTimePicker(
-                        initialText: StringAssetsConstants.selectTime,
-                        onTimeSelected: (time) {
-                          debugPrint('Selected time: ${time.format(context)}');
-                        },
-                      ),
-                    ],
+                  Container(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        placeHolderText(
+                            text: StringAssetsConstants.tripDate,
+                            fontSize: 20.sp,
+                            fontFamily: FontsFamilyAssetsConstants.bold),
+                        SizedBox(
+                          height: 10.h,
+                        ),
+                        DatePickerWidget(
+                          onDatePicked: (pickedDate) {
+                            tripController.selectedDate.value = pickedDate;
+                            tripController.updateStartsAt();
+                          },
+                          initialDateText: StringAssetsConstants.selectDate,
+                        ),
+                        SizedBox(
+                          height: 0.h,
+                        ),
+                      ],
+                    ),
                   ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      placeHolderText(
-                          text: StringAssetsConstants.waitTime,
-                          fontSize: 20.sp,
-                          fontFamily: FontsFamilyAssetsConstants.bold),
-                      SizedBox(
-                        height: 10.h,
-                      ),
-                      DurationPickerWidget(
-                        onDurationPicked: (pickedDuration) {
-                          tripController.selectedDuration.value =
-                              pickedDuration;
-                              tripController.updateStartsAt();
-                        },
-                      ),
-                      SizedBox(
-                        height: 100.h,
-                      )
-                    ],
-                  )
+                  Container(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        placeHolderText(
+                            text: StringAssetsConstants.tripTime,
+                            fontSize: 20.sp,
+                            fontFamily: FontsFamilyAssetsConstants.bold),
+                        SizedBox(
+                          height: 10.h,
+                        ),
+                        CustomTimePicker(
+                          initialText: StringAssetsConstants.selectTime,
+                          onTimeSelected: (time) {
+                            tripController.selectedTime.value = time;
+                            tripController.updateStartsAt();
+                          },
+                        ),
+                        SizedBox(
+                          height: 0.h,
+                        )
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
             SizedBox(
-              height: 20.h,
+              height: 120.h,
             ),
             AnimationAllDirection(
               direction: Direction.down,
@@ -391,12 +385,16 @@ class AddTripView extends StatelessWidget {
             SizedBox(
               height: 90.h,
             ),
-            PrimaryButton(
-                text: StringAssetsConstants.next,
-                onPressed: () {
-                  // Get.to(TripSammuryView());
-                  tripController.submitTrip();
-                }),
+            Obx(() {
+              return PrimaryButton(
+                  text: tripController.onLoadingSubmitTrip.value
+                      ? '...'
+                      : StringAssetsConstants.next,
+                  onPressed: () {
+                    // Get.to(TripSammuryView());
+                    tripController.submitTrip();
+                  });
+            }),
           ],
         ),
       ),

@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+  static String get locationError => "locationError".tr;
+  static String get pleaseSelectLocationNearCeties => "pleaseSelectLocationNearCeties".tr;
   static String get youHaveToAddName => "youHaveToAddName".tr;
   static String get phoneNumberMustBe10Degits => "phoneNumberMustBe10Degits".tr;
   static String get inputError => "inputError".tr;

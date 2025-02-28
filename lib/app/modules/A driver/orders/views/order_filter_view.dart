@@ -274,8 +274,7 @@ class OrderFilterView extends StatelessWidget {
                         ),
                         CustomTimePicker(
                           onTimeSelected: (time) {
-                            debugPrint(
-                                'Selected time: ${time.format(context)}');
+                            
                           },
                         ),
                         SizedBox(
