@@ -149,35 +149,38 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: const Size(428, 926),
-      minTextAdapt: true,
-      builder: (context, child) {
-        return GetMaterialApp(
-          onInit: () async {
-            print('this is current lang ::::::::::::::::::::::::::::::::');
-            print(await LocalStorageService.loadData(
-                key: StorageKeysConstants.localeLang, type: DataTypes.string));
-            print('this is current lang ::::::::::::::::::::::::::::::::');
-          },
-          getPages: AppPages.routes,
-          initialRoute: AppPages.INIITAL,
-          locale: TranslationUtil.currentLang,
-          translations: Translation(),
-          debugShowCheckedModeBanner: false,
-          fallbackLocale: Locale('ar'),
-          title: 'Flutter Demo',
-          theme: ThemeData(
-            colorScheme:
-                ColorScheme.fromSeed(seedColor: MainColors.primaryColor),
-            useMaterial3: true,
-          ),
-          defaultTransition: Transition.leftToRight, // Set a global transition
-          transitionDuration: Duration(milliseconds: 250),
-          home: child,
-        );
-      },
-      child: SplashView(), // Set the initial view
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
+      child: ScreenUtilInit(
+        designSize: const Size(428, 926),
+        minTextAdapt: true,
+        builder: (context, child) {
+          return GetMaterialApp(
+            onInit: () async {
+              print('this is current lang ::::::::::::::::::::::::::::::::');
+              print(await LocalStorageService.loadData(
+                  key: StorageKeysConstants.localeLang, type: DataTypes.string));
+              print('this is current lang ::::::::::::::::::::::::::::::::');
+            },
+            getPages: AppPages.routes,
+            initialRoute: AppPages.INIITAL,
+            locale: TranslationUtil.currentLang,
+            translations: Translation(),
+            debugShowCheckedModeBanner: false,
+            fallbackLocale: Locale('ar'),
+            title: 'Flutter Demo',
+            theme: ThemeData(
+              colorScheme:
+                  ColorScheme.fromSeed(seedColor: MainColors.primaryColor),
+              useMaterial3: true,
+            ),
+            defaultTransition: Transition.leftToRight, // Set a global transition
+            transitionDuration: Duration(milliseconds: 250),
+            home: child,
+          );
+        },
+        child: SplashView(), // Set the initial view
+      ),
     );
   }
 }

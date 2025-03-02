@@ -14,7 +14,6 @@ import 'package:raynaa_app/app/models/shipment_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 
-
 class RenterShipmentProvider {
   /////////////////////
   ///
@@ -38,6 +37,13 @@ class RenterShipmentProvider {
     print('shipment response::: ${response?.body}');
     return response?.body != null;
   }
+
+  ///
+  ///
+  ///
+  ///
+  ///
+  ///
   ///
   Future<bool> submitShipmentRenter({
     int? startingWilayaId,
@@ -48,14 +54,20 @@ class RenterShipmentProvider {
     double? arrivalPointLatitude,
     double? distance,
     String? startsAt,
+    int? truckTypeId, // New field
+    int? shipmentTypeId, // New field
     required Function onLoading,
     required Function onFinal,
   }) async {
+    // Print the user token for debugging
     print(await LocalStorageService.loadData(
         key: StorageKeysConstants.userToken, type: DataTypes.string));
-    print(
-        'shipme,t details: $startingWilayaId, $arrivalWilayaId, $startingPointLongitude, $startingPointLatitude, $arrivalPointLongitude, $arrivalPointLatitude, $distance, $startsAt');
 
+    // Print shipment details for debugging
+    print(
+        'Shipment details: $startingWilayaId, $arrivalWilayaId, $startingPointLongitude, $startingPointLatitude, $arrivalPointLongitude, $arrivalPointLatitude, $distance, $startsAt, $truckTypeId, $shipmentTypeId');
+
+    // Send the HTTP request
     ApiResponse? response = await HttpClientService.sendRequest(
       endPoint: '/Shipment/create',
       requestType: HttpRequestTypes.post,
@@ -70,10 +82,15 @@ class RenterShipmentProvider {
         'arrival_point_latitude': arrivalPointLatitude,
         'distance': distance,
         'starts_at': startsAt,
+        'truck_type_id': truckTypeId, // New field
+        'shipment_type_id': shipmentTypeId, // New field
       }),
     );
 
+    // Print the response for debugging
     print('Shipment response::: ${response?.body}');
+
+    // Return true if the response body is not null
     return response?.body != null;
   }
 
@@ -116,7 +133,6 @@ class RenterShipmentProvider {
     print('Shipment response::: ${response?.body}');
     return response?.body != null;
   }
-
 
 //////////////////////////////////
   Future<PaginationModel<ShipmentModel>?> fetchShipmentListRenter({

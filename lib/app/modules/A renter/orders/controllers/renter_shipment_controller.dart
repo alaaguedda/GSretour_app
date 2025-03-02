@@ -16,20 +16,7 @@ import 'package:raynaa_app/main_page.dart';
 class RenterShipmentController extends GetxController {
   GoogleMapViewController googleMapViewController =
       Get.put(GoogleMapViewController());
-  var selectedDuration = Rxn<Duration>();
-  var selectedDate = Rxn<DateTime>();
 
-//////////   CREATE shipment
-
-  var shipmentId = RxnInt();
-  var startingWilayaId = RxnInt();
-  var arrivalWilayaId = RxnInt();
-  var startingPointLongitude = RxnDouble();
-  var startingPointLatitude = RxnDouble();
-  var arrivalPointLongitude = RxnDouble();
-  var arrivalPointLatitude = RxnDouble();
-  var distance = RxnDouble();
-  var startsAt = RxnString();
   void updateStartsAt() {
     if (selectedDate.value != null && selectedDuration.value != null) {
       DateTime fullDateTime = selectedDate.value!.add(selectedDuration.value!);
@@ -42,21 +29,80 @@ class RenterShipmentController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-ShipmentScroll();
+    ShipmentScroll();
     updateStartsAt();
-    if (googleMapViewController.startSelectedLocation.value != null) {
-      startingPointLatitude.value =
-          googleMapViewController.startSelectedLocation.value!.latitude;
-      startingPointLongitude.value =
-          googleMapViewController.startSelectedLocation.value!.longitude;
-    }
+    ever(googleMapViewController.startSelectedLocation, (location) {
+      if (location != null) {
+        startingPointLatitude.value = location.latitude;
+        startingPointLongitude.value = location.longitude;
+      }
+    });
 
-    if (googleMapViewController.endSelectedLocation.value != null) {
-      arrivalPointLatitude.value =
-          googleMapViewController.endSelectedLocation.value!.latitude;
-      arrivalPointLongitude.value =
-          googleMapViewController.endSelectedLocation.value!.longitude;
-    }
+    ever(googleMapViewController.endSelectedLocation, (location) {
+      if (location != null) {
+        arrivalPointLatitude.value = location.latitude;
+        arrivalPointLongitude.value = location.longitude;
+      }
+    });
+
+    ever(googleMapViewController.startWilayaCode, (code) {
+      startingWilayaId.value = code;
+    });
+
+    ever(googleMapViewController.endWilayaCode, (code) {
+      arrivalWilayaId.value = code;
+    });
+
+    ever(googleMapViewController.distance, (dist) {
+      distance.value = dist;
+    });
+  }
+
+  var selectedDuration = Rxn<Duration>();
+  var selectedDate = Rxn<DateTime>();
+  var shipmentId = RxnInt();
+  var shipmentTypeId = RxnInt();
+  var truckTypeId = RxnInt();
+  var startingWilayaId = RxnInt();
+  var arrivalWilayaId = RxnInt();
+  var startingPointLongitude = RxnDouble();
+  var startingPointLatitude = RxnDouble();
+  var arrivalPointLongitude = RxnDouble();
+  var arrivalPointLatitude = RxnDouble();
+  var distance = RxnDouble();
+  var startsAt = RxnString();
+  RxBool onLoadingSubmitshipment = false.obs;
+
+  Future<void> submitshipment() async {
+    RenterShipmentProvider()
+        .submitShipmentRenter(
+      shipmentTypeId: shipmentTypeId.value,
+      truckTypeId: truckTypeId.value,
+      startingWilayaId: startingWilayaId.value,
+      arrivalWilayaId: arrivalWilayaId.value,
+      startingPointLongitude: startingPointLongitude.value,
+      startingPointLatitude: startingPointLatitude.value,
+      arrivalPointLongitude: arrivalPointLongitude.value,
+      arrivalPointLatitude: arrivalPointLatitude.value,
+      distance: distance.value,
+      startsAt: startsAt.value,
+      onLoading: () => onLoadingSubmitshipment(true),
+      onFinal: () => onLoadingSubmitshipment(false),
+    )
+        .then((value) {
+      if (value) {
+        print('shipment Created Successfully');
+        Get.dialog(
+          SubmitSuccessDialog(
+            successText: 'shipment created successfully',
+          ),
+          barrierDismissible: false,
+        ).then((_) {
+          // This will execute after the dialog is dismissed
+          Get.offAll(MainPage());
+        });
+      }
+    });
   }
 
   var currentPageShipment = 1;
@@ -110,69 +156,29 @@ ShipmentScroll();
       }
     });
   }
-
-  RxBool onLoadingSubmitshipment = false.obs;
-
-  Future<void> submitshipment() async {
-    ShipmentProvider()
-        .submitShipment(
-      startingWilayaId: googleMapViewController.startWilayaCode.value,
-      arrivalWilayaId: googleMapViewController.endWilayaCode.value,
-      // startingWilayaId: startingWilayaId.value,
-      // arrivalWilayaId: arrivalWilayaId.value,
-      startingPointLongitude:
-          googleMapViewController.startSelectedLocation.value!.latitude,
-      startingPointLatitude:
-          googleMapViewController.startSelectedLocation.value!.longitude,
-      arrivalPointLongitude:
-          googleMapViewController.endSelectedLocation.value!.latitude,
-      arrivalPointLatitude:
-          googleMapViewController.endSelectedLocation.value!.longitude,
-      distance: googleMapViewController.distance.value,
-      // startsAt: "2025-02-27 10:10:10",
-      startsAt: startsAt.value,
-      onLoading: () => onLoadingSubmitshipment(true),
-      onFinal: () => onLoadingSubmitshipment(false),
-    )
-        .then((value) {
-      if (value) {
-        print('shipment Created Successfully');
-        Get.dialog(
-          SubmitSuccessDialog(
-            successText: 'shipment created successfully',
-          ),
-          barrierDismissible: false,
-        ).then((_) {
-          // This will execute after the dialog is dismissed
-          Get.offAll(MainPage());
-        });
-      }
-    });
-  }
-
   /////////////////////////////
   ///
-  RxBool onLoadingLinkShipmentWithTrip = false.obs;
+  // RxBool onLoadingLinkShipmentWithTrip = false.obs;
 
-  Future<void> LinkShipmentWithTrip({required int TripId}) async {
-    RenterShipmentProvider()
-        .LinkShipmentWithTrip(
-      TripId: TripId,
-      onLoading: () => onLoadingSubmitshipment(true),
-      onFinal: () => onLoadingSubmitshipment(false),
-    )
-        .then((value) {
-      if (value) {
-        print('shipment Linled Successfully');
-        Get.dialog(
-          SubmitSuccessDialog(
-            successText: 'shipment Linked successfully',
-          ),
-          barrierDismissible: false,
-        ).then((_) {
-          // This will execute after the dialog is dismissed
-        });
-      }
-    });
-  }
+  // Future<void> LinkShipmentWithTrip({required int TripId}) async {
+  //   RenterShipmentProvider()
+  //       .LinkShipmentWithTrip(
+  //     TripId: TripId,
+  //     onLoading: () => onLoadingSubmitshipment(true),
+  //     onFinal: () => onLoadingSubmitshipment(false),
+  //   )
+  //       .then((value) {
+  //     if (value) {
+  //       print('shipment Linled Successfully');
+  //       Get.dialog(
+  //         SubmitSuccessDialog(
+  //           successText: 'shipment Linked successfully',
+  //         ),
+  //         barrierDismissible: false,
+  //       ).then((_) {
+  //         // This will execute after the dialog is dismissed
+  //       });
+  //     }
+  //   });
+  // }
 }

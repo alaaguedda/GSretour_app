@@ -140,11 +140,11 @@ Future<void> submitTrip() async {
   print('Distance: ${distance.value}');
   print('Starts At: ${startsAt.value}');
 
-  await Future.delayed(Duration(seconds: 2)); // Simulate delay
+  // await Future.delayed(Duration(seconds: 2)); // Simulate delay
 
-  onLoadingSubmitTrip(false);
+  // onLoadingSubmitTrip(false);
   
-  print('Trip Created Successfully');
+  // print('Trip Created Successfully');
   // Get.dialog(
   //   SubmitSuccessDialog(
   //     successText: 'trip created successfully',
@@ -155,7 +155,7 @@ Future<void> submitTrip() async {
   // });
 
   // Commented out the provider function
-  /*
+  
   TripProvider()
       .submitTrip(
     startingWilayaId: startingWilayaId.value,
@@ -182,7 +182,7 @@ Future<void> submitTrip() async {
       });
     }
   });
-  */
+  
 }
 
 }

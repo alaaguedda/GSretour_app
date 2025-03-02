@@ -138,11 +138,11 @@ class RenterSearchVehicalView extends GetView<RenterHomePageController> {
                               child: RenterSearchVehicalComponent(
                                 Trip: trip,
                                 onPressedButton: () {
-                                  renterShipmentController
-                                      .LinkShipmentWithTrip(
-                                        TripId : trip.tripId
+                                  // renterShipmentController
+                                  //     .LinkShipmentWithTrip(
+                                  //       TripId : trip.tripId
                         
-                                      );
+                                  //     );
                                 },
                               ),
                             ),

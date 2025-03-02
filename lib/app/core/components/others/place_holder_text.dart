@@ -23,16 +23,19 @@ class placeHolderText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      maxLines: maxLines,
-      text,
-      textAlign: textAlign, // Apply text alignment
-      style: TextStyle(
-        overflow:TextOverflow.ellipsis,
-        fontSize: fontSize.sp,
-        color: color,
-        fontWeight: fontWeight,
-        fontFamily: fontFamily,
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaleFactor: 1.0),
+      child: Text(
+        maxLines: maxLines,
+        text,
+        textAlign: textAlign, // Apply text alignment
+        style: TextStyle(
+          overflow:TextOverflow.ellipsis,
+          fontSize: fontSize.sp,
+          color: color,
+          fontWeight: fontWeight,
+          fontFamily: fontFamily,
+        ),
       ),
     );
   }
