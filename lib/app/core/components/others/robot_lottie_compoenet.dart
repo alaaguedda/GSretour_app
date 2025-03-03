@@ -15,7 +15,7 @@ class RobotLottieCompoenet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 250.h,
+      height: 600.h,
       width: 230.w,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,

@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
+import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
 import 'package:raynaa_app/app/core/services/local_notification_service.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/core/services/location_tracker_service.dart';
@@ -17,6 +18,7 @@ import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
 import 'package:raynaa_app/app/routes/app_pages.dart';
+import 'package:raynaa_app/app/user_controller.dart';
 import 'package:raynaa_app/main_page.dart';
 import 'dart:convert';
 
@@ -126,6 +128,18 @@ void main() async {
       projectId: "gs-retour", // Your Project ID
     ),
   );
+
+  Get.put(GoogleSignInService());  // Register GoogleSignInService
+  Get.put(UserController());
+  await TranslationsAssetsReader.initialize();
+  await TranslationUtil.initialize(); // Load the saved language from storage
+  await initializeDateFormatting();
+  //  await autoLogout();
+
+  runApp(const MyApp());
+
+
+
   // Start tracking location
   // await Geolocator.requestPermission()
   //     .then((value) {})
@@ -138,10 +152,19 @@ void main() async {
   // locationTracker.startTracking(); 
 
   // Perform initialization
-  await TranslationsAssetsReader.initialize();
-  await TranslationUtil.initialize(); // Load the saved language from storage
-  await initializeDateFormatting();
-  runApp(const MyApp());
+}
+
+Future<void> autoLogout() async {
+  try {
+     final googleSignInService = Get.find<GoogleSignInService>(); // Get the instance
+    final userController = Get.find<UserController>(); // Get the instance
+
+    await googleSignInService.signOut();
+    await userController.logoutUser();
+    Get.offAll(SplashView()); // Navigate to SplashView after logout
+  } catch (e) {
+    print('Error during auto logout: $e');
+  }
 }
 
 class MyApp extends StatelessWidget {

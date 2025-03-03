@@ -7,15 +7,15 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 class CustomDropdown<T> extends StatelessWidget {
   final List<T> items;
   final bool unClickable;
+  final bool emptyValue; // New attribute
   final String hintText;
   final String Function(T) getName;
   final int Function(T) getId;
   final Function(T) onChanged;
   final String dropdownKey;
-  final String? resetKey; // The key of the dropdown to reset
+  final String? resetKey;
 
   final CustomDropdownController<T> controller;
-
   final GlobalKey buttonKey = GlobalKey();
 
   CustomDropdown({
@@ -28,6 +28,7 @@ class CustomDropdown<T> extends StatelessWidget {
     required this.onChanged,
     required this.dropdownKey,
     this.resetKey,
+    this.emptyValue = false, // Default is false
   })  : controller = Get.put(CustomDropdownController<T>(), tag: dropdownKey),
         super(key: key) {
     controller.dropdownItems = items;
@@ -35,9 +36,15 @@ class CustomDropdown<T> extends StatelessWidget {
     controller.onChanged = onChanged;
     controller.getId = getId;
     controller.dropdownKey = dropdownKey;
+    controller.emptyValue = emptyValue; // Assign emptyValue
 
-    // Register this dropdown controller globally
+    // Register globally
     CustomDropdownController.globalControllers[dropdownKey] = controller;
+
+    // Clear value if emptyValue is true
+    if (emptyValue) {
+      controller.reset();
+    }
   }
 
   @override
@@ -45,13 +52,12 @@ class CustomDropdown<T> extends StatelessWidget {
     return Obx(() {
       return GestureDetector(
         onTap: () {
-          if(items.length == 0){
+          if (items.isEmpty) {
             SnackBarCustom(title: 'error', message: 'empty').show();
-          }
-          else if (controller.isDropdownOpen.value) {
+          } else if (controller.isDropdownOpen.value) {
             controller.closeDropdown();
           } else if (!controller.unClickable.value) {
-            controller.openDropdown(buttonKey, context, getName, resetKey); // Pass resetKey here
+            controller.openDropdown(buttonKey, context, getName, resetKey);
           } else {
             print("wait for the data");
           }
@@ -68,9 +74,7 @@ class CustomDropdown<T> extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                controller.selectedValue.value.isEmpty
-                    ? hintText
-                    : controller.selectedValue.value,
+                controller.selectedValue.value.isEmpty ? hintText : controller.selectedValue.value,
                 style: TextStyle(
                   color: Colors.black,
                   fontFamily: FontsFamilyAssetsConstants.extraBold,
@@ -88,11 +92,13 @@ class CustomDropdown<T> extends StatelessWidget {
     });
   }
 }
+
 class CustomDropdownController<T> extends GetxController {
   var selectedValue = ''.obs;
   var selectedId = 0.obs;
   var isDropdownOpen = false.obs;
   var unClickable = false.obs;
+  var emptyValue = false;
 
   static Map<String, CustomDropdownController> globalControllers = {};
 

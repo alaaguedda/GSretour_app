@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
@@ -49,6 +51,7 @@ class TripController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    
     tripScroll();
     updateStartsAt();
 
@@ -115,13 +118,14 @@ class TripController extends GetxController {
       if (trip != null) {
         if (currentPagetrip == 1) {
           fetchedtripList(trip);
-          print('api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes  :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+          print('api Trips are fetched');
         } else {
           fetchedtripList()?.data?.addAll(trip.data ?? []);
           fetchedtripList.refresh();
         }
+        
       } else {
-        print('api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+        print('api no trips found');
       }
     });
   }
@@ -172,9 +176,11 @@ Future<void> submitTrip() async {
       .then((value) {
     if (value) {
       print('trip Created Successfully');
+       currentPagetrip = 1;
+      fetchtrips();
       Get.dialog(
         SubmitSuccessDialog(
-          successText: 'trip created successfully',
+          successText: StringAssetsConstants.tripCreatedSeccessfully,
         ),
         barrierDismissible: false,
       ).then((_) {

@@ -6,6 +6,7 @@ import 'package:raynaa_app/app/core/components/others/Custom_drawer.dart';
 import 'package:raynaa_app/app/core/components/others/overlay_drawer.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/renter_custom_drawer.dart';
+import 'package:raynaa_app/app/core/components/others/renter_overlay_drawer.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -138,7 +139,7 @@ class RenterMainPage extends StatelessWidget {
                                     .withOpacity(0.5), // Dimming effect
                                 barrierDismissible:
                                     true, // Close on background tap
-                                builder: (context) => OverlayDrawer(),
+                                builder: (context) => RenterOverlayDrawer(),
                               );
                             },
                             child: Container(

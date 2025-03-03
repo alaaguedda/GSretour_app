@@ -175,17 +175,17 @@ class GoogleMapViewController extends GetxController {
           if (postalCode.length >= 2) {
             startWilayaCode.value =
                 int.tryParse(postalCode.substring(0, 2)) ?? 0;
-            SnackBarCustom(
-              gradient: LinearGradient(
-                colors: Get.locale?.languageCode == 'ar'
-                    ? [MainColors.shadeColor, MainColors.primaryColor]
-                    : [MainColors.primaryColor, MainColors.shadeColor],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              title: 'Wilaya Number',
-              message: '${startWilayaCode}',
-            ).show();
+            // SnackBarCustom(
+            //   gradient: LinearGradient(
+            //     colors: Get.locale?.languageCode == 'ar'
+            //         ? [MainColors.shadeColor, MainColors.primaryColor]
+            //         : [MainColors.primaryColor, MainColors.shadeColor],
+            //     begin: Alignment.topLeft,
+            //     end: Alignment.bottomRight,
+            //   ),
+            //   title: 'Wilaya Number',
+            //   message: '${startWilayaCode}',
+            // ).show();
           }
         } else {
           endWilaya.value = city;

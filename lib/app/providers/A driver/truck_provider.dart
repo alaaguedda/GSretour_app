@@ -165,7 +165,7 @@ class TruckProvider {
 
   Future<PaginationModel<TruckTypeModel>?> fetchTruckType({
     int? page,
-    int? categoryId,
+    
     int? subCategory,
     required Function onLoading,
     required Function onFinal,
@@ -176,7 +176,7 @@ class TruckProvider {
         onLoading: () => onLoading(),
         onFinal: () => onFinal(),
         data: dio.FormData.fromMap({
-          'category_id': categoryId,
+          
           'subcategory_id': subCategory,
         }));
     print('API Response: ${response?.body}');

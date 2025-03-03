@@ -31,13 +31,19 @@ class UserController extends GetxController {
   var currentStep = 0.obs;
   var vihecalConfirmation = false.obs;
   var confirmation = false.obs;
+  var createTruckState = false.obs; // Ensure this exists in your controller
   var updateTruckState = false.obs; // Ensure this exists in your controller
 
   @override
   void onInit() {
     super.onInit();
-    
+
     // Listen for changes in updateTruckState and update currentStep dynamically
+    ever(createTruckState, (value) {
+      if (value) {
+        currentStep.value = 1;
+      }
+    });
     ever(updateTruckState, (value) {
       if (value) {
         currentStep.value = 1;
@@ -46,19 +52,33 @@ class UserController extends GetxController {
   }
 
   Future<void> nextStep() async {
-    if (currentStep.value == 0 || chosenRole.value == "renter") {
-      checkStep1();
-    } else if (1 <= currentStep.value && currentStep.value < 5) {
-      currentStep.value++;
-    } else if (currentStep.value == 5 && !updateTruckState.value) {
-      truckController.submitTruck();
-    }else if(currentStep.value == 5 && updateTruckState.value){
-      truckController.updateTruck();
+  if (currentStep.value == 0 || chosenRole.value == "renter") {
+    checkStep1();
+  } else if (currentStep.value == 1) {
+    if (truckController.categoryId.value == null ||
+        truckController.subcategoryId.value == null ||
+        truckController.truckTypeId.value == null) {
+      SnackBarCustom(
+        title: StringAssetsConstants.error,
+        message: StringAssetsConstants.pleaseFillTheInformation,
+      ).show();
+    } else {
+      currentStep.value++; // Increment if conditions are not met
     }
+  } else if (2 <= currentStep.value && currentStep.value < 5) {
+    currentStep.value++;
+  } else if (currentStep.value == 5 && createTruckState.value) {
+    truckController.submitTruck();
+    fetchUser();
+  } else if (currentStep.value == 5 && updateTruckState.value) {
+    truckController.updateTruck();
+    fetchUser();
   }
+}
+
 
   void previousStep() {
-    if (updateTruckState.value) {
+    if (updateTruckState.value || createTruckState.value) {
       // Prevent going below step 1
       if (currentStep.value > 1) {
         currentStep.value--;
@@ -79,7 +99,6 @@ class UserController extends GetxController {
   void selectGender(String gender) {
     selectedGender.value = gender;
   }
-
 
 ///////////////
 
@@ -121,10 +140,8 @@ class UserController extends GetxController {
   var selfieIdCard = Rxn<File>();
 
   RxBool onLoadingUpdateUser = false.obs;
-  void updateUser() {
-    // Check if domainText is empty, and if so, set it to an empty string
-
-    UserProvider()
+  Future<bool> updateUser() async {
+    return UserProvider()
         .updateUser(
       fullName: fullName.value,
       phoneNumber: phoneNumber.value,
@@ -139,76 +156,74 @@ class UserController extends GetxController {
         .then((value) {
       if (value) {
         print('request sent success');
-        showSuccessDialog();
+        Get.dialog(
+          SubmitSuccessDialog(
+            successText: StringAssetsConstants.userInfoUpdated,
+          ),
+          barrierDismissible: false,
+        ).then((_) {
+          if (chosenRole.value == "renter") {
+            Get.offAll(RenterMainPage());
+          }
+        });
         fetchUser();
-        currentStep++;
+        return true;
       } else {
+        SnackBarCustom(
+            title: StringAssetsConstants.error,
+            message: StringAssetsConstants.thereIsErrorTryAgain);
         print('request not sent');
+        return false;
       }
     });
-  }
-
-  void showSuccessDialog() {
-    Get.dialog(
-      SubmitSuccessDialog(
-        successText: StringAssetsConstants.userInfoUpdated,
-      ),
-      barrierDismissible: false,
-    ).then((_) {
-    if(chosenRole.value == "renter"){
-      Get.offAll(RenterMainPage());
-    }
-    
-  });
   }
 
   ///
 
   Future<void> fetchUser() async {
-  try {
-    isLoadingUser.value = true; // Start loading
+    try {
+      isLoadingUser.value = true; // Start loading
 
-    print('Fetching user data...');
+      print('Fetching user data...');
 
-    // Await the provider call so it completes before moving forward
-    final fetchedUser = await UserProvider().fetchUser(
-      onLoading: () {
-        isLoadingUser(true);
-        print('User fetch in progress...');
-      },
-      onFinal: () {
-        isLoadingUser(false);
-        print('User fetch process completed.');
-      },
-    );
+      // Await the provider call so it completes before moving forward
+      final fetchedUser = await UserProvider().fetchUser(
+        onLoading: () {
+          isLoadingUser(true);
+          print('User fetch in progress...');
+        },
+        onFinal: () {
+          isLoadingUser(false);
+          print('User fetch process completed.');
+        },
+      );
 
-    if (fetchedUser != null) {
-      print('✅ User fetched successfully:');
-      print('ID: ${fetchedUser.id}');
-      print('Name: ${fetchedUser.name}');
-      print('Email: ${fetchedUser.email}');
-      print('Phone: ${fetchedUser.phone ?? "N/A"}');
-      print('Role: ${fetchedUser.role ?? "NULL (Possible issue)"}');
-      print('Status: ${fetchedUser.status ?? "NULL (Possible issue)"}');
-      print('Truck: ${fetchedUser.truck != null ? "Assigned" : "None"}');
+      if (fetchedUser != null) {
+        print('✅ User fetched successfully:');
+        print('ID: ${fetchedUser.id}');
+        print('Name: ${fetchedUser.name}');
+        print('Email: ${fetchedUser.email}');
+        print('Phone: ${fetchedUser.phone ?? "N/A"}');
+        print('Role: ${fetchedUser.role ?? "NULL (Possible issue)"}');
+        print('Status: ${fetchedUser.status ?? "NULL (Possible issue)"}');
+        print('Truck: ${fetchedUser.truck != null ? "Assigned" : "None"}');
 
-      // ✅ Ensure role updates before navigation logic
-      currentUser.value = fetchedUser;
-      userName.value = fetchedUser.name;
-      mobile.value = fetchedUser.phone;
-      truck.value = fetchedUser.truck;
-      role.value = fetchedUser.role;
-    } else {
-      print('⚠️ No user data received from API.');
+        // ✅ Ensure role updates before navigation logic
+        currentUser.value = fetchedUser;
+        userName.value = fetchedUser.name;
+        mobile.value = fetchedUser.phone;
+        truck.value = fetchedUser.truck;
+        role.value = fetchedUser.role;
+      } else {
+        print('⚠️ No user data received from API.');
+      }
+    } catch (error, stackTrace) {
+      print('❌ Error fetching user: $error');
+      print('📌 Stack trace: $stackTrace');
+    } finally {
+      isLoadingUser.value = false; // End loading
     }
-  } catch (error, stackTrace) {
-    print('❌ Error fetching user: $error');
-    print('📌 Stack trace: $stackTrace');
-  } finally {
-    isLoadingUser.value = false; // End loading
   }
-}
-
 
   void checkStep1() {
     if (fullName.value == null || fullName.value!.isEmpty) {
@@ -222,7 +237,12 @@ class UserController extends GetxController {
               message: StringAssetsConstants.phoneNumberMustBe10Degits)
           .show();
     } else {
-      updateUser();
+      updateUser().then((value) {
+        if (value) {
+          createTruckState.value =
+              true; // Set it only after updateUser() succeeds
+        }
+      });
     }
   }
 }

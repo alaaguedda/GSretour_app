@@ -48,25 +48,28 @@ class _WaitAnimationState extends State<WaitAnimation>
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: List.generate(
-        4,
-        (index) => AnimatedBuilder(
-          animation: _animations[index],
-          builder: (context, child) {
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4.0),
-              child: Container(
-                width: 6.w,
-                height: _animations[index].value,
-                decoration: BoxDecoration(
-                  color: MainColors.primaryColor,
-                  borderRadius: BorderRadius.circular(5),
+    return Container(
+      height: 150.h,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: List.generate(
+          4,
+          (index) => AnimatedBuilder(
+            animation: _animations[index],
+            builder: (context, child) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                child: Container(
+                  width: 6.w,
+                  height: _animations[index].value,
+                  decoration: BoxDecoration(
+                    color: MainColors.primaryColor,
+                    borderRadius: BorderRadius.circular(5),
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         ),
       ),
     );

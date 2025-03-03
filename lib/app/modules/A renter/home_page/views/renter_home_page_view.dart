@@ -28,8 +28,10 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_vi
 import 'package:raynaa_app/app/modules/A%20driver/search%20orders/search_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/seek%20help/seek_help_view.dart'; // For SVG handling
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
+import 'package:raynaa_app/app/user_controller.dart';
 
 class RenterHomePageView extends StatelessWidget {
+    final UserController userController = Get.put(UserController());
     final TripController tripController = Get.put(TripController());
 
   final RenterGoogleMapController googleMapViewController =
@@ -102,7 +104,7 @@ class RenterHomePageView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(
-                        'عيسى علي',
+                        userController.currentUser.value!.name,
                         style: TextStyle(
                           fontFamily: FontsFamilyAssetsConstants.extraBold,
                           fontSize: 20.sp,

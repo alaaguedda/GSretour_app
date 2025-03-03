@@ -6,7 +6,9 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/core/styles/http_client_service.dart';
 import 'package:raynaa_app/app/models/api_respoces.dart';
@@ -16,42 +18,55 @@ import 'package:raynaa_app/app/models/trip_model.dart';
 
 class TripProvider {
   Future<bool> submitTrip({
-    int? startingWilayaId,
-    int? arrivalWilayaId,
-    double? startingPointLongitude,
-    double? startingPointLatitude,
-    double? arrivalPointLongitude,
-    double? arrivalPointLatitude,
-    double? distance,
-    String? startsAt,
-    required Function onLoading,
-    required Function onFinal,
-  }) async {
-    print(await LocalStorageService.loadData(
-        key: StorageKeysConstants.userToken, type: DataTypes.string));
-    print(
-        'Trip details: $startingWilayaId, $arrivalWilayaId, $startingPointLongitude, $startingPointLatitude, $arrivalPointLongitude, $arrivalPointLatitude, $distance, $startsAt');
+  int? startingWilayaId,
+  int? arrivalWilayaId,
+  double? startingPointLongitude,
+  double? startingPointLatitude,
+  double? arrivalPointLongitude,
+  double? arrivalPointLatitude,
+  double? distance,
+  String? startsAt,
+  required Function onLoading,
+  required Function onFinal,
+}) async {
+  print(await LocalStorageService.loadData(
+      key: StorageKeysConstants.userToken, type: DataTypes.string));
+  print(
+      'Trip details: $startingWilayaId, $arrivalWilayaId, $startingPointLongitude, $startingPointLatitude, $arrivalPointLongitude, $arrivalPointLatitude, $distance, $startsAt');
 
-    ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/trip/create',
-      requestType: HttpRequestTypes.post,
-      onLoading: () => onLoading(),
-      onFinal: () => onFinal(),
-      data: dio.FormData.fromMap({
-        'starting_wilaya_id': startingWilayaId,
-        'arrival_wilaya_id': arrivalWilayaId,
-        'starting_point_longitude': startingPointLongitude,
-        'starting_point_latitude': startingPointLatitude,
-        'arrival_point_longitude': arrivalPointLongitude,
-        'arrival_point_latitude': arrivalPointLatitude,
-        'distance': distance,
-        'starts_at': startsAt,
-      }),
-    );
+  ApiResponse? response = await HttpClientService.sendRequest(
+    endPoint: '/trip/create',
+    requestType: HttpRequestTypes.post,
+    onLoading: () => onLoading(),
+    onFinal: () => onFinal(),
+    data: dio.FormData.fromMap({
+      'starting_wilaya_id': startingWilayaId,
+      'arrival_wilaya_id': arrivalWilayaId,
+      'starting_point_longitude': startingPointLongitude,
+      'starting_point_latitude': startingPointLatitude,
+      'arrival_point_longitude': arrivalPointLongitude,
+      'arrival_point_latitude': arrivalPointLatitude,
+      'distance': distance,
+      'starts_at': startsAt,
+    }),
+  );
 
-    print('Trip response::: ${response?.body}');
-    return response?.body != null;
+  print('Trip response::: ${response?.body}');
+
+  if (response?.statusCode == 200 || response?.statusCode == 201) {
+    return true;
+  } else {
+    String errorMessage = response?.message ?? 'An unexpected error occurred';
+    
+    SnackBarCustom(
+      title: StringAssetsConstants.inputError,
+      message: errorMessage,
+    ).show();
+
+    return false;
   }
+}
+
 
   
 

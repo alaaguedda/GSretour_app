@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/components/others/dialog_component.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
 import 'package:raynaa_app/app/core/components/items/reminder_box.dart';
@@ -10,6 +11,8 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/models/pagination_model.dart';
+import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/add_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/transportation_type_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
@@ -19,12 +22,16 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_con
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/my_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/search%20orders/search_view.dart';
-import 'package:raynaa_app/app/modules/A%20driver/seek%20help/seek_help_view.dart'; // For SVG handling
+import 'package:raynaa_app/app/modules/A%20driver/seek%20help/seek_help_view.dart';
+import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
+import 'package:raynaa_app/app/user_controller.dart'; // For SVG handling
 
 class HomeView extends StatelessWidget {
- final TripController tripController = Get.put(TripController());
-  final GoogleMapViewController googleMapViewController =
-      Get.put(GoogleMapViewController());
+  final UserController userController = Get.put(UserController());
+  final TruckController truckController = Get.put(TruckController());
+  final TripController tripController = Get.put(TripController());
+  
   final HomeController homeController = Get.put(HomeController());
   HomeView({
     Key? key,
@@ -54,15 +61,15 @@ class HomeView extends StatelessWidget {
             Stack(
               children: [
                 Container(
-                              height: 60.r,
-                              width: 60.r,
-                              child: Image.asset(
-                                height: 60.h,
-                              ImagesConstants.driverFace,
-                                fit: BoxFit
-                                    .cover, // Ensure the image fits well within the CircleAvatar
-                              ),
-                            ),
+                  height: 60.r,
+                  width: 60.r,
+                  child: Image.asset(
+                    height: 60.h,
+                    ImagesConstants.driverFace,
+                    fit: BoxFit
+                        .cover, // Ensure the image fits well within the CircleAvatar
+                  ),
+                ),
                 Positioned(
                   bottom: 2.h,
                   right: 2.w,
@@ -87,7 +94,7 @@ class HomeView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'عيسى علي',
+                  userController.currentUser.value!.name,
                   style: TextStyle(
                     fontFamily: FontsFamilyAssetsConstants.extraBold,
                     fontSize: 20.sp,
@@ -142,9 +149,12 @@ class HomeView extends StatelessWidget {
                               width: 180.w,
                               svgPath: IconsConstatns.MyTrip,
                               indicatorText: StringAssetsConstants.myTrips,
-                              onTap: () {
-                                tripController.fetchtrips();
+                              onTap: () async{
+                                
+                                tripController.currentPagetrip = 1;
+                               
                                 Get.to(MyTripView());
+                                
                               }),
                         ),
                         AnimationAllDirection(
@@ -156,7 +166,27 @@ class HomeView extends StatelessWidget {
                               svgPath: IconsConstatns.addTrip,
                               indicatorText: StringAssetsConstants.addTrip,
                               onTap: () {
-                                Get.to(AddTripView());
+                                userController.currentUser.value!.truck != null
+                                    ? Get.to(AddTripView())
+                                    : showCustomDialog(context,
+                                        dialogText: "need truck",
+                                        dialogTextColor: Colors.black,
+                                        dialogBackgroundColor: Colors.white,
+                                        dialogBorderColor: Colors.black,
+                                        buttonText1: "yes",
+                                        buttonTextColor1: Colors.white,
+                                        buttonBackgroundColor1:
+                                            MainColors.primaryColor,
+                                        buttonText2: "cancel",
+                                        buttonTextColor2: Colors.black,
+                                        onPressedButton1: () {
+                                          truckController.fetchcategories();
+                                        userController.createTruckState.value =
+                                            true;
+                                        Get.offAll(SignInAsDriverView());
+                                      }, onPressedButton2: () {
+                                        Get.back();
+                                      });
                               }),
                         ),
                       ],

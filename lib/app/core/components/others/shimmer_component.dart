@@ -1,20 +1,32 @@
-
 import 'package:flutter/material.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ShimmerComponent extends StatelessWidget {
-  const ShimmerComponent({Key? key, required this.child}) : super(key: key);
+  final double height;
+  final double width;
+  final double borderRadius;
 
-  final Widget child;
+  const ShimmerComponent({
+    Key? key,
+    this.height = 250, // Default height
+    this.width = double.infinity, // Default width
+    this.borderRadius = 8.0, // Default border radius
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: MainColors.disableColor(context) ?? Colors.grey[300]!, // Provide a default color
-      highlightColor: Color.fromARGB(255, 232, 231, 231)!,
-      child: child,
+      baseColor: MainColors.disableColor(context) ?? Colors.grey[300]!,
+      highlightColor: const Color.fromARGB(255, 232, 231, 231),
+      child: Container(
+        height: height,
+        width: width,
+        decoration: BoxDecoration(
+          color: Colors.grey[300], // Grey shimmer area
+          borderRadius: BorderRadius.circular(borderRadius),
+        ),
+      ),
     );
   }
 }
-

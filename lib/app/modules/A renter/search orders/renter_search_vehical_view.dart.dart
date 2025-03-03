@@ -10,6 +10,7 @@ import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/raynaa_wait_animation.dart';
 import 'package:raynaa_app/app/core/components/others/shimmer_component.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -18,6 +19,7 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
+import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_home_page_controller.dart';
 
@@ -33,134 +35,124 @@ class RenterSearchVehicalView extends GetView<RenterHomePageController> {
 
   @override
   Widget build(BuildContext context) {
+    tripController.fetchedtripList(PaginationModel<TripModel>(data: []));
+    tripController.fetchtrips();
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: MainColors.whiteColor,
-        title: placeHolderText(
-            text: StringAssetsConstants.searchForVehical,
-            fontSize: 30.sp,
-            fontFamily: FontsFamilyAssetsConstants.extraBold),
-      ),
-      body: Padding(
-        padding: EdgeInsets.all(0.0.r),
-        child: Align(
-          // Center the content horizontally
-          alignment: Alignment.center,
-          child: Column(
-            children: [
-              GestureDetector(
-                onTap: () {
-                  Get.to(OrderFilterView());
-                },
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0).r,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 160.w,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16.r),
-                          border: Border.all(
-                              color: MainColors.primaryColor, width: 2.w),
-                        ),
-                        child: Center(
-                          child: Row(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child:
-                                    SvgPicture.asset(IconsConstatns.filter),
-                              ),
-                              placeHolderText(
-                                  color: MainColors.primaryColor,
-                                  text: 'فلتر الطلبات',
-                                  fontSize: 20.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold)
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              // Padding(
-              //   padding:  EdgeInsets.only(bottom: 22.r,right: 18.r,left: 18.r),
-              //   child: Row(
-              //     children: [
-              //       placeHolderText(
-              //           text: 'جميع العروض',
-              //           fontSize: 20.sp,
-              //           fontFamily: FontsFamilyAssetsConstants.bold)
-              //     ],
-              //   ),
-              // ),
-              Expanded(
-                child: Obx(() {
-                  bool isLoading = tripController.onLoadingtrip.value ?? false;
-                  var triplist =
-                      tripController.fetchedtripList.value?.data ?? [];
-                        
-                  return ListView.builder(
-                    controller: tripController.tripScrollController,
-                    itemCount: isLoading
-                        ? 5
-                        : triplist.length +
-                            1, // Show 5 shimmer placeholders if loading
-                    itemBuilder: (context, index) {
-                      if (isLoading) {
-                        // Show shimmer effect
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 8.0, horizontal: 16.0),
-                          child: ShimmerComponent(
-                            child: Container(
-                              height: 370.h, // Adjust height to match order card
-                              decoration: BoxDecoration(
-                                color: Colors.grey[300],
-                                borderRadius: BorderRadius.circular(32).r,
-                              ),
-                            ),
-                          ),
-                        );
-                      }
-                        
-                      if (index < triplist.length) {
-                        var trip = triplist[index];
-                        return Center(
-                          child: GestureDetector(
-                            onTap: () {},
-                            child: AnimationAllDirection(
-                              delay: 50 * index + 300,
-                              child: RenterSearchVehicalComponent(
-                                Trip: trip,
-                                onPressedButton: () {
-                                  // renterShipmentController
-                                  //     .LinkShipmentWithTrip(
-                                  //       TripId : trip.tripId
-                        
-                                  //     );
-                                },
-                              ),
-                            ),
-                          ),
-                        );
-                      } else {
-                        // Show loading indicator at the bottom
-                        return tripController.onLoadingtrip.value == true
-                            ? Center(child: CircularProgressIndicator())
-                            : SizedBox.shrink();
-                      }
-                    },
-                  );
-                }),
-              ),
-            ],
+      body: Column(
+        children: [
+          SizedBox(
+            height: 40.h,
           ),
-        ),
+          // Fixed Row acting as an AppBar
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+            width: double.infinity,
+            color: MainColors.whiteColor,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Container(
+                  child: IconButton(
+                      onPressed: () {
+                        Get.back();
+                      },
+                      icon: Icon(Icons.arrow_back_ios)),
+                ),
+                placeHolderText(
+                    text: StringAssetsConstants.searchForVehical,
+                    fontSize: 32.sp,
+                    fontFamily: FontsFamilyAssetsConstants.extraBold),
+                SizedBox(
+                  width: 55.w,
+                )
+              ],
+            ),
+          ),
+
+          // Main Content
+          Expanded(
+            child: SingleChildScrollView(
+              controller: tripController.tripScrollController,
+              child: Column(
+                children: [
+                  Obx(() {
+                    // Show shimmer list while loading (only on initial load)
+                    if (tripController.onLoadingtrip.value &&
+                        tripController.currentPagetrip == 1) {
+                      return Column(
+                        children: List.generate(
+                          6, // 6 shimmer placeholders
+                          (index) => Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: ShimmerComponent(
+                              borderRadius: 32.r,
+                              height: 250.h,
+                              width: 390.w,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+
+                    // If no trips are available, display a message
+                    if (tripController.fetchedtripList()!.data!.isEmpty) {
+                      return Column(
+                        children: [
+                          SizedBox(height: 200.h),
+                          Container(
+                            height: 600.h,
+                            width: 320.w,
+                            child: Center(
+                              child: RobotLottieCompoenet(
+                                text: StringAssetsConstants.notAvailable,
+                                fontsize: 21.sp,
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    }
+
+                    // Display the list of trips once loaded
+                    return Column(
+                      children: [
+                        ListView.builder(
+                          padding: EdgeInsets.zero,
+                          shrinkWrap:
+                              true, // Prevents ListView from taking infinite space
+                          physics:
+                              NeverScrollableScrollPhysics(), // Disable ListView scrolling
+                          itemCount:
+                              tripController.fetchedtripList()!.data!.length,
+                          itemBuilder: (context, index) {
+                            final tripData =
+                                tripController.fetchedtripList()!.data![index];
+                            return Padding(
+                              padding: EdgeInsets.only(bottom: 10.h),
+                              child: RenterSearchVehicalComponent(
+                                Trip: tripData,
+                                onPressedButton: () {},
+                              ),
+                            );
+                          },
+                        ),
+
+                        // Show loading spinner at the bottom when fetching more data
+                        if (tripController.onLoadingtrip.value &&
+                            tripController.currentPagetrip > 1)
+                          Padding(
+                            padding: EdgeInsets.only(top: 16.h),
+                            child: Center(child: WaitAnimation()),
+                          ),
+                      ],
+                    );
+                  }),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

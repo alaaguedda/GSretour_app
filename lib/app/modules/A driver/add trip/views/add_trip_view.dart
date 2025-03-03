@@ -393,6 +393,7 @@ class AddTripView extends StatelessWidget {
                   onPressed: () {
                     // Get.to(TripSammuryView());
                     tripController.submitTrip();
+                    
                   });
             }),
           ],

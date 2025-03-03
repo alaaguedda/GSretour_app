@@ -35,6 +35,7 @@ class SignInAsDriverView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -188,6 +189,8 @@ class SignInAsDriverView extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: 12.h),
                   child: CustomTextField(
+                      maxLength: 10,
+                      keyboardType: TextInputType.number,
                       onChanged: (value) {
                         controller.phoneNumber.value = value;
                       },
@@ -294,13 +297,17 @@ class SignInAsDriverView extends StatelessWidget {
                   : CustomDropdown<CategoryModel>(
                       unClickable: truckController.onLoadingcategories.value,
                       dropdownKey: "category",
-                      hintText: "Select Category",
+                      hintText: StringAssetsConstants.selectCategory,
                       resetKey: "subCategory",
                       items:
                           truckController.fetchedCategoryList.value?.data ?? [],
                       getName: (category) => category.name,
                       getId: (category) => category.id,
                       onChanged: (selectedCategory) {
+                        truckController.clearSubcategoryValue.value = true;
+                        truckController.cleartruckTypeValue.value = true;
+                        truckController.subcategoryId.value = null;
+                        truckController.truckTypeId.value = null;
                         truckController.categoryId.value = selectedCategory.id;
                         truckController.chosenCategoryName.value =
                             selectedCategory.name;
@@ -324,13 +331,15 @@ class SignInAsDriverView extends StatelessWidget {
                       dropdownKey: "subcategory",
                       hintText: truckController.onLoadingSubcategories.value
                           ? "......"
-                          : "Select SubCategory",
+                          : StringAssetsConstants.selectSubCategory,
                       items:
                           truckController.fetchedsubcategoryList.value?.data ??
                               [],
                       getName: (Subcategory) => Subcategory.name,
                       getId: (Subcategory) => Subcategory.id,
                       onChanged: (selectedSubcategory) {
+                        truckController.cleartruckTypeValue.value = true;
+                        truckController.truckTypeId.value = null;
                         truckController.subcategoryId.value =
                             selectedSubcategory.id;
                         truckController.chosenSubCategoryName.value =
@@ -339,6 +348,7 @@ class SignInAsDriverView extends StatelessWidget {
                             'this is the selected Subcategory id ${truckController.subcategoryId.value}');
                         truckController.fetchTruckTypes(selectedSubcategory.id);
                       },
+                      emptyValue: truckController.clearSubcategoryValue.value,
                     );
             }),
             SizedBox(
@@ -352,7 +362,7 @@ class SignInAsDriverView extends StatelessWidget {
                   : CustomDropdown<TruckTypeModel>(
                       unClickable: truckController.onLoadingTruckType.value,
                       dropdownKey: "trucktype",
-                      hintText: "Select truck Type",
+                      hintText: StringAssetsConstants.SelectTruckType,
                       items: truckController.fetchedTruckTypeList.value?.data ??
                           [],
                       getName: (TruckType) => TruckType.name,
@@ -365,6 +375,7 @@ class SignInAsDriverView extends StatelessWidget {
                         print(
                             'this is the selected truck type id ${truckController.truckTypeId.value}');
                       },
+                      emptyValue: truckController.cleartruckTypeValue.value,
                     );
             }),
             SizedBox(
@@ -387,6 +398,7 @@ class SignInAsDriverView extends StatelessWidget {
         child: Obx(() {
           return Column(
             children: [
+              SizedBox(height: 20.h,),
               appSettingController.serialNumberSettings.value !=
                       EndpointConstants.missing
                   ? CustomTextField(

@@ -1,13 +1,21 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+  static String get tripCreatedSeccessfully => "tripCreatedSeccessfully".tr;
+  static String get selfieWithIdCard => "selfieWithIdCard".tr;
+  static String get pleaseFillTheInformation => "pleaseFillTheInformation".tr;
+  static String get SelectTruckType => "SelectTruckType".tr;
+  static String get selectSubCategory => "selectSubCategory".tr;
+  static String get selectCategory => "selectCategory".tr;
+  static String get error => "error".tr;
+  static String get thereIsErrorTryAgain => "thereIsErrorTryAgain".tr;
   static String get locationError => "locationError".tr;
-  static String get pleaseSelectLocationNearCeties => "pleaseSelectLocationNearCeties".tr;
+  static String get pleaseSelectLocationNearCeties =>
+      "pleaseSelectLocationNearCeties".tr;
   static String get youHaveToAddName => "youHaveToAddName".tr;
   static String get phoneNumberMustBe10Degits => "phoneNumberMustBe10Degits".tr;
   static String get inputError => "inputError".tr;
   static String get logoutSeccesfull => "logoutSeccesfull".tr;
-
 
   static String get PeriodicMonitoringCertificate =>
       "PeriodicMonitoringCertificate".tr;
@@ -128,7 +136,7 @@ class StringAssetsConstants {
   static String get vehicalWeight => "vehicalWeight".tr;
   static String get vehicalType => "vehicalType".tr;
   static String get numberOfRiders => "numberOfRiders".tr;
-  static String get selfieWithIdCard => "selfieWithIdCard".tr;
+  
   static String get signInSteps => "signInSteps".tr;
   static String get signInAsRenter => "signInAsRenter".tr;
   static String get signInAsDriver => "signInAsDriver".tr;

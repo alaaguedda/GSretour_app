@@ -187,6 +187,9 @@ class TruckController extends GetxController {
   }
 
 //////////   CREATE TRUCK
+var clearSubcategoryValue = false.obs;
+var cleartruckTypeValue = false.obs;
+
 
   var categoryId = RxnInt();
   var subcategoryId = RxnInt();

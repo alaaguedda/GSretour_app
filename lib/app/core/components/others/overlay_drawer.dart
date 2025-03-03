@@ -23,11 +23,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
+import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
+import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
 import 'package:raynaa_app/app/user_controller.dart';
 
 class OverlayDrawer extends StatelessWidget {
   final GoogleSignInService googleSignInService = GoogleSignInService();
+  final TruckController truckController = Get.put(TruckController());
   final UserController userController = Get.put(UserController());
   final String avatarUrl = IconsConstatns.list; // Example Avatar URL
   final String userName = 'عيسى علي'; // Example User Name
@@ -177,13 +180,25 @@ class OverlayDrawer extends StatelessWidget {
                                 },
                               ),
                               _DrawerRowBuilder(
-                                svgIconPath: IconsConstatns.car,
-                                text: StringAssetsConstants
-                                    .editVehicalInformation,
-                                onPressed: () {
-                                  Get.to(EditVehicalInformationView());
-                                },
-                              ),
+                                  svgIconPath: IconsConstatns.car,
+                                  text: StringAssetsConstants
+                                      .editVehicalInformation,
+                                  onPressed: () {
+                                    if (userController
+                                            .currentUser.value!.truck !=
+                                        null) {
+                                      Get.to(EditVehicalInformationView());
+                                    } else {
+                                      print(
+                                          'this is the truck ${userController.currentUser.value!.truck}');
+
+                                      // These lines will execute only if truck is null
+                                      truckController.fetchcategories();
+                                      userController.createTruckState.value =
+                                          true;
+                                      Get.offAll(SignInAsDriverView());
+                                    }
+                                  }),
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.conditions,
                                 text: StringAssetsConstants.termsOfCondition,

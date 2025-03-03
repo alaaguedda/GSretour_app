@@ -24,21 +24,7 @@ class NotificationsShimmerComponent extends StatelessWidget {
       child: Row(
         children: [
           ShimmerComponent(
-            child: Container(
-              alignment: Alignment.center,
-              width: 60.r,
-              height: 60.r,
-              decoration: BoxDecoration(
-                border: Border.all(color: MainColors.disableColor(context)!),
-                borderRadius: BorderRadius.circular(1000.r),
-              ),
-              child: SvgPicture.asset(
-                //notification.iconLink ??
-                IconsConstatns.notification,
-                color: MainColors.disableColor(context),
-                fit: BoxFit.scaleDown,
-              ),
-            ),
+            
           ),
           SizedBox(
             width: 15.w,
@@ -50,12 +36,7 @@ class NotificationsShimmerComponent extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(15.r),
                   child: ShimmerComponent(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: MainColors.backgroundColor(context),
-                      ),
-                      height: 15.h,
-                    ),
+                    
                   ),
                 ),
                 SizedBox(
@@ -64,13 +45,10 @@ class NotificationsShimmerComponent extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(15.r),
                   child: ShimmerComponent(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: MainColors.backgroundColor(context),
-                      ),
+                    
                       height: 15.h,
                       width: 0.3.sw,
-                    ),
+                    
                   ),
                 ),
                 SizedBox(
@@ -79,12 +57,9 @@ class NotificationsShimmerComponent extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(15.r),
                   child: ShimmerComponent(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: MainColors.backgroundColor(context),
-                      ),
+                    
                       height: 15.h,
-                    ),
+                    
                   ),
                 ),
               ],

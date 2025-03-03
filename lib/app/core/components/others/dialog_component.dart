@@ -72,8 +72,8 @@ class DialogComponent extends StatelessWidget {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          Color.fromARGB(255, 186, 39, 28),
-                          Colors.red
+                          MainColors.primaryColor,
+                          MainColors.shadeColor
                         ], // Gradient from dark red to red
                         begin: Alignment.centerLeft,
                         end: Alignment.centerRight,

@@ -4,31 +4,31 @@ class TruckModel {
   final int truckTypeId;
   final int subcategoryId;
   final int categoryId;
-  final String serialNumber;
+  final String? serialNumber; // Changed to nullable
   final String? grayCard;
   final String? drivingLicense;
   final String? insuranceCertificate;
-  final String? insuranceExpiryDate; // Now nullable
+  final String? insuranceExpiryDate;
   final String? inspectionCertificate;
-  final String? nextInspectionDate; // Now nullable
-  final int affiliatedWithAgency;
+  final String? nextInspectionDate;
+  final int? affiliatedWithAgency; // Changed to nullable
   final String? agencyDocument;
   final List<String> images;
 
   TruckModel({
     required this.id,
-     this.truckType,
+    this.truckType,
     required this.truckTypeId,
     required this.subcategoryId,
     required this.categoryId,
-    required this.serialNumber,
+    this.serialNumber, // Nullable now
     this.grayCard,
     this.drivingLicense,
     this.insuranceCertificate,
     this.insuranceExpiryDate,
     this.inspectionCertificate,
     this.nextInspectionDate,
-    required this.affiliatedWithAgency,
+    this.affiliatedWithAgency, // Nullable now
     this.agencyDocument,
     required this.images,
   });
@@ -40,18 +40,22 @@ class TruckModel {
       truckTypeId: json['truck_type_id'],
       subcategoryId: json['subcategory_id'],
       categoryId: json['category_id'],
-      serialNumber: json['serial_number'],
+      serialNumber: json['serial_number'], // No conversion needed
       grayCard: json['gray_card'],
       drivingLicense: json['driving_license'],
       insuranceCertificate: json['insurance_certificate'],
       insuranceExpiryDate: json['insurance_expiry_date'],
       inspectionCertificate: json['inspection_certificate'],
       nextInspectionDate: json['next_inspection_date'],
-      affiliatedWithAgency: json['affiliated_with_agency'],
+      affiliatedWithAgency: json['affiliated_with_agency'] != null
+          ? json['affiliated_with_agency'] as int
+          : null, // Handle null safely
       agencyDocument: json['agency_document'],
       images: json['images'] != null ? List<String>.from(json['images']) : [],
     );
   }
+
+
 
   Map<String, dynamic> toJson() {
     return {
