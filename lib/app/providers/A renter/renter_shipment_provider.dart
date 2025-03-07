@@ -17,26 +17,26 @@ import 'package:raynaa_app/app/models/shipment_model.dart';
 class RenterShipmentProvider {
   /////////////////////
   ///
-  Future<bool> LinkShipmentWithTrip({
-    int? shipmentId,
-    int? TripId,
-    required Function onLoading,
-    required Function onFinal,
-  }) async {
-    ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/shipment/link',
-      requestType: HttpRequestTypes.post,
-      onLoading: () => onLoading(),
-      onFinal: () => onFinal(),
-      data: dio.FormData.fromMap({
-        'shipment_id': shipmentId,
-        'trip_id': TripId,
-      }),
-    );
+  // Future<bool> LinkShipmentWithTrip({
+  //   int? shipmentId,
+  //   int? TripId,
+  //   required Function onLoading,
+  //   required Function onFinal,
+  // }) async {
+  //   ApiResponse? response = await HttpClientService.sendRequest(
+  //     endPoint: '/order/create',
+  //     requestType: HttpRequestTypes.post,
+  //     onLoading: () => onLoading(),
+  //     onFinal: () => onFinal(),
+  //     data: dio.FormData.fromMap({
+  //       'shipment_id': shipmentId,
+  //       'trip_id': TripId,
+  //     }),
+  //   );
 
-    print('shipment response::: ${response?.body}');
-    return response?.body != null;
-  }
+  //   print('shipment response::: ${response?.body}');
+  //   return response?.body != null;
+  // }
 
   ///
   ///
@@ -45,7 +45,7 @@ class RenterShipmentProvider {
   ///
   ///
   ///
-  Future<bool> submitShipmentRenter({
+  Future<bool> submitShipmentRenter({ 
     int? startingWilayaId,
     int? arrivalWilayaId,
     double? startingPointLongitude,
@@ -53,9 +53,12 @@ class RenterShipmentProvider {
     double? arrivalPointLongitude,
     double? arrivalPointLatitude,
     double? distance,
-    String? startsAt,
-    int? truckTypeId, // New field
-    int? shipmentTypeId, // New field
+    String? shippingDate,
+    int? truckTypeId, 
+    int? shipmentTypeId, 
+    int? waitingHours, // Added
+    double? price, // Added
+    int? weight, // Added
     required Function onLoading,
     required Function onFinal,
   }) async {
@@ -65,11 +68,11 @@ class RenterShipmentProvider {
 
     // Print shipment details for debugging
     print(
-        'Shipment details: $startingWilayaId, $arrivalWilayaId, $startingPointLongitude, $startingPointLatitude, $arrivalPointLongitude, $arrivalPointLatitude, $distance, $startsAt, $truckTypeId, $shipmentTypeId');
+        'Shipment details: $startingWilayaId, $arrivalWilayaId, $startingPointLongitude, $startingPointLatitude, $arrivalPointLongitude, $arrivalPointLatitude, $distance, $shippingDate, $truckTypeId, $shipmentTypeId, $waitingHours, $price, $weight');
 
     // Send the HTTP request
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/Shipment/create',
+      endPoint: '/shipment/create',
       requestType: HttpRequestTypes.post,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
@@ -81,9 +84,12 @@ class RenterShipmentProvider {
         'arrival_point_longitude': arrivalPointLongitude,
         'arrival_point_latitude': arrivalPointLatitude,
         'distance': distance,
-        'starts_at': startsAt,
-        'truck_type_id': truckTypeId, // New field
-        'shipment_type_id': shipmentTypeId, // New field
+        'shipping_date': shippingDate,
+        'truck_type_id': truckTypeId,
+        'shipment_type_id': shipmentTypeId,
+        'waiting_hours': waitingHours, // Added
+        'price': price, // Added
+        'weight': weight, // Added
       }),
     );
 
@@ -93,6 +99,7 @@ class RenterShipmentProvider {
     // Return true if the response body is not null
     return response?.body != null;
   }
+
 
   /////////////////////////////////////
 
@@ -155,8 +162,7 @@ class RenterShipmentProvider {
         onLoading: () => onLoading(),
         onFinal: () => onFinal(),
         data: dio.FormData.fromMap({
-          if (startingWilayaId != null) 'starting_wilaya_id': startingWilayaId,
-          if (arrivalWilayaId != null) 'arrival_wilaya_id': arrivalWilayaId,
+          
         }));
 
     print('API Response: ${response?.body}');
@@ -220,4 +226,35 @@ class RenterShipmentProvider {
       return false;
     }
   }
+
+  ////////////////// fetch shipment Type ///////////////////////
+  
+
+  Future<PaginationModel<ShipmentTypeModel>?> fetchShipmentType({
+    int? page,
+    
+    int? subCategory,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+        endPoint: '/shipment/type/get?page=$page',
+        requestType: HttpRequestTypes.post,
+        onLoading: () => onLoading(),
+        onFinal: () => onFinal(),
+        data: dio.FormData.fromMap({
+          
+          
+        }));
+    print('API Response: ${response?.body}');
+    if (response != null && response.body['data'] != null) {
+      return PaginationModel.fromJson(
+          response.body['data'], ShipmentTypeModel.fromJson);
+    } else {
+      print(
+          ' SHIPMENT TYPE API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
+  }
+
 }

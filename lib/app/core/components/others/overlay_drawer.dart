@@ -26,12 +26,13 @@ import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
-import 'package:raynaa_app/app/user_controller.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 
 class OverlayDrawer extends StatelessWidget {
   final GoogleSignInService googleSignInService = GoogleSignInService();
-  final TruckController truckController = Get.put(TruckController());
-  final UserController userController = Get.put(UserController());
+  final TruckController truckController = Get.find<TruckController>();
+  final UserController userController =
+      Get.find<UserController>();
   final String avatarUrl = IconsConstatns.list; // Example Avatar URL
   final String userName = 'عيسى علي'; // Example User Name
   final String userType = 'سائق';

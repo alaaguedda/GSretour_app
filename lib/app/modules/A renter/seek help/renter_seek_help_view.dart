@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/items/driver_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/orders_component.dart';
 import 'package:raynaa_app/app/core/components/items/seek_help_component.dart';

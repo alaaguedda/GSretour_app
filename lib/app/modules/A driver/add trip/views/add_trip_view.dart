@@ -8,6 +8,7 @@ import 'package:raynaa_app/app/core/components/items/day_night_time_picker.dart'
 import 'package:raynaa_app/app/core/components/items/duration_picker.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
@@ -221,10 +222,14 @@ class AddTripView extends StatelessWidget {
                       text: StringAssetsConstants.distance,
                       fontSize: 20.sp,
                       fontFamily: FontsFamilyAssetsConstants.bold),
-                  placeHolderText(
-                      text: '450 km',
-                      fontSize: 20.sp,
-                      fontFamily: FontsFamilyAssetsConstants.bold),
+                  Obx((){return placeHolderText(
+                         text: tripController.distance.value
+                                  ?.toString() ??
+                              '0.0',
+                        fontSize: 20.sp,
+                        fontFamily: FontsFamilyAssetsConstants.bold);}
+                    
+                  ),
                 ],
               ),
             ),
@@ -278,7 +283,7 @@ class AddTripView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         placeHolderText(
-                            text: StringAssetsConstants.tripTime,
+                            text: StringAssetsConstants.DepartureTime,
                             fontSize: 20.sp,
                             fontFamily: FontsFamilyAssetsConstants.bold),
                         SizedBox(
@@ -303,87 +308,9 @@ class AddTripView extends StatelessWidget {
             SizedBox(
               height: 120.h,
             ),
-            AnimationAllDirection(
-              direction: Direction.down,
-              delay: 400,
-              child: FadedDivider(
-                width: 380.w,
-                thickness: 1.5,
-                color: MainColors.dividerGrey,
-              ),
-            ),
+            
             SizedBox(
-              height: 20.h,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                AnimationAllDirection(
-                  delay: 500,
-                  direction: Get.locale?.languageCode == 'ar'
-                      ? Direction.right
-                      : Direction.left,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 18.r).r,
-                    child: placeHolderText(
-                        text: StringAssetsConstants.price,
-                        fontSize: 25.sp,
-                        fontFamily: FontsFamilyAssetsConstants.extraBold),
-                  ),
-                ),
-                AnimationAllDirection(
-                  direction: Get.locale?.languageCode == 'ar'
-                      ? Direction.left
-                      : Direction.right,
-                  delay: 500,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 18.r).r,
-                    child: placeHolderText(
-                        color: MainColors.primaryColor,
-                        text: '2500 دج ',
-                        fontSize: 25.sp,
-                        fontFamily: FontsFamilyAssetsConstants.extraBold),
-                  ),
-                )
-              ],
-            ),
-            SizedBox(
-              height: 10.h,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                AnimationAllDirection(
-                  delay: 530,
-                  direction: Get.locale?.languageCode == 'ar'
-                      ? Direction.right
-                      : Direction.left,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 18.r).r,
-                    child: placeHolderText(
-                        text: StringAssetsConstants.tax,
-                        fontSize: 25.sp,
-                        fontFamily: FontsFamilyAssetsConstants.extraBold),
-                  ),
-                ),
-                AnimationAllDirection(
-                  direction: Get.locale?.languageCode == 'ar'
-                      ? Direction.left
-                      : Direction.right,
-                  delay: 550,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 18.r),
-                    child: placeHolderText(
-                        color: MainColors.primaryColor,
-                        text: '500 دج ',
-                        fontSize: 25.sp,
-                        fontFamily: FontsFamilyAssetsConstants.extraBold),
-                  ),
-                )
-              ],
-            ),
-            SizedBox(
-              height: 90.h,
+              height: 180.h,
             ),
             Obx(() {
               return PrimaryButton(
@@ -392,8 +319,20 @@ class AddTripView extends StatelessWidget {
                       : StringAssetsConstants.next,
                   onPressed: () {
                     // Get.to(TripSammuryView());
+                    if (tripController.startingWilayaId.value == null) {
+                      SnackBarCustom(
+                              title: StringAssetsConstants.inputError,
+                              message:
+                                  StringAssetsConstants.pleasePickStartLocation)
+                          .show();
+                    } else if (tripController.arrivalWilayaId.value == null) {
+                      SnackBarCustom(
+                              title: StringAssetsConstants.inputError,
+                              message: StringAssetsConstants
+                                  .pleasePickArrivaltLocation)
+                          .show();
+                    }
                     tripController.submitTrip();
-                    
                   });
             }),
           ],

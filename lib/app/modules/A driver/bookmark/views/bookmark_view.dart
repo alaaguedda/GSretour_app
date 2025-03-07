@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/items/driver_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/orders_component.dart';
+import 'package:raynaa_app/app/core/components/items/search_orders_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/raynaa_wait_animation.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -16,47 +18,143 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
+import 'package:raynaa_app/app/models/shipment_model.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
-import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_details_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_filter_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 
 class BookmarkView extends GetView<HomeController> {
+  final RenterShipmentController renterShipmentController =
+      Get.put(RenterShipmentController());
   BookmarkView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+     renterShipmentController.currentPageShipment = 1;
+    renterShipmentController.fetchedShipmentList(PaginationModel<ShipmentModel>(data: []));
+    renterShipmentController.fetchShipments();
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
-        title: placeHolderText(text: StringAssetsConstants.favoriteOffers, fontSize: 30.sp, fontFamily: FontsFamilyAssetsConstants.extraBold),
+        title: placeHolderText(
+            text: StringAssetsConstants.favorite,
+            fontSize: 30.sp,
+            fontFamily: FontsFamilyAssetsConstants.extraBold),
       ),
       body: Padding(
         padding: EdgeInsets.all(0.0.r),
-        child: SingleChildScrollView(
-          child: Align(
-            // Center the content horizontally
-            alignment: Alignment.center,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center, // Center vertically
-              mainAxisSize: MainAxisSize.min, // Fit the size of children
-              children: List.generate(6, (index) {
-                return Column(
+        child: Column(
+          children: [
+            
+            // Padding(
+            //   padding:  EdgeInsets.only(bottom: 22.r,right: 18.r,left: 18.r),
+            //   child: Row(
+            //     children: [
+            //       placeHolderText(
+            //           text: 'جميع العروض',
+            //           fontSize: 20.sp,
+            //           fontFamily: FontsFamilyAssetsConstants.bold)
+            //     ],
+            //   ),
+            // ),
+            Expanded(
+              child: SingleChildScrollView(
+                controller: renterShipmentController.ShipmentScrollController,
+                child: Column(
                   children: [
-                    AnimationAllDirection(
-                        direction: Get.locale?.languageCode == 'ar'
-                            ? Direction.right
-                            : Direction.left,
-                        delay: index * 30 + 300,
-                        child: GestureDetector(onTap: (){Get.to(OrderDetailsView());},
-                          child: OrdersComponent())),
-                    SizedBox(height: 16.h), // Add spacing between components
+                    Obx(() {
+                      // Show shimmer list while loading (only on initial load)
+                      if (renterShipmentController.onLoadingShipment.value &&
+                          renterShipmentController.currentPageShipment == 1) {
+                        // return Column(
+                        //   children: List.generate(
+                        //     6, // 6 shimmer placeholders
+                        //     (index) => Padding(
+                        //       padding: const EdgeInsets.all(8.0),
+                        //       child: ShimmerComponent(
+                        //         borderRadius: 32.r,
+                        //         height: 250.h,
+                        //         width: 390.w,
+                        //       ),
+                        //     ),
+                        //   ),
+                        // );
+                        return Column(
+                          children: [
+                            SizedBox(
+                              height: 300.h,
+                            ),
+                            Center(
+                              child: WaitAnimation(),
+                            ),
+                          ],
+                        );
+                      }
+
+                      // If no trips are available, display a message
+                      if (renterShipmentController.fetchedShipmentList()!.data!.isEmpty &&
+                          !renterShipmentController.onLoadingShipment.value) {
+                        return Column(
+                          children: [
+                            SizedBox(height: 200.h),
+                            Container(
+                              height: 600.h,
+                              width: 320.w,
+                              child: Center(
+                                child: RobotLottieCompoenet(
+                                  text: StringAssetsConstants.notAvailable,
+                                  fontsize: 21.sp,
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      }
+
+                      // Display the list of trips once loaded
+                      return Column(
+                        children: [
+                          ListView.builder(
+                            padding: EdgeInsets.zero,
+                            shrinkWrap:
+                                true, // Prevents ListView from taking infinite space
+                            physics:
+                                NeverScrollableScrollPhysics(), // Disable ListView scrolling
+                            itemCount:
+                                renterShipmentController.fetchedShipmentList()!.data!.length,
+                            itemBuilder: (context, index) {
+                              final shipmentData = renterShipmentController
+                                  .fetchedShipmentList()!
+                                  .data![index];
+                              return Padding(
+                                padding: EdgeInsets.only(bottom: 10.h),
+                                child: AnimationAllDirection(
+                                  delay: index * 20 + 200,
+                                  child: OrdersComponent(shipmentData: shipmentData,),
+                                ),
+                              );
+                            },
+                          ),
+
+                          // Show loading spinner at the bottom when fetching more data
+                          if (renterShipmentController.onLoadingShipment.value &&
+                              renterShipmentController.currentPageShipment > 1)
+                            Padding(
+                              padding: EdgeInsets.only(top: 16.h),
+                              child: Center(child: WaitAnimation()),
+                            ),
+                        ],
+                      );
+                    }),
                   ],
-                );
-              }),
+                ),
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

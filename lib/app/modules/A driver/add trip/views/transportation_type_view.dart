@@ -33,53 +33,53 @@ class TransportationTypeView extends GetView<HomeController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(
-              height: 50.h,
-            ),
-            GestureDetector(
-                onTap: (){
-                  Get.to(VehicalTypeView());
-                },
-                child: AnimationAllDirection(
-                  direction: Direction.left,
-                  delay: 350,
-                  child: Center(
-                    child: TransportationTypeComponent(
-                      svgAsset: ImagesConstants.heavyTransportation,
-                    ),
-                  ),
-                ),
-              ),
-            SizedBox(
-              height: 10.h,
-            ),
-            GestureDetector(
-                onTap: (){
-                  Get.to(VehicalTypeView());
-                },
-                child: AnimationAllDirection(
-                  direction: Direction.left,
-                  delay: 370,
-                  child: TransportationTypeComponent(
-                    svgAsset: ImagesConstants.lightTransportation,
-                  ),
-                ),
-              ),
-            SizedBox(
-              height: 10.h,
-            ),
-            GestureDetector(
-                onTap: (){
-                  Get.to(VehicalTypeView());
-                },
-                child: AnimationAllDirection(
-                  direction: Direction.left,
-                  delay: 390,
-                  child: TransportationTypeComponent(
-                    svgAsset: ImagesConstants.peopleTransportation,
-                  ),
-                ),
-              ),
+            // SizedBox(
+            //   height: 50.h,
+            // ),
+            // GestureDetector(
+            //     onTap: (){
+            //       Get.to(VehicalTypeView());
+            //     },
+            //     child: AnimationAllDirection(
+            //       direction: Direction.left,
+            //       delay: 350,
+            //       child: Center(
+            //         child: TransportationTypeComponent(
+            //           svgAsset: ImagesConstants.heavyTransportation,
+            //         ),
+            //       ),
+            //     ),
+            //   ),
+            // SizedBox(
+            //   height: 10.h,
+            // ),
+            // GestureDetector(
+            //     onTap: (){
+            //       Get.to(VehicalTypeView());
+            //     },
+            //     child: AnimationAllDirection(
+            //       direction: Direction.left,
+            //       delay: 370,
+            //       child: TransportationTypeComponent(
+            //         svgAsset: ImagesConstants.lightTransportation,
+            //       ),
+            //     ),
+            //   ),
+            // SizedBox(
+            //   height: 10.h,
+            // ),
+            // GestureDetector(
+            //     onTap: (){
+            //       Get.to(VehicalTypeView());
+            //     },
+            //     child: AnimationAllDirection(
+            //       direction: Direction.left,
+            //       delay: 390,
+            //       child: TransportationTypeComponent(
+            //         svgAsset: ImagesConstants.peopleTransportation,
+            //       ),
+            //     ),
+            //   ),
           ],
         ),
       ),

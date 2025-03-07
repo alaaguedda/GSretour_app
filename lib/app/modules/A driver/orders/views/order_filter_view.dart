@@ -19,7 +19,7 @@ import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart
 
 class OrderFilterView extends StatelessWidget {
   final GoogleMapViewController controller = Get.put(GoogleMapViewController());
-  final TruckController truckController = Get.put(TruckController());
+  final TruckController truckController = Get.find<TruckController>();
 
   @override
   Widget build(BuildContext context) {

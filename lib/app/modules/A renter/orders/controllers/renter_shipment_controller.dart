@@ -4,11 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
 import 'package:raynaa_app/app/providers/A%20driver/order_provider.dart';
 import 'package:raynaa_app/app/providers/A%20renter/renter_shipment_provider.dart';
 import 'package:raynaa_app/main_page.dart';
@@ -17,12 +20,12 @@ class RenterShipmentController extends GetxController {
   GoogleMapViewController googleMapViewController =
       Get.put(GoogleMapViewController());
 
-  void updateStartsAt() {
-    if (selectedDate.value != null && selectedDuration.value != null) {
-      DateTime fullDateTime = selectedDate.value!.add(selectedDuration.value!);
-      startsAt.value = DateFormat('yyyy-MM-dd HH:mm:ss').format(fullDateTime);
+  void updateShippingDate() {
+    if (selectedDate.value != null) {
+      DateTime fullDateTime = selectedDate.value!;
+      shippingDate.value = DateFormat('yyyy-MM-dd').format(fullDateTime);
     } else {
-      startsAt.value = null; // Ensure it's null if any value is missing
+      shippingDate.value = null; // Ensure it's null if any value is missing
     }
   }
 
@@ -30,7 +33,7 @@ class RenterShipmentController extends GetxController {
   void onInit() {
     super.onInit();
     ShipmentScroll();
-    updateStartsAt();
+    updateShippingDate();
     ever(googleMapViewController.startSelectedLocation, (location) {
       if (location != null) {
         startingPointLatitude.value = location.latitude;
@@ -56,6 +59,9 @@ class RenterShipmentController extends GetxController {
     ever(googleMapViewController.distance, (dist) {
       distance.value = dist;
     });
+    ever(googleMapViewController.price, (prix) {
+      price.value = prix;
+    });
   }
 
   var selectedDuration = Rxn<Duration>();
@@ -70,22 +76,29 @@ class RenterShipmentController extends GetxController {
   var arrivalPointLongitude = RxnDouble();
   var arrivalPointLatitude = RxnDouble();
   var distance = RxnDouble();
-  var startsAt = RxnString();
+  var shippingDate = RxnString();
+  var price = RxnDouble();
+  var waitingHours = RxnInt();
+  var weight  = RxnInt();
   RxBool onLoadingSubmitshipment = false.obs;
 
   Future<void> submitshipment() async {
+    
     RenterShipmentProvider()
         .submitShipmentRenter(
-      shipmentTypeId: shipmentTypeId.value,
-      truckTypeId: truckTypeId.value,
-      startingWilayaId: startingWilayaId.value,
-      arrivalWilayaId: arrivalWilayaId.value,
+      shipmentTypeId: shipmentTypeId.value,//
+      truckTypeId: truckTypeId.value,//
+      startingWilayaId: startingWilayaId.value,//
+      arrivalWilayaId: arrivalWilayaId.value,//
       startingPointLongitude: startingPointLongitude.value,
       startingPointLatitude: startingPointLatitude.value,
       arrivalPointLongitude: arrivalPointLongitude.value,
       arrivalPointLatitude: arrivalPointLatitude.value,
+      price: price.value,
+      waitingHours: waitingHours.value,
+      weight: weight.value,
       distance: distance.value,
-      startsAt: startsAt.value,
+      shippingDate: shippingDate.value,
       onLoading: () => onLoadingSubmitshipment(true),
       onFinal: () => onLoadingSubmitshipment(false),
     )
@@ -99,7 +112,7 @@ class RenterShipmentController extends GetxController {
           barrierDismissible: false,
         ).then((_) {
           // This will execute after the dialog is dismissed
-          Get.offAll(MainPage());
+          Get.offAll(RenterMainPage());
         });
       }
     });
@@ -156,6 +169,67 @@ class RenterShipmentController extends GetxController {
       }
     });
   }
+
+  //////////////////  FETCH SHIPMENT TYPE ///////////////////
+  ///
+  var currentPageShipmentType = 1;
+  RxBool onLoadingShipmentType = false.obs;
+  ScrollController ShipmentTypeScrollController = ScrollController();
+
+  void ShipmentTypeScroll() {
+    ShipmentTypeScrollController.addListener(() {
+      double maxScroll = ShipmentTypeScrollController.position.maxScrollExtent;
+      if (ShipmentTypeScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingShipmentType()) {
+          if (currentPageShipmentType <
+              (fetchedShipmentTypeList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageShipmentType');
+            print(
+                'this is meta lastPage: ${fetchedShipmentTypeList()?.meta?.lastPage}');
+            currentPageShipmentType++;
+            fetchShipmentTypes();
+          }
+        }
+      }
+    });
+  }
+
+  var chosenShipmentTypeName = RxnString();
+  Rx<PaginationModel<ShipmentTypeModel>?> fetchedShipmentTypeList =
+      PaginationModel<ShipmentTypeModel>().obs;
+
+  Future<void> fetchShipmentTypes() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading ShipmentTypes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+    await RenterShipmentProvider()
+        .fetchShipmentType(
+      
+      page: currentPageShipmentType,
+      onLoading: () => onLoadingShipmentType(true),
+      onFinal: () => onLoadingShipmentType(false),
+    )
+        .then((shipmentType) {
+      if (shipmentType != null) {
+        if (currentPageShipmentType == 1) {
+          // Reset the list when refreshing (only the first time)
+          fetchedShipmentTypeList(shipmentType);
+          print(
+              'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes  :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+        } else {
+          // Append the new data for pagination
+          fetchedShipmentTypeList()?.data?.addAll(shipmentType.data ?? []);
+          fetchedShipmentTypeList.refresh();
+        }
+      } else {
+        print(
+            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+      }
+    });
+  }
+
+  ///
+  ///
   /////////////////////////////
   ///
   // RxBool onLoadingLinkShipmentWithTrip = false.obs;

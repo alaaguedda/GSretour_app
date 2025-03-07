@@ -198,6 +198,26 @@
   "isTheVehicalRelatedToACertainAgency": "Le véhicule est-il lié à une certaine agence ?",
   "iReadAndAgreeToTheTerms": "J'ai lu et j'accepte les conditions",
   "RegisterNumber": "Numéro d'immatriculation",
-  "agencyDocuments": "Documents de l'agence"
+  "agencyDocuments": "Documents de l'agence",
+  "TruckUpdatedSeccessfully": "Camion mis à jour avec succès",
+  "TruckCreatedSeccessfully": "Camion créé avec succès",
+  "pleasePickArrivaltLocation": "Veuillez choisir un lieu d'arrivée",
+  "pleasePickStartLocation": "Veuillez choisir un lieu de départ",
+  "tripTimeIsNotSet": "L'heure du voyage n'est pas définie",
+  "tripMustStartAfterTheCurrentTime": "Le voyage doit commencer après l'heure actuelle",
+  "tripCreatedSeccessfully": "Voyage créé avec succès",
+  "selfieWithIdCard": "Selfie avec carte d'identité",
+  "pleaseFillTheInformation": "Veuillez remplir les informations",
+  "SelectTruckType": "Sélectionnez le type de camion",
+  "selectSubCategory": "Sélectionnez une sous-catégorie",
+  "selectCategory": "Sélectionnez une catégorie",
+  "error": "Erreur",
+  "thereIsErrorTryAgain": "Il y a une erreur, essayez encore",
+  "locationError": "Erreur de localisation",
+  "pleaseSelectLocationNearCeties": "Veuillez sélectionner un emplacement près des villes",
+  "youHaveToAddName": "Vous devez ajouter un nom",
+  "phoneNumberMustBe10Degits": "Le numéro de téléphone doit comporter 10 chiffres",
+  "inputError": "Erreur de saisie",
+  "logoutSeccesfull": "Déconnexion réussie"
 
 }

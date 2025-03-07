@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class NormalButton extends StatelessWidget {
   final String text;
@@ -18,9 +19,9 @@ class NormalButton extends StatelessWidget {
     Key? key,
     required this.text,
     required this.onPressed,
-    this.color1 = Colors.blue, // Default button color
-    this.color2 = Colors.blue, // Default button color
-    this.shadowColor = Colors.blue, // Default button color
+    this.color1 = const Color.fromARGB(255, 255, 169, 83), // Default button color
+    this.color2 = MainColors.primaryColor, // Default button color
+    this.shadowColor =const Color.fromARGB(255, 199, 111, 24), // Default button color
     this.icon,
     this.width,
     this.height,

@@ -5,14 +5,27 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/truck_model.dart';
 import 'package:raynaa_app/app/providers/A%20driver/truck_provider.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 import 'package:raynaa_app/main_page.dart';
 
 class TruckController extends GetxController {
-//////////////      GATEGORY
+  late UserController userController;
 
+  @override
+  void onReady() {
+    super.onReady();
+    userController = Get.find<UserController>(); // Safe here
+    print("TruckController: UserController is initialized");
+  }
+
+
+
+
+///////////////////
   var currentPageCategories = 1;
   RxBool onLoadingcategories = false.obs;
   ScrollController categoriesScrollController = ScrollController();
@@ -187,9 +200,8 @@ class TruckController extends GetxController {
   }
 
 //////////   CREATE TRUCK
-var clearSubcategoryValue = false.obs;
-var cleartruckTypeValue = false.obs;
-
+  var clearSubcategoryValue = false.obs;
+  var cleartruckTypeValue = false.obs;
 
   var categoryId = RxnInt();
   var subcategoryId = RxnInt();
@@ -233,20 +245,22 @@ var cleartruckTypeValue = false.obs;
         .then((value) {
       if (value) {
         print('Truck Created Successfully');
-        Get.dialog(
-      SubmitSuccessDialog(
-        successText: 'Truck created successfully',
-      ),
-      barrierDismissible: false,
-    ).then((_) {
-      // This will execute after the dialog is dismissed
-      Get.offAll(MainPage());
-    });
+
+        // Fetch the latest user data to ensure `currentUser` is updated
+        userController.fetchUser().then((_) {
+          Get.dialog(
+            SubmitSuccessDialog(
+              successText: StringAssetsConstants.TruckCreatedSeccessfully
+            ),
+            barrierDismissible: false,
+          ).then((_) {
+            // After fetching user data and closing the dialog, go to MainPage
+            Get.offAll(MainPage());
+          });
+        });
       }
     });
   }
-
-  
 
   RxBool onLoadingUpdateTruck = false.obs;
 
@@ -273,14 +287,16 @@ var cleartruckTypeValue = false.obs;
       if (value) {
         print('Truck updated Successfully');
 
-        Get.dialog(
-          SubmitSuccessDialog(
-            successText: 'Truck updated successfully',
-          ),
-          barrierDismissible: false,
-        ).then((_) {
-          // This will execute after the dialog is dismissed
-          Get.back();
+        userController.fetchUser().then((_) {
+          Get.dialog(
+            SubmitSuccessDialog(
+              successText:  StringAssetsConstants.TruckUpdatedSeccessfully,
+            ),
+            barrierDismissible: false,
+          ).then((_) {
+            // After fetching user data and closing the dialog, go to MainPage
+            Get.offAll(MainPage());
+          });
         });
       }
     });

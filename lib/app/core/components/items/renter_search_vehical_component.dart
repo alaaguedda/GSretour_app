@@ -170,7 +170,7 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text('Trip.truck.truckType!',
+                            child: Text(Trip.TruckTypeName!,
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -227,7 +227,7 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(StringAssetsConstants.waitTime,
+                            child: Text(StringAssetsConstants.DepartureTime,
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,

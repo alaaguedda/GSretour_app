@@ -4,6 +4,7 @@ import 'package:raynaa_app/app/models/truck_model.dart';
 class TripModel {
   
   final int tripId;
+  final String? TruckTypeName ;
   final String startingWilaya;
   final String arrivalWilaya;
   final int startingWilayaId;
@@ -14,12 +15,14 @@ class TripModel {
   final double arrivalPointLatitude;
   final TruckModel? truck;
   final double distance;
+  final String status;
   final String startsAt;
   final String startAtDate;
   final String startAtTime;
 
   TripModel({
     required this.tripId,
+    this.TruckTypeName,
     required this.startingWilaya,
     required this.arrivalWilaya,
     required this.startingWilayaId,
@@ -29,6 +32,7 @@ class TripModel {
     required this.arrivalPointLongitude,
     required this.arrivalPointLatitude,
      this.truck,
+    required this.status,
     required this.distance,
     required this.startsAt,
   })  : startAtDate = DateFormat('yyyy-MM-dd').format(DateTime.parse(startsAt)),
@@ -44,6 +48,7 @@ class TripModel {
 
   return TripModel(
     tripId: json['id'] ?? -1,
+    TruckTypeName: json["truck_type"] ?? '',
     startingWilaya: json['starting_wilaya'] ?? '',
     arrivalWilaya: json['arrival_wilaya'] ?? '',
     startingWilayaId: json['starting_wilaya_id'] ?? 0,
@@ -53,6 +58,7 @@ class TripModel {
     arrivalPointLongitude: parseDouble(json['arrival_point_longitude']),
     arrivalPointLatitude: parseDouble(json['arrival_point_latitude']),
       truck: json['truck'] != null ? TruckModel.fromJson(json['truck']) : null,
+    status:json['status'] ?? '',
     distance: parseDouble(json['distance']),
     startsAt: json['starts_at'] ?? '',
   );

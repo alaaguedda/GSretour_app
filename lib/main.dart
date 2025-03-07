@@ -14,11 +14,13 @@ import 'package:raynaa_app/app/core/utils/translation_util.dart';
 import 'package:raynaa_app/app/core/utils/translations/translation.dart';
 import 'package:raynaa_app/app/core/utils/translations/translations_assets_reader';
 import 'package:raynaa_app/app/models/push_notification_model.dart';
+import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
+import 'package:raynaa_app/app/routes/app_bindings.dart';
 import 'package:raynaa_app/app/routes/app_pages.dart';
-import 'package:raynaa_app/app/user_controller.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 import 'package:raynaa_app/main_page.dart';
 import 'dart:convert';
 
@@ -117,6 +119,7 @@ Future<void> fetchAndStoreUserLocation() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  Get.put(UserController()); 
   await requestAndRegisterNotification();
   await fetchAndStoreUserLocation(); // Fetch location during app initialization
   LocalNotificationService.initialize();
@@ -129,16 +132,14 @@ void main() async {
     ),
   );
 
-  Get.put(GoogleSignInService());  // Register GoogleSignInService
-  Get.put(UserController());
+  Get.put(GoogleSignInService());
+  
   await TranslationsAssetsReader.initialize();
-  await TranslationUtil.initialize(); // Load the saved language from storage
+  await TranslationUtil.initialize();
   await initializeDateFormatting();
   //  await autoLogout();
 
   runApp(const MyApp());
-
-
 
   // Start tracking location
   // await Geolocator.requestPermission()
@@ -149,14 +150,15 @@ void main() async {
   // });
 
   // final LocationTracker locationTracker = LocationTracker();
-  // locationTracker.startTracking(); 
+  // locationTracker.startTracking();
 
   // Perform initialization
 }
 
 Future<void> autoLogout() async {
   try {
-     final googleSignInService = Get.find<GoogleSignInService>(); // Get the instance
+    final googleSignInService =
+        Get.find<GoogleSignInService>(); // Get the instance
     final userController = Get.find<UserController>(); // Get the instance
 
     await googleSignInService.signOut();
@@ -179,10 +181,12 @@ class MyApp extends StatelessWidget {
         minTextAdapt: true,
         builder: (context, child) {
           return GetMaterialApp(
+            initialBinding: AppBindings(),
             onInit: () async {
               print('this is current lang ::::::::::::::::::::::::::::::::');
               print(await LocalStorageService.loadData(
-                  key: StorageKeysConstants.localeLang, type: DataTypes.string));
+                  key: StorageKeysConstants.localeLang,
+                  type: DataTypes.string));
               print('this is current lang ::::::::::::::::::::::::::::::::');
             },
             getPages: AppPages.routes,
@@ -197,7 +201,8 @@ class MyApp extends StatelessWidget {
                   ColorScheme.fromSeed(seedColor: MainColors.primaryColor),
               useMaterial3: true,
             ),
-            defaultTransition: Transition.leftToRight, // Set a global transition
+            defaultTransition:
+                Transition.leftToRight, // Set a global transition
             transitionDuration: Duration(milliseconds: 250),
             home: child,
           );

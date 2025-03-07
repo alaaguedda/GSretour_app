@@ -25,13 +25,13 @@ import 'package:raynaa_app/app/modules/A%20driver/search%20orders/search_view.da
 import 'package:raynaa_app/app/modules/A%20driver/seek%20help/seek_help_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
-import 'package:raynaa_app/app/user_controller.dart'; // For SVG handling
+import 'package:raynaa_app/app/controllers/user_controller.dart'; // For SVG handling
 
 class HomeView extends StatelessWidget {
-  final UserController userController = Get.put(UserController());
-  final TruckController truckController = Get.put(TruckController());
-  final TripController tripController = Get.put(TripController());
-  
+  final UserController userController =
+      Get.find<UserController>();
+final TruckController truckController = Get.find<TruckController>();  final TripController tripController = Get.put(TripController());
+
   final HomeController homeController = Get.put(HomeController());
   HomeView({
     Key? key,
@@ -149,12 +149,10 @@ class HomeView extends StatelessWidget {
                               width: 180.w,
                               svgPath: IconsConstatns.MyTrip,
                               indicatorText: StringAssetsConstants.myTrips,
-                              onTap: () async{
-                                
-                                tripController.currentPagetrip = 1;
-                               
+                              onTap: ()  {
+                                tripController.currentPageMyTrip = 1;
+
                                 Get.to(MyTripView());
-                                
                               }),
                         ),
                         AnimationAllDirection(
@@ -180,14 +178,15 @@ class HomeView extends StatelessWidget {
                                         buttonText2: "cancel",
                                         buttonTextColor2: Colors.black,
                                         onPressedButton1: () {
-                                          truckController.fetchcategories();
+                                        truckController.fetchcategories();
                                         userController.createTruckState.value =
                                             true;
                                         Get.offAll(SignInAsDriverView());
                                       }, onPressedButton2: () {
                                         Get.back();
                                       });
-                              }),
+                              }
+                              ),
                         ),
                       ],
                     ),

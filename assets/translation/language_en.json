@@ -201,5 +201,27 @@
   "isTheVehicalRelatedToACertainAgency": "Is the vehicle related to a certain agency?",
   "iReadAndAgreeToTheTerms": "I read and agree to the terms",
   "RegisterNumber": "Register Number",
-  "agencyDocuments": "Agency Documents"
+  "agencyDocuments": "Agency Documents",
+  "TruckUpdatedSeccessfully": "Truck updated successfully",
+  "TruckCreatedSeccessfully": "Truck created successfully",
+  "pleasePickArrivaltLocation": "Please pick an arrival location",
+  "pleasePickStartLocation": "Please pick a start location",
+  "tripTimeIsNotSet": "Trip time is not set",
+  "tripMustStartAfterTheCurrentTime": "Trip must start after the current time",
+  "tripCreatedSeccessfully": "Trip created successfully",
+  "selfieWithIdCard": "Selfie with ID card",
+  "pleaseFillTheInformation": "Please fill in the information",
+  "SelectTruckType": "Select truck type",
+  "selectSubCategory": "Select subcategory",
+  "selectCategory": "Select category",
+  "error": "Error",
+  "thereIsErrorTryAgain": "There is an error, try again",
+  "locationError": "Location error",
+  "pleaseSelectLocationNearCeties": "Please select a location near cities",
+  "youHaveToAddName": "You have to add a name",
+  "phoneNumberMustBe10Degits": "Phone number must be 10 digits",
+  "inputError": "Input error",
+  "logoutSeccesfull": "Logout successful"
+  
+  
 }

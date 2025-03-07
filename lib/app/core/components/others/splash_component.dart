@@ -24,7 +24,7 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_vi
 import 'package:raynaa_app/app/modules/sign_in/views/choose_account_type_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/mobile_signin_view.dart';
 import 'package:raynaa_app/app/settings/app_setting_controller.dart';
-import 'package:raynaa_app/app/user_controller.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 import 'package:raynaa_app/main_page.dart';
 
 class SplashComponent extends StatefulWidget {
@@ -34,6 +34,7 @@ class SplashComponent extends StatefulWidget {
 
 class _SplashSignInViewState extends State<SplashComponent>
     with SingleTickerProviderStateMixin {
+  late UserController userController;
   late AnimationController _controller;
   late Animation<double> _svgAnimation;
   late Animation<Offset> _svgPositionAnimation;
@@ -44,7 +45,7 @@ class _SplashSignInViewState extends State<SplashComponent>
   @override
   void initState() {
     super.initState();
-
+    userController = Get.find<UserController>();
     // Simulating a user check (Replace this with actual user check)
     bool userExist = checkIfUserExists(); // Implement this function
 
@@ -121,7 +122,7 @@ class _SplashSignInViewState extends State<SplashComponent>
     final user = FirebaseAuth.instance.currentUser;
     print('======================== from firebase $user');
     return user != null;
-    
+
     // Change to true to simulate an existing user
   }
 
@@ -167,7 +168,7 @@ class _SplashSignInViewState extends State<SplashComponent>
     final GoogleSignInService _googleSignInService = GoogleSignInService();
     final AppSettingController appSettingController =
         Get.put(AppSettingController());
-    final UserController userController = Get.put(UserController());
+    
     return Column(
       children: [
         AnimationAllDirection(
@@ -175,58 +176,61 @@ class _SplashSignInViewState extends State<SplashComponent>
           after: 800,
           delay: 400,
           child: SignInButtonComponent(
-            height: 63.h,
-            width: 350.w,
-            logo: IconsConstatns.google,
-            logoSize: 36.h,
-            text: StringAssetsConstants.continueWithGoogle,
-            borderRadius: 40.r,
-            onPressed: () async {
-  // Show progress indicator
-  showDialog(
-    context: context,
-    barrierDismissible: false,
-    builder: (context) => Center(child: CircularProgressIndicator()),
-  );
+              height: 63.h,
+              width: 350.w,
+              logo: IconsConstatns.google,
+              logoSize: 36.h,
+              text: StringAssetsConstants.continueWithGoogle,
+              borderRadius: 40.r,
+              onPressed: () async {
+                // Show progress indicator
+                showDialog(
+                  context: context,
+                  barrierDismissible: false,
+                  builder: (context) =>
+                      Center(child: CircularProgressIndicator()),
+                );
 
-  // Perform Google Sign-In
-  final user = await _googleSignInService.signInWithGoogle();
+                // Perform Google Sign-In
+                final user = await _googleSignInService.signInWithGoogle();
 
-  if (user != null) {
-    await userController.fetchUser(); // ✅ Now correctly updates role before navigation
+                if (user != null) {
+                  await userController
+                      .fetchUser(); // ✅ Now correctly updates role before navigation
 
-    // Hide progress indicator
-    Navigator.of(context).pop();
+                  // Hide progress indicator
+                  Navigator.of(context).pop();
 
-    print('Final role value: ${userController.role.value}'); // Debug print
+                  print(
+                      'Final role value: ${userController.role.value}'); // Debug print
 
-    // ✅ Now role.value is updated before checking it
-    if (userController.role.value == EndpointConstants.driver) {
-      Get.offAll(MainPage());
-    } else if (userController.role.value == EndpointConstants.renter) {
-      Get.offAll(RenterMainPage());
-    } else if (userController.role.value == null) {
-      Get.offAll(ChooseAccountTypeView());
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Sign-In Failed. Please try again.'),
-          duration: Duration(seconds: 3),
-        ),
-      );
-    }
-  } else {
-    Navigator.of(context).pop(); // Hide progress indicator if sign-in fails
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Sign-In Failed. Please try again.'),
-        duration: Duration(seconds: 3),
-      ),
-    );
-  }
-}
-
-          ),
+                  // ✅ Now role.value is updated before checking it
+                  if (userController.role.value == EndpointConstants.driver) {
+                    Get.offAll(MainPage());
+                  } else if (userController.role.value ==
+                      EndpointConstants.renter) {
+                    Get.offAll(RenterMainPage());
+                  } else if (userController.role.value == null) {
+                    Get.offAll(ChooseAccountTypeView());
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Sign-In Failed. Please try again.'),
+                        duration: Duration(seconds: 3),
+                      ),
+                    );
+                  }
+                } else {
+                  Navigator.of(context)
+                      .pop(); // Hide progress indicator if sign-in fails
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Sign-In Failed. Please try again.'),
+                      duration: Duration(seconds: 3),
+                    ),
+                  );
+                }
+              }),
         ),
         SizedBox(height: 20.h),
         AnimationAllDirection(

@@ -19,12 +19,13 @@ import 'package:raynaa_app/app/core/components/others/gender_selection_component
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/account_info_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/driver_user_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
-import 'package:raynaa_app/app/user_controller.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 
 class AccountInfoPage extends StatelessWidget {
   final GoogleSignInService _googleSignInService = GoogleSignInService();
   final GenderController genderController = Get.put(GenderController());
-  final UserController userController = Get.put(UserController());
+  final UserController userController =
+      Get.find<UserController>();
   final AccountInfoController accountInfoController =
       Get.put(AccountInfoController());
   final ImagePicker _picker = ImagePicker();

@@ -1,8 +1,11 @@
 import 'package:intl/intl.dart';
-import 'package:raynaa_app/app/models/truck_model.dart';
 
 class ShipmentModel {
-  final String shipmentId;
+  final int shipmentId;
+  final int tripId;
+  final int renterId;
+  final String truckType;
+  final String shipmentType;
   final String startingWilaya;
   final String arrivalWilaya;
   final int startingWilayaId;
@@ -11,16 +14,25 @@ class ShipmentModel {
   final double startingPointLatitude;
   final double arrivalPointLongitude;
   final double arrivalPointLatitude;
-  final TruckModel truck;
+  final double price;
   final double distance;
-  final String startsAt;
-  final String startAtDate;
-  final String startAtTime;
-  final int truckTypeId; // New field
-  final int shipmentTypeId; // New field
+  final double weight;
+  final int waitingHours;
+  final String waitingDuration; // New field
+  final DateTime shippingDate;
+  final String shippingDateOnly;
+  final String shippingTimeOnly;
+  final int truckTypeId;
+  final int shipmentTypeId;
+  final String status;
+  final DateTime createdAt; // New field
 
   ShipmentModel({
     required this.shipmentId,
+    required this.tripId,
+    required this.renterId,
+    required this.truckType,
+    required this.shipmentType,
     required this.startingWilaya,
     required this.arrivalWilaya,
     required this.startingWilayaId,
@@ -29,13 +41,18 @@ class ShipmentModel {
     required this.startingPointLatitude,
     required this.arrivalPointLongitude,
     required this.arrivalPointLatitude,
-    required this.truck,
+    required this.price,
     required this.distance,
-    required this.startsAt,
-    required this.truckTypeId, // New field
-    required this.shipmentTypeId, // New field
-  })  : startAtDate = DateFormat('yyyy-MM-dd').format(DateTime.parse(startsAt)),
-        startAtTime = DateFormat('HH:mm:ss').format(DateTime.parse(startsAt));
+    required this.weight,
+    required this.waitingHours,
+    required this.waitingDuration, // New field
+    required this.shippingDate,
+    required this.truckTypeId,
+    required this.shipmentTypeId,
+    required this.status,
+    required this.createdAt, // New field
+  })  : shippingDateOnly = DateFormat('yyyy-MM-dd').format(shippingDate),
+        shippingTimeOnly = DateFormat('HH:mm:ss').format(shippingDate);
 
   factory ShipmentModel.fromJson(Map<String, dynamic> json) {
     double parseDouble(dynamic value) {
@@ -45,8 +62,26 @@ class ShipmentModel {
       return 0.0;
     }
 
+    int parseInt(dynamic value) {
+      if (value == null) return 0;
+      if (value is num) return value.toInt();
+      if (value is String) return int.tryParse(value) ?? 0;
+      return 0;
+    }
+
+    DateTime parseDate(dynamic value) {
+      if (value == null || value.toString().isEmpty) {
+        return DateTime(1970, 1, 1);
+      }
+      return DateTime.tryParse(value.toString()) ?? DateTime(1970, 1, 1);
+    }
+
     return ShipmentModel(
-      shipmentId: json['id'] ?? '',
+      shipmentId: json['id'] ?? -1,
+      tripId: json['trip_id'] ?? 0,
+      renterId: json['renter_id'] ?? 0,
+      truckType: json['truck_type'] ?? '',
+      shipmentType: json['shipment_type'] ?? '',
       startingWilaya: json['starting_wilaya'] ?? '',
       arrivalWilaya: json['arrival_wilaya'] ?? '',
       startingWilayaId: json['starting_wilaya_id'] ?? 0,
@@ -55,17 +90,26 @@ class ShipmentModel {
       startingPointLatitude: parseDouble(json['starting_point_latitude']),
       arrivalPointLongitude: parseDouble(json['arrival_point_longitude']),
       arrivalPointLatitude: parseDouble(json['arrival_point_latitude']),
-      truck: TruckModel.fromJson(json['truck']),
+      price: parseDouble(json['price']),
       distance: parseDouble(json['distance']),
-      startsAt: json['starts_at'] ?? '',
-      truckTypeId: json['truck_type_id'] ?? 0, // New field
-      shipmentTypeId: json['shipment_type_id'] ?? 0, // New field
+      weight: parseDouble(json['weight']),
+      waitingHours: parseInt(json['waiting_hours']),
+      waitingDuration: json['waiting_duration'] ?? '', // New field
+      shippingDate: parseDate(json['shipping_date']),
+      truckTypeId: json['truck_type_id'] ?? 0,
+      shipmentTypeId: json['shipment_type_id'] ?? 0,
+      status: json['status'] ?? '',
+      createdAt: parseDate(json['created_at']), // New field
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
       'id': shipmentId,
+      'trip_id': tripId,
+      'renter_id': renterId,
+      'truck_type': truckType,
+      'shipment_type': shipmentType,
       'starting_wilaya': startingWilaya,
       'arrival_wilaya': arrivalWilaya,
       'starting_wilaya_id': startingWilayaId,
@@ -74,11 +118,38 @@ class ShipmentModel {
       'starting_point_latitude': startingPointLatitude,
       'arrival_point_longitude': arrivalPointLongitude,
       'arrival_point_latitude': arrivalPointLatitude,
-      'truck': truck.toJson(),
-      'distance': distance,
-      'starts_at': startsAt,
-      'truck_type_id': truckTypeId, // New field
-      'shipment_type_id': shipmentTypeId, // New field
+      'price': price.toStringAsFixed(2),
+      'distance': distance.toStringAsFixed(2),
+      'weight': weight.toStringAsFixed(2),
+      'waiting_hours': waitingHours,
+      'waiting_duration': waitingDuration, // New field
+      'shipping_date': shippingDate.toIso8601String(),
+      'truck_type_id': truckTypeId,
+      'shipment_type_id': shipmentTypeId,
+      'status': status,
+      'created_at': createdAt.toIso8601String(), // New field
     };
+  }
+
+  // Helper methods to format date and time
+  String get formattedDate => DateFormat('yyyy-MM-dd').format(shippingDate);
+  String get formattedTime => DateFormat('HH:mm:ss').format(shippingDate);
+}
+
+
+class ShipmentTypeModel {
+  final int id;
+  final String name;
+
+  ShipmentTypeModel({
+    required this.id,
+    required this.name,
+  });
+
+  factory ShipmentTypeModel.fromJson(Map<String, dynamic> json) {
+    return ShipmentTypeModel(
+      id: json['id'],
+      name: json['name'],
+    );
   }
 }

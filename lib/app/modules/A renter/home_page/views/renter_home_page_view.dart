@@ -11,11 +11,12 @@ import 'package:raynaa_app/app/core/services/firebase_real_time.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
-import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_trip_view.dart';
-import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_transportation_type_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_shipment_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_category_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_google_map_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/views/renter_follow_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/my%20orders/views/renter_my_order_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/search%20orders/renter_search_vehical_view.dart.dart';
 import 'package:raynaa_app/app/modules/A%20renter/seek%20help/renter_seek_help_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/add_trip_view.dart';
@@ -28,12 +29,14 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_vi
 import 'package:raynaa_app/app/modules/A%20driver/search%20orders/search_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/seek%20help/seek_help_view.dart'; // For SVG handling
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
-import 'package:raynaa_app/app/user_controller.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 
 class RenterHomePageView extends StatelessWidget {
-    final UserController userController = Get.put(UserController());
+    final UserController userController =
+      Get.find<UserController>();
     final TripController tripController = Get.put(TripController());
-
+    final RenterShipmentController renterShipmentController =
+      Get.put(RenterShipmentController());
   final RenterGoogleMapController googleMapViewController =
       Get.put(RenterGoogleMapController());
   final FirebaseRealTimeService firebaseRealTimeService = FirebaseRealTimeService();
@@ -144,7 +147,8 @@ class RenterHomePageView extends StatelessWidget {
                               width: 180.w,
                               svgPath: IconsConstatns.MyTrip,
                               indicatorText: StringAssetsConstants.myOrders,
-                              onTap: () {
+                              onTap: () async{
+                                 renterShipmentController.currentPageShipment == 1;
                                 Get.to(RenterMyOrderView());
                               }),
                         ),
@@ -155,9 +159,9 @@ class RenterHomePageView extends StatelessWidget {
                               height: 176.h,
                               width: 180.w,
                               svgPath: IconsConstatns.addTrip,
-                              indicatorText: StringAssetsConstants.addTrip,
+                              indicatorText: StringAssetsConstants.addingShipment,
                               onTap: () {
-                                Get.to(RenterTransportationTypeView());
+                                Get.to(RenterCategoryView());
                               }),
                         ),
                       ],
@@ -187,7 +191,7 @@ class RenterHomePageView extends StatelessWidget {
                               indicatorText:
                                   StringAssetsConstants.searchForVehical,
                               onTap: () {
-                                tripController.fetchtrips();
+                               renterShipmentController.currentPageShipment = 1;
                                 Get.to(RenterSearchVehicalView());
                               }),
                         ),

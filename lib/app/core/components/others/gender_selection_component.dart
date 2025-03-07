@@ -8,7 +8,7 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/gender_selection_controler.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/driver_user_controller.dart';
-import 'package:raynaa_app/app/user_controller.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 
 class GenderSelectionWidget extends StatefulWidget {
   @override

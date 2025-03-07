@@ -5,7 +5,9 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
+import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
@@ -14,7 +16,8 @@ import 'package:raynaa_app/main_page.dart';
 
 class TripController extends GetxController {
   var selectedTime = Rxn<DateTime>();
-  GoogleMapViewController googleMapViewController = Get.put(GoogleMapViewController());
+  GoogleMapViewController googleMapViewController =
+      Get.put(GoogleMapViewController());
 
   // Local variables to store values
   var selectedDate = Rxn<DateTime>();
@@ -28,34 +31,30 @@ class TripController extends GetxController {
   var distance = RxnDouble();
   var startsAt = RxnString();
 
+  void updateStartsAt() {
+    if (selectedDate.value != null && selectedTime.value != null) {
+      DateTime fullDateTime = DateTime(
+        selectedDate.value!.year,
+        selectedDate.value!.month,
+        selectedDate.value!.day,
+        selectedTime.value!.hour,
+        selectedTime.value!.minute,
+        0, // Ensure seconds are always zero
+      );
 
-
- void updateStartsAt() {
-  if (selectedDate.value != null && selectedTime.value != null) {
-    DateTime fullDateTime = DateTime(
-      selectedDate.value!.year,
-      selectedDate.value!.month,
-      selectedDate.value!.day,
-      selectedTime.value!.hour,
-      selectedTime.value!.minute,
-      0, // Ensure seconds are always zero
-    );
-
-    startsAt.value = DateFormat('yyyy-MM-dd HH:mm:ss').format(fullDateTime);
-  } else {
-    startsAt.value = null; // Ensure it's null if any value is missing
+      startsAt.value = DateFormat('yyyy-MM-dd HH:mm:ss').format(fullDateTime);
+    } else {
+      startsAt.value = null;
+    }
   }
-}
-
 
   @override
   void onInit() {
     super.onInit();
-    
+    MyTripScroll();
     tripScroll();
     updateStartsAt();
 
-    // Listen to changes in GoogleMapViewController and update local variables
     ever(googleMapViewController.startSelectedLocation, (location) {
       if (location != null) {
         startingPointLatitude.value = location.latitude;
@@ -83,6 +82,59 @@ class TripController extends GetxController {
     });
   }
 
+  var currentPageMyTrip = 1;
+  RxBool onLoadingMyTrip = false.obs;
+  ScrollController MyTripScrollController = ScrollController();
+
+  void MyTripScroll() {
+    MyTripScrollController.addListener(() {
+      double maxScroll = MyTripScrollController.position.maxScrollExtent;
+      if (MyTripScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingMyTrip()) {
+          if (currentPageMyTrip < (fetchedMyTripList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageMyTrip');
+            print(
+                'this is meta lastPage: ${fetchedMyTripList()?.meta?.lastPage}');
+            currentPageMyTrip++;
+            fetchMyTrips();
+          }
+        }
+      }
+    });
+  }
+
+  Rx<PaginationModel<TripModel>?> fetchedMyTripList =
+      PaginationModel<TripModel>().obs;
+
+  Future<void> fetchMyTrips() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading MyTrips :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+    await TripProvider()
+        .fetchMyTripList(
+      
+      page: currentPageMyTrip,
+      onLoading: () => onLoadingMyTrip(true),
+      onFinal: () => onLoadingMyTrip(false),
+    )
+        .then((MyTrip) {
+      if (MyTrip != null) {
+        if (currentPageMyTrip == 1) {
+          fetchedMyTripList(MyTrip);
+          print('api MyTrips are fetched');
+        } else {
+          fetchedMyTripList()?.data?.addAll(MyTrip.data ?? []);
+          fetchedMyTripList.refresh();
+        }
+      } else {
+        print('api no MyTrips found');
+      }
+    });
+  }
+
+  /////////////////// My trip Fetch ///////////////////////////
+  ///
+
   var currentPagetrip = 1;
   RxBool onLoadingtrip = false.obs;
   ScrollController tripScrollController = ScrollController();
@@ -94,7 +146,8 @@ class TripController extends GetxController {
         if (!onLoadingtrip()) {
           if (currentPagetrip < (fetchedtripList()?.meta?.lastPage ?? 0)) {
             print('this is current page: $currentPagetrip');
-            print('this is meta lastPage: ${fetchedtripList()?.meta?.lastPage}');
+            print(
+                'this is meta lastPage: ${fetchedtripList()?.meta?.lastPage}');
             currentPagetrip++;
             fetchtrips();
           }
@@ -103,10 +156,12 @@ class TripController extends GetxController {
     });
   }
 
-  Rx<PaginationModel<TripModel>?> fetchedtripList = PaginationModel<TripModel>().obs;
+  Rx<PaginationModel<TripModel>?> fetchedtripList =
+      PaginationModel<TripModel>().obs;
 
   Future<void> fetchtrips() async {
-    print('api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading trips :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading trips :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
 
     await TripProvider()
         .fetchTripList(
@@ -123,72 +178,89 @@ class TripController extends GetxController {
           fetchedtripList()?.data?.addAll(trip.data ?? []);
           fetchedtripList.refresh();
         }
-        
       } else {
         print('api no trips found');
       }
     });
   }
 
- RxBool onLoadingSubmitTrip = false.obs;
+////////////////////// Trip Submit //////////////////////////
 
-Future<void> submitTrip() async {
-  onLoadingSubmitTrip(true);
+  RxBool onLoadingSubmitTrip = false.obs;
 
-  print('Starting Wilaya ID: ${startingWilayaId.value}');
-  print('Arrival Wilaya ID: ${arrivalWilayaId.value}');
-  print('Starting Point Longitude: ${startingPointLongitude.value}');
-  print('Starting Point Latitude: ${startingPointLatitude.value}');
-  print('Arrival Point Longitude: ${arrivalPointLongitude.value}');
-  print('Arrival Point Latitude: ${arrivalPointLatitude.value}');
-  print('Distance: ${distance.value}');
-  print('Starts At: ${startsAt.value}');
-
-  // await Future.delayed(Duration(seconds: 2)); // Simulate delay
-
-  // onLoadingSubmitTrip(false);
-  
-  // print('Trip Created Successfully');
-  // Get.dialog(
-  //   SubmitSuccessDialog(
-  //     successText: 'trip created successfully',
-  //   ),
-  //   barrierDismissible: false,
-  // ).then((_) {
-  //   Get.offAll(MainPage());
-  // });
-
-  // Commented out the provider function
-  
-  TripProvider()
-      .submitTrip(
-    startingWilayaId: startingWilayaId.value,
-    arrivalWilayaId: arrivalWilayaId.value,
-    startingPointLongitude: startingPointLongitude.value,
-    startingPointLatitude: startingPointLatitude.value,
-    arrivalPointLongitude: arrivalPointLongitude.value,
-    arrivalPointLatitude: arrivalPointLatitude.value,
-    distance: distance.value,
-    startsAt: startsAt.value,
-    onLoading: () => onLoadingSubmitTrip(true),
-    onFinal: () => onLoadingSubmitTrip(false),
-  )
-      .then((value) {
-    if (value) {
-      print('trip Created Successfully');
-       currentPagetrip = 1;
-      fetchtrips();
-      Get.dialog(
-        SubmitSuccessDialog(
-          successText: StringAssetsConstants.tripCreatedSeccessfully,
-        ),
-        barrierDismissible: false,
-      ).then((_) {
-        Get.offAll(MainPage());
-      });
+  Future<void> submitTrip() async {
+    if (startsAt.value != null) {
+      DateTime startDateTime =
+          DateFormat('yyyy-MM-dd HH:mm:ss').parse(startsAt.value!);
+      if (startDateTime.isBefore(DateTime.now())) {
+        SnackBarCustom(
+                title: StringAssetsConstants.inputError,
+                message: StringAssetsConstants.tripMustStartAfterTheCurrentTime)
+            .show();
+        return;
+      }
+    } else {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.tripTimeIsNotSet)
+          .show();
+      return;
     }
-  });
-  
-}
 
+    onLoadingSubmitTrip(true);
+
+    print('Starting Wilaya ID: ${startingWilayaId.value}');
+    print('Arrival Wilaya ID: ${arrivalWilayaId.value}');
+    print('Starting Point Longitude: ${startingPointLongitude.value}');
+    print('Starting Point Latitude: ${startingPointLatitude.value}');
+    print('Arrival Point Longitude: ${arrivalPointLongitude.value}');
+    print('Arrival Point Latitude: ${arrivalPointLatitude.value}');
+    print('Distance: ${distance.value}');
+    print('Starts At: ${startsAt.value}');
+
+    // await Future.delayed(Duration(seconds: 2)); // Simulate delay
+
+    // onLoadingSubmitTrip(false);
+
+    // print('Trip Created Successfully');
+    // Get.dialog(
+    //   SubmitSuccessDialog(
+    //     successText: 'trip created successfully',
+    //   ),
+    //   barrierDismissible: false,
+    // ).then((_) {
+    //   Get.offAll(MainPage());
+    // });
+
+    // Commented out the provider function
+
+    TripProvider()
+        .submitTrip(
+      startingWilayaId: startingWilayaId.value,
+      arrivalWilayaId: arrivalWilayaId.value,
+      startingPointLongitude: startingPointLongitude.value,
+      startingPointLatitude: startingPointLatitude.value,
+      arrivalPointLongitude: arrivalPointLongitude.value,
+      arrivalPointLatitude: arrivalPointLatitude.value,
+      distance: distance.value,
+      startsAt: startsAt.value,
+      onLoading: () => onLoadingSubmitTrip(true),
+      onFinal: () => onLoadingSubmitTrip(false),
+    )
+        .then((value) {
+      if (value) {
+        print('trip Created Successfully');
+        currentPagetrip = 1;
+        fetchtrips();
+        Get.dialog(
+          SubmitSuccessDialog(
+            successText: StringAssetsConstants.tripCreatedSeccessfully,
+          ),
+          barrierDismissible: false,
+        ).then((_) {
+          Get.offAll(MainPage());
+        });
+      }
+    });
+  }
 }

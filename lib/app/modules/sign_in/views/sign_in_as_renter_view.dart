@@ -15,7 +15,7 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_driver_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_renter_controller.dart';
-import 'package:raynaa_app/app/user_controller.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 import 'package:raynaa_app/main_page.dart';
 
 class SignInAsRenterView extends StatelessWidget {

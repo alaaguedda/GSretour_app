@@ -1,34 +1,74 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
-import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_vehical_type_view.dart';
-import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/vehical_type_view.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/models/truck_model.dart';
 
 class TransportationTypeComponent extends StatelessWidget {
-  final String svgAsset;
-  final double height;
-  final double width;
+  final CategoryModel categoryData;
 
   const TransportationTypeComponent({
     Key? key,
-    required this.svgAsset,
-    this.height = 180,
-    this.width = 340,
+    required this.categoryData,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius:
-          BorderRadius.circular(30.r), // Ensure the border radius is applied
-      child: Container(
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r)),
-        height: height,
-        width: width,
-        child: Image.asset(
-          svgAsset,
-          fit: BoxFit.cover, // Adjust fit for better appearance
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(30.r), // Keep rounded corners
+        child: Container(
+          height: 180.h,
+          width: 370.w,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(30.r),
+          ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // Background Image (Use default if null)
+              Image.network(
+                categoryData.image ??
+                    "https://images.unsplash.com/photo-1502877338535-766e1452684a", // Placeholder image
+                fit: BoxFit.cover,
+              ),
+              // Gradient Overlay
+              Positioned.fill(
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withOpacity(0.9),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              // Category Name
+              Positioned(
+                bottom: 15.h,
+                left: 0,
+                right: 0,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      categoryData.name,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.bold,
+                        fontFamily: FontsFamilyAssetsConstants.bold
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

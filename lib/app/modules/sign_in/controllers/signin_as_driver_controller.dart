@@ -8,7 +8,7 @@ import 'package:raynaa_app/app/providers/user_provider.dart';
 import 'package:raynaa_app/main_page.dart';
 
 class SigninAsDriverController extends GetxController {
-  final TruckController truckController = Get.put(TruckController());
+  final TruckController truckController = Get.find<TruckController>();
   var fullName = RxnString();
   var phoneNumber = RxnString();
   var password = RxnString();

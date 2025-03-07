@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/items/driver_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/trip_accepted_orders_component.dart';
+import 'package:raynaa_app/app/core/components/items/trip_order_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/raynaa_wait_animation.dart';
@@ -16,12 +17,15 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
+import 'package:raynaa_app/app/models/shipment_model.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_details_view.dart';
 
 class TripDetailView extends GetView<HomeController> {
-  TripDetailView({Key? key}) : super(key: key);
+  final ShipmentModel? fakeShipment;
+  TripDetailView({Key? key,
+  this.fakeShipment }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -41,31 +45,32 @@ class TripDetailView extends GetView<HomeController> {
             // Center the content horizontally
             alignment: Alignment.center,
             child: Column(
-  mainAxisAlignment: MainAxisAlignment.center, // Center vertically
-  mainAxisSize: MainAxisSize.min, // Fit the size of children
-  children: [
-    TripAcceptedOrdersComponent(), // Add this at the top
-    SizedBox(height: 16.h), // Add spacing between this component and the list
-    ...List.generate(6, (index) {
-      return Column(
-        children: [
-          AnimationAllDirection(
-            direction: Direction.left,
-            delay: index * 30 + 300,
-            child: GestureDetector(
-              onTap: () {
-                Get.to(OrderDetailsView());
-              },
-              child: DriverOrderComponent(),
+              mainAxisAlignment: MainAxisAlignment.center, // Center vertically
+              mainAxisSize: MainAxisSize.min, // Fit the size of children
+              children: [
+                TripAcceptedOrdersComponent(), // Add this at the top
+                SizedBox(
+                    height: 16
+                        .h), // Add spacing between this component and the list
+                ...List.generate(6, (index) {
+                  return Column(
+                    children: [
+                      AnimationAllDirection(
+                        direction: Direction.left,
+                        delay: index * 30 + 300,
+                        child: GestureDetector(
+                          onTap: () {
+                            Get.to(OrderDetailsView());
+                          },
+                          child: TripOrderComponent(shipmentData: fakeShipment!,),
+                        ),
+                      ),
+                      SizedBox(height: 16.h), // Add spacing between components
+                    ],
+                  );
+                }),
+              ],
             ),
-          ),
-          SizedBox(height: 16.h), // Add spacing between components
-        ],
-      );
-    }),
-  ],
-),
-
           ),
         ),
       ),

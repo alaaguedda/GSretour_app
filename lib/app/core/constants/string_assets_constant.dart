@@ -1,6 +1,32 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+  static String get shippingDateMustBeAfterTheCurrentDate => "shippingDateMustBeAfterTheCurrentDate".tr;
+  static String get shipmentCreatedSeccessfully => "shipmentCreatedSeccessfully".tr;
+  static String get shipmentWeightIsNotSet => "shipmentWeightIsNotSet".tr;
+  static String get pleaseSelectShipmentType => "pleaseSelectShipmentType".tr;
+  static String get waithingTimeIsNotSet => "waithingTimeIsNotSet".tr;
+  static String get shippingDateIsNotSet => "shippingDateIsNotSet".tr;
+  static String get addingShipment => "addingShipment".tr;
+  static String get details => "details".tr;
+  static String get hour => "hour".tr;
+  static String get DepartureTime => "DepartureTime".tr;
+  static String get Myshipments => "Myshipments".tr;
+  static String get ordersOnWait => "ordersOnWait".tr;
+  static String get AcceptedOrders => "AcceptedOrders".tr;
+  static String get createShipment => "createShipment".tr;
+
+
+
+
+
+
+  static String get TruckUpdatedSeccessfully => "TruckUpdatedSeccessfully".tr;
+  static String get TruckCreatedSeccessfully => "TruckCreatedSeccessfully".tr;
+  static String get pleasePickArrivaltLocation => "pleasePickArrivaltLocation".tr;
+  static String get pleasePickStartLocation => "pleasePickStartLocation".tr;
+  static String get tripTimeIsNotSet => "tripTimeIsNotSet".tr;
+  static String get tripMustStartAfterTheCurrentTime => "tripMustStartAfterTheCurrentTime".tr;
   static String get tripCreatedSeccessfully => "tripCreatedSeccessfully".tr;
   static String get selfieWithIdCard => "selfieWithIdCard".tr;
   static String get pleaseFillTheInformation => "pleaseFillTheInformation".tr;

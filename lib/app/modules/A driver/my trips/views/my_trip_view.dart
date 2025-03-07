@@ -8,10 +8,12 @@ import 'package:raynaa_app/app/core/components/others/shimmer_component.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_order_view.dart';
 
 class MyTripView extends StatelessWidget {
   final TripController tripController = Get.put(TripController());
@@ -20,22 +22,22 @@ class MyTripView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    tripController.currentPagetrip == 1;
-    tripController.fetchedtripList(PaginationModel<TripModel>(data: []));
-    tripController.fetchtrips();
+    tripController.fetchedMyTripList(PaginationModel<TripModel>(data: []));
+    tripController.currentPageMyTrip = 1;
+    tripController.fetchMyTrips();
     return Scaffold(
       backgroundColor: Colors.white,
       body: RefreshIndicator(
-         color: MainColors.primaryColor,
+        color: MainColors.primaryColor,
         backgroundColor: MainColors.whiteColor,
         onRefresh: () async {
-          tripController.fetchedtripList(
-              PaginationModel<TripModel>(data: []));
-          tripController.currentPagetrip =
+          tripController
+              .fetchedMyTripList(PaginationModel<TripModel>(data: []));
+          tripController.currentPageMyTrip =
               1; // Reset to the first page if needed
 
           // Call the fetch function to load new data
-          tripController.fetchtrips();
+          tripController.fetchMyTrips();
         },
         child: Column(
           children: [
@@ -67,43 +69,33 @@ class MyTripView extends StatelessWidget {
                 ],
               ),
             ),
-        
+
             // Main Content
             Expanded(
               child: SingleChildScrollView(
-                controller: tripController.tripScrollController,
+                controller: tripController.MyTripScrollController,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Obx(() {
                       // Show shimmer list while loading (only on initial load)
-                      if (tripController.onLoadingtrip.value && tripController.currentPagetrip == 1) {
-                        // return Column(
-                        //   children: List.generate(
-                        //     6, // 6 shimmer placeholders
-                        //     (index) => Padding(
-                        //       padding: const EdgeInsets.all(8.0),
-                        //       child: ShimmerComponent(
-                        //         borderRadius: 32.r,
-                        //         height: 250.h,
-                        //         width: 390.w,
-                        //       ),
-                        //     ),
-                        //   ),
-                        // );
+                      if (tripController.onLoadingMyTrip.value &&
+                          tripController.currentPageMyTrip == 1) {
                         return Column(
                           children: [
-                            SizedBox(height: 300.h,),
+                            SizedBox(
+                              height: 300.h,
+                            ),
                             Center(
                               child: WaitAnimation(),
                             ),
                           ],
                         );
                       }
-        
-                      // If no trips are available, display a message
-                      if (tripController.fetchedtripList()!.data!.isEmpty &&
-                          !tripController.onLoadingtrip.value) {
+
+                      // If no MyTrips are available, display a message
+                      if (tripController.fetchedMyTripList()!.data!.isEmpty &&
+                          !tripController.onLoadingMyTrip.value) {
                         return Column(
                           children: [
                             SizedBox(height: 200.h),
@@ -120,8 +112,8 @@ class MyTripView extends StatelessWidget {
                           ],
                         );
                       }
-        
-                      // Display the list of trips once loaded
+
+                      // Display the list of MyTrips once loaded
                       return Column(
                         children: [
                           ListView.builder(
@@ -130,22 +122,35 @@ class MyTripView extends StatelessWidget {
                                 true, // Prevents ListView from taking infinite space
                             physics:
                                 NeverScrollableScrollPhysics(), // Disable ListView scrolling
-                            itemCount:
-                                tripController.fetchedtripList()!.data!.length,
+                            itemCount: tripController
+                                .fetchedMyTripList()!
+                                .data!
+                                .length,
                             itemBuilder: (context, index) {
-                              final tripData =
-                                  tripController.fetchedtripList()!.data![index];
+                              final MyTripData = tripController
+                                  .fetchedMyTripList()!
+                                  .data![index];
                               return Padding(
                                 padding: EdgeInsets.only(bottom: 10.h),
-                                child: MyTripComponent(
-                                    tripData: tripData, state: index),
+                                child: AnimationAllDirection(
+                                  delay: index * 20 + 200,
+                                  child: MyTripComponent(
+                                    tripData: MyTripData,
+                                    state: MyTripData.status,
+                                    onPressedDetails: () {},
+                                    onPressedOrders: () {
+                                      Get.to(TripOrderView(
+                                          tripId: MyTripData.tripId));
+                                    },
+                                  ),
+                                ),
                               );
                             },
                           ),
-        
+
                           // Show loading spinner at the bottom when fetching more data
-                          if (tripController.onLoadingtrip.value &&
-                              tripController.currentPagetrip > 1)
+                          if (tripController.onLoadingMyTrip.value &&
+                              tripController.currentPageMyTrip > 1)
                             Padding(
                               padding: EdgeInsets.only(top: 16.h),
                               child: Center(child: WaitAnimation()),

@@ -23,12 +23,12 @@ import 'package:raynaa_app/app/models/truck_model.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_driver_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/settings/app_setting_controller.dart';
-import 'package:raynaa_app/app/user_controller.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 
 class SignInAsDriverView extends StatelessWidget {
   // Instantiate the controller
 
-  final TruckController truckController = Get.put(TruckController());
+  final TruckController truckController = Get.find<TruckController>();
   final UserController controller = Get.put(UserController());
   final AppSettingController appSettingController =
       Get.put(AppSettingController());

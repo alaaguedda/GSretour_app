@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
-import 'package:raynaa_app/app/core/components/items/vehical_type_compoenet.dart';
+import 'package:raynaa_app/app/core/components/items/subcategory_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_trip_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/add_trip_view.dart';
 
 class VehicalTypeView extends StatelessWidget {
@@ -43,11 +43,7 @@ class VehicalTypeView extends StatelessWidget {
                 ),
                 itemCount: 16,
                 itemBuilder: (context, index) {
-                  return VehicleTypeComponent(
-                    svgAsset: ImagesConstants.carryingGmc,
-                    bottomText: 'حمل الثقيل',
-                    index: index, // Pass the index
-                  );
+                 
                 },
               ),
             ),

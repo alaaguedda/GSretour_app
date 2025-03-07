@@ -16,12 +16,13 @@ import 'package:raynaa_app/app/modules/A%20driver/notification/views/notificatio
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/orders_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/driver_user_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/profile_view.dart';
-import 'package:raynaa_app/app/user_controller.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 import 'package:raynaa_app/main_page_controller.dart';
 
 class MainPage extends StatelessWidget {
   final BottomNavController _controller = Get.put(BottomNavController());
-  final UserController userController = Get.put(UserController());
+  final UserController userController =
+      Get.find<UserController>();
 
   final List<Widget> _pages = [
     HomeView(),

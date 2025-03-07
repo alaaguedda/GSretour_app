@@ -22,7 +22,7 @@ class GoogleMapView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-       resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           // Map (Bottom 70%)
@@ -37,11 +37,14 @@ class GoogleMapView extends StatelessWidget {
                 onMapCreated: (mapController) =>
                     controller.mapController = mapController,
                 onTap: (location) {
-                  controller.locationType == 0
-                      ? controller.startSelectedLocation.value = location
-                      : controller.endSelectedLocation.value = location;
-                  controller.fetchAddress(location);
-                  
+                  Future.microtask(() {
+                    if (controller.locationType.value == 0) {
+                      controller.startSelectedLocation.value = location;
+                    } else {
+                      controller.endSelectedLocation.value = location;
+                    }
+                    controller.fetchAddress(location);
+                  });
                 },
                 markers: {
                   if (controller.startSelectedLocation.value != null &&
@@ -104,7 +107,6 @@ class GoogleMapView extends StatelessWidget {
                           if (controller.locationType.value == 0) {
                             return Column(
                               children: [
-                                // "Start" text
                                 Text(
                                   StringAssetsConstants.from,
                                   style: TextStyle(
@@ -114,22 +116,16 @@ class GoogleMapView extends StatelessWidget {
                                   ),
                                 ),
                                 SizedBox(height: 8.h),
-
-                                // Outlined box
                                 Container(
                                   width: 17.w,
                                   height: 17.h,
                                   decoration: BoxDecoration(
                                     border: Border.all(
-                                        color:
-                                            const Color.fromARGB(255, 0, 0, 0),
-                                        width: 2.w),
+                                        color: Colors.black, width: 2.w),
                                     borderRadius: BorderRadius.circular(0),
                                   ),
                                 ),
                                 SizedBox(height: 8.h),
-
-                                // Non-connected vertical line (trace)
                                 SizedBox(
                                   height: 10.h,
                                   child: Center(
@@ -155,11 +151,7 @@ class GoogleMapView extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                // "Start" text
-
                                 SizedBox(height: 8.h),
-
-                                // Outlined box
                                 Container(
                                   width: 17.w,
                                   height: 17.h,
@@ -179,45 +171,47 @@ class GoogleMapView extends StatelessWidget {
                                     color: Colors.black,
                                   ),
                                 ),
-                                // Non-connected vertical line (trace)
                               ],
                             );
                           }
                         }),
-
                         SizedBox(width: 10),
-                        // Search TextField
                         Expanded(
                           child: Obx(() {
-                            if (controller.locationType.value == 0) {
-                              // Focusing on the start location
-                              if (controller.isFetchingLocation.value ||
-                                  controller.isLoadingStartAdress.value) {
-                                controller.startLocationController.text =
-                                    'جاري البحث...';
-                              }
-                            } else {
-                              // Focusing on the end location
-                              if (controller.isFetchingLocation.value ||
-                                  controller.isLoadingEndAdress.value) {
-                                controller.endLocationController.text =
-                                    'جاري البحث...';
-                              }
-                            }
+                            final isStartLocation =
+                                controller.locationType.value == 0;
+                            final textController = isStartLocation
+                                ? controller.startLocationController
+                                : controller.endLocationController;
+                            final isLoading = isStartLocation
+                                ? (controller.isFetchingLocation.value ||
+                                    controller.isLoadingStartAdress.value)
+                                : (controller.isFetchingLocation.value ||
+                                    controller.isLoadingEndAdress.value);
+
+                            final displayText = isLoading
+                                ? 'جاري البحث...'
+                                : textController.text;
+
+                            // Ensure the text is updated properly without direct modification
+                             if (textController.text != displayText) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        textController.value = TextEditingValue(text: displayText);
+      });
+    }
 
                             return TextField(
                               style: TextStyle(
-                                  fontFamily: FontsFamilyAssetsConstants.bold),
-                              controller: controller.locationType.value == 0
-                                  ? controller.startLocationController
-                                  : controller.endLocationController,
+                                fontFamily: FontsFamilyAssetsConstants.bold,
+                              ),
+                              controller: textController,
                               decoration: InputDecoration(
-                                labelText: controller.locationType.value == 0
+                                labelText: isStartLocation
                                     ? StringAssetsConstants.startLocation
                                     : StringAssetsConstants.endLocation,
                                 labelStyle: TextStyle(
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold),
+                                  fontFamily: FontsFamilyAssetsConstants.bold,
+                                ),
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(18.r),
                                 ),
@@ -362,7 +356,10 @@ class GoogleMapView extends StatelessWidget {
                                     : Row(
                                         children: [
                                           placeHolderText(
-                                            text: controller.calculateTripPrice(controller.distance.value).toStringAsFixed(2),
+                                            text: controller
+                                                .calculateTripPrice(
+                                                    controller.distance.value)
+                                                .toStringAsFixed(2),
                                             fontSize: 26.sp,
                                             fontFamily:
                                                 FontsFamilyAssetsConstants.bold,
@@ -403,11 +400,11 @@ class GoogleMapView extends StatelessWidget {
                       'location': controller.selectedLocation.value,
                       'address': controller.selectedAddress.value,
                     });
-                  } else{
-                     SnackBarCustom(
-                          title: 'error',
-                          message: StringAssetsConstants.pleaseSelectLocation)
-                      .show();
+                  } else {
+                    SnackBarCustom(
+                            title: 'error',
+                            message: StringAssetsConstants.pleaseSelectLocation)
+                        .show();
                   }
                 } else if (controller.locationType.value == 1) {
                   if (controller.selectedAddress.value.isNotEmpty &&
@@ -418,11 +415,11 @@ class GoogleMapView extends StatelessWidget {
                       'location': controller.selectedLocation.value,
                       'address': controller.selectedAddress.value,
                     });
-                  }else{
+                  } else {
                     SnackBarCustom(
-                          title: 'error',
-                          message: StringAssetsConstants.pleaseSelectLocation)
-                      .show();
+                            title: 'error',
+                            message: StringAssetsConstants.pleaseSelectLocation)
+                        .show();
                   }
                 } else {
                   SnackBarCustom(

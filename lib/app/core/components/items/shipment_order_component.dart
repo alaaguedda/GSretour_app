@@ -8,11 +8,13 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/models/trip_model.dart';
 
-class DriverOrderComponent extends StatelessWidget {
-  // Constructor with named parameters and default values
-  const DriverOrderComponent({
+class ShipmentOrderComponent extends StatelessWidget {
+final TripModel tripData;
+   ShipmentOrderComponent({
     Key? key,
+    required this.tripData,
   }) : super(key: key);
 
   // Method to get state color
@@ -69,7 +71,7 @@ class DriverOrderComponent extends StatelessWidget {
                                   shape: BoxShape.circle, color: Colors.black),
                             ),
                             SizedBox(width: 8.w),
-                            Text('نيويورك سيتي',
+                            Text(tripData.startingWilaya,
                                 style: TextStyle(
                                     color: MainColors.blackColor,
                                     fontSize: 17.sp,
@@ -99,7 +101,7 @@ class DriverOrderComponent extends StatelessWidget {
                                   shape: BoxShape.circle, color: Colors.black),
                             ),
                             SizedBox(width: 8.w),
-                            Text('البياضة ، الوادي',
+                            Text(tripData.arrivalWilaya,
                                 style: TextStyle(
                                     color: MainColors.blackColor,
                                     fontSize: 17.sp,
@@ -115,7 +117,7 @@ class DriverOrderComponent extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        '2024-12-17',
+                        tripData.startAtDate,
                         style: TextStyle(
                             color: MainColors.blackColor,
                             fontSize: 17.sp,
@@ -123,7 +125,7 @@ class DriverOrderComponent extends StatelessWidget {
                             fontFamily: FontsFamilyAssetsConstants.bold),
                       ),
                       placeHolderText(
-                          text: '9:00',
+                          text: tripData.startAtTime,
                           fontSize: 20.sp,
                           fontFamily: FontsFamilyAssetsConstants.bold)
                     ],
@@ -165,7 +167,7 @@ class DriverOrderComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('carrying GMC',
+                          child: Text(tripData.TruckTypeName!,
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -198,7 +200,7 @@ class DriverOrderComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('2024-10-15',
+                          child: Text(tripData.startAtDate,
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -230,7 +232,7 @@ class DriverOrderComponent extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('08:15:45 ',
+                          child: Text(tripData.startAtTime,
                               style: TextStyle(
                                   fontSize: 17.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -246,34 +248,8 @@ class DriverOrderComponent extends StatelessWidget {
                       ),
                     ),
                     // Fourth indicator row
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(StringAssetsConstants.totalPrice,
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('25000دج',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(StringAssetsConstants.tax,
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.bold,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                        Text('2000دج',
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                      ],
-                    ),
+                   
+                   
                     Padding(
                       padding: EdgeInsets.all(10.0).r,
                       child: FadedDivider(
@@ -283,22 +259,7 @@ class DriverOrderComponent extends StatelessWidget {
                       ),
                     ),
                     // Fifth indicator row
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(StringAssetsConstants.tripPrice,
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.bold,
-                                fontFamily:
-                                    FontsFamilyAssetsConstants.extraBold)),
-                        Text('27000دج',
-                            style: TextStyle(
-                                color: MainColors.primaryColor,
-                                fontSize: 19.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                      ],
-                    ),
+                   
                     SizedBox(
                       height: 18.h,
                     ),

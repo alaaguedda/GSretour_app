@@ -17,7 +17,9 @@ import 'package:raynaa_app/app/providers/user_provider.dart';
 import 'package:raynaa_app/main_page.dart';
 
 class UserController extends GetxController {
-  final TruckController truckController = Get.put(TruckController());
+
+  late TruckController truckController;
+
 
   var selectedGender = ''.obs;
   var userName = RxnString();
@@ -34,6 +36,13 @@ class UserController extends GetxController {
   var createTruckState = false.obs; // Ensure this exists in your controller
   var updateTruckState = false.obs; // Ensure this exists in your controller
 
+
+@override
+  void onReady() {
+    super.onReady();
+    truckController = Get.find<TruckController>(); // Safe here
+    print("UserController: TruckController is initialized");
+  }
   @override
   void onInit() {
     super.onInit();
@@ -52,30 +61,29 @@ class UserController extends GetxController {
   }
 
   Future<void> nextStep() async {
-  if (currentStep.value == 0 || chosenRole.value == "renter") {
-    checkStep1();
-  } else if (currentStep.value == 1) {
-    if (truckController.categoryId.value == null ||
-        truckController.subcategoryId.value == null ||
-        truckController.truckTypeId.value == null) {
-      SnackBarCustom(
-        title: StringAssetsConstants.error,
-        message: StringAssetsConstants.pleaseFillTheInformation,
-      ).show();
-    } else {
-      currentStep.value++; // Increment if conditions are not met
+    if (currentStep.value == 0 || chosenRole.value == "renter") {
+      checkStep1();
+    } else if (currentStep.value == 1) {
+      if (truckController.categoryId.value == null ||
+          truckController.subcategoryId.value == null ||
+          truckController.truckTypeId.value == null) {
+        SnackBarCustom(
+          title: StringAssetsConstants.error,
+          message: StringAssetsConstants.pleaseFillTheInformation,
+        ).show();
+      } else {
+        currentStep.value++; // Increment if conditions are not met
+      }
+    } else if (2 <= currentStep.value && currentStep.value < 5) {
+      currentStep.value++;
+    } else if (currentStep.value == 5 && createTruckState.value) {
+      truckController.submitTruck();
+      fetchUser();
+    } else if (currentStep.value == 5 && updateTruckState.value) {
+      truckController.updateTruck();
+      fetchUser();
     }
-  } else if (2 <= currentStep.value && currentStep.value < 5) {
-    currentStep.value++;
-  } else if (currentStep.value == 5 && createTruckState.value) {
-    truckController.submitTruck();
-    fetchUser();
-  } else if (currentStep.value == 5 && updateTruckState.value) {
-    truckController.updateTruck();
-    fetchUser();
   }
-}
-
 
   void previousStep() {
     if (updateTruckState.value || createTruckState.value) {
@@ -110,6 +118,7 @@ class UserController extends GetxController {
     )
         .then((value) {
       if (value) {
+        LocalStorageService.deleteData(key: StorageKeysConstants.userId);
         print(
             'request of logout sentSeccesfull **************************************************** sent success');
         showSuccessLogoutDialog();
@@ -131,6 +140,7 @@ class UserController extends GetxController {
 
 //////// UPDATE USER
 
+  var userId = RxnInt();
   var fullName = RxnString();
   var phoneNumber = RxnString();
   var password = RxnString();
@@ -210,6 +220,9 @@ class UserController extends GetxController {
 
         // ✅ Ensure role updates before navigation logic
         currentUser.value = fetchedUser;
+        LocalStorageService.saveData(key: StorageKeysConstants.userId, value: fetchedUser.id, type: DataTypes.int);
+        userId.value = fetchedUser.id;
+
         userName.value = fetchedUser.name;
         mobile.value = fetchedUser.phone;
         truck.value = fetchedUser.truck;

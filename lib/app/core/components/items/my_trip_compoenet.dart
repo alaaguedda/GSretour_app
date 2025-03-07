@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
@@ -10,28 +12,32 @@ import 'package:raynaa_app/app/core/styles/floating_animation.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 
 class MyTripComponent extends StatelessWidget {
-  final int state;
+  final String state;
   final TripModel tripData;
+  final VoidCallback onPressedOrders;
+  final VoidCallback onPressedDetails;
 
   // Constructor with named parameters and default values
   const MyTripComponent({
     Key? key,
+    required this.onPressedDetails,
+    required this.onPressedOrders,
     required this.tripData,
-    this.state = 1, // Default state
+    required this.state, // Default state
   }) : super(key: key);
 
   // Method to get state color
-  Color _getStateColor(int state) {
+  Color _getStateColor(String state) {
     switch (state) {
-      case 1:
+      case "completed":
         return MainColors.green; // Started
-      case 2:
+      case "pending":
         return MainColors.primaryColor; // Ongoing
-      case 3:
+      case "canceled":
         return MainColors.red; // Completed
-      case 4:
+      case "":
         return MainColors.blue; // Planned
-      case 5:
+      case "":
         return MainColors.grey; // Pending
 
       default:
@@ -40,17 +46,17 @@ class MyTripComponent extends StatelessWidget {
   }
 
   // Method to get state icon
-  String _getStateIcon(int state) {
+  String _getStateIcon(String state) {
     switch (state) {
-      case 1:
+      case "completed":
         return IconsConstatns.tickSquar; // Started
-      case 2:
+      case "pending":
         return IconsConstatns.clock; // Ongoing
-      case 3:
+      case "cancled":
         return IconsConstatns.cancelSign; // Completed
-      case 4:
+      case "":
         return IconsConstatns.doubleAccepted; // Planned
-      case 5:
+      case "":
         return IconsConstatns.onDoing; // Pending
 
       default:
@@ -59,17 +65,17 @@ class MyTripComponent extends StatelessWidget {
   }
 
   // Method to get state text
-  String _getStateText(int state) {
+  String _getStateText(String state) {
     switch (state) {
-      case 1:
+      case "completed":
         return StringAssetsConstants.completed; // Started
-      case 2:
+      case "pending":
         return StringAssetsConstants.onWaiting; // Ongoing
-      case 3:
+      case "canceled":
         return StringAssetsConstants.cancelled; // Completed
-      case 4:
+      case "":
         return StringAssetsConstants.accepted; // Planned
-      case 5:
+      case "":
         return StringAssetsConstants.onDoing; // Pending
 
       default:
@@ -88,7 +94,7 @@ class MyTripComponent extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: Container(
         width: 390.w,
-        height: 250.h,
+        height: 340.h,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(32.0.r),
           color: Color.fromARGB(255, 255, 255, 255),
@@ -109,7 +115,8 @@ class MyTripComponent extends StatelessWidget {
               height: 88.h, // 20% height for the top section
               decoration: BoxDecoration(
                 color: stateColor,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(32.0.r)),
+                borderRadius:
+                    BorderRadius.vertical(top: Radius.circular(32.0.r)),
               ),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
@@ -117,7 +124,7 @@ class MyTripComponent extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // Left side: State and Icon
-      
+
                     // Right side: Start and End locations with dots
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,8 +140,9 @@ class MyTripComponent extends StatelessWidget {
                                 height: 8.w,
                                 decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color:
-                                        state == 5 ? Colors.black : Colors.white),
+                                    color: state == 5
+                                        ? Colors.black
+                                        : Colors.white),
                               ),
                               SizedBox(width: 8.w),
                               Text(tripData.startingWilaya,
@@ -167,8 +175,9 @@ class MyTripComponent extends StatelessWidget {
                                 height: 8.w,
                                 decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color:
-                                        state == 5 ? Colors.black : Colors.white),
+                                    color: state == 5
+                                        ? Colors.black
+                                        : Colors.white),
                               ),
                               SizedBox(width: 8.w),
                               Text(tripData.arrivalWilaya,
@@ -247,14 +256,16 @@ class MyTripComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text('carrying GMC',
+                            child: Text(tripData.TruckTypeName!,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -266,7 +277,7 @@ class MyTripComponent extends StatelessWidget {
                           width: 350.w,
                         ),
                       ),
-      
+
                       // Second indicator row
                       Row(
                         children: [
@@ -280,14 +291,16 @@ class MyTripComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(tripData.startAtDate,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -312,23 +325,36 @@ class MyTripComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(tripData.startAtTime,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
-                      
-                      
-                      
-      
+                      SizedBox(height: 20.h,),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          NormalButton(
+  text: StringAssetsConstants.orders,
+  onPressed: onPressedOrders, // Directly pass the function reference
+),
+NormalButton(
+  text: StringAssetsConstants.details,
+  onPressed: onPressedDetails, // Directly pass the function reference
+),
+
+                        ],
+                      )
+
                       // Fifth indicator row
-                     
                     ],
                   ),
                 ),

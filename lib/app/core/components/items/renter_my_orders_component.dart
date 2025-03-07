@@ -8,32 +8,31 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/styles/floating_animation.dart';
+import 'package:raynaa_app/app/models/shipment_model.dart';
 
-class RenterMyOrdersComponent extends StatelessWidget {
-  final String startLocation;
-  final String endLocation;
-  final int state;
+class RenterShipmentComponent extends StatelessWidget {
+  final ShipmentModel shipmentData;
+  final String state;
 
   // Constructor with named parameters and default values
-  const RenterMyOrdersComponent({
+  const RenterShipmentComponent({
     Key? key,
-    this.startLocation = 'نيويورك', // Default start location
-    this.endLocation = 'لوس أنجلوس', // Default end location
-    this.state = 1, // Default state
+    required this.shipmentData,
+    required this.state, // Default state
   }) : super(key: key);
 
   // Method to get state color
-  Color _getStateColor(int state) {
+  Color _getStateColor(String state) {
     switch (state) {
-      case 1:
+      case "completed":
         return MainColors.green; // Started
-      case 2:
+      case "pending":
         return MainColors.primaryColor; // Ongoing
-      case 3:
+      case "canceled":
         return MainColors.red; // Completed
-      case 4:
+      case "":
         return MainColors.blue; // Planned
-      case 5:
+      case "":
         return MainColors.grey; // Pending
 
       default:
@@ -42,17 +41,17 @@ class RenterMyOrdersComponent extends StatelessWidget {
   }
 
   // Method to get state icon
-  String _getStateIcon(int state) {
+  String _getStateIcon(String state) {
     switch (state) {
-      case 1:
+      case "completed":
         return IconsConstatns.tickSquar; // Started
-      case 2:
+      case "pending":
         return IconsConstatns.clock; // Ongoing
-      case 3:
+      case "cancled":
         return IconsConstatns.cancelSign; // Completed
-      case 4:
+      case "":
         return IconsConstatns.doubleAccepted; // Planned
-      case 5:
+      case "":
         return IconsConstatns.onDoing; // Pending
 
       default:
@@ -61,21 +60,21 @@ class RenterMyOrdersComponent extends StatelessWidget {
   }
 
   // Method to get state text
-  String _getStateText(int state) {
+  String _getStateText(String state) {
     switch (state) {
-      case 1:
+      case "completed":
         return StringAssetsConstants.completed; // Started
-      case 2:
+      case "pending":
         return StringAssetsConstants.onWaiting; // Ongoing
-      case 3:
+      case "canceled":
         return StringAssetsConstants.cancelled; // Completed
-      case 4:
+      case "":
         return StringAssetsConstants.accepted; // Planned
-      case 5:
+      case "":
         return StringAssetsConstants.onDoing; // Pending
 
       default:
-        return ''; // Undefined
+        return 'غير محدد'; // Undefined
     }
   }
 
@@ -86,307 +85,387 @@ class RenterMyOrdersComponent extends StatelessWidget {
     final String stateIcon = _getStateIcon(state);
     final String stateText = _getStateText(state);
 
-    return Container(
-      width: 390.w,
-      height: 300.h,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(32.0.r),
-        color: Color.fromARGB(255, 255, 255, 255),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.5), // Soft grey shadow
-            spreadRadius: 2,
-            blurRadius: 7,
-            offset: Offset(0, 3), // Shadow position: bottom right
-          ),
-        ], // Background color for the whole container
-      ),
-      child: Column(
-        children: [
-          // Top 20% with state color, locations, and dots
-          Container(
-            width: double.infinity,
-            height: 88.h, // 20% height for the top section
-            decoration: BoxDecoration(
-              color: stateColor,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(32.0.r)),
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Container(
+        width: 380.w,
+        height: 390.h,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(32.0.r),
+          color: Color.fromARGB(255, 255, 255, 255),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.5), // Soft grey shadow
+              spreadRadius: 2,
+              blurRadius: 7,
+              offset: Offset(0, 3), // Shadow position: bottom right
             ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  // Left side: State and Icon
+          ], // Background color for the whole container
+        ),
+        child: Column(
+          children: [
+            // Top 20% with state color, locations, and dots
+            Container(
+              width: double.infinity,
+              height: 88.h, // 20% height for the top section
+              decoration: BoxDecoration(
+                color: stateColor,
+                borderRadius:
+                    BorderRadius.vertical(top: Radius.circular(32.0.r)),
+              ),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // Left side: State and Icon
 
-                  // Right side: Start and End locations with dots
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      // Start Location
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 22.0.w),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 8.w,
-                              height: 8.w,
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color:
-                                      state == 5 ? Colors.black : Colors.white),
-                            ),
-                            SizedBox(width: 8.w),
-                            Text(startLocation,
-                                style: TextStyle(
-                                    color: state == 5
-                                        ? Colors.black
-                                        : Colors.white,
-                                    fontSize: 17.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
-                          ],
-                        ),
-                      ),
-                      // Line
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 25.5.w),
-                        child: Container(
-                          width: 2.w,
-                          height: 15.h,
-                          color: state == 5 ? Colors.black : Colors.white,
-                        ),
-                      ),
-                      // End Location
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 22.0.w),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 8.w,
-                              height: 8.w,
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color:
-                                      state == 5 ? Colors.black : Colors.white),
-                            ),
-                            SizedBox(width: 8.w),
-                            Text(endLocation,
-                                style: TextStyle(
-                                    color: state == 5
-                                        ? Colors.black
-                                        : Colors.white,
-                                    fontSize: 17.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
-                    child: state > 5
-                        ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
+                    // Right side: Start and End locations with dots
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        // Start Location
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 22.0.w),
+                          child: Row(
                             children: [
                               Container(
-                                height: 49.h,
-                                child: Column(
-                                  children: [
-                                    placeHolderText(
-                                        color: MainColors.whiteColor,
-                                        text: '2024-12-12',
-                                        fontSize: 20.sp,
-                                        fontFamily:
-                                            FontsFamilyAssetsConstants.bold),
-                                    placeHolderText(
-                                        color: MainColors.whiteColor,
-                                        text: '9:00',
-                                        fontSize: 20.sp,
-                                        fontFamily:
-                                            FontsFamilyAssetsConstants.bold),
-                                  ],
-                                ),
-                              )
+                                width: 8.w,
+                                height: 8.w,
+                                decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: state == 5
+                                        ? Colors.black
+                                        : Colors.white),
+                              ),
+                              SizedBox(width: 8.w),
+                              Text(shipmentData.startingWilaya,
+                                  style: TextStyle(
+                                      color: state == 5
+                                          ? Colors.black
+                                          : Colors.white,
+                                      fontSize: 17.sp,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold)),
                             ],
-                          )
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisAlignment: MainAxisAlignment.center,
+                          ),
+                        ),
+                        // Line
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 25.5.w),
+                          child: Container(
+                            width: 2.w,
+                            height: 15.h,
+                            color: state == 5 ? Colors.black : Colors.white,
+                          ),
+                        ),
+                        // End Location
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 22.0.w),
+                          child: Row(
                             children: [
-                              Text(
-                                stateText,
-                                style: TextStyle(
+                              Container(
+                                width: 8.w,
+                                height: 8.w,
+                                decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: state == 5
+                                        ? Colors.black
+                                        : Colors.white),
+                              ),
+                              SizedBox(width: 8.w),
+                              Text(shipmentData.arrivalWilaya,
+                                  style: TextStyle(
+                                      color: state == 5
+                                          ? Colors.black
+                                          : Colors.white,
+                                      fontSize: 17.sp,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                      child: state == ""
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  height: 49.h,
+                                  child: Column(
+                                    children: [
+                                      placeHolderText(
+                                          color: MainColors.whiteColor,
+                                          text: '2024-12-12',
+                                          fontSize: 20.sp,
+                                          fontFamily:
+                                              FontsFamilyAssetsConstants.bold),
+                                      placeHolderText(
+                                          color: MainColors.whiteColor,
+                                          text: '9:00',
+                                          fontSize: 20.sp,
+                                          fontFamily:
+                                              FontsFamilyAssetsConstants.bold),
+                                    ],
+                                  ),
+                                )
+                              ],
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  stateText,
+                                  style: TextStyle(
+                                      color: state == 5
+                                          ? Colors.black
+                                          : Colors.white,
+                                      fontSize: 17.sp,
+                                      fontWeight: FontWeight.bold,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold),
+                                ),
+                                SizedBox(
+                                  height: 4.h,
+                                ),
+                                FloatingAnimation(
+                                  showShadow: false,
+                                  floatRange: 5.h,
+                                  child: SvgPicture.asset(
+                                    stateIcon,
+                                    height: 30.sp,
                                     color: state == 5
                                         ? Colors.black
                                         : Colors.white,
-                                    fontSize: 17.sp,
-                                    fontWeight: FontWeight.bold,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold),
-                              ),
-                              SizedBox(
-                                height: 4.h,
-                              ),
-                              FloatingAnimation(
-                                showShadow: false,
-                                floatRange: 5.h,
-                                child: SvgPicture.asset(
-                                  stateIcon,
-                                  height: 30.sp,
-                                  color:
-                                      state == 5 ? Colors.black : Colors.white,
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          // Bottom 80% with Arabic indicator texts
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(18.0).r,
-              child: Container(
-                decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(16.0.r),
-                        bottomRight: Radius.circular(16.0.r))),
-                // White background for the remaining space
-                child: Column(
-                  children: [
-                    // First indicator row
-                    Row(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.all(0.0).r,
-                          child: SvgPicture.asset(
-                            IconsConstatns.truck,
-                            height: 24.h,
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text(StringAssetsConstants.vehicalType,
-                              style: TextStyle(
-                                  fontSize: 17.sp,
-                                  fontWeight: FontWeight.bold,
-                                  fontFamily: FontsFamilyAssetsConstants.bold)),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('carrying GMC',
-                              style: TextStyle(
-                                  fontSize: 17.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold)),
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: EdgeInsets.all(10.0).r,
-                      child: FadedDivider(
-                        color: MainColors.dividerGrey,
-                        thickness: 1.2,
-                        width: 350.w,
-                      ),
-                    ),
-
-                    // Second indicator row
-                    Row(
-                      children: [
-                        SvgPicture.asset(
-                          IconsConstatns.calender,
-                          height: 24.h,
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text(StringAssetsConstants.tripDate,
-                              style: TextStyle(
-                                  fontSize: 17.sp,
-                                  fontWeight: FontWeight.bold,
-                                  fontFamily: FontsFamilyAssetsConstants.bold)),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('2024-10-15',
-                              style: TextStyle(
-                                  fontSize: 17.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold)),
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: EdgeInsets.all(10.0).r,
-                      child: FadedDivider(
-                        color: MainColors.dividerGrey,
-                        thickness: 1.2,
-                        width: 350.w,
-                      ),
-                    ),
-                    // Third indicator row
-                    Row(
-                      children: [
-                        SvgPicture.asset(
-                          IconsConstatns.timer,
-                          height: 24.h,
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text(StringAssetsConstants.waitTime,
-                              style: TextStyle(
-                                  fontSize: 17.sp,
-                                  fontWeight: FontWeight.bold,
-                                  fontFamily: FontsFamilyAssetsConstants.bold)),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 5.w),
-                          child: Text('08:15:45 ',
-                              style: TextStyle(
-                                  fontSize: 17.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold)),
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: EdgeInsets.all(10.0).r,
-                      child: FadedDivider(
-                        color: MainColors.dividerGrey,
-                        thickness: 1.2,
-                        width: 350.w,
-                      ),
-                    ),
-
-                    // Fourth indicator row
-
-                    // Fifth indicator row
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(StringAssetsConstants.tripPrice,
-                            style: TextStyle(
-                                fontSize: 17.sp,
-                                fontWeight: FontWeight.bold,
-                                fontFamily:
-                                    FontsFamilyAssetsConstants.extraBold)),
-                        Text('27000دج',
-                            style: TextStyle(
-                                color: MainColors.primaryColor,
-                                fontSize: 19.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)),
-                      ],
+                              ],
+                            ),
                     ),
                   ],
                 ),
               ),
             ),
-          ),
-        ],
+            // Bottom 80% with Arabic indicator texts
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(18.0).r,
+                child: Container(
+                  decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.only(
+                          bottomLeft: Radius.circular(16.0.r),
+                          bottomRight: Radius.circular(16.0.r))),
+                  // White background for the remaining space
+                  child: Column(
+                    children: [
+                      // First indicator row
+                      Row(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(0.0).r,
+                            child: SvgPicture.asset(
+                              IconsConstatns.truck,
+                              height: 24.h,
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(StringAssetsConstants.vehicalType,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(shipmentData.truckType,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                        ],
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(10.0).r,
+                        child: FadedDivider(
+                          color: MainColors.dividerGrey,
+                          thickness: 1.2,
+                          width: 350.w,
+                        ),
+                      ),
+
+                      // Second indicator row
+                      Row(
+                        children: [
+                          SvgPicture.asset(
+                            IconsConstatns.calender,
+                            height: 24.h,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(StringAssetsConstants.tripDate,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(
+                                shipmentData.shippingDateOnly.toString(),
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                        ],
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(10.0).r,
+                        child: FadedDivider(
+                          color: MainColors.dividerGrey,
+                          thickness: 1.2,
+                          width: 350.w,
+                        ),
+                      ),
+                      // Third indicator row
+                      Row(
+                        children: [
+                          SvgPicture.asset(
+                            IconsConstatns.timer,
+                            height: 24.h,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(StringAssetsConstants.waitTime,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(shipmentData.waitingDuration.toString(),
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                        ],
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(10.0).r,
+                        child: FadedDivider(
+                          color: MainColors.dividerGrey,
+                          thickness: 1.2,
+                          width: 350.w,
+                        ),
+                      ),
+
+                      // Fourth indicator row
+                      Row(
+                        children: [
+                          SvgPicture.asset(
+                            IconsConstatns.shipmentType,
+                            height: 24.h,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(StringAssetsConstants.shipmentType,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(shipmentData.shipmentType,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                        ],
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(10.0).r,
+                        child: FadedDivider(
+                          color: MainColors.dividerGrey,
+                          thickness: 1.2,
+                          width: 350.w,
+                        ),
+                      ),
+
+                      Row(
+                        children: [
+                          SvgPicture.asset(
+                            IconsConstatns.shipmentWeight,
+                            height: 24.h,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(StringAssetsConstants.shipmentWeight,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(shipmentData.weight.toString(),
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                        ],
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(10.0).r,
+                        child: FadedDivider(
+                          color: MainColors.dividerGrey,
+                          thickness: 1.2,
+                          width: 350.w,
+                        ),
+                      ),
+                      // Fifth indicator row
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(StringAssetsConstants.tripPrice,
+                              style: TextStyle(
+                                  fontSize: 17.sp,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily:
+                                      FontsFamilyAssetsConstants.extraBold)),
+                          Text(shipmentData.price.toString(),
+                              style: TextStyle(
+                                  color: MainColors.primaryColor,
+                                  fontSize: 19.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

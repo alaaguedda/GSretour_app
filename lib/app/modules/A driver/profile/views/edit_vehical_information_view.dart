@@ -14,11 +14,12 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
-import 'package:raynaa_app/app/user_controller.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 
 class EditVehicalInformationView extends StatelessWidget {
-  final TruckController truckController = Get.put(TruckController());
-  final UserController userController = Get.put(UserController());
+  final TruckController truckController = Get.find<TruckController>();
+  final UserController userController =
+      Get.find<UserController>();
   final RxList<int> selectedIndexes = <int>[].obs;
 
   EditVehicalInformationView({Key? key}) : super(key: key);
@@ -149,14 +150,14 @@ class EditVehicalInformationView extends StatelessWidget {
               SizedBox(height: 36.h),
 
               // Empty Container
-              Center(
-                  child: PrimaryButton(
-                      text: 'تاكيد',
-                      onPressed: () {
-                        userController.updateTruckState.value = true;
-                        print("this is the step ${userController.currentStep.value}");
-                        Get.to(SignInAsDriverView());
-                      }))
+              PrimaryButton(
+                  text: StringAssetsConstants.EDIT,
+                  onPressed: () {
+                    truckController.fetchcategories();
+                    userController.updateTruckState.value = true;
+                    print("this is the step ${userController.currentStep.value}");
+                    Get.to(SignInAsDriverView());
+                  })
             ],
           ),
         ),

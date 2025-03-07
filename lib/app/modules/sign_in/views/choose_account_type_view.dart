@@ -14,13 +14,14 @@ import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_renter_view.dart';
 import 'package:raynaa_app/app/settings/app_setting_controller.dart';
-import 'package:raynaa_app/app/user_controller.dart';
+import 'package:raynaa_app/app/controllers/user_controller.dart';
 
 class ChooseAccountTypeView extends StatelessWidget {
-  final UserController userController = Get.put(UserController());
+  final UserController userController =
+      Get.find<UserController>();
   final ChooseAccountTypeController controller =
       Get.put(ChooseAccountTypeController());
-      final TruckController truckController = Get.put(TruckController());
+      final TruckController truckController = Get.find<TruckController>();
   final AppSettingController appSettingController =
       Get.put(AppSettingController());
 

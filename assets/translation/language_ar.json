@@ -114,7 +114,7 @@
   "tripPrice": "سعر الرحلة",
   "tax": "الضريبة",
   "totalPrice": "السعر الكلي",
-  "waitTime": "وقت الانتظار",
+  "waitTime": "مدة الانتظار",
   "rentersOrders": "طلبات المستأجرين",
   "search": "بحث",
   "seekHelp": "طلب المساعدة",
@@ -214,7 +214,27 @@
   "isTheVehicalRelatedToACertainAgency": "هل السيارة مرتبطة بوكالة معينة؟",
   "iReadAndAgreeToTheTerms": "لقد قرأت وأوافق على الشروط",
   "RegisterNumber": "رقم التسجيل",
-  "agencyDocuments": "وثائق الوكالة"
+  "agencyDocuments": "وثائق الوكالة",
+  "TruckUpdatedSeccessfully": "تم تحديث الشاحنة بنجاح",
+  "TruckCreatedSeccessfully": "تم إنشاء الشاحنة بنجاح",
+  "pleasePickArrivaltLocation": "يرجى اختيار موقع الوصول",
+  "pleasePickStartLocation": "يرجى اختيار موقع البداية",
+  "tripTimeIsNotSet": "لم يتم تعيين وقت الرحلة",
+  "tripMustStartAfterTheCurrentTime": "يجب أن تبدأ الرحلة بعد الوقت الحالي",
+  "tripCreatedSeccessfully": "تم إنشاء الرحلة بنجاح",
+  "selfieWithIdCard": "صورة سيلفي مع بطاقة الهوية",
+  "pleaseFillTheInformation": "يرجى ملء المعلومات",
+  "SelectTruckType": "اختر نوع الشاحنة",
+  "selectSubCategory": "اختر الفئة الفرعية",
+  "selectCategory": "اختر الفئة",
+  "error": "خطأ",
+  "thereIsErrorTryAgain": "هناك خطأ، حاول مرة أخرى",
+  "locationError": "خطأ في الموقع",
+  "pleaseSelectLocationNearCeties": "يرجى تحديد موقع بالقرب من المدن",
+  "youHaveToAddName": "يجب عليك إضافة اسم",
+  "phoneNumberMustBe10Degits": "يجب أن يحتوي رقم الهاتف على 10 أرقام",
+  "inputError": "خطأ في الإدخال",
+  "logoutSeccesfull": "تم تسجيل الخروج بنجاح"
   
   
   
