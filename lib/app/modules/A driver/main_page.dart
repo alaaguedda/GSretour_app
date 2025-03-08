@@ -12,17 +12,20 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/bookmark/views/bookmark_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/home_page_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/notification/views/notification_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/orders_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/driver_user_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/profile_view.dart';
 import 'package:raynaa_app/app/controllers/user_controller.dart';
-import 'package:raynaa_app/main_page_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/main_page_controller.dart';
 
 class MainPage extends StatelessWidget {
   final BottomNavController _controller = Get.put(BottomNavController());
   final UserController userController =
       Get.find<UserController>();
+      final TripController tripController =
+      Get.find<TripController>();
 
   final List<Widget> _pages = [
     HomeView(),
@@ -230,6 +233,7 @@ class MainPage extends StatelessWidget {
                           child: GestureDetector(
                             onTap: () {
                               _controller.changePage(0);
+
                             },
                             child: Container(
                               color: Colors.transparent, // Transparent tap area
@@ -239,6 +243,7 @@ class MainPage extends StatelessWidget {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
+                              
                               _controller.changePage(1);
                             },
                             child: Container(

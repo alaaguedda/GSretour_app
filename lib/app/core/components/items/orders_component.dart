@@ -15,9 +15,11 @@ import 'package:raynaa_app/app/models/shipment_model.dart';
 
 class OrdersComponent extends StatelessWidget {
   final ShipmentModel shipmentData;
+  final VoidCallback onPressedSendOrder;
    OrdersComponent({
     Key? key,
     required this.shipmentData,
+    required this.onPressedSendOrder,
   }) : super(key: key);
 
   // Method to get state color
@@ -30,7 +32,7 @@ class OrdersComponent extends StatelessWidget {
       padding: const EdgeInsets.all(14.0).r,
       child: Container(
         width: 370.w,
-        height: 398.h,
+        height: 476.h,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(26.0.r),
           color: Color.fromARGB(255, 255, 255, 255),
@@ -248,6 +250,73 @@ class OrdersComponent extends StatelessWidget {
                           width: 350.w,
                         ),
                       ),
+                       Row(
+                        children: [
+                          SvgPicture.asset(
+                            IconsConstatns.shipmentType,
+                            height: 24.h,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(StringAssetsConstants.shipmentType,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(shipmentData.shipmentType,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                        ],
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(10.0).r,
+                        child: FadedDivider(
+                          color: MainColors.dividerGrey,
+                          thickness: 1.2,
+                          width: 350.w,
+                        ),
+                      ),
+
+                      Row(
+                        children: [
+                          SvgPicture.asset(
+                            IconsConstatns.shipmentWeight,
+                            height: 24.h,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(StringAssetsConstants.shipmentWeight,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(shipmentData.weight.toString(),
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                        ],
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(8.0).r,
+                        child: FadedDivider(
+                          color: MainColors.dividerGrey,
+                          thickness: 1.2,
+                          width: 350.w,
+                        ),
+                      ),
                       // Fourth indicator row
       
                       // Fifth indicator row
@@ -280,7 +349,7 @@ class OrdersComponent extends StatelessWidget {
                               icon: IconsConstatns.arrowDouble,
                               width: Get.locale?.languageCode == 'ar'? 200.w:220.w,
                               text: StringAssetsConstants.sendOrder,
-                              onPressed: () {},
+                              onPressed: onPressedSendOrder,
                               color1: Color.fromARGB(207, 96, 194, 74),
                               color2: Color.fromARGB(255, 23, 130, 29),
                               shadowColor: const Color.fromARGB(255, 13, 105, 17),

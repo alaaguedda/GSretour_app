@@ -8,7 +8,7 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/A%20renter/my%20orders/views/renter_my_order_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/my%20orders/views/renter_my_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/my_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/edit_vehical_information_view.dart';
@@ -96,7 +96,7 @@ class RenterCustomDrawer extends StatelessWidget {
                       svgIconPath: IconsConstatns.myOrders,
                       text:StringAssetsConstants.myOrders,
                       onPressed: () {
-                        Get.to(RenterMyOrderView());
+                        Get.to(RenterMyShipmentView());
                       },
                     ),
                     

@@ -25,7 +25,7 @@ import 'package:raynaa_app/app/modules/sign_in/views/choose_account_type_view.da
 import 'package:raynaa_app/app/modules/sign_in/views/mobile_signin_view.dart';
 import 'package:raynaa_app/app/settings/app_setting_controller.dart';
 import 'package:raynaa_app/app/controllers/user_controller.dart';
-import 'package:raynaa_app/main_page.dart';
+import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class SplashComponent extends StatefulWidget {
   @override

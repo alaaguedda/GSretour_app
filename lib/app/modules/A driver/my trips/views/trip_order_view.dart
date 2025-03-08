@@ -27,10 +27,11 @@ class TripOrderView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    tripOrderController.currentPageTripOrder = 1;
     tripOrderController.tripId.value = tripId;
     tripOrderController
-        .fetchedTripOrderList(PaginationModel<ShipmentModel>(data: []));
-    tripOrderController.currentPageTripOrder = 1;
+        .fetchedTripOrderList(PaginationModel<OrderModel>(data: []));
+    
     tripOrderController.fetchTripOrder(tripId);
     return Scaffold(
       backgroundColor: Colors.white,
@@ -39,7 +40,7 @@ class TripOrderView extends StatelessWidget {
         backgroundColor: MainColors.whiteColor,
         onRefresh: () async {
           tripOrderController
-              .fetchedTripOrderList(PaginationModel<ShipmentModel>(data: []));
+              .fetchedTripOrderList(PaginationModel<OrderModel>(data: []));
           tripOrderController.currentPageTripOrder = 1; // Reset to the first page if needed
 
           // Call the fetch function to load new data
@@ -86,7 +87,8 @@ class TripOrderView extends StatelessWidget {
                     Obx(() {
                       // Show shimmer list while loading (only on initial load)
                       if (tripOrderController.onLoadingTripOrder.value &&
-                          tripOrderController.fetchedTripOrderList == 1) {
+                          tripOrderController.currentPageTripOrder == 1) {
+                            print('we are fetching the orders');
                         return Column(
                           children: [
                             SizedBox(
@@ -144,7 +146,7 @@ class TripOrderView extends StatelessWidget {
                                 child: AnimationAllDirection(
                                   delay: index * 20 + 200,
                                   child: TripOrderComponent(
-                                      shipmentData: tripOrderData,),
+                                      orderData: tripOrderData,),
                                 ),
                               );
                             },

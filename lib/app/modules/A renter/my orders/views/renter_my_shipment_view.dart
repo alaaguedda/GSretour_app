@@ -13,21 +13,26 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 
-class RenterMyOrderView extends StatelessWidget {
+class RenterMyShipmentView extends StatelessWidget {
   final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
 
-  RenterMyOrderView({Key? key}) : super(key: key);
+  RenterMyShipmentView({Key? key}) : super(key: key);
 
   final RenterOrderToggleController controller =
       Get.put(RenterOrderToggleController());
 
   @override
   Widget build(BuildContext context) {
-    renterShipmentController.currentPageShipment = 1;
+    renterShipmentController.currentPageMyShipment = 1;
     renterShipmentController
-        .fetchedShipmentList(PaginationModel<ShipmentModel>(data: []));
-    renterShipmentController.fetchShipments();
+        .fetchedMyShipmentList(PaginationModel<ShipmentModel>(data: []));
+    renterShipmentController.fetchMyShipments();
+
+    renterShipmentController.currentPageMyShipmentNoTrip = 1;
+    renterShipmentController
+        .fetchedMyShipmentNoTripList(PaginationModel<ShipmentModel>(data: []));
+    renterShipmentController.fetchMyShipmentNoTrips();
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
@@ -124,7 +129,7 @@ class RenterMyOrderView extends StatelessWidget {
 
           // List based on selection
           Obx(() {
-            if (!controller.isAcceptedSelected.value) {
+            if (controller.isAcceptedSelected.value) {
               // Show Accepted Orders (Shipments)
               return _buildShipmentList();
             } else {
@@ -139,28 +144,27 @@ class RenterMyOrderView extends StatelessWidget {
 
   // Build Shipment List
   Widget _buildShipmentList() {
-    
     return Expanded(
       child: RefreshIndicator(
         color: MainColors.primaryColor,
         backgroundColor: MainColors.whiteColor,
         onRefresh: () async {
-          renterShipmentController.fetchedShipmentList(
-              PaginationModel<ShipmentModel>(data: []));
-          renterShipmentController.currentPageShipment =
+          renterShipmentController
+              .fetchedMyShipmentList(PaginationModel<ShipmentModel>(data: []));
+          renterShipmentController.currentPageMyShipment =
               1; // Reset to the first page if needed
 
           // Call the fetch function to load new data
-          renterShipmentController.fetchShipments();
+          renterShipmentController.fetchMyShipments();
         },
         child: SingleChildScrollView(
-          controller: renterShipmentController.ShipmentScrollController,
+          controller: renterShipmentController.myShipmentScrollController,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Obx(() {
-                if (renterShipmentController.onLoadingShipment.value &&
-                    renterShipmentController.currentPageShipment == 1) {
+                if (renterShipmentController.onLoadingMyShipment.value &&
+                    renterShipmentController.currentPageMyShipment == 1) {
                   return Column(
                     children: [
                       SizedBox(height: 300.h),
@@ -170,13 +174,13 @@ class RenterMyOrderView extends StatelessWidget {
                     ],
                   );
                 }
-            
+
                 // If no shipments are available, display a message
                 if (renterShipmentController
-                        .fetchedShipmentList()!
+                        .fetchedMyShipmentList()!
                         .data!
                         .isEmpty &&
-                    !renterShipmentController.onLoadingShipment.value) {
+                    !renterShipmentController.onLoadingMyShipment.value) {
                   return Column(
                     children: [
                       SizedBox(height: 200.h),
@@ -193,7 +197,7 @@ class RenterMyOrderView extends StatelessWidget {
                     ],
                   );
                 }
-            
+
                 // Display the list of shipments once loaded
                 return Column(
                   children: [
@@ -204,12 +208,12 @@ class RenterMyOrderView extends StatelessWidget {
                       physics:
                           NeverScrollableScrollPhysics(), // Disable ListView scrolling
                       itemCount: renterShipmentController
-                          .fetchedShipmentList()!
+                          .fetchedMyShipmentList()!
                           .data!
                           .length,
                       itemBuilder: (context, index) {
                         final shipmentData = renterShipmentController
-                            .fetchedShipmentList()!
+                            .fetchedMyShipmentList()!
                             .data![index];
                         return AnimationAllDirection(
                           delay: index * 20 + 200,
@@ -220,10 +224,10 @@ class RenterMyOrderView extends StatelessWidget {
                         );
                       },
                     ),
-            
+
                     // Show loading spinner at the bottom when fetching more data
-                    if (renterShipmentController.onLoadingShipment.value &&
-                        renterShipmentController.currentPageShipment > 1)
+                    if (renterShipmentController.onLoadingMyShipment.value &&
+                        renterShipmentController.currentPageMyShipment > 1)
                       Padding(
                         padding: EdgeInsets.only(top: 16.h),
                         child: Center(child: WaitAnimation()),
@@ -242,12 +246,99 @@ class RenterMyOrderView extends StatelessWidget {
   Widget _buildOrdersInWaitList() {
     // Replace this with your logic for displaying orders in wait
     return Expanded(
-      child: Center(
-        child: Text(
-          "Orders in Wait List",
-          style: TextStyle(
-            fontSize: 24.sp,
-            fontWeight: FontWeight.bold,
+      child: RefreshIndicator(
+        color: MainColors.primaryColor,
+        backgroundColor: MainColors.whiteColor,
+        onRefresh: () async {
+          renterShipmentController.fetchedMyShipmentNoTripList(
+              PaginationModel<ShipmentModel>(data: []));
+          renterShipmentController.currentPageMyShipmentNoTrip =
+              1; // Reset to the first page if needed
+
+          // Call the fetch function to load new data
+          renterShipmentController.fetchMyShipmentNoTrips();
+        },
+        child: SingleChildScrollView(
+          controller: renterShipmentController.myShipmentNoTripScrollController,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Obx(() {
+                if (renterShipmentController.onLoadingMyShipmentNoTrip.value &&
+                    renterShipmentController.currentPageMyShipmentNoTrip == 1) {
+                  return Column(
+                    children: [
+                      SizedBox(height: 300.h),
+                      Center(
+                        child: WaitAnimation(),
+                      ),
+                    ],
+                  );
+                }
+
+                // If no shipments are available, display a message
+                if (renterShipmentController
+                        .fetchedMyShipmentNoTripList()!
+                        .data!
+                        .isEmpty &&
+                    !renterShipmentController.onLoadingMyShipmentNoTrip.value) {
+                  return Column(
+                    children: [
+                      SizedBox(height: 200.h),
+                      Container(
+                        height: 600.h,
+                        width: 320.w,
+                        child: Center(
+                          child: RobotLottieCompoenet(
+                            text: StringAssetsConstants.notAvailable,
+                            fontsize: 21.sp,
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                }
+
+                // Display the list of shipments once loaded
+                return Column(
+                  children: [
+                    ListView.builder(
+                      padding: EdgeInsets.zero,
+                      shrinkWrap:
+                          true, // Prevents ListView from taking infinite space
+                      physics:
+                          NeverScrollableScrollPhysics(), // Disable ListView scrolling
+                      itemCount: renterShipmentController
+                          .fetchedMyShipmentNoTripList()!
+                          .data!
+                          .length,
+                      itemBuilder: (context, index) {
+                        final shipmentNoTripData = renterShipmentController
+                            .fetchedMyShipmentNoTripList()!
+                            .data![index];
+                        return AnimationAllDirection(
+                          delay: index * 20 + 200,
+                          child: RenterShipmentComponent(
+                            shipmentData: shipmentNoTripData,
+                            state: shipmentNoTripData.status,
+                          ),
+                        );
+                      },
+                    ),
+
+                    // Show loading spinner at the bottom when fetching more data
+                    if (renterShipmentController
+                            .onLoadingMyShipmentNoTrip.value &&
+                        renterShipmentController.currentPageMyShipmentNoTrip >
+                            1)
+                      Padding(
+                        padding: EdgeInsets.only(top: 16.h),
+                        child: Center(child: WaitAnimation()),
+                      ),
+                  ],
+                );
+              }),
+            ],
           ),
         ),
       ),

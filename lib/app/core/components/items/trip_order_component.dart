@@ -8,13 +8,14 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 
 class TripOrderComponent extends StatelessWidget {
-final ShipmentModel shipmentData;
+final OrderModel orderData;
    TripOrderComponent({
     Key? key,
-    required this.shipmentData,
+    required this.orderData,
   }) : super(key: key);
 
   // Method to get state color
@@ -73,7 +74,7 @@ final ShipmentModel shipmentData;
                                     shape: BoxShape.circle, color: Colors.black),
                               ),
                               SizedBox(width: 8.w),
-                              Text(shipmentData.startingWilaya,
+                              Text(orderData.shipment!.startingWilaya,
                                   style: TextStyle(
                                       color: MainColors.blackColor,
                                       fontSize: 17.sp,
@@ -103,7 +104,7 @@ final ShipmentModel shipmentData;
                                     shape: BoxShape.circle, color: Colors.black),
                               ),
                               SizedBox(width: 8.w),
-                              Text(shipmentData.arrivalWilaya,
+                              Text(orderData.shipment!.arrivalWilaya,
                                   style: TextStyle(
                                       color: MainColors.blackColor,
                                       fontSize: 17.sp,
@@ -119,7 +120,7 @@ final ShipmentModel shipmentData;
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          shipmentData.shippingDateOnly,
+                          orderData.shipment!.shippingDateOnly,
                           style: TextStyle(
                               color: MainColors.blackColor,
                               fontSize: 17.sp,
@@ -127,7 +128,7 @@ final ShipmentModel shipmentData;
                               fontFamily: FontsFamilyAssetsConstants.bold),
                         ),
                         placeHolderText(
-                            text: shipmentData.waitingDuration.toString(),
+                            text: orderData.shipment!.waitingDuration.toString(),
                             fontSize: 20.sp,
                             fontFamily: FontsFamilyAssetsConstants.bold)
                       ],
@@ -169,7 +170,7 @@ final ShipmentModel shipmentData;
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(shipmentData.truckType,
+                            child: Text(orderData.shipment!.truckType,
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -202,7 +203,7 @@ final ShipmentModel shipmentData;
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(shipmentData.shippingDateOnly,
+                            child: Text(orderData.shipment!.shippingDateOnly,
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -234,7 +235,7 @@ final ShipmentModel shipmentData;
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(shipmentData.waitingDuration.toString(),
+                            child: Text(orderData.shipment!.waitingDuration.toString(),
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontFamily: FontsFamilyAssetsConstants.bold)),
@@ -266,7 +267,7 @@ final ShipmentModel shipmentData;
                             ),
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 5.w),
-                              child: Text(shipmentData.shipmentType,
+                              child: Text(orderData.shipment!.shipmentType,
                                   style: TextStyle(
                                       fontSize: 17.sp,
                                       fontFamily:
@@ -300,7 +301,7 @@ final ShipmentModel shipmentData;
                             ),
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 5.w),
-                              child: Text(shipmentData.weight.toString(),
+                              child: Text(orderData.shipment!.weight.toString(),
                                   style: TextStyle(
                                       fontSize: 17.sp,
                                       fontFamily:
@@ -308,6 +309,7 @@ final ShipmentModel shipmentData;
                             ),
                           ],
                         ),
+                        
                         Padding(
                           padding: EdgeInsets.all(10.0).r,
                           child: FadedDivider(
@@ -325,7 +327,7 @@ final ShipmentModel shipmentData;
                                   fontWeight: FontWeight.bold,
                                   fontFamily:
                                       FontsFamilyAssetsConstants.extraBold)),
-                          Text(shipmentData.price.toString(),
+                          Text(orderData.shipment!.price.toString(),
                               style: TextStyle(
                                   color: MainColors.primaryColor,
                                   fontSize: 19.sp,

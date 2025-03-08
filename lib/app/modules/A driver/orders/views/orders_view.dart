@@ -60,12 +60,10 @@ class OrdersView extends GetView<HomeController> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                 
                   placeHolderText(
                       text: StringAssetsConstants.myTrips,
                       fontSize: 32.sp,
                       fontFamily: FontsFamilyAssetsConstants.extraBold),
-                 
                 ],
               ),
             ),

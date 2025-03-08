@@ -71,7 +71,7 @@ class OrderProvider {
   }
 
 //////////////////////////////////
- Future<PaginationModel<ShipmentModel>?> fetchTripOrderList({
+  Future<PaginationModel<OrderModel>?> fetchTripOrderList({
   int? page,
   int? tripId,
   required Function onLoading,
@@ -82,23 +82,19 @@ class OrderProvider {
     requestType: HttpRequestTypes.post,
     onLoading: () => onLoading(),
     onFinal: () => onFinal(),
-    data: dio.FormData.fromMap({
-      'trip_id': tripId
-    }),
+    data: dio.FormData.fromMap({'trip_id': tripId}),
   );
 
   print('API Response: ${response?.body}');
 
   if (response != null && response.body['data'] != null) {
-    List<dynamic> ordersList = response.body['data']; // ✅ Extract the list
-
-    List<ShipmentModel> shipments = ordersList
-        .map((order) => ShipmentModel.fromJson(order['shipment']))
-        .toList(); // ✅ Convert each order's shipment
-
-    print('Fetching Shipment list...');
-
-    return PaginationModel(data: shipments); // ✅ Construct the PaginationModel
+    print('Fetching order list...');
+    
+    // ✅ Extract only the list part
+    return PaginationModel.fromJson(
+      {'data': response.body['data']}, // Wrap the list inside a map
+      OrderModel.fromJson
+    );
   }
 
   print('API Response Message ::::::::::: ${response?.body['message']}');
@@ -113,13 +109,12 @@ class OrderProvider {
     required Function onFinal,
   }) async {
     ApiResponse? response = await HttpClientService.sendRequest(
-        endPoint: '/order/get?page=$page',
-        requestType: HttpRequestTypes.post,
-        onLoading: () => onLoading(),
-        onFinal: () => onFinal(),
-        data: dio.FormData.fromMap({
-          'shipment_id':shipmentId
-        }),);
+      endPoint: '/order/get?page=$page',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({'shipment_id': shipmentId}),
+    );
 
     print('API Response: ${response?.body}');
 

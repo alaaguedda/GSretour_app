@@ -7,8 +7,10 @@ class StringAssetsConstants {
   static String get pleaseSelectShipmentType => "pleaseSelectShipmentType".tr;
   static String get waithingTimeIsNotSet => "waithingTimeIsNotSet".tr;
   static String get shippingDateIsNotSet => "shippingDateIsNotSet".tr;
+  static String get orderCreatedSeccessfully => "orderCreatedSeccessfully".tr;
   static String get addingShipment => "addingShipment".tr;
   static String get details => "details".tr;
+  static String get select => "select".tr;
   static String get hour => "hour".tr;
   static String get DepartureTime => "DepartureTime".tr;
   static String get Myshipments => "Myshipments".tr;

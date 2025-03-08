@@ -15,7 +15,7 @@ import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_sh
 import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_category_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_google_map_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/views/renter_follow_trip_view.dart';
-import 'package:raynaa_app/app/modules/A%20renter/my%20orders/views/renter_my_order_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/my%20orders/views/renter_my_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/search%20orders/renter_search_vehical_view.dart.dart';
 import 'package:raynaa_app/app/modules/A%20renter/seek%20help/renter_seek_help_view.dart';
@@ -149,7 +149,7 @@ class RenterHomePageView extends StatelessWidget {
                               indicatorText: StringAssetsConstants.myOrders,
                               onTap: () async{
                                  renterShipmentController.currentPageShipment == 1;
-                                Get.to(RenterMyOrderView());
+                                Get.to(RenterMyShipmentView());
                               }),
                         ),
                         AnimationAllDirection(

@@ -21,7 +21,7 @@ import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
 import 'package:raynaa_app/app/routes/app_bindings.dart';
 import 'package:raynaa_app/app/routes/app_pages.dart';
 import 'package:raynaa_app/app/controllers/user_controller.dart';
-import 'package:raynaa_app/main_page.dart';
+import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 import 'dart:convert';
 
 /////////////////

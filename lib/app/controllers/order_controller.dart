@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
+import 'package:raynaa_app/app/core/components/others/success_sheet.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
@@ -15,11 +16,12 @@ import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/providers/A%20driver/order_provider.dart';
 import 'package:raynaa_app/app/providers/A%20driver/trip_provider.dart';
-import 'package:raynaa_app/main_page.dart';
+import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class OrderController extends GetxController {
   var tripId = RxnInt();
   var shipmentId = RxnInt();
+  var selectedTripId = RxnInt(); // Track the selected trip ID
 
   @override
   void onInit() {
@@ -53,8 +55,8 @@ class OrderController extends GetxController {
     });
   }
 
-  Rx<PaginationModel<ShipmentModel>?> fetchedTripOrderList =
-      PaginationModel<ShipmentModel>().obs;
+  Rx<PaginationModel<OrderModel>?> fetchedTripOrderList =
+      PaginationModel<OrderModel>().obs;
 
   Future<void> fetchTripOrder(int tripId) async {
     print(
@@ -84,31 +86,23 @@ class OrderController extends GetxController {
 
 ////////////////////// Trip Submit //////////////////////////
 
-  RxBool onLoadingSubmitTrip = false.obs;
+  RxBool onLoadingSubmitOrder = false.obs;
 
-  Future<void> submitOrder() async {
-    onLoadingSubmitTrip(true);
+  Future<void> submitOrder(BuildContext context) async {
+    onLoadingSubmitOrder(true);
 
     OrderProvider()
         .submitOrder(
       shipmentId: shipmentId.value,
       tripId: tripId.value,
-      onLoading: () => onLoadingSubmitTrip(true),
-      onFinal: () => onLoadingSubmitTrip(false),
+      onLoading: () => onLoadingSubmitOrder(true),
+      onFinal: () => onLoadingSubmitOrder(false),
     )
         .then((value) {
       if (value) {
-        print('trip Created Successfully');
-        currentPageTripOrder = 1;
-        fetchTripOrder(tripId.value!);
-        Get.dialog(
-          SubmitSuccessDialog(
-            successText: StringAssetsConstants.tripCreatedSeccessfully,
-          ),
-          barrierDismissible: false,
-        ).then((_) {
-          Get.offAll(MainPage());
-        });
+        print('order Created Successfully');
+
+        SuccessSheet.show(context);
       }
     });
   }

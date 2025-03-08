@@ -49,7 +49,7 @@ class _WaitAnimationState extends State<WaitAnimation>
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 150.h,
+      height: 50.h,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: List.generate(

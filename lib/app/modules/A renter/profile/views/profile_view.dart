@@ -24,7 +24,7 @@ import 'package:raynaa_app/app/modules/A%20driver/profile/views/account_info_vie
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/language_selector.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
-import 'package:raynaa_app/main_page.dart';
+import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class ProfileView extends StatelessWidget {
  

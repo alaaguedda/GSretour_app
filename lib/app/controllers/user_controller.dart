@@ -14,7 +14,7 @@ import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/date_picke
 import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/providers/user_provider.dart';
-import 'package:raynaa_app/main_page.dart';
+import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class UserController extends GetxController {
 

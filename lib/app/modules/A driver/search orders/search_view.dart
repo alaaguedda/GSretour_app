@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/controllers/order_controller.dart';
 import 'package:raynaa_app/app/core/components/items/shipment_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/orders_component.dart';
@@ -22,18 +23,22 @@ import 'package:raynaa_app/app/models/shipment_model.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_to_link_with_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_filter_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 
 class SearchView extends GetView<HomeController> {
   final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
+  final OrderController orderController = Get.put(OrderController());
+
   SearchView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-     renterShipmentController.currentPageShipment = 1;
-    renterShipmentController.fetchedShipmentList(PaginationModel<ShipmentModel>(data: []));
+    renterShipmentController.currentPageShipment = 1;
+    renterShipmentController
+        .fetchedShipmentList(PaginationModel<ShipmentModel>(data: []));
     renterShipmentController.fetchShipments();
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
@@ -131,7 +136,10 @@ class SearchView extends GetView<HomeController> {
                       }
 
                       // If no trips are available, display a message
-                      if (renterShipmentController.fetchedShipmentList()!.data!.isEmpty &&
+                      if (renterShipmentController
+                              .fetchedShipmentList()!
+                              .data!
+                              .isEmpty &&
                           !renterShipmentController.onLoadingShipment.value) {
                         return Column(
                           children: [
@@ -159,8 +167,10 @@ class SearchView extends GetView<HomeController> {
                                 true, // Prevents ListView from taking infinite space
                             physics:
                                 NeverScrollableScrollPhysics(), // Disable ListView scrolling
-                            itemCount:
-                                renterShipmentController.fetchedShipmentList()!.data!.length,
+                            itemCount: renterShipmentController
+                                .fetchedShipmentList()!
+                                .data!
+                                .length,
                             itemBuilder: (context, index) {
                               final shipmentData = renterShipmentController
                                   .fetchedShipmentList()!
@@ -169,14 +179,22 @@ class SearchView extends GetView<HomeController> {
                                 padding: EdgeInsets.only(bottom: 10.h),
                                 child: AnimationAllDirection(
                                   delay: index * 20 + 200,
-                                  child: OrdersComponent(shipmentData: shipmentData,),
+                                  child: OrdersComponent(
+                                    shipmentData: shipmentData,
+                                    onPressedSendOrder: () {
+                                      orderController.shipmentId.value =
+                                          shipmentData.shipmentId;
+                                      Get.to(TripToLinkWithOrderView());
+                                    },
+                                  ),
                                 ),
                               );
                             },
                           ),
 
                           // Show loading spinner at the bottom when fetching more data
-                          if (renterShipmentController.onLoadingShipment.value &&
+                          if (renterShipmentController
+                                  .onLoadingShipment.value &&
                               renterShipmentController.currentPageShipment > 1)
                             Padding(
                               padding: EdgeInsets.only(top: 16.h),

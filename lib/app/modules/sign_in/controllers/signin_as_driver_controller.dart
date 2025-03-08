@@ -5,7 +5,7 @@ import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.da
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/providers/user_provider.dart';
-import 'package:raynaa_app/main_page.dart';
+import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class SigninAsDriverController extends GetxController {
   final TruckController truckController = Get.find<TruckController>();

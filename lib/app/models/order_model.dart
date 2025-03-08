@@ -1,7 +1,5 @@
-import 'package:intl/intl.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
-import 'package:raynaa_app/app/models/truck_model.dart';
 
 class OrderModel {
   final int orderId;
@@ -20,8 +18,8 @@ class OrderModel {
     return OrderModel(
       orderId: json['id'] ?? -1,
       status: json['status'] ?? '',
-      shipment: ShipmentModel.fromJson(json['shipment']),
-      trip: TripModel.fromJson(json['trip']),
+      shipment: json['shipment'] != null ? ShipmentModel.fromJson(json['shipment']) : null,
+      trip: json['trip'] != null ? TripModel.fromJson(json['trip']) : null,
     );
   }
 }

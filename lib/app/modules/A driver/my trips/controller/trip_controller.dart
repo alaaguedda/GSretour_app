@@ -12,7 +12,7 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
 import 'package:raynaa_app/app/providers/A%20driver/trip_provider.dart';
-import 'package:raynaa_app/main_page.dart';
+import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class TripController extends GetxController {
   var selectedTime = Rxn<DateTime>();

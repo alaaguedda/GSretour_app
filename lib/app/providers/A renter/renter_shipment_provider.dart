@@ -177,30 +177,33 @@ class RenterShipmentProvider {
     }
   }
 
-  Future<ShipmentModel?> fetchMyShipmentListRenter({
-    int? categoryId,
-    String? searchText,
+  Future<PaginationModel<ShipmentModel>?>  fetchMyShipmentListRenter({
+    
+    int? page,
+    
     required Function onLoading,
     required Function onFinal,
   }) async {
-    if (categoryId != 0) {
-      print(' category id ::::::::::: $categoryId');
-    }
+   
     ;
 
     ApiResponse? response = await HttpClientService.sendRequest(
-        endPoint: '/Shipment/my',
+        endPoint: '/shipment/get?page=$page',
         requestType: HttpRequestTypes.post,
         onLoading: () => onLoading(),
         onFinal: () => onFinal(),
         data: dio.FormData.fromMap({
-          if (categoryId != 0) 'category_id': categoryId,
-          if (searchText != '') 'search': searchText
+         'renter_id': await LocalStorageService.loadData(
+          key: StorageKeysConstants.userId, type: DataTypes.int),
+          'has_trip':"yes",
         }));
     print('API Response: ${response?.body}');
     if (response != null && response.body['data'] != null) {
-      return ShipmentModel.fromJson(response.body);
+      print('Fetching MY Shipment list...');
+      return PaginationModel.fromJson(
+          response.body['data'], ShipmentModel.fromJson);
     } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
       return null;
     }
   }
@@ -226,6 +229,40 @@ class RenterShipmentProvider {
       return false;
     }
   }
+
+
+  //////////////// FETCH SHIPMENT NO TRIP /////////////////////////
+  
+
+  Future<PaginationModel<ShipmentModel>?> fetchMyShipmentNoTripListRenter({
+  int? page,
+  required Function onLoading,
+  required Function onFinal,
+}) async {
+  ApiResponse? response = await HttpClientService.sendRequest(
+    endPoint: '/shipment/get?page=$page',
+    requestType: HttpRequestTypes.post,
+    onLoading: () => onLoading(),
+    onFinal: () => onFinal(),
+    data: dio.FormData.fromMap({
+      'renter_id': await LocalStorageService.loadData(
+          key: StorageKeysConstants.userId, type: DataTypes.int),
+      'has_trip': "no",
+    }),
+  );
+  print('API Response: ${response?.body}');
+  if (response != null && response.body['data'] != null) {
+    print('Fetching MY ShipmentNoTrip list...');
+    return PaginationModel.fromJson(
+        response.body['data'], ShipmentModel.fromJson);
+  } else {
+    print('API Response Message ::::::::::: ${response?.body['message']}');
+    return null;
+  }
+}
+
+
+
 
   ////////////////// fetch shipment Type ///////////////////////
   

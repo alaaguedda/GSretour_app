@@ -78,8 +78,8 @@ class ShipmentModel {
 
     return ShipmentModel(
       shipmentId: json['id'] ?? -1,
-      tripId: json['trip_id'] ?? 0,
-      renterId: json['renter_id'] ?? 0,
+      tripId: json['trip_id'] ?? -1,
+      renterId: json['renter_id'] ?? -1,
       truckType: json['truck_type'] ?? '',
       shipmentType: json['shipment_type'] ?? '',
       startingWilaya: json['starting_wilaya'] ?? '',

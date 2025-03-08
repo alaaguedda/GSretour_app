@@ -16,6 +16,7 @@ import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 
@@ -23,9 +24,9 @@ import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_pag
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_details_view.dart';
 
 class TripDetailView extends GetView<HomeController> {
-  final ShipmentModel? fakeShipment;
+  final OrderModel? fakeOrder;
   TripDetailView({Key? key,
-  this.fakeShipment }) : super(key: key);
+  this.fakeOrder }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +63,7 @@ class TripDetailView extends GetView<HomeController> {
                           onTap: () {
                             Get.to(OrderDetailsView());
                           },
-                          child: TripOrderComponent(shipmentData: fakeShipment!,),
+                          child: TripOrderComponent(orderData: fakeOrder!,),
                         ),
                       ),
                       SizedBox(height: 16.h), // Add spacing between components
