@@ -13,6 +13,7 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_accepted_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_order_view.dart';
 
 class MyTripView extends StatelessWidget {
@@ -138,6 +139,10 @@ class MyTripView extends StatelessWidget {
                                     tripData: MyTripData,
                                     state: MyTripData.status,
                                     onPressedDetails: () {},
+                                    onPressedShipments: () {
+                                      Get.to(TripAcceptedOrderView(
+                                          tripId: MyTripData.tripId));
+                                    },
                                     onPressedOrders: () {
                                       Get.to(TripOrderView(
                                           tripId: MyTripData.tripId));

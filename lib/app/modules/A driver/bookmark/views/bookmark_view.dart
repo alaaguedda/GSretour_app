@@ -154,11 +154,7 @@ class BookmarkView extends GetView<HomeController> {
                                   child: OrdersComponent(
                                     shipmentData: shipmentData,
                                     onPressedSendOrder: () {
-                                      SnackBarCustom(
-                                              title: 'shipmentid',
-                                              message:
-                                                  'this is shipment id ${shipmentData.shipmentId}')
-                                          .show();
+                                      
                                       print(
                                           'this is shipment id ${shipmentData.shipmentId}');
                                       orderController.shipmentId.value =

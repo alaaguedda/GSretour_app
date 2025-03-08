@@ -234,7 +234,25 @@
   "youHaveToAddName": "يجب عليك إضافة اسم",
   "phoneNumberMustBe10Degits": "يجب أن يحتوي رقم الهاتف على 10 أرقام",
   "inputError": "خطأ في الإدخال",
-  "logoutSeccesfull": "تم تسجيل الخروج بنجاح"
+  "logoutSeccesfull": "تم تسجيل الخروج بنجاح",
+  "shippingDateMustBeAfterTheCurrentDate": "يجب أن يكون تاريخ الشحن بعد التاريخ الحالي",
+  "shipmentCreatedSeccessfully": "تم إنشاء الشحنة بنجاح",
+  "shipmentWeightIsNotSet": "لم يتم تعيين وزن الشحنة",
+  "pleaseSelectShipmentType": "يرجى تحديد نوع الشحنة",
+  "waithingTimeIsNotSet": "لم يتم تعيين وقت الانتظار",
+  "shippingDateIsNotSet": "لم يتم تعيين تاريخ الشحن",
+  "orderCreatedSeccessfully": "تم إنشاء الطلب بنجاح",
+  "shipments": "الشحنات",
+  "selectATrip": "اختر رحلة",
+  "addingShipment": "إضافة شحنة",
+  "details": "التفاصيل",
+  "select": "اختر",
+  "hour": "ساعة",
+  "DepartureTime": "وقت المغادرة",
+  "Myshipments": "شحناتي",
+  "ordersOnWait": "الطلبات في الانتظار",
+  "AcceptedOrders": "الطلبات المقبولة",
+  "createShipment": "إنشاء شحنة"
   
   
   

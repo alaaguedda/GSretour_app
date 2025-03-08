@@ -36,7 +36,7 @@ class NormalButton extends StatelessWidget {
       onTap: onPressed, // Handle button press
       child: Container(
         width: width ?? 150.w, // Default width
-        height: height ?? 50, // Default height
+        height: height ?? 62.h, // Default height
         alignment: Alignment.center,
         decoration: BoxDecoration(
           gradient: LinearGradient(

@@ -18,7 +18,6 @@ import 'package:raynaa_app/app/models/trip_model.dart';
 class TripToLinkWithOrderComponent extends StatelessWidget {
   final OrderController orderController = Get.find<OrderController>();
 
-  final bool isLoadingSelect;
   final String state;
   final TripModel tripData;
   final VoidCallback onPressedSelect;
@@ -26,7 +25,6 @@ class TripToLinkWithOrderComponent extends StatelessWidget {
   // Constructor with named parameters and default values
   TripToLinkWithOrderComponent({
     Key? key,
-    required this.isLoadingSelect,
     required this.onPressedSelect,
     required this.tripData,
     required this.state, // Default state
@@ -91,8 +89,7 @@ class TripToLinkWithOrderComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isSelected = orderController.selectedTripId.value == tripData.tripId;
-    final isLoading = orderController.onLoadingSubmitOrder.value;
+    
     // Get color, icon, and text based on state
     final Color stateColor = _getStateColor(state);
     final String stateIcon = _getStateIcon(state);

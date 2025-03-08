@@ -63,7 +63,8 @@ class TripDetailView extends GetView<HomeController> {
                           onTap: () {
                             Get.to(OrderDetailsView());
                           },
-                          child: TripOrderComponent(orderData: fakeOrder!,),
+                          child: TripOrderComponent(orderData: fakeOrder!,onPressesAccept:(){} ,
+                                      onPressedReject: (){},),
                         ),
                       ),
                       SizedBox(height: 16.h), // Add spacing between components

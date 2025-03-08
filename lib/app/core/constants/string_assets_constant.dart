@@ -8,6 +8,8 @@ class StringAssetsConstants {
   static String get waithingTimeIsNotSet => "waithingTimeIsNotSet".tr;
   static String get shippingDateIsNotSet => "shippingDateIsNotSet".tr;
   static String get orderCreatedSeccessfully => "orderCreatedSeccessfully".tr;
+  static String get shipments => "shipments".tr;
+  static String get selectATrip => "selectATrip".tr;
   static String get addingShipment => "addingShipment".tr;
   static String get details => "details".tr;
   static String get select => "select".tr;

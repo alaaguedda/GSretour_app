@@ -82,17 +82,16 @@ class RenterShipmentController extends GetxController {
   var shippingDate = RxnString();
   var price = RxnDouble();
   var waitingHours = RxnInt();
-  var weight  = RxnInt();
+  var weight = RxnInt();
   RxBool onLoadingSubmitshipment = false.obs;
 
   Future<void> submitshipment() async {
-    
     RenterShipmentProvider()
         .submitShipmentRenter(
-      shipmentTypeId: shipmentTypeId.value,//
-      truckTypeId: truckTypeId.value,//
-      startingWilayaId: startingWilayaId.value,//
-      arrivalWilayaId: arrivalWilayaId.value,//
+      shipmentTypeId: shipmentTypeId.value, //
+      truckTypeId: truckTypeId.value, //
+      startingWilayaId: startingWilayaId.value, //
+      arrivalWilayaId: arrivalWilayaId.value, //
       startingPointLongitude: startingPointLongitude.value,
       startingPointLatitude: startingPointLatitude.value,
       arrivalPointLongitude: arrivalPointLongitude.value,
@@ -173,115 +172,120 @@ class RenterShipmentController extends GetxController {
     });
   }
 
-
   ///////////////  MY SHIPMENT LOGIC /////////////////////////////
 
-var currentPageMyShipment = 1;
-RxBool onLoadingMyShipment = false.obs;
-ScrollController myShipmentScrollController = ScrollController();
+  var currentPageMyShipment = 1;
+  RxBool onLoadingMyShipment = false.obs;
+  ScrollController myShipmentScrollController = ScrollController();
 
-void myShipmentScroll() {
-  myShipmentScrollController.addListener(() {
-    double maxScroll = myShipmentScrollController.position.maxScrollExtent;
-    if (myShipmentScrollController.offset > maxScroll * 0.99) {
-      if (!onLoadingMyShipment()) {
-        if (currentPageMyShipment <
-            (fetchedMyShipmentList()?.meta?.lastPage ?? 0)) {
-          print('this is current page: $currentPageMyShipment');
-          print(
-              'this is meta lastPage: ${fetchedMyShipmentList()?.meta?.lastPage}');
-          currentPageMyShipment++;
-          fetchMyShipments();
+  void myShipmentScroll() {
+    myShipmentScrollController.addListener(() {
+      double maxScroll = myShipmentScrollController.position.maxScrollExtent;
+      if (myShipmentScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingMyShipment()) {
+          if (currentPageMyShipment <
+              (fetchedMyShipmentList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageMyShipment');
+            print(
+                'this is meta lastPage: ${fetchedMyShipmentList()?.meta?.lastPage}');
+            currentPageMyShipment++;
+            fetchMyShipments();
+          }
         }
       }
-    }
-  });
-}
+    });
+  }
 
-Rx<PaginationModel<ShipmentModel>?> fetchedMyShipmentList =
-    PaginationModel<ShipmentModel>().obs;
+  Rx<PaginationModel<ShipmentModel>?> fetchedMyShipmentList =
+      PaginationModel<ShipmentModel>().obs;
 
-Future<void> fetchMyShipments() async {
-  print(
-      'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading MyShipments :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+  Future<void> fetchMyShipments() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading MyShipments :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
 
-  await RenterShipmentProvider()
-      .fetchMyShipmentListRenter(
-    page: currentPageMyShipment,
-    onLoading: () => onLoadingMyShipment(true),
-    onFinal: () => onLoadingMyShipment(false),
-  )
-      .then((myShipment) {
-    if (myShipment != null) {
-      if (currentPageMyShipment == 1) {
-        fetchedMyShipmentList(myShipment);
-        print(
-            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+    await RenterShipmentProvider()
+        .fetchMyShipmentListRenter(
+      page: currentPageMyShipment,
+      onLoading: () => onLoadingMyShipment(true),
+      onFinal: () => onLoadingMyShipment(false),
+    )
+        .then((myShipment) {
+      if (myShipment != null) {
+        print("Fetched My Shipments: ${fetchedMyShipmentList()?.data?.length}");
+
+        if (currentPageMyShipment == 1) {
+          fetchedMyShipmentList(myShipment);
+          print(
+              'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+        } else {
+          fetchedMyShipmentList()?.data?.addAll(myShipment.data ?? []);
+          fetchedMyShipmentList.refresh();
+        }
       } else {
-        fetchedMyShipmentList()?.data?.addAll(myShipment.data ?? []);
-        fetchedMyShipmentList.refresh();
+        print(
+            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
       }
-    } else {
-      print(
-          'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
-    }
-  });
-}
+    });
+  }
 
 ///////////////// FETCH MY SHIPMENT NO TRIP LOGIC /////////////////
 
-var currentPageMyShipmentNoTrip = 1;
-RxBool onLoadingMyShipmentNoTrip = false.obs;
-ScrollController myShipmentNoTripScrollController = ScrollController();
+  var currentPageMyShipmentNoTrip = 1;
+  RxBool onLoadingMyShipmentNoTrip = false.obs;
+  ScrollController myShipmentNoTripScrollController = ScrollController();
 
-void myShipmentNoTripScroll() {
-  myShipmentNoTripScrollController.addListener(() {
-    double maxScroll = myShipmentNoTripScrollController.position.maxScrollExtent;
-    if (myShipmentNoTripScrollController.offset > maxScroll * 0.99) {
-      if (!onLoadingMyShipmentNoTrip()) {
-        if (currentPageMyShipmentNoTrip <
-            (fetchedMyShipmentNoTripList()?.meta?.lastPage ?? 0)) {
-          print('this is current page: $currentPageMyShipmentNoTrip');
-          print(
-              'this is meta lastPage: ${fetchedMyShipmentNoTripList()?.meta?.lastPage}');
-          currentPageMyShipmentNoTrip++;
-          fetchMyShipmentNoTrips();
+  void myShipmentNoTripScroll() {
+    myShipmentNoTripScrollController.addListener(() {
+      double maxScroll =
+          myShipmentNoTripScrollController.position.maxScrollExtent;
+      if (myShipmentNoTripScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingMyShipmentNoTrip()) {
+          if (currentPageMyShipmentNoTrip <
+              (fetchedMyShipmentNoTripList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageMyShipmentNoTrip');
+            print(
+                'this is meta lastPage: ${fetchedMyShipmentNoTripList()?.meta?.lastPage}');
+            currentPageMyShipmentNoTrip++;
+            fetchMyShipmentNoTrips();
+          }
         }
       }
-    }
-  });
-}
+    });
+  }
 
-Rx<PaginationModel<ShipmentModel>?> fetchedMyShipmentNoTripList =
-    PaginationModel<ShipmentModel>().obs;
+  Rx<PaginationModel<ShipmentModel>?> fetchedMyShipmentNoTripList =
+      PaginationModel<ShipmentModel>().obs;
 
-Future<void> fetchMyShipmentNoTrips() async {
-  print(
-      'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading MyShipmentNoTrips :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+  Future<void> fetchMyShipmentNoTrips() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading MyShipmentNoTrips :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
 
-  await RenterShipmentProvider()
-      .fetchMyShipmentNoTripListRenter(
-    page: currentPageMyShipmentNoTrip,
-    onLoading: () => onLoadingMyShipmentNoTrip(true),
-    onFinal: () => onLoadingMyShipmentNoTrip(false),
-  )
-      .then((myShipmentNoTrip) {
-    if (myShipmentNoTrip != null) {
-      if (currentPageMyShipmentNoTrip == 1) {
-        fetchedMyShipmentNoTripList(myShipmentNoTrip);
+    await RenterShipmentProvider()
+        .fetchMyShipmentNoTripListRenter(
+      page: currentPageMyShipmentNoTrip,
+      onLoading: () => onLoadingMyShipmentNoTrip(true),
+      onFinal: () => onLoadingMyShipmentNoTrip(false),
+    )
+        .then((myShipmentNoTrip) {
+      if (myShipmentNoTrip != null) {
         print(
-            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+            "Fetched My Shipments No Trip: ${fetchedMyShipmentNoTripList()?.data?.length}");
+        if (currentPageMyShipmentNoTrip == 1) {
+          fetchedMyShipmentNoTripList(myShipmentNoTrip);
+          print(
+              'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+        } else {
+          fetchedMyShipmentNoTripList()
+              ?.data
+              ?.addAll(myShipmentNoTrip.data ?? []);
+          fetchedMyShipmentNoTripList.refresh();
+        }
       } else {
-        fetchedMyShipmentNoTripList()?.data?.addAll(myShipmentNoTrip.data ?? []);
-        fetchedMyShipmentNoTripList.refresh();
+        print(
+            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
       }
-    } else {
-      print(
-          'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
-    }
-  });
-}
-
+    });
+  }
 
   //////////////////  FETCH SHIPMENT TYPE ///////////////////
   ///
@@ -317,7 +321,6 @@ Future<void> fetchMyShipmentNoTrips() async {
 
     await RenterShipmentProvider()
         .fetchShipmentType(
-      
       page: currentPageShipmentType,
       onLoading: () => onLoadingShipmentType(true),
       onFinal: () => onLoadingShipmentType(false),

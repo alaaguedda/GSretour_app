@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:raynaa_app/app/core/components/items/renter_my_orders_component.dart';
+import 'package:raynaa_app/app/core/components/items/renter_my_shipment_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
@@ -66,6 +66,10 @@ class RenterMyShipmentView extends StatelessWidget {
                   // Accepted Orders Toggle
                   GestureDetector(
                     onTap: () {
+                      renterShipmentController.currentPageMyShipment = 1;
+    renterShipmentController
+        .fetchedMyShipmentList(PaginationModel<ShipmentModel>(data: []));
+    renterShipmentController.fetchMyShipments();
                       controller.isAcceptedSelected.value = true;
                     },
                     child: Container(
@@ -95,6 +99,10 @@ class RenterMyShipmentView extends StatelessWidget {
                   // Orders in Wait Toggle
                   GestureDetector(
                     onTap: () {
+                      renterShipmentController.currentPageMyShipmentNoTrip = 1;
+                      renterShipmentController.fetchedMyShipmentNoTripList(
+                          PaginationModel<ShipmentModel>(data: []));
+                      renterShipmentController.fetchMyShipmentNoTrips();
                       controller.isAcceptedSelected.value = false;
                     },
                     child: Container(

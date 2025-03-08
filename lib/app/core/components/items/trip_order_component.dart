@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:raynaa_app/app/controllers/order_controller.dart';
 import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -12,20 +15,24 @@ import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 
 class TripOrderComponent extends StatelessWidget {
-final OrderModel orderData;
-   TripOrderComponent({
+  final OrderController orderController = Get.find<OrderController>();
+
+  final OrderModel orderData;
+  final VoidCallback onPressesAccept;
+  final VoidCallback onPressedReject;
+  TripOrderComponent({
     Key? key,
     required this.orderData,
+    required this.onPressesAccept,
+    required this.onPressedReject,
   }) : super(key: key);
 
   // Method to get state color
 
   @override
   Widget build(BuildContext context) {
-    // Get color, icon, and text based on state
-
     return Padding(
-      padding:  EdgeInsets.symmetric(horizontal: 18.w,vertical: 8.h),
+      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 8.h),
       child: Container(
         width: 390.w,
         height: 490.h,
@@ -49,7 +56,8 @@ final OrderModel orderData;
               height: 110.h, // 20% height for the top section
               decoration: BoxDecoration(
                 color: Color.fromARGB(255, 232, 232, 232),
-                borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
+                borderRadius:
+                    BorderRadius.vertical(top: Radius.circular(16.0.r)),
               ),
               child: Padding(
                 padding: EdgeInsets.all(18.0).r,
@@ -57,7 +65,7 @@ final OrderModel orderData;
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // Left side: State and Icon
-      
+
                     // Right side: Start and End locations with dots
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,7 +79,8 @@ final OrderModel orderData;
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: BoxDecoration(
-                                    shape: BoxShape.circle, color: Colors.black),
+                                    shape: BoxShape.circle,
+                                    color: Colors.black),
                               ),
                               SizedBox(width: 8.w),
                               Text(orderData.shipment!.startingWilaya,
@@ -101,7 +110,8 @@ final OrderModel orderData;
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: BoxDecoration(
-                                    shape: BoxShape.circle, color: Colors.black),
+                                    shape: BoxShape.circle,
+                                    color: Colors.black),
                               ),
                               SizedBox(width: 8.w),
                               Text(orderData.shipment!.arrivalWilaya,
@@ -128,7 +138,8 @@ final OrderModel orderData;
                               fontFamily: FontsFamilyAssetsConstants.bold),
                         ),
                         placeHolderText(
-                            text: orderData.shipment!.waitingDuration.toString(),
+                            text:
+                                orderData.shipment!.waitingDuration.toString(),
                             fontSize: 20.sp,
                             fontFamily: FontsFamilyAssetsConstants.bold)
                       ],
@@ -166,14 +177,16 @@ final OrderModel orderData;
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(orderData.shipment!.truckType,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -185,7 +198,7 @@ final OrderModel orderData;
                           width: 350.w,
                         ),
                       ),
-      
+
                       // Second indicator row
                       Row(
                         children: [
@@ -199,14 +212,16 @@ final OrderModel orderData;
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(orderData.shipment!.shippingDateOnly,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -231,14 +246,17 @@ final OrderModel orderData;
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(orderData.shipment!.waitingDuration.toString(),
+                            child: Text(
+                                orderData.shipment!.waitingDuration.toString(),
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -251,73 +269,73 @@ final OrderModel orderData;
                         ),
                       ),
                       Row(
-                          children: [
-                            SvgPicture.asset(
-                              IconsConstatns.shipmentType,
-                              height: 24.h,
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 5.w),
-                              child: Text(StringAssetsConstants.shipmentType,
-                                  style: TextStyle(
-                                      fontSize: 17.sp,
-                                      fontWeight: FontWeight.bold,
-                                      fontFamily:
-                                          FontsFamilyAssetsConstants.bold)),
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 5.w),
-                              child: Text(orderData.shipment!.shipmentType,
-                                  style: TextStyle(
-                                      fontSize: 17.sp,
-                                      fontFamily:
-                                          FontsFamilyAssetsConstants.bold)),
-                            ),
-                          ],
-                        ),
-                        Padding(
-                          padding: EdgeInsets.all(10.0).r,
-                          child: FadedDivider(
-                            color: MainColors.dividerGrey,
-                            thickness: 1.2,
-                            width: 350.w,
+                        children: [
+                          SvgPicture.asset(
+                            IconsConstatns.shipmentType,
+                            height: 24.h,
                           ),
-                        ),
-      
-                        Row(
-                          children: [
-                            SvgPicture.asset(
-                              IconsConstatns.shipmentWeight,
-                              height: 24.h,
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 5.w),
-                              child: Text(StringAssetsConstants.shipmentWeight,
-                                  style: TextStyle(
-                                      fontSize: 17.sp,
-                                      fontWeight: FontWeight.bold,
-                                      fontFamily:
-                                          FontsFamilyAssetsConstants.bold)),
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 5.w),
-                              child: Text(orderData.shipment!.weight.toString(),
-                                  style: TextStyle(
-                                      fontSize: 17.sp,
-                                      fontFamily:
-                                          FontsFamilyAssetsConstants.bold)),
-                            ),
-                          ],
-                        ),
-                        
-                        Padding(
-                          padding: EdgeInsets.all(10.0).r,
-                          child: FadedDivider(
-                            color: MainColors.dividerGrey,
-                            thickness: 1.2,
-                            width: 350.w,
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(StringAssetsConstants.shipmentType,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(orderData.shipment!.shipmentType,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                        ],
+                      ),
+                      Padding(
+                        padding: EdgeInsets.all(10.0).r,
+                        child: FadedDivider(
+                          color: MainColors.dividerGrey,
+                          thickness: 1.2,
+                          width: 350.w,
                         ),
+                      ),
+
+                      Row(
+                        children: [
+                          SvgPicture.asset(
+                            IconsConstatns.shipmentWeight,
+                            height: 24.h,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(StringAssetsConstants.shipmentWeight,
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontWeight: FontWeight.bold,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 5.w),
+                            child: Text(orderData.shipment!.weight.toString(),
+                                style: TextStyle(
+                                    fontSize: 17.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
+                          ),
+                        ],
+                      ),
+
+                      Padding(
+                        padding: EdgeInsets.all(10.0).r,
+                        child: FadedDivider(
+                          color: MainColors.dividerGrey,
+                          thickness: 1.2,
+                          width: 350.w,
+                        ),
+                      ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -337,26 +355,40 @@ final OrderModel orderData;
                       SizedBox(
                         height: 18.h,
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          NormalButton(
-                            iconHeight: 18.h,
-                            text: StringAssetsConstants.agree,
-                            onPressed: () {},
-                            color1: Color.fromARGB(217, 95, 204, 99),
-                            color2: Color.fromARGB(255, 23, 130, 29),
-                            shadowColor: const Color.fromARGB(255, 13, 105, 17),
-                          ),
-                          NormalButton(
-                            text: StringAssetsConstants.decline,
-                            onPressed: () {},
-                            color1: Color.fromARGB(214, 232, 82, 82),
-                            color2: Color.fromARGB(255, 196, 42, 42),
-                            shadowColor: Color.fromARGB(255, 86, 11, 11),
-                          )
-                        ],
-                      )
+                      Obx(() {
+                        final isSelected =
+                            orderController.selectedOrderId.value ==
+                                orderData.orderId;
+                        final isLoading =
+                            orderController.onLoadingUpdateOrder.value;
+
+                        if (isSelected && isLoading) {
+                          return WaitAnimation(); // Ensure WaitAnimation is returned
+                        } else {
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              NormalButton(
+                                iconHeight: 18.h,
+                                text: StringAssetsConstants.agree,
+                                onPressed: onPressesAccept,
+                                color1: const Color.fromARGB(217, 95, 204, 99),
+                                color2: const Color.fromARGB(255, 23, 130, 29),
+                                shadowColor:
+                                    const Color.fromARGB(255, 13, 105, 17),
+                              ),
+                              NormalButton(
+                                text: StringAssetsConstants.decline,
+                                onPressed: onPressedReject,
+                                color1: const Color.fromARGB(214, 232, 82, 82),
+                                color2: const Color.fromARGB(255, 196, 42, 42),
+                                shadowColor:
+                                    const Color.fromARGB(255, 86, 11, 11),
+                              ),
+                            ],
+                          );
+                        }
+                      })
                     ],
                   ),
                 ),

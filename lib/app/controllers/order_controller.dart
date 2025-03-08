@@ -22,11 +22,12 @@ class OrderController extends GetxController {
   var tripId = RxnInt();
   var shipmentId = RxnInt();
   var selectedTripId = RxnInt(); // Track the selected trip ID
+  var selectedOrderId = RxnInt(); // Track the selected trip ID
 
   @override
   void onInit() {
     super.onInit();
-
+tripAcceptedOrderScroll();
     tripOrderScroll();
   }
 
@@ -84,6 +85,62 @@ class OrderController extends GetxController {
     });
   }
 
+
+  ////////////////// FETCH ACCEPTED ORDER //////////////////////////
+
+var currentPageTripAcceptedOrder = 1;
+RxBool onLoadingTripAcceptedOrder = false.obs;
+ScrollController tripAcceptedOrderScrollController = ScrollController();
+
+void tripAcceptedOrderScroll() {
+  tripAcceptedOrderScrollController.addListener(() {
+    double maxScroll = tripAcceptedOrderScrollController.position.maxScrollExtent;
+    if (tripAcceptedOrderScrollController.offset > maxScroll * 0.99) {
+      if (!onLoadingTripAcceptedOrder()) {
+        if (currentPageTripAcceptedOrder <
+            (fetchedTripAcceptedOrderList()?.meta?.lastPage ?? 0)) {
+          print('this is current page: $currentPageTripAcceptedOrder');
+          print(
+              'this is meta lastPage: ${fetchedTripAcceptedOrderList()?.meta?.lastPage}');
+          currentPageTripAcceptedOrder++;
+          fetchTripAcceptedOrder(tripId.value!);
+        }
+      }
+    }
+  });
+}
+
+Rx<PaginationModel<OrderModel>?> fetchedTripAcceptedOrderList =
+    PaginationModel<OrderModel>().obs;
+
+Future<void> fetchTripAcceptedOrder(int tripId) async {
+  print(
+      'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading accepted trips :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+  await OrderProvider()
+      .fetchTripAcceptedOrderList(
+    tripId: tripId,
+    page: currentPageTripAcceptedOrder,
+    onLoading: () => onLoadingTripAcceptedOrder(true),
+    onFinal: () => onLoadingTripAcceptedOrder(false),
+  )
+      .then((shipment) {
+    if (shipment != null) {
+      if (currentPageTripAcceptedOrder == 1) {
+        fetchedTripAcceptedOrderList(shipment);
+        print('api Accepted Trips are fetched');
+      } else {
+        fetchedTripAcceptedOrderList()?.data?.addAll(shipment.data ?? []);
+        fetchedTripAcceptedOrderList.refresh();
+      }
+    } else {
+      print('api no accepted trips found');
+    }
+  });
+}
+
+
+
 ////////////////////// Trip Submit //////////////////////////
 
   RxBool onLoadingSubmitOrder = false.obs;
@@ -106,6 +163,32 @@ class OrderController extends GetxController {
       }
     });
   }
+
+  ////////////////////// Trip Submit //////////////////////////
+
+  RxBool onLoadingUpdateOrder = false.obs;
+
+Future<void> updateOrder(BuildContext context,int orderId,String status) async {
+  onLoadingUpdateOrder(true);
+
+  OrderProvider()
+      .UpdateOrder(
+    orderId: orderId,
+    status: status,
+    onLoading: () => onLoadingUpdateOrder(true),
+    onFinal: () => onLoadingUpdateOrder(false),
+  )
+      .then((value) {
+    if (value) {
+      print('Order Updated Successfully');
+Get.back();
+      SuccessSheet.show(context);
+      
+    }
+  });
+}
+
+
 
   /////////////////// SHIPMENT ORDER LOGIC /////////////////////////////////
 

@@ -146,7 +146,7 @@ class RenterHomePageView extends StatelessWidget {
                               height: 176.h,
                               width: 180.w,
                               svgPath: IconsConstatns.MyTrip,
-                              indicatorText: StringAssetsConstants.myOrders,
+                              indicatorText: StringAssetsConstants.Myshipments,
                               onTap: () async{
                                  renterShipmentController.currentPageShipment == 1;
                                 Get.to(RenterMyShipmentView());

@@ -12,7 +12,7 @@ class AppBindings extends Bindings {
     Get.put<UserController>(UserController()); // Immediate initialization
     Get.put<TruckController>(TruckController()); // Immediate initialization
     Get.lazyPut<OrderController>(() => OrderController());
-    Get.lazyPut<TripController>(() => TripController());
+    Get.put<TripController>(TripController());
     Get.lazyPut<RenterShipmentController>(() => RenterShipmentController());
   }
 }

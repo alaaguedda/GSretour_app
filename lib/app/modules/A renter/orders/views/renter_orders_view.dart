@@ -32,7 +32,7 @@ class RenterOrdersView extends GetView<HomeController> {
           centerTitle: true,
           backgroundColor: MainColors.whiteColor,
           title: placeHolderText(
-              text: StringAssetsConstants.rentersOrders,
+              text: StringAssetsConstants.Myshipments,
               fontSize: 30.sp,
               fontFamily: FontsFamilyAssetsConstants.extraBold)),
       body: Padding(

@@ -19,6 +19,7 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_accepted_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_details_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
@@ -136,6 +137,10 @@ class OrdersView extends GetView<HomeController> {
                                     tripData: MyTripData,
                                     state: MyTripData.status,
                                     onPressedDetails: () {},
+                                    onPressedShipments: () {
+                                      Get.to(TripAcceptedOrderView(
+                                          tripId: MyTripData.tripId));
+                                    },
                                     onPressedOrders: () {
                                       Get.to(TripOrderView(
                                           tripId: MyTripData.tripId));

@@ -221,7 +221,25 @@
   "youHaveToAddName": "You have to add a name",
   "phoneNumberMustBe10Degits": "Phone number must be 10 digits",
   "inputError": "Input error",
-  "logoutSeccesfull": "Logout successful"
+  "logoutSeccesfull": "Logout successful",
+  "shippingDateMustBeAfterTheCurrentDate": "Shipping date must be after the current date",
+  "shipmentCreatedSeccessfully": "Shipment created successfully",
+  "shipmentWeightIsNotSet": "Shipment weight is not set",
+  "pleaseSelectShipmentType": "Please select a shipment type",
+  "waithingTimeIsNotSet": "Waiting time is not set",
+  "shippingDateIsNotSet": "Shipping date is not set",
+  "orderCreatedSeccessfully": "Order created successfully",
+  "shipments": "Shipments",
+  "selectATrip": "Select a trip",
+  "addingShipment": "Adding shipment",
+  "details": "Details",
+  "select": "Select",
+  "hour": "Hour",
+  "DepartureTime": "Departure time",
+  "Myshipments": "My shipments",
+  "ordersOnWait": "Orders on wait",
+  "AcceptedOrders": "Accepted orders",
+  "createShipment": "Create shipment"
   
   
 }

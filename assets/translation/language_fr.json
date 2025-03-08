@@ -218,6 +218,23 @@
   "youHaveToAddName": "Vous devez ajouter un nom",
   "phoneNumberMustBe10Degits": "Le numéro de téléphone doit comporter 10 chiffres",
   "inputError": "Erreur de saisie",
-  "logoutSeccesfull": "Déconnexion réussie"
+  "logoutSeccesfull": "Déconnexion réussie",
+  "shippingDateMustBeAfterTheCurrentDate": "La date d'expédition doit être postérieure à la date actuelle",
+  "shipmentCreatedSeccessfully": "Expédition créée avec succès",
+  "shipmentWeightIsNotSet": "Le poids de l'expédition n'est pas défini",
+  "pleaseSelectShipmentType": "Veuillez sélectionner un type d'expédition",
+  "waithingTimeIsNotSet": "Le temps d'attente n'est pas défini",
+  "shippingDateIsNotSet": "La date d'expédition n'est pas définie",
+  "orderCreatedSeccessfully": "Commande créée avec succès",
+  "shipments": "Expéditions",
+  "selectATrip": "Sélectionnez un voyage",
+  "addingShipment": "Ajout d'une expédition",
+  "select": "Sélectionner",
+  "hour": "Heure",
+  "DepartureTime": "Heure de départ",
+  "Myshipments": "Mes expéditions",
+  "ordersOnWait": "Commandes en attente",
+  "AcceptedOrders": "Commandes acceptées",
+  "createShipment": "Créer une expédition"
 
 }

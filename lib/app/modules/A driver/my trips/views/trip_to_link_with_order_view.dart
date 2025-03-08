@@ -64,7 +64,7 @@ class TripToLinkWithOrderView extends StatelessWidget {
                         icon: Icon(Icons.arrow_back_ios)),
                   ),
                   placeHolderText(
-                      text: StringAssetsConstants.myTrips,
+                      text: StringAssetsConstants.selectATrip,
                       fontSize: 32.sp,
                       fontFamily: FontsFamilyAssetsConstants.extraBold),
                   SizedBox(
@@ -141,7 +141,6 @@ class TripToLinkWithOrderView extends StatelessWidget {
                                   child: TripToLinkWithOrderComponent(
                                     tripData: MyTripData,
                                     state: MyTripData.status,
-                                    isLoadingSelect: orderController.onLoadingSubmitOrder.value,
                                     onPressedSelect: () {
                                       orderController.selectedTripId.value = MyTripData.tripId;
                                       print('this is trip id ${MyTripData.tripId}');

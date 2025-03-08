@@ -25,7 +25,7 @@ class MainPage extends StatelessWidget {
   final UserController userController =
       Get.find<UserController>();
       final TripController tripController =
-      Get.find<TripController>();
+      Get.put(TripController());
 
   final List<Widget> _pages = [
     HomeView(),

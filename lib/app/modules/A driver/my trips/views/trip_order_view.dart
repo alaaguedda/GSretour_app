@@ -22,8 +22,7 @@ class TripOrderView extends StatelessWidget {
   final int tripId;
   final OrderController tripOrderController = Get.put(OrderController());
 
-  TripOrderView({Key? key,
-  required this.tripId}) : super(key: key);
+  TripOrderView({Key? key, required this.tripId}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +30,7 @@ class TripOrderView extends StatelessWidget {
     tripOrderController.tripId.value = tripId;
     tripOrderController
         .fetchedTripOrderList(PaginationModel<OrderModel>(data: []));
-    
+
     tripOrderController.fetchTripOrder(tripId);
     return Scaffold(
       backgroundColor: Colors.white,
@@ -41,7 +40,8 @@ class TripOrderView extends StatelessWidget {
         onRefresh: () async {
           tripOrderController
               .fetchedTripOrderList(PaginationModel<OrderModel>(data: []));
-          tripOrderController.currentPageTripOrder = 1; // Reset to the first page if needed
+          tripOrderController.currentPageTripOrder =
+              1; // Reset to the first page if needed
 
           // Call the fetch function to load new data
           tripOrderController.fetchTripOrder(tripId);
@@ -88,7 +88,7 @@ class TripOrderView extends StatelessWidget {
                       // Show shimmer list while loading (only on initial load)
                       if (tripOrderController.onLoadingTripOrder.value &&
                           tripOrderController.currentPageTripOrder == 1) {
-                            print('we are fetching the orders');
+                        print('we are fetching the orders');
                         return Column(
                           children: [
                             SizedBox(
@@ -146,7 +146,20 @@ class TripOrderView extends StatelessWidget {
                                 child: AnimationAllDirection(
                                   delay: index * 20 + 200,
                                   child: TripOrderComponent(
-                                      orderData: tripOrderData,),
+                                    orderData: tripOrderData,
+                                    onPressesAccept: () {
+                                      tripOrderController.selectedOrderId
+                                          .value = tripOrderData.orderId;
+                                      tripOrderController.updateOrder(context,
+                                          tripOrderData.orderId, "accepted");
+                                    },
+                                    onPressedReject: () {
+                                      tripOrderController.selectedOrderId
+                                          .value = tripOrderData.orderId;
+                                      tripOrderController.updateOrder(context,
+                                          tripOrderData.orderId, "rejected");
+                                    },
+                                  ),
                                 ),
                               );
                             },

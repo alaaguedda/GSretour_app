@@ -15,13 +15,15 @@ class MyTripComponent extends StatelessWidget {
   final String state;
   final TripModel tripData;
   final VoidCallback onPressedOrders;
+  final VoidCallback onPressedShipments;
   final VoidCallback onPressedDetails;
 
   // Constructor with named parameters and default values
   const MyTripComponent({
     Key? key,
-    required this.onPressedDetails,
     required this.onPressedOrders,
+    required this.onPressedShipments,
+    required this.onPressedDetails,
     required this.tripData,
     required this.state, // Default state
   }) : super(key: key);
@@ -338,19 +340,33 @@ class MyTripComponent extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 20.h,),
+                      SizedBox(
+                        height: 20.h,
+                      ),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           NormalButton(
-  text: StringAssetsConstants.orders,
-  onPressed: onPressedOrders, // Directly pass the function reference
-),
-NormalButton(
-  text: StringAssetsConstants.details,
-  onPressed: onPressedDetails, // Directly pass the function reference
-),
-
+                            height: 66.h,
+                            width: 120.w,
+                            text: StringAssetsConstants.orders,
+                            onPressed:
+                                onPressedOrders, // Directly pass the function reference
+                          ),
+                          NormalButton(
+                            height: 66.h,
+                            width: 120.w,
+                            text: StringAssetsConstants.shipments,
+                            onPressed:
+                                onPressedShipments, // Directly pass the function reference
+                          ),
+                          NormalButton(
+                            height: 66.h,
+                            width: 120.w,
+                            text: StringAssetsConstants.details,
+                            onPressed:
+                                onPressedDetails, // Directly pass the function reference
+                          ),
                         ],
                       )
 
