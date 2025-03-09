@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/items/shipment_order_component.dart';
-import 'package:raynaa_app/app/core/components/items/orders_component.dart';
+import 'package:raynaa_app/app/controllers/order_controller.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_pending_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/driver_search_shipment_component.dart';
 import 'package:raynaa_app/app/core/components/items/renter_search_vehical_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
@@ -22,6 +24,7 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_home_page_controller.dart';
+import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_shipment_to_link_with_order_view.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_filter_view.dart';
@@ -31,6 +34,8 @@ class RenterBookmarkView extends GetView<HomeController> {
   final TripController tripController = Get.put(TripController());
   final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
+        final OrderController orderController = Get.find<OrderController>();
+
   RenterBookmarkView({Key? key}) : super(key: key);
 
   @override
@@ -147,8 +152,13 @@ class RenterBookmarkView extends GetView<HomeController> {
                                 child: AnimationAllDirection(
                                   delay: index * 20 +200,
                                   child: RenterSearchVehicalComponent(
+                                    onPressedFavorite: (){},
                                     Trip: tripData,
-                                    onPressedButton: () {},
+                                    onPressedButton: () {
+                                       HapticFeedback.heavyImpact();
+                                      orderController.tripId.value= tripData.tripId;
+                                      Get.to(RenterShipmentToLinkWithOrderView());
+                                    },
                                   ),
                                 ),
                               );

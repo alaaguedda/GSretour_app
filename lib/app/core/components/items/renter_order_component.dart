@@ -12,9 +12,9 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
-class RenterOrderComponent extends StatelessWidget {
+class RentershipmentPendingOrderComponent extends StatelessWidget {
   // Constructor with named parameters and default values
-  const RenterOrderComponent({
+   RentershipmentPendingOrderComponent({
     Key? key,
   }) : super(key: key);
 

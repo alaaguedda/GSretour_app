@@ -3,9 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/controllers/order_controller.dart';
-import 'package:raynaa_app/app/core/components/items/shipment_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_pending_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
-import 'package:raynaa_app/app/core/components/items/orders_component.dart';
+import 'package:raynaa_app/app/core/components/items/driver_search_shipment_component.dart';
 import 'package:raynaa_app/app/core/components/items/search_orders_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
@@ -179,7 +179,9 @@ class SearchView extends GetView<HomeController> {
                                 padding: EdgeInsets.only(bottom: 10.h),
                                 child: AnimationAllDirection(
                                   delay: index * 20 + 200,
-                                  child: OrdersComponent(
+                                  child: driverSearchShipmentComponent(
+                                    onPressedFavorite: (){},
+                                    isBookmarked: true,
                                     shipmentData: shipmentData,
                                     onPressedSendOrder: () {
                                       orderController.shipmentId.value =

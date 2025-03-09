@@ -12,13 +12,13 @@ import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 
 class TripAcceptedOrderComponent extends StatelessWidget {
-  final OrderModel orderData;
+  final ShipmentModel shipmentData;
   
 
   // Constructor with named parameters and default values
   const TripAcceptedOrderComponent({
     Key? key,
-    required this.orderData,
+    required this.shipmentData,
   }) : super(key: key);
 
   // Method to get state color
@@ -81,9 +81,9 @@ class TripAcceptedOrderComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Get color, icon, and text based on state
-    final Color stateColor = _getStateColor(orderData.shipment!.status);
-    final String stateIcon = _getStateIcon(orderData.shipment!.status);
-    final String stateText = _getStateText(orderData.shipment!.status);
+    final Color stateColor = _getStateColor(shipmentData.status);
+    final String stateIcon = _getStateIcon(shipmentData.status);
+    final String stateText = _getStateText(shipmentData.status);
 
     return Padding(
       padding: const EdgeInsets.all(8.0),
@@ -135,14 +135,14 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                                 height: 8.w,
                                 decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color: orderData.shipment!.status == 5
+                                    color: shipmentData.status == 5
                                         ? Colors.black
                                         : Colors.white),
                               ),
                               SizedBox(width: 8.w),
-                              Text(orderData.shipment!.startingWilaya,
+                              Text(shipmentData.startingWilaya,
                                   style: TextStyle(
-                                      color: orderData.shipment!.status == 5
+                                      color: shipmentData.status == 5
                                           ? Colors.black
                                           : Colors.white,
                                       fontSize: 17.sp,
@@ -157,7 +157,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                           child: Container(
                             width: 2.w,
                             height: 15.h,
-                            color: orderData.shipment!.status == 5 ? Colors.black : Colors.white,
+                            color: shipmentData.status == 5 ? Colors.black : Colors.white,
                           ),
                         ),
                         // End Location
@@ -170,14 +170,14 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                                 height: 8.w,
                                 decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    color: orderData.shipment!.status == 5
+                                    color: shipmentData.status == 5
                                         ? Colors.black
                                         : Colors.white),
                               ),
                               SizedBox(width: 8.w),
-                              Text(orderData.shipment!.arrivalWilaya,
+                              Text(shipmentData.arrivalWilaya,
                                   style: TextStyle(
-                                      color: orderData.shipment!.status == 5
+                                      color: shipmentData.status == 5
                                           ? Colors.black
                                           : Colors.white,
                                       fontSize: 17.sp,
@@ -191,7 +191,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                     Padding(
                       padding:
                           EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
-                      child: orderData.shipment!.status == ""
+                      child: shipmentData.status == ""
                           ? Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -224,7 +224,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                                 Text(
                                   stateText,
                                   style: TextStyle(
-                                      color: orderData.shipment!.status == 5
+                                      color: shipmentData.status == 5
                                           ? Colors.black
                                           : Colors.white,
                                       fontSize: 17.sp,
@@ -241,7 +241,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                                   child: SvgPicture.asset(
                                     stateIcon,
                                     height: 30.sp,
-                                    color: orderData.shipment!.status == 5
+                                    color: shipmentData.status == 5
                                         ? Colors.black
                                         : Colors.white,
                                   ),
@@ -287,7 +287,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(orderData.shipment!.truckType,
+                            child: Text(shipmentData.truckType,
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontFamily:
@@ -323,7 +323,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(
-                                orderData.shipment!.shippingDateOnly.toString(),
+                                shipmentData.shippingDateOnly.toString(),
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontFamily:
@@ -357,7 +357,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(orderData.shipment!.waitingDuration.toString(),
+                            child: Text(shipmentData.waitingDuration.toString(),
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontFamily:
@@ -392,7 +392,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(orderData.shipment!.shipmentType,
+                            child: Text(shipmentData.shipmentType,
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontFamily:
@@ -426,7 +426,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(orderData.shipment!.weight.toString(),
+                            child: Text(shipmentData.weight.toString(),
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontFamily:
@@ -452,7 +452,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                   fontFamily:
                                       FontsFamilyAssetsConstants.extraBold)),
-                          Text(orderData.shipment!.price.toString(),
+                          Text(shipmentData.price.toString(),
                               style: TextStyle(
                                   color: MainColors.primaryColor,
                                   fontSize: 19.sp,

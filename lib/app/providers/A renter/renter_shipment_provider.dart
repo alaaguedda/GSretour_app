@@ -12,7 +12,6 @@ import 'package:raynaa_app/app/core/styles/http_client_service.dart';
 import 'package:raynaa_app/app/models/api_respoces.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
-import 'package:raynaa_app/app/models/shipment_model.dart';
 
 class RenterShipmentProvider {
   /////////////////////
@@ -98,6 +97,44 @@ class RenterShipmentProvider {
 
     // Return true if the response body is not null
     return response?.body != null;
+  }
+
+
+////////////// DRIVER FETCH SHIPMENT LIST ///////////////////////
+
+Future<PaginationModel<ShipmentModel>?> driverFetchBookmarkedShipmentList({
+    int? page,
+    int? startingWilayaId,
+    int? arrivalWilayaId,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    if (startingWilayaId != null) {
+      print('Starting Wilaya ID ::::::::::: $startingWilayaId');
+    }
+    if (arrivalWilayaId != null) {
+      print('Arrival Wilaya ID ::::::::::: $arrivalWilayaId');
+    }
+
+    ApiResponse? response = await HttpClientService.sendRequest(
+        endPoint: '/favorite/get?page=$page',
+        requestType: HttpRequestTypes.get,
+        onLoading: () => onLoading(),
+        onFinal: () => onFinal(),
+        data: dio.FormData.fromMap({
+          
+        }));
+
+    print('API Response: ${response?.body}');
+
+    if (response != null && response.body['data'] != null) {
+      print('Fetching Shipment list...');
+      return PaginationModel.fromJson(
+          response.body['data'], ShipmentModel.fromJson);
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
   }
 
 

@@ -194,11 +194,12 @@ class GoogleMapView extends StatelessWidget {
                                 : textController.text;
 
                             // Ensure the text is updated properly without direct modification
-                             if (textController.text != displayText) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        textController.value = TextEditingValue(text: displayText);
-      });
-    }
+                            if (textController.text != displayText) {
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                textController.value =
+                                    TextEditingValue(text: displayText);
+                              });
+                            }
 
                             return TextField(
                               style: TextStyle(

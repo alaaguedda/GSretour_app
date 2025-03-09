@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/items/shipment_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_pending_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/trip_accepted_orders_component.dart';
-import 'package:raynaa_app/app/core/components/items/trip_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/trip_pending_order_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/raynaa_wait_animation.dart';
@@ -25,8 +25,7 @@ import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_details_vie
 
 class TripDetailView extends GetView<HomeController> {
   final OrderModel? fakeOrder;
-  TripDetailView({Key? key,
-  this.fakeOrder }) : super(key: key);
+  TripDetailView({Key? key, this.fakeOrder}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -63,8 +62,11 @@ class TripDetailView extends GetView<HomeController> {
                           onTap: () {
                             Get.to(OrderDetailsView());
                           },
-                          child: TripOrderComponent(orderData: fakeOrder!,onPressesAccept:(){} ,
-                                      onPressedReject: (){},),
+                          child: TripPendingOrderComponent(
+                            orderData: fakeOrder!,
+                            onPressesAccept: () {},
+                            onPressedReject: () {},
+                          ),
                         ),
                       ),
                       SizedBox(height: 16.h), // Add spacing between components

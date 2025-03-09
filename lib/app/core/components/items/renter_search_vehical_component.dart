@@ -16,11 +16,13 @@ import 'package:raynaa_app/app/models/trip_model.dart';
 
 class RenterSearchVehicalComponent extends StatelessWidget {
   final TripModel Trip;
- final  void Function() onPressedButton;
+  final VoidCallback onPressedButton;
+  final VoidCallback onPressedFavorite;
   // Constructor with named parameters and default values
   const RenterSearchVehicalComponent({
-   required this.Trip,
-   required this.onPressedButton,
+    required this.Trip,
+    required this.onPressedButton,
+    required this.onPressedFavorite,
     Key? key,
   }) : super(key: key);
 
@@ -62,7 +64,8 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                     Color.fromARGB(255, 239, 239, 239), // Ending color
                   ],
                 ),
-                borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
+                borderRadius:
+                    BorderRadius.vertical(top: Radius.circular(16.0.r)),
               ),
               child: Padding(
                 padding: EdgeInsets.all(18.0).r,
@@ -70,7 +73,7 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // Left side: State and Icon
-      
+
                     // Right side: Start and End locations with dots
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,7 +87,8 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: BoxDecoration(
-                                    shape: BoxShape.circle, color: Colors.black),
+                                    shape: BoxShape.circle,
+                                    color: Colors.black),
                               ),
                               SizedBox(width: 8.w),
                               Text(Trip.startingWilaya,
@@ -114,7 +118,8 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: BoxDecoration(
-                                    shape: BoxShape.circle, color: Colors.black),
+                                    shape: BoxShape.circle,
+                                    color: Colors.black),
                               ),
                               SizedBox(width: 8.w),
                               Text(Trip.arrivalWilaya,
@@ -131,7 +136,12 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: [FavoriteToggle()],
+                      children: [
+                        FavoriteToggle(
+                          isBookmarked: false,
+                          itemId: Trip.tripId,
+                        )
+                      ],
                     ),
                   ],
                 ),
@@ -166,14 +176,16 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(Trip.TruckTypeName!,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -185,7 +197,7 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                           width: 350.w,
                         ),
                       ),
-      
+
                       // Second indicator row
                       Row(
                         children: [
@@ -199,14 +211,16 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(Trip.startAtDate,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -231,14 +245,16 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(Trip.startAtTime,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -251,7 +267,7 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                         ),
                       ),
                       // Fourth indicator row
-      
+
                       // Fifth indicator row
                       // Row(
                       //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -287,7 +303,8 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                               onPressed: onPressedButton,
                               color1: Color.fromARGB(207, 96, 194, 74),
                               color2: Color.fromARGB(255, 23, 130, 29),
-                              shadowColor: const Color.fromARGB(255, 13, 105, 17),
+                              shadowColor:
+                                  const Color.fromARGB(255, 13, 105, 17),
                             ),
                           ),
                         ],

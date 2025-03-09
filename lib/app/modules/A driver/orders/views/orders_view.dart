@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/items/shipment_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_pending_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
@@ -20,7 +20,7 @@ import 'package:raynaa_app/app/models/trip_model.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_accepted_order_view.dart';
-import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_order_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_pending_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_details_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 
@@ -142,7 +142,7 @@ class OrdersView extends GetView<HomeController> {
                                           tripId: MyTripData.tripId));
                                     },
                                     onPressedOrders: () {
-                                      Get.to(TripOrderView(
+                                      Get.to(TripPendingOrderView(
                                           tripId: MyTripData.tripId));
                                     },
                                   ),

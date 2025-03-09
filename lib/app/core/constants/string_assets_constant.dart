@@ -1,8 +1,17 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
-  static String get shippingDateMustBeAfterTheCurrentDate => "shippingDateMustBeAfterTheCurrentDate".tr;
-  static String get shipmentCreatedSeccessfully => "shipmentCreatedSeccessfully".tr;
+  static String get selectAShipment => "selectAShipment".tr;
+ 
+
+///
+ static String get shippingDateMustBeAfterTheCurrentDate => "shippingDateMustBeAfterTheCurrentDate".tr;
+
+
+
+
+  static String get shipmentCreatedSeccessfully =>
+      "shipmentCreatedSeccessfully".tr;
   static String get shipmentWeightIsNotSet => "shipmentWeightIsNotSet".tr;
   static String get pleaseSelectShipmentType => "pleaseSelectShipmentType".tr;
   static String get waithingTimeIsNotSet => "waithingTimeIsNotSet".tr;
@@ -20,17 +29,14 @@ class StringAssetsConstants {
   static String get AcceptedOrders => "AcceptedOrders".tr;
   static String get createShipment => "createShipment".tr;
 
-
-
-
-
-
   static String get TruckUpdatedSeccessfully => "TruckUpdatedSeccessfully".tr;
   static String get TruckCreatedSeccessfully => "TruckCreatedSeccessfully".tr;
-  static String get pleasePickArrivaltLocation => "pleasePickArrivaltLocation".tr;
+  static String get pleasePickArrivaltLocation =>
+      "pleasePickArrivaltLocation".tr;
   static String get pleasePickStartLocation => "pleasePickStartLocation".tr;
   static String get tripTimeIsNotSet => "tripTimeIsNotSet".tr;
-  static String get tripMustStartAfterTheCurrentTime => "tripMustStartAfterTheCurrentTime".tr;
+  static String get tripMustStartAfterTheCurrentTime =>
+      "tripMustStartAfterTheCurrentTime".tr;
   static String get tripCreatedSeccessfully => "tripCreatedSeccessfully".tr;
   static String get selfieWithIdCard => "selfieWithIdCard".tr;
   static String get pleaseFillTheInformation => "pleaseFillTheInformation".tr;
@@ -166,7 +172,7 @@ class StringAssetsConstants {
   static String get vehicalWeight => "vehicalWeight".tr;
   static String get vehicalType => "vehicalType".tr;
   static String get numberOfRiders => "numberOfRiders".tr;
-  
+
   static String get signInSteps => "signInSteps".tr;
   static String get signInAsRenter => "signInAsRenter".tr;
   static String get signInAsDriver => "signInAsDriver".tr;

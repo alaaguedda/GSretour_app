@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/controllers/bookmark_controller.dart';
 import 'package:raynaa_app/app/controllers/order_controller.dart';
-import 'package:raynaa_app/app/core/components/items/shipment_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_pending_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
-import 'package:raynaa_app/app/core/components/items/orders_component.dart';
+import 'package:raynaa_app/app/core/components/items/driver_search_shipment_component.dart';
 import 'package:raynaa_app/app/core/components/items/search_orders_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
@@ -29,9 +30,11 @@ import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_filter_view
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 
 class BookmarkView extends GetView<HomeController> {
+    final BookmarkController bookmarkController = Get.find<BookmarkController>();
+
   final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
-  final OrderController orderController = Get.put(OrderController());
+  final OrderController orderController = Get.find<OrderController>();
   BookmarkView({Key? key}) : super(key: key);
 
   @override
@@ -82,19 +85,6 @@ class BookmarkView extends GetView<HomeController> {
                       // Show shimmer list while loading (only on initial load)
                       if (renterShipmentController.onLoadingShipment.value &&
                           renterShipmentController.currentPageShipment == 1) {
-                        // return Column(
-                        //   children: List.generate(
-                        //     6, // 6 shimmer placeholders
-                        //     (index) => Padding(
-                        //       padding: const EdgeInsets.all(8.0),
-                        //       child: ShimmerComponent(
-                        //         borderRadius: 32.r,
-                        //         height: 250.h,
-                        //         width: 390.w,
-                        //       ),
-                        //     ),
-                        //   ),
-                        // );
                         return Column(
                           children: [
                             SizedBox(
@@ -118,7 +108,6 @@ class BookmarkView extends GetView<HomeController> {
                             SizedBox(height: 200.h),
                             Container(
                               height: 600.h,
-                              width: 320.w,
                               child: Center(
                                 child: RobotLottieCompoenet(
                                   text: StringAssetsConstants.notAvailable,
@@ -151,10 +140,13 @@ class BookmarkView extends GetView<HomeController> {
                                 padding: EdgeInsets.only(bottom: 10.h),
                                 child: AnimationAllDirection(
                                   delay: index * 20 + 200,
-                                  child: OrdersComponent(
+                                  child: driverSearchShipmentComponent(
+                                    onPressedFavorite: (){
+                                      bookmarkController.selectedItemId = shipmentData.shipmentId;
+                                    },
                                     shipmentData: shipmentData,
+                                    isBookmarked: true,
                                     onPressedSendOrder: () {
-                                      
                                       print(
                                           'this is shipment id ${shipmentData.shipmentId}');
                                       orderController.shipmentId.value =

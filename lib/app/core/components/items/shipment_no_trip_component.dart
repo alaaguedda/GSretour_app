@@ -1,40 +1,99 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
-import 'package:raynaa_app/app/core/components/buttons/favorite_toggle.dart';
 import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
-import 'package:raynaa_app/app/core/styles/animation_boom.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/core/styles/floating_animation.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 
-class OrdersComponent extends StatelessWidget {
+class ShipmentNoTripComponent extends StatelessWidget {
   final ShipmentModel shipmentData;
-  final VoidCallback onPressedSendOrder;
-   OrdersComponent({
+  final String state;
+  final VoidCallback onPressedOrders;
+
+  // Constructor with named parameters and default values
+  const ShipmentNoTripComponent({
     Key? key,
+    required this.onPressedOrders,
     required this.shipmentData,
-    required this.onPressedSendOrder,
+    required this.state, // Default state
   }) : super(key: key);
 
   // Method to get state color
+  Color _getStateColor(String state) {
+    switch (state) {
+      case "completed":
+        return MainColors.green; // Started
+      case "pending":
+        return MainColors.primaryColor; // Ongoing
+      case "canceled":
+        return MainColors.red; // Completed
+      case "":
+        return MainColors.blue; // Planned
+      case "noTrip":
+        return const Color.fromARGB(255, 210, 209, 209); // Pending
+
+      default:
+        return Colors.grey; // Default state
+    }
+  }
+
+  // Method to get state icon
+  String _getStateIcon(String state) {
+    switch (state) {
+      case "completed":
+        return IconsConstatns.tickSquar; // Started
+      case "pending":
+        return IconsConstatns.clock; // Ongoing
+      case "cancled":
+        return IconsConstatns.cancelSign; // Completed
+      case "":
+        return IconsConstatns.doubleAccepted; // Planned
+      case "":
+        return IconsConstatns.onDoing; // Pending
+
+      default:
+        return IconsConstatns.Facebook; // Default icon
+    }
+  }
+
+  // Method to get state text
+  String _getStateText(String state) {
+    switch (state) {
+      case "completed":
+        return StringAssetsConstants.completed; // Started
+      case "pending":
+        return StringAssetsConstants.onWaiting; // Ongoing
+      case "canceled":
+        return StringAssetsConstants.cancelled; // Completed
+      case "":
+        return StringAssetsConstants.accepted; // Planned
+      case "noTrip":
+        return ""; // Pending
+
+      default:
+        return 'غير محدد'; // Undefined
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     // Get color, icon, and text based on state
+    final Color stateColor = _getStateColor(state);
+    final String stateText = _getStateText(state);
 
     return Padding(
-      padding: const EdgeInsets.all(14.0).r,
+      padding: const EdgeInsets.all(8.0),
       child: Container(
-        width: 370.w,
-        height: 476.h,
+        width: 380.w,
+        height: 460.h,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(26.0.r),
+          borderRadius: BorderRadius.circular(32.0.r),
           color: Color.fromARGB(255, 255, 255, 255),
           boxShadow: [
             BoxShadow(
@@ -50,44 +109,40 @@ class OrdersComponent extends StatelessWidget {
             // Top 20% with state color, locations, and dots
             Container(
               width: double.infinity,
-              height: 110.h, // 20% height for the top section
+              height: 88.h, // 20% height for the top section
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.centerRight,
-                  end: Alignment.centerLeft,
-                  colors: [
-                    Color.fromARGB(255, 203, 203, 203), // Starting color
-                    Color.fromARGB(255, 239, 239, 239), // Ending color
-                  ],
-                ),
-                borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
+                color: stateColor,
+                borderRadius:
+                    BorderRadius.vertical(top: Radius.circular(32.0.r)),
               ),
               child: Padding(
-                padding: EdgeInsets.all(18.0).r,
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // Left side: State and Icon
-      
+
                     // Right side: Start and End locations with dots
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         // Start Location
                         Container(
-                          padding: EdgeInsets.only(bottom: 0.0.h),
+                          padding: EdgeInsets.symmetric(horizontal: 22.0.w),
                           child: Row(
                             children: [
                               Container(
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: BoxDecoration(
-                                    shape: BoxShape.circle, color: Colors.black),
+                                    shape: BoxShape.circle,
+                                    color: Colors.white),
                               ),
                               SizedBox(width: 8.w),
                               Text(shipmentData.startingWilaya,
                                   style: TextStyle(
-                                      color: MainColors.blackColor,
+                                      color: Colors.white,
                                       fontSize: 17.sp,
                                       fontFamily:
                                           FontsFamilyAssetsConstants.bold)),
@@ -96,28 +151,29 @@ class OrdersComponent extends StatelessWidget {
                         ),
                         // Line
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 2.5.w),
+                          padding: EdgeInsets.symmetric(horizontal: 25.5.w),
                           child: Container(
                             width: 2.w,
-                            height: 20.h,
-                            color: Colors.black,
+                            height: 15.h,
+                            color: Colors.white,
                           ),
                         ),
                         // End Location
                         Container(
-                          padding: EdgeInsets.only(top: 0.0.h),
+                          padding: EdgeInsets.symmetric(horizontal: 22.0.w),
                           child: Row(
                             children: [
                               Container(
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: BoxDecoration(
-                                    shape: BoxShape.circle, color: Colors.black),
+                                    shape: BoxShape.circle,
+                                    color: Colors.white),
                               ),
                               SizedBox(width: 8.w),
                               Text(shipmentData.arrivalWilaya,
                                   style: TextStyle(
-                                      color: MainColors.blackColor,
+                                      color: Colors.white,
                                       fontSize: 17.sp,
                                       fontFamily:
                                           FontsFamilyAssetsConstants.bold)),
@@ -126,12 +182,53 @@ class OrdersComponent extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                       FavoriteToggle()
-                      ],
+                    Padding(
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+                      child: state == ""
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  height: 49.h,
+                                  child: Column(
+                                    children: [
+                                      placeHolderText(
+                                          color: MainColors.whiteColor,
+                                          text: '2024-12-12',
+                                          fontSize: 20.sp,
+                                          fontFamily:
+                                              FontsFamilyAssetsConstants.bold),
+                                      placeHolderText(
+                                          color: MainColors.whiteColor,
+                                          text: '9:00',
+                                          fontSize: 20.sp,
+                                          fontFamily:
+                                              FontsFamilyAssetsConstants.bold),
+                                    ],
+                                  ),
+                                )
+                              ],
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  stateText,
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 17.sp,
+                                      fontWeight: FontWeight.bold,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold),
+                                ),
+                                SizedBox(
+                                  height: 4.h,
+                                ),
+                              ],
+                            ),
                     ),
                   ],
                 ),
@@ -147,11 +244,11 @@ class OrdersComponent extends StatelessWidget {
                       borderRadius: BorderRadius.only(
                           bottomLeft: Radius.circular(16.0.r),
                           bottomRight: Radius.circular(16.0.r))),
-                  // black background for the remaining space
+                  // White background for the remaining space
                   child: Column(
                     children: [
                       // First indicator row
-                       Row(
+                      Row(
                         children: [
                           Padding(
                             padding: EdgeInsets.all(0.0).r,
@@ -166,14 +263,16 @@ class OrdersComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(shipmentData.truckType,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -185,7 +284,7 @@ class OrdersComponent extends StatelessWidget {
                           width: 350.w,
                         ),
                       ),
-      
+
                       // Second indicator row
                       Row(
                         children: [
@@ -199,14 +298,17 @@ class OrdersComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(shipmentData.shippingDateOnly.toString(),
+                            child: Text(
+                                shipmentData.shippingDateOnly.toString(),
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -231,26 +333,30 @@ class OrdersComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(shipmentData.shippingTimeOnly.toString(),
+                            child: Text(shipmentData.waitingDuration.toString(),
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
                       Padding(
-                        padding: EdgeInsets.all(8.0).r,
+                        padding: EdgeInsets.all(10.0).r,
                         child: FadedDivider(
                           color: MainColors.dividerGrey,
                           thickness: 1.2,
                           width: 350.w,
                         ),
                       ),
-                       Row(
+
+                      // Fourth indicator row
+                      Row(
                         children: [
                           SvgPicture.asset(
                             IconsConstatns.shipmentType,
@@ -310,15 +416,13 @@ class OrdersComponent extends StatelessWidget {
                         ],
                       ),
                       Padding(
-                        padding: EdgeInsets.all(8.0).r,
+                        padding: EdgeInsets.all(10.0).r,
                         child: FadedDivider(
                           color: MainColors.dividerGrey,
                           thickness: 1.2,
                           width: 350.w,
                         ),
                       ),
-                      // Fourth indicator row
-      
                       // Fifth indicator row
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -336,25 +440,13 @@ class OrdersComponent extends StatelessWidget {
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
                         ],
                       ),
-                      SizedBox(
-                        height: 18.h,
-                      ),
+                      SizedBox(height: 16.h,),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          BoomAnimation(
-                            duration: 450,
-                            child: NormalButton(
-                              iconHeight: 18.h,
-                              icon: IconsConstatns.arrowDouble,
-                              width: Get.locale?.languageCode == 'ar'? 200.w:220.w,
-                              text: StringAssetsConstants.sendOrder,
-                              onPressed: onPressedSendOrder,
-                              color1: Color.fromARGB(207, 96, 194, 74),
-                              color2: Color.fromARGB(255, 23, 130, 29),
-                              shadowColor: const Color.fromARGB(255, 13, 105, 17),
-                            ),
-                          ),
+                          NormalButton(
+                              text: StringAssetsConstants.orders,
+                              onPressed: onPressedOrders)
                         ],
                       )
                     ],

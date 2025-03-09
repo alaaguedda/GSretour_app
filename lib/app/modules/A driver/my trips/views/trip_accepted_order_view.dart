@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/controllers/order_controller.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/trip_accepted_order_component.dart';
-import 'package:raynaa_app/app/core/components/items/trip_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/trip_pending_order_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/shimmer_component.dart';
@@ -30,7 +30,7 @@ class TripAcceptedOrderView extends StatelessWidget {
     tripAcceptedOrderController.currentPageTripAcceptedOrder = 1;
     tripAcceptedOrderController.tripId.value = tripId;
     tripAcceptedOrderController
-        .fetchedTripAcceptedOrderList(PaginationModel<OrderModel>(data: []));
+        .fetchedTripAcceptedOrderList(PaginationModel<ShipmentModel>(data: []));
 
     tripAcceptedOrderController.fetchTripAcceptedOrder(tripId);
     return Scaffold(
@@ -40,7 +40,7 @@ class TripAcceptedOrderView extends StatelessWidget {
         backgroundColor: MainColors.whiteColor,
         onRefresh: () async {
           tripAcceptedOrderController
-              .fetchedTripAcceptedOrderList(PaginationModel<OrderModel>(data: []));
+              .fetchedTripAcceptedOrderList(PaginationModel<ShipmentModel>(data: []));
           tripAcceptedOrderController.currentPageTripAcceptedOrder =
               1; // Reset to the first page if needed
 
@@ -139,7 +139,7 @@ class TripAcceptedOrderView extends StatelessWidget {
                                 .data!
                                 .length,
                             itemBuilder: (context, index) {
-                              final tripAcceptedOrderData = tripAcceptedOrderController
+                              final tripAcceptedShipmentData = tripAcceptedOrderController
                                   .fetchedTripAcceptedOrderList()!
                                   .data![index];
                               return Padding(
@@ -147,9 +147,9 @@ class TripAcceptedOrderView extends StatelessWidget {
                                 child: AnimationAllDirection(
                                   delay: index * 20 + 200,
                                   child: TripAcceptedOrderComponent(
-                                    orderData: tripAcceptedOrderData,
+                                    shipmentData: tripAcceptedShipmentData,
                                     
-                                    
+                                     
                                   ),
                                 ),
                               );

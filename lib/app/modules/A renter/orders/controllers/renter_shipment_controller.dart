@@ -344,31 +344,5 @@ class RenterShipmentController extends GetxController {
     });
   }
 
-  ///
-  ///
-  /////////////////////////////
-  ///
-  // RxBool onLoadingLinkShipmentWithTrip = false.obs;
-
-  // Future<void> LinkShipmentWithTrip({required int TripId}) async {
-  //   RenterShipmentProvider()
-  //       .LinkShipmentWithTrip(
-  //     TripId: TripId,
-  //     onLoading: () => onLoadingSubmitshipment(true),
-  //     onFinal: () => onLoadingSubmitshipment(false),
-  //   )
-  //       .then((value) {
-  //     if (value) {
-  //       print('shipment Linled Successfully');
-  //       Get.dialog(
-  //         SubmitSuccessDialog(
-  //           successText: 'shipment Linked successfully',
-  //         ),
-  //         barrierDismissible: false,
-  //       ).then((_) {
-  //         // This will execute after the dialog is dismissed
-  //       });
-  //     }
-  //   });
-  // }
+  
 }

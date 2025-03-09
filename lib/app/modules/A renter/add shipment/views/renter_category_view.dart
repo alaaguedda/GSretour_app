@@ -3,10 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raynaa_app/app/core/components/items/shipment_order_component.dart';
-import 'package:raynaa_app/app/core/components/items/orders_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_pending_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/driver_search_shipment_component.dart';
 import 'package:raynaa_app/app/core/components/items/renter_search_vehical_component.dart';
-import 'package:raynaa_app/app/core/components/items/subcategory_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
@@ -24,9 +23,7 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/models/truck_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
-import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_shipment_view.dart';
-import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_subcategory_view.dart';
-import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_truck_type_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/add%20shipment/views/renter_subcategory_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_home_page_controller.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
@@ -34,35 +31,30 @@ import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_filter_view
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 
-class RenterSubcategoryView extends GetView<RenterHomePageController> {
+class RenterCategoryView extends GetView<RenterHomePageController> {
   final TruckController truckController = Get.put(TruckController());
   final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
-  final int categoryId;
-
-  RenterSubcategoryView({
-    Key? key,
-  required this.categoryId,
-  }) : super(key: key);
+  RenterCategoryView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    truckController.currentPageSubcategories = 1;
-    truckController.fetchedsubcategoryList(PaginationModel<SubcategoryModel>(data: []));
-     truckController.fetchSubcategories(categoryId);
+    truckController.currentPageCategories = 1;
+    truckController.fetchedCategoryList(PaginationModel<CategoryModel>(data: []));
+    truckController.fetchcategories();
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       body: RefreshIndicator(
         color: MainColors.primaryColor,
         backgroundColor: MainColors.whiteColor,
         onRefresh: () async {
-          truckController.fetchedsubcategoryList(
-              PaginationModel<SubcategoryModel>(data: []));
-          truckController.currentPageSubcategories =
+          truckController.fetchedCategoryList(
+              PaginationModel<CategoryModel>(data: []));
+          truckController.currentPageCategories =
               1; // Reset to the first page if needed
 
           // Call the fetch function to load new data
-          truckController.fetchSubcategories(categoryId);
+          truckController.fetchcategories();
         },
         child: Column(
           children: [
@@ -98,13 +90,26 @@ class RenterSubcategoryView extends GetView<RenterHomePageController> {
             // Main Content
             Expanded(
               child: SingleChildScrollView(
-                controller: truckController.SubcategoriesScrollController,
+                controller: truckController.categoriesScrollController,
                 child: Column(
                   children: [
                     Obx(() {
                       // Show shimmer list while loading (only on initial load)
-                      if (truckController.onLoadingSubcategories.value &&
-                          truckController.currentPageSubcategories == 1) {
+                      if (truckController.onLoadingcategories.value &&
+                          truckController.currentPageCategories == 1) {
+                        // return Column(
+                        //   children: List.generate(
+                        //     6, // 6 shimmer placeholders
+                        //     (index) => Padding(
+                        //       padding: const EdgeInsets.all(8.0),
+                        //       child: ShimmerComponent(
+                        //         borderRadius: 32.r,
+                        //         height: 250.h,
+                        //         width: 390.w,
+                        //       ),
+                        //     ),
+                        //   ),
+                        // );
                         return Column(
                           children: [
                             SizedBox(height: 300.h,),
@@ -115,8 +120,8 @@ class RenterSubcategoryView extends GetView<RenterHomePageController> {
                         );
                       }
         
-                      // If no subcategories are available, display a message
-                      if (truckController.fetchedsubcategoryList()!.data!.isEmpty && !truckController.onLoadingSubcategories.value) {
+                      // If no trips are available, display a message
+                      if (truckController.fetchedCategoryList()!.data!.isEmpty && !truckController.onLoadingcategories.value) {
                         return Column(
                           children: [
                             SizedBox(height: 200.h),
@@ -134,41 +139,51 @@ class RenterSubcategoryView extends GetView<RenterHomePageController> {
                         );
                       }
         
-                      // Display the list of subcategories once loaded
-                      return GridView.builder(
-                        padding: EdgeInsets.zero,
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2, // Two items per row
-                          crossAxisSpacing: 0.w,
-                          mainAxisSpacing: 10.h,
-                          childAspectRatio: 0.85, // Adjust the aspect ratio as needed
-                        ),
-                        itemCount: truckController.fetchedsubcategoryList()!.data!.length,
-                        itemBuilder: (context, index) {
-                          final Subcategory =
-                              truckController.fetchedsubcategoryList()!.data![index];
-                          return GestureDetector(
-                            onTap: () {
-                              truckController.fetchTruckTypes(Subcategory.id);
-                              Get.to(RenterTruckTypeView(subCategoryId: Subcategory.id,));
+                      // Display the list of trips once loaded
+                      return Column(
+                        children: [
+                          ListView.builder(
+                            padding: EdgeInsets.zero,
+                            shrinkWrap:
+                                true, // Prevents ListView from taking infinite space
+                            physics:
+                                NeverScrollableScrollPhysics(), // Disable ListView scrolling
+                            itemCount:
+                                truckController.fetchedCategoryList()!.data!.length,
+                            itemBuilder: (context, index) {
+                              final Category =
+                                  truckController.fetchedCategoryList()!.data![index];
+                              return Padding(
+                                padding: EdgeInsets.only(bottom: 10.h),
+                                child: AnimationAllDirection(
+                                  delay: index * 20 +200,
+                                  child: GestureDetector(
+                                    onTap: (){
+                                      truckController.fetchSubcategories(Category.id);
+                                      Get.to(RenterSubcategoryView(
+                                        categoryId: Category.id,
+                                      ));
+                                    },
+                                    child: TransportationTypeComponent(
+                                      categoryData: Category,
+                                      
+                                    ),
+                                  ),
+                                ),
+                              );
                             },
-                            child: SubcategoryComponent(
-                              subCategory: Subcategory,
+                          ),
+        
+                          // Show loading spinner at the bottom when fetching more data
+                          if (truckController.onLoadingcategories.value &&
+                              truckController.currentPageCategories > 1)
+                            Padding(
+                              padding: EdgeInsets.only(top: 16.h),
+                              child: Center(child: WaitAnimation()),
                             ),
-                          );
-                        },
+                        ],
                       );
                     }),
-        
-                    // Show loading spinner at the bottom when fetching more data
-                    if (truckController.onLoadingSubcategories.value &&
-                        truckController.currentPageSubcategories > 1)
-                      Padding(
-                        padding: EdgeInsets.only(top: 16.h),
-                        child: Center(child: WaitAnimation()),
-                      ),
                   ],
                 ),
               ),

@@ -16,12 +16,11 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
-import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_order_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_pending_order_view.dart';
 
 class TripToLinkWithOrderView extends StatelessWidget {
   final TripController tripController = Get.put(TripController());
-  final OrderController orderController = Get.put(OrderController());
-
+final OrderController orderController = Get.find<OrderController>();
   TripToLinkWithOrderView({Key? key}) : super(key: key);
 
   @override
@@ -142,6 +141,7 @@ class TripToLinkWithOrderView extends StatelessWidget {
                                     tripData: MyTripData,
                                     state: MyTripData.status,
                                     onPressedSelect: () {
+                                      print('print is shipment id ${orderController.shipmentId.value}');
                                       orderController.selectedTripId.value = MyTripData.tripId;
                                       print('this is trip id ${MyTripData.tripId}');
                                       orderController.tripId.value =

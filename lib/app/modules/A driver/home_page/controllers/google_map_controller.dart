@@ -62,13 +62,7 @@ class GoogleMapViewController extends GetxController {
     isPopupVisible.value = false;
   }
 
-  Future<void> loadCustomMarker() async {
-    customIcon = await BitmapDescriptor.fromAssetImage(
-      ImageConfiguration(),
-      IconsConstatns.usaCircle,
-    );
-    update(); // This is GetX's equivalent of setState()
-  }
+  
 
   var price = RxnDouble();
   void updatePrice(double distanceKm) {
@@ -100,7 +94,6 @@ class GoogleMapViewController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadCustomMarker();
     determinePosition();
   }
 
@@ -201,17 +194,7 @@ class GoogleMapViewController extends GetxController {
           if (postalCode.length >= 2) {
             startWilayaCode.value =
                 int.tryParse(postalCode.substring(0, 2)) ?? 0;
-            // SnackBarCustom(
-            //   gradient: LinearGradient(
-            //     colors: Get.locale?.languageCode == 'ar'
-            //         ? [MainColors.shadeColor, MainColors.primaryColor]
-            //         : [MainColors.primaryColor, MainColors.shadeColor],
-            //     begin: Alignment.topLeft,
-            //     end: Alignment.bottomRight,
-            //   ),
-            //   title: 'Wilaya Number',
-            //   message: '${startWilayaCode}',
-            // ).show();
+           
           }
         } else {
           endWilaya.value = city;
@@ -219,17 +202,7 @@ class GoogleMapViewController extends GetxController {
           endCodePostal.value = postalCode;
           if (postalCode.length >= 2) {
             endWilayaCode.value = int.tryParse(postalCode.substring(0, 2)) ?? 0;
-            // SnackBarCustom(
-            //   gradient: LinearGradient(
-            //     colors: Get.locale?.languageCode == 'ar'
-            //         ? [MainColors.shadeColor, MainColors.primaryColor]
-            //         : [MainColors.primaryColor, MainColors.shadeColor],
-            //     begin: Alignment.topLeft,
-            //     end: Alignment.bottomRight,
-            //   ),
-            //   title: 'Wilaya Number',
-            //   message: '$endWilayaCode',
-            // ).show();
+           
           }
         }
 

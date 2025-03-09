@@ -12,15 +12,14 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/order_model.dart';
-import 'package:raynaa_app/app/models/shipment_model.dart';
+import 'package:raynaa_app/app/models/trip_model.dart';
 
-class TripOrderComponent extends StatelessWidget {
+class ShipmentPendingOrderComponent extends StatelessWidget {
+final OrderModel orderData;
   final OrderController orderController = Get.find<OrderController>();
-
-  final OrderModel orderData;
-  final VoidCallback onPressesAccept;
+final VoidCallback onPressesAccept;
   final VoidCallback onPressedReject;
-  TripOrderComponent({
+   ShipmentPendingOrderComponent({
     Key? key,
     required this.orderData,
     required this.onPressesAccept,
@@ -31,11 +30,13 @@ class TripOrderComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Get color, icon, and text based on state
+
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 8.h),
+      padding:  EdgeInsets.symmetric(horizontal: 16.w,vertical: 10.h),
       child: Container(
-        width: 390.w,
-        height: 490.h,
+        width: 386.w,
+        height: 350.h,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(26.0.r),
           color: Color.fromARGB(255, 255, 255, 255),
@@ -56,8 +57,7 @@ class TripOrderComponent extends StatelessWidget {
               height: 110.h, // 20% height for the top section
               decoration: BoxDecoration(
                 color: Color.fromARGB(255, 232, 232, 232),
-                borderRadius:
-                    BorderRadius.vertical(top: Radius.circular(16.0.r)),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
               ),
               child: Padding(
                 padding: EdgeInsets.all(18.0).r,
@@ -65,7 +65,7 @@ class TripOrderComponent extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // Left side: State and Icon
-
+      
                     // Right side: Start and End locations with dots
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,11 +79,10 @@ class TripOrderComponent extends StatelessWidget {
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Colors.black),
+                                    shape: BoxShape.circle, color: Colors.black),
                               ),
                               SizedBox(width: 8.w),
-                              Text(orderData.shipment!.startingWilaya,
+                              Text(orderData.trip!.startingWilaya,
                                   style: TextStyle(
                                       color: MainColors.blackColor,
                                       fontSize: 17.sp,
@@ -110,11 +109,10 @@ class TripOrderComponent extends StatelessWidget {
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Colors.black),
+                                    shape: BoxShape.circle, color: Colors.black),
                               ),
                               SizedBox(width: 8.w),
-                              Text(orderData.shipment!.arrivalWilaya,
+                              Text(orderData.trip!.arrivalWilaya,
                                   style: TextStyle(
                                       color: MainColors.blackColor,
                                       fontSize: 17.sp,
@@ -130,7 +128,7 @@ class TripOrderComponent extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          orderData.shipment!.shippingDateOnly,
+                          orderData.trip!.startAtDate,
                           style: TextStyle(
                               color: MainColors.blackColor,
                               fontSize: 17.sp,
@@ -138,8 +136,7 @@ class TripOrderComponent extends StatelessWidget {
                               fontFamily: FontsFamilyAssetsConstants.bold),
                         ),
                         placeHolderText(
-                            text:
-                                orderData.shipment!.waitingDuration.toString(),
+                            text: orderData.trip!.startAtTime,
                             fontSize: 20.sp,
                             fontFamily: FontsFamilyAssetsConstants.bold)
                       ],
@@ -177,16 +174,14 @@ class TripOrderComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
+                                    fontFamily: FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(orderData.shipment!.truckType,
+                            child: Text(orderData.trip!.TruckTypeName!,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
+                                    fontFamily: FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -198,7 +193,7 @@ class TripOrderComponent extends StatelessWidget {
                           width: 350.w,
                         ),
                       ),
-
+      
                       // Second indicator row
                       Row(
                         children: [
@@ -212,16 +207,14 @@ class TripOrderComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
+                                    fontFamily: FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(orderData.shipment!.shippingDateOnly,
+                            child: Text(orderData.trip!.startAtDate,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
+                                    fontFamily: FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -246,114 +239,27 @@ class TripOrderComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
+                                    fontFamily: FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(
-                                orderData.shipment!.waitingDuration.toString(),
+                            child: Text(orderData.trip!.startAtTime,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
+                                    fontFamily: FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
-                      Padding(
-                        padding: EdgeInsets.all(10.0).r,
-                        child: FadedDivider(
-                          color: MainColors.dividerGrey,
-                          thickness: 1.2,
-                          width: 350.w,
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            IconsConstatns.shipmentType,
-                            height: 24.h,
-                          ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(StringAssetsConstants.shipmentType,
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontWeight: FontWeight.bold,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(orderData.shipment!.shipmentType,
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
-                          ),
-                        ],
-                      ),
-                      Padding(
-                        padding: EdgeInsets.all(10.0).r,
-                        child: FadedDivider(
-                          color: MainColors.dividerGrey,
-                          thickness: 1.2,
-                          width: 350.w,
-                        ),
-                      ),
-
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            IconsConstatns.shipmentWeight,
-                            height: 24.h,
-                          ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(StringAssetsConstants.shipmentWeight,
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontWeight: FontWeight.bold,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(orderData.shipment!.weight.toString(),
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
-                          ),
-                        ],
-                      ),
-
-                      Padding(
-                        padding: EdgeInsets.all(10.0).r,
-                        child: FadedDivider(
-                          color: MainColors.dividerGrey,
-                          thickness: 1.2,
-                          width: 350.w,
-                        ),
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(StringAssetsConstants.tripPrice,
-                              style: TextStyle(
-                                  fontSize: 17.sp,
-                                  fontWeight: FontWeight.bold,
-                                  fontFamily:
-                                      FontsFamilyAssetsConstants.extraBold)),
-                          Text(orderData.shipment!.price.toString(),
-                              style: TextStyle(
-                                  color: MainColors.primaryColor,
-                                  fontSize: 19.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold)),
-                        ],
-                      ),
+                     
+                      
+                      // Fourth indicator row
+                     
+                     
+                      
+                      // Fifth indicator row
+                     
                       SizedBox(
-                        height: 18.h,
+                        height: 22.h,
                       ),
                       Obx(() {
                         final isSelected =

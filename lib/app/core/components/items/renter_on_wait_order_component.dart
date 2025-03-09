@@ -13,6 +13,7 @@ import 'package:raynaa_app/app/core/styles/animation_boom.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class RenterOnWaitOrderComponent extends StatelessWidget {
+  
   // Constructor with named parameters and default values
   const RenterOnWaitOrderComponent({
     Key? key,
@@ -124,7 +125,10 @@ class RenterOnWaitOrderComponent extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                     FavoriteToggle()
+                    //  FavoriteToggle(
+                    //   itemId: ,
+                    //   isBookmarked: ,
+                    //  )
                     ],
                   ),
                 ],

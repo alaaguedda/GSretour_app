@@ -9,7 +9,7 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/A%20renter/add%20trip/views/renter_add_shipment_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/add%20shipment/views/renter_add_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/add_trip_view.dart';
 
 class VehicalTypeView extends StatelessWidget {

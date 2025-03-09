@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/items/renter_my_shipment_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_no_trip_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
@@ -11,6 +12,7 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
+import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_shipment_pending_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 
 class RenterMyShipmentView extends StatelessWidget {
@@ -67,9 +69,9 @@ class RenterMyShipmentView extends StatelessWidget {
                   GestureDetector(
                     onTap: () {
                       renterShipmentController.currentPageMyShipment = 1;
-    renterShipmentController
-        .fetchedMyShipmentList(PaginationModel<ShipmentModel>(data: []));
-    renterShipmentController.fetchMyShipments();
+                      renterShipmentController.fetchedMyShipmentList(
+                          PaginationModel<ShipmentModel>(data: []));
+                      renterShipmentController.fetchMyShipments();
                       controller.isAcceptedSelected.value = true;
                     },
                     child: Container(
@@ -326,9 +328,12 @@ class RenterMyShipmentView extends StatelessWidget {
                             .data![index];
                         return AnimationAllDirection(
                           delay: index * 20 + 200,
-                          child: RenterShipmentComponent(
+                          child: ShipmentNoTripComponent(
                             shipmentData: shipmentNoTripData,
-                            state: shipmentNoTripData.status,
+                            state:"noTrip",
+                            onPressedOrders: (){
+                              Get.to(RenterShipmentPendingOrderView(shipmentId: shipmentNoTripData.shipmentId));
+                            },
                           ),
                         );
                       },

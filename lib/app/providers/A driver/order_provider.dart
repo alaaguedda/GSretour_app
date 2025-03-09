@@ -16,6 +16,7 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 
+
 class OrderProvider {
   Future<bool> submitOrder({
     int? tripId,
@@ -71,72 +72,95 @@ class OrderProvider {
   }
 
 //////////////////////////////////
-  Future<PaginationModel<OrderModel>?> fetchTripOrderList({
-  int? page,
-  int? tripId,
-  required Function onLoading,
-  required Function onFinal,
-}) async {
-  ApiResponse? response = await HttpClientService.sendRequest(
-    endPoint: '/order/get?page=$page',
-    requestType: HttpRequestTypes.post,
-    onLoading: () => onLoading(),
-    onFinal: () => onFinal(),
-    data: dio.FormData.fromMap({'trip_id': tripId,
-    'status':"pending"}),
-  );
-
-  print('API Response: ${response?.body}');
-
-  if (response != null && response.body['data'] != null) {
-    print('Fetching order list...');
-    
-    // ✅ Extract only the list part
-    return PaginationModel.fromJson(
-      {'data': response.body['data']}, // Wrap the list inside a map
-      OrderModel.fromJson
+  Future<PaginationModel<OrderModel>?> fetchTripPendingOrderList({
+    int? page,
+    int? tripId,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/order/get?page=$page',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({'trip_id': tripId, 'status': "pending"}),
     );
-  }
 
-  print('API Response Message ::::::::::: ${response?.body['message']}');
-  return null;
-}
+    print('API Response: ${response?.body}');
+
+    if (response != null && response.body['data'] != null) {
+      print('Fetching order list...');
+
+      // ✅ Extract only the list part
+      return PaginationModel.fromJson(
+          {'data': response.body['data']}, // Wrap the list inside a map
+          OrderModel.fromJson);
+    }
+
+    print('API Response Message ::::::::::: ${response?.body['message']}');
+    return null;
+  }
 
 /////////// FETCH TRIP ACCEPTED ORDER //////////////////////
-Future<PaginationModel<OrderModel>?> fetchTripAcceptedOrderList({
-  int? page,
-  int? tripId,
-  required Function onLoading,
-  required Function onFinal,
-}) async {
-  ApiResponse? response = await HttpClientService.sendRequest(
-    endPoint: '/order/get?page=$page',
-    requestType: HttpRequestTypes.post,
-    onLoading: () => onLoading(),
-    onFinal: () => onFinal(),
-    data: dio.FormData.fromMap({'trip_id': tripId,
-    'status':"accepted"}),
-  );
-
-  print('API Response: ${response?.body}');
-
-  if (response != null && response.body['data'] != null) {
-    print('Fetching order list...');
-    
-    // ✅ Extract only the list part
-    return PaginationModel.fromJson(
-      {'data': response.body['data']}, // Wrap the list inside a map
-      OrderModel.fromJson
+  Future<PaginationModel<ShipmentModel>?> fetchTripAcceptedOrderList({
+    int? page,
+    int? tripId,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/order/get?page=$page',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({'trip_id': tripId, 'status': "accepted"}),
     );
+
+    print('API Response: ${response?.body}');
+
+    if (response != null && response.body['data'] != null) {
+      print('Fetching trip list...');
+      return PaginationModel.fromJson(
+          response.body['data'], ShipmentModel.fromJson);
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
   }
 
-  print('API Response Message ::::::::::: ${response?.body['message']}');
-  return null;
-}
+////////////////////// FETCH SHIPMENT  PENDING ORDERS ///////////////
 
-////////////////////// FETCH SHIPMENT ORDERS ///////////////
+  Future<PaginationModel<OrderModel>?> fetchShipmentPendingOrderList({
+    int? page,
+    int? shipmentId,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/order/get?page=$page',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({'shipment_id': shipmentId, 'status': "pending"}),
+    );
 
-  Future<PaginationModel<OrderModel>?> fetchShipmentOrderList({
+    print('API Response: ${response?.body}');
+
+    if (response != null && response.body['data'] != null) {
+      print('Fetching order list...');
+
+      // ✅ Extract only the list part
+      return PaginationModel.fromJson(
+          {'data': response.body['data']}, // Wrap the list inside a map
+          OrderModel.fromJson);
+    }
+
+    print('API Response Message ::::::::::: ${response?.body['message']}');
+    return null;
+  }
+
+  ////////////////////// FETCH SHIPMENT  ACCEPTED ORDERS ///////////////
+  Future<PaginationModel<OrderModel>?> fetchShipmentAcceptedOrderList({
     int? shipmentId,
     int? page,
     required Function onLoading,
@@ -147,8 +171,8 @@ Future<PaginationModel<OrderModel>?> fetchTripAcceptedOrderList({
       requestType: HttpRequestTypes.post,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
-      data: dio.FormData.fromMap({'shipment_id': shipmentId,
-      'status':"pending"}),
+      data: dio.FormData.fromMap(
+          {'shipment_id': shipmentId, 'status': "accepted"}),
     );
 
     print('API Response: ${response?.body}');
