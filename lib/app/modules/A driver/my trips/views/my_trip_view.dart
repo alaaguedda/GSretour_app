@@ -15,6 +15,7 @@ import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_accepted_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_pending_order_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/orders/views/trip_detail_view.dart';
 
 class MyTripView extends StatelessWidget {
   final TripController tripController = Get.put(TripController());
@@ -138,7 +139,12 @@ class MyTripView extends StatelessWidget {
                                   child: MyTripComponent(
                                     tripData: MyTripData,
                                     state: MyTripData.status,
-                                    onPressedDetails: () {print('this is trip id${MyTripData.tripId}');},
+                                    onPressedDetails: () {
+                                      print(
+                                          'this is trip id${MyTripData.tripId}');
+                                      Get.to(TripDetailView(
+                                          tripId: MyTripData.tripId));
+                                    },
                                     onPressedShipments: () {
                                       Get.to(TripAcceptedOrderView(
                                           tripId: MyTripData.tripId));

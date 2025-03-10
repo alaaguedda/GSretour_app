@@ -1,3 +1,4 @@
+import 'dart:ffi';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 
-import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
 import 'package:raynaa_app/app/providers/A%20driver/order_provider.dart';
 import 'package:raynaa_app/app/providers/A%20renter/renter_shipment_provider.dart';
@@ -32,9 +33,11 @@ class RenterShipmentController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    updateStartLocation();
     ShipmentScroll();
     myShipmentScroll();
     myShipmentNoTripScroll();
+    TripShipmentsScroll();
 
     updateShippingDate();
     ever(googleMapViewController.startSelectedLocation, (location) {
@@ -67,6 +70,10 @@ class RenterShipmentController extends GetxController {
     });
   }
 
+void updateStartLocation(){
+  startingWilayaId.value = googleMapViewController.startWilayaCode.value; // Set the initial value
+
+}
   var selectedDuration = Rxn<Duration>();
   var selectedDate = Rxn<DateTime>();
   var shipmentId = RxnInt();
@@ -228,6 +235,63 @@ class RenterShipmentController extends GetxController {
     });
   }
 
+/////////////////  FETCH TRIP SHIPMENTS //////////////////////////
+  ///
+  var currentPageTripShipments = 1;
+  RxBool onLoadingTripShipments = false.obs;
+  ScrollController TripShipmentsScrollController = ScrollController();
+
+  void TripShipmentsScroll() {
+    TripShipmentsScrollController.addListener(() {
+      double maxScroll = TripShipmentsScrollController.position.maxScrollExtent;
+      if (TripShipmentsScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingTripShipments()) {
+          if (currentPageTripShipments <
+              (fetchedTripShipmentsList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageTripShipments');
+            print(
+                'this is meta lastPage: ${fetchedTripShipmentsList()?.meta?.lastPage}');
+            currentPageTripShipments++;
+            fetchTripShipments(tripId.value!);
+          }
+        }
+      }
+    });
+  }
+
+  var tripId = RxnInt();
+  Rx<PaginationModel<ShipmentModel>?> fetchedTripShipmentsList =
+      PaginationModel<ShipmentModel>().obs;
+
+  Future<void> fetchTripShipments(int tripId) async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading TripShipments :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+    await RenterShipmentProvider()
+        .driverFetchTripShipmentsList(
+      tripId: tripId,
+      page: currentPageTripShipments,
+      onLoading: () => onLoadingTripShipments(true),
+      onFinal: () => onLoadingTripShipments(false),
+    )
+        .then((TripShipments) {
+      if (TripShipments != null) {
+        if (currentPageTripShipments == 1) {
+          fetchedTripShipmentsList(TripShipments);
+          print(
+              'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes  :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+        } else {
+          fetchedTripShipmentsList()?.data?.addAll(TripShipments.data ?? []);
+          fetchedTripShipmentsList.refresh();
+        }
+      } else {
+        print(
+            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+      }
+    });
+  }
+
+  ///
 ///////////////// FETCH MY SHIPMENT NO TRIP LOGIC /////////////////
 
   var currentPageMyShipmentNoTrip = 1;
@@ -343,6 +407,4 @@ class RenterShipmentController extends GetxController {
       }
     });
   }
-
-  
 }

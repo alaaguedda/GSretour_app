@@ -14,7 +14,7 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/trip_sammury_view.dart';
-import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 
@@ -213,26 +213,26 @@ class AddTripView extends StatelessWidget {
             SizedBox(
               height: 50.h,
             ),
-            AnimationAllDirection(
-              direction: Direction.down,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  placeHolderText(
-                      text: StringAssetsConstants.distance,
-                      fontSize: 20.sp,
-                      fontFamily: FontsFamilyAssetsConstants.bold),
-                  Obx((){return placeHolderText(
-                         text: tripController.distance.value
-                                  ?.toString() ??
-                              '0.0',
-                        fontSize: 20.sp,
-                        fontFamily: FontsFamilyAssetsConstants.bold);}
+            // AnimationAllDirection(
+            //   direction: Direction.down,
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.center,
+            //     children: [
+            //       placeHolderText(
+            //           text: StringAssetsConstants.distance,
+            //           fontSize: 20.sp,
+            //           fontFamily: FontsFamilyAssetsConstants.bold),
+            //       // Obx((){return placeHolderText(
+            //       //        text: tripController.distance.value
+            //       //                 ?.toString() ??
+            //       //             '0.0',
+            //       //       fontSize: 20.sp,
+            //       //       fontFamily: FontsFamilyAssetsConstants.bold);}
                     
-                  ),
-                ],
-              ),
-            ),
+            //       // ),
+            //     ],
+            //   ),
+            // ),
             SizedBox(
               height: 20.h,
             ),

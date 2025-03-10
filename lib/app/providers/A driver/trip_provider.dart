@@ -18,6 +18,36 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 
 class TripProvider {
+////////////////// FETCH TRIP DETAILS ///////////////////////////
+
+  Future<TripModel?> fetchTripDetails({
+  required int tripId,
+  required Function onLoading,
+  required Function onFinal,
+}) async {
+  ApiResponse? response = await HttpClientService.sendRequest(
+    endPoint: '/trip/get',
+    requestType: HttpRequestTypes.post,
+    onLoading: onLoading,
+    onFinal: onFinal,
+    data: dio.FormData.fromMap({'trip_id': tripId}),
+  );
+
+  if (response != null && response.body['status'] == 1) {
+    var responseData = response.body['data']; // Extract the main data object
+    if (responseData != null && responseData['data'] != null) {
+      List<dynamic> tripList = responseData['data']; // Get the actual list
+      if (tripList.isNotEmpty) {
+        print('🛠 Extracting first trip: ${tripList[0]}'); // Debugging
+        return TripModel.fromJson(tripList[0]);  // Parse the first trip
+      }
+    }
+  }
+  return null; // Handle empty list or unexpected response
+}
+
+
+//////////////////// SUBMIT TRIP ////////////////
   Future<bool> submitTrip({
     int? startingWilayaId,
     int? arrivalWilayaId,
@@ -72,11 +102,9 @@ class TripProvider {
     int? page,
     int? startingWilayaId,
     int? arrivalWilayaId,
-  
     required Function onLoading,
     required Function onFinal,
   }) async {
-    
     if (startingWilayaId != null) {
       print('Starting Wilaya ID ::::::::::: $startingWilayaId');
     }
@@ -91,8 +119,7 @@ class TripProvider {
         onFinal: () => onFinal(),
         data: dio.FormData.fromMap({
           'driver_id': await LocalStorageService.loadData(
-          key: StorageKeysConstants.userId, type: DataTypes.int),
-          
+              key: StorageKeysConstants.userId, type: DataTypes.int),
         }));
 
     print('API Response: ${response?.body}');

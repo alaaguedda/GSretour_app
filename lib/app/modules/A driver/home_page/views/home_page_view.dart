@@ -15,7 +15,7 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/add_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/transportation_type_view.dart';
-import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';

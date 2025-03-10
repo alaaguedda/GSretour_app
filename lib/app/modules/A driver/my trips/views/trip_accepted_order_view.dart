@@ -18,34 +18,35 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 
 class TripAcceptedOrderView extends StatelessWidget {
   final int tripId;
-  final OrderController tripAcceptedOrderController = Get.put(OrderController());
+  final RenterShipmentController tripShipmentsController = Get.put(RenterShipmentController());
 
   TripAcceptedOrderView({Key? key, required this.tripId}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    tripAcceptedOrderController.currentPageTripAcceptedOrder = 1;
-    tripAcceptedOrderController.tripId.value = tripId;
-    tripAcceptedOrderController
-        .fetchedTripAcceptedOrderList(PaginationModel<ShipmentModel>(data: []));
+    tripShipmentsController.currentPageTripShipments = 1;
+    tripShipmentsController.tripId.value = tripId;
+    tripShipmentsController
+        .fetchedTripShipmentsList(PaginationModel<ShipmentModel>(data: []));
 
-    tripAcceptedOrderController.fetchTripAcceptedOrder(tripId);
+    tripShipmentsController.fetchTripShipments(tripId);
     return Scaffold(
       backgroundColor: Colors.white,
       body: RefreshIndicator(
         color: MainColors.primaryColor,
         backgroundColor: MainColors.whiteColor,
         onRefresh: () async {
-          tripAcceptedOrderController
-              .fetchedTripAcceptedOrderList(PaginationModel<ShipmentModel>(data: []));
-          tripAcceptedOrderController.currentPageTripAcceptedOrder =
+          tripShipmentsController
+              .fetchedTripShipmentsList(PaginationModel<ShipmentModel>(data: []));
+          tripShipmentsController.currentPageTripShipments =
               1; // Reset to the first page if needed
 
           // Call the fetch function to load new data
-          tripAcceptedOrderController.fetchTripAcceptedOrder(tripId);
+          tripShipmentsController.fetchTripShipments(tripId);
         },
         child: Column(
           children: [
@@ -81,14 +82,14 @@ class TripAcceptedOrderView extends StatelessWidget {
             // Main Content
             Expanded(
               child: SingleChildScrollView(
-                controller: tripAcceptedOrderController.tripAcceptedOrderScrollController,
+                controller: tripShipmentsController.TripShipmentsScrollController,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Obx(() {
                       // Show shimmer list while loading (only on initial load)
-                      if (tripAcceptedOrderController.onLoadingTripAcceptedOrder.value &&
-                          tripAcceptedOrderController.currentPageTripAcceptedOrder == 1) {
+                      if (tripShipmentsController.onLoadingTripShipments.value &&
+                          tripShipmentsController.currentPageTripShipments == 1) {
                         print('we are fetching the accepted orders');
                         return Column(
                           children: [
@@ -103,11 +104,11 @@ class TripAcceptedOrderView extends StatelessWidget {
                       }
 
                       // If no Accepted Orders are available, display a message
-                      if (tripAcceptedOrderController
-                              .fetchedTripAcceptedOrderList()!
+                      if (tripShipmentsController
+                              .fetchedTripShipmentsList()!
                               .data!
                               .isEmpty &&
-                          !tripAcceptedOrderController.onLoadingTripAcceptedOrder.value) {
+                          !tripShipmentsController.onLoadingTripShipments.value) {
                         return Column(
                           children: [
                             SizedBox(height: 200.h),
@@ -134,13 +135,13 @@ class TripAcceptedOrderView extends StatelessWidget {
                                 true, // Prevents ListView from taking infinite space
                             physics:
                                 NeverScrollableScrollPhysics(), // Disable ListView scrolling
-                            itemCount: tripAcceptedOrderController
-                                .fetchedTripAcceptedOrderList()!
+                            itemCount: tripShipmentsController
+                                .fetchedTripShipmentsList()!
                                 .data!
                                 .length,
                             itemBuilder: (context, index) {
-                              final tripAcceptedShipmentData = tripAcceptedOrderController
-                                  .fetchedTripAcceptedOrderList()!
+                              final tripAcceptedShipmentData = tripShipmentsController
+                                  .fetchedTripShipmentsList()!
                                   .data![index];
                               return Padding(
                                 padding: EdgeInsets.only(bottom: 10.h),
@@ -157,8 +158,8 @@ class TripAcceptedOrderView extends StatelessWidget {
                           ),
 
                           // Show loading spinner at the bottom when fetching more data
-                          if (tripAcceptedOrderController.onLoadingTripAcceptedOrder.value &&
-                              tripAcceptedOrderController.currentPageTripAcceptedOrder > 1)
+                          if (tripShipmentsController.onLoadingTripShipments.value &&
+                              tripShipmentsController.currentPageTripShipments > 1)
                             Padding(
                               padding: EdgeInsets.only(top: 16.h),
                               child: Center(child: WaitAnimation()),

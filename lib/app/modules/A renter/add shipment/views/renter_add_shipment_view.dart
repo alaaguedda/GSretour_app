@@ -20,7 +20,7 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 import 'package:raynaa_app/app/models/truck_model.dart';
-import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
@@ -134,7 +134,10 @@ class RenterAddShipmentView extends StatelessWidget {
                               ),
                               onTap: () {
                                 googleMapViewController.locationType.value =
-                                    0; // Set type to start location
+                                    0; 
+                                      googleMapViewController.initialPosition =
+                              googleMapViewController.startSelectedLocation
+                                  .value;// Set type to start location
                                 Get.to(() => GoogleMapView());
                               },
                             ),
@@ -211,7 +214,10 @@ class RenterAddShipmentView extends StatelessWidget {
                               ),
                               onTap: () {
                                 googleMapViewController.locationType.value =
-                                    1; // Set type to end location
+                                    1;
+                                      googleMapViewController.initialPosition =
+                              googleMapViewController.endSelectedLocation
+                                  .value; // Set type to end location
                                 Get.to(() => GoogleMapView());
                               },
                             ),

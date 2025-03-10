@@ -35,26 +35,6 @@ class GoogleMapViewController extends GetxController {
   var startWilayaCode = RxnInt();
   var endWilayaCode = RxnInt();
 
-  RxString startLocationText = ''.obs;
-  RxString endLocationText = ''.obs;
-
-  // Update these variables instead of directly updating the TextEditingController
-  void updateLocationText() {
-    if (locationType.value == 0) {
-      if (isFetchingLocation.value || isLoadingStartAdress.value) {
-        startLocationText.value = 'جاري البحث...';
-      } else {
-        startLocationText.value = startLocationController.text;
-      }
-    } else {
-      if (isFetchingLocation.value || isLoadingEndAdress.value) {
-        endLocationText.value = 'جاري البحث...';
-      } else {
-        endLocationText.value = endLocationController.text;
-      }
-    }
-  }
-
   BitmapDescriptor? customIcon;
 
   // Function to close the popup
@@ -62,7 +42,13 @@ class GoogleMapViewController extends GetxController {
     isPopupVisible.value = false;
   }
 
-  
+  Future<void> loadCustomMarker() async {
+    customIcon = await BitmapDescriptor.fromAssetImage(
+      ImageConfiguration(),
+      IconsConstatns.usaCircle,
+    );
+    update(); // This is GetX's equivalent of setState()
+  }
 
   var price = RxnDouble();
   void updatePrice(double distanceKm) {
@@ -94,6 +80,7 @@ class GoogleMapViewController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    loadCustomMarker();
     determinePosition();
   }
 
@@ -103,9 +90,11 @@ class GoogleMapViewController extends GetxController {
       Position position = await Geolocator.getCurrentPosition();
       initialPosition = LatLng(position.latitude, position.longitude);
       isFetchingLocation.value = false;
-      locationType.value == 0
-          ? startSelectedLocation.value = initialPosition
-          : {};
+      if (locationType.value == 0) {
+        startSelectedLocation.value = initialPosition;
+        fetchAddress(startSelectedLocation.value!);
+      }
+
       selectedLocation.value = initialPosition;
       mapController?.animateCamera(CameraUpdate.newLatLng(initialPosition!));
       await fetchAddress(initialPosition!);
@@ -115,27 +104,40 @@ class GoogleMapViewController extends GetxController {
       print('Failed to fetch position: $e');
       isFetchingLocation.value = false;
     }
-    updateLocationText();
   }
 
   var startCodePostal = RxnString();
   var endCodePostal = RxnString();
+
   Future<void> fetchAddress(LatLng location) async {
+    print("Fetching address for: ${location.latitude}, ${location.longitude}");
     polylines.clear();
+
     if (locationType.value == 0) {
       isLoadingStartAdress.value = true;
       startCodePostal.value = null;
+      print("Start address loading...");
     } else {
       isLoadingEndAdress.value = true;
       endCodePostal.value = null;
+      print("End address loading...");
     }
 
     final String url =
         'https://nominatim.openstreetmap.org/reverse?format=json&lat=${location.latitude}&lon=${location.longitude}&accept-language=${Get.locale?.languageCode}';
+    print("Fetching from URL: $url");
+
     try {
-      final response = await http.get(Uri.parse(url));
+      final response = await http.get(
+        Uri.parse(url),
+        headers: {'User-Agent': 'GSretour (alaarodri10@gmail.com)'},
+      );
+      print("Response received with status: ${response.statusCode}");
+
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
+        print("Response data: $data");
+
         String? baladia =
             data['address']['suburb'] ?? data['address']['neighbourhood'];
         String? city = data['address']['city'] ??
@@ -144,132 +146,128 @@ class GoogleMapViewController extends GetxController {
         String? country = data['address']['country'];
         String? postalCode = data['address']['postcode'];
 
-        // Stop if the location is not in Algeria
+        print(
+            "Parsed Address: Baladia: $baladia, City: $city, Country: $country, PostalCode: $postalCode");
+
         if (country == null ||
             (Get.locale?.languageCode == 'ar'
                 ? country.toLowerCase() != "الجزائر"
                 : (Get.locale?.languageCode == 'fr'
                     ? country.toLowerCase() != "algérie"
                     : country.toLowerCase() != "algeria"))) {
+          print("Invalid location, not in Algeria.");
           SnackBarCustom(
             title: "Invalid Location",
             message: "Location must be in Algeria",
           ).show();
-          if (locationType.value == 0) {
-            isLoadingStartAdress.value = false;
-          } else {
-            isLoadingEndAdress.value = false;
-          }
-          return; // Exit the function
+          isLoadingStartAdress.value = false;
+          isLoadingEndAdress.value = false;
+          return;
         }
 
-        // If postalCode is null, try to fetch the nearest one
         if (postalCode == null) {
+          print("Postal code not found, fetching nearest postal code...");
           postalCode = await fetchNearestPostalCode(location);
         }
 
-        // If postalCode is still null after fetching the nearest one, show a snackbar and return
         if (postalCode == null) {
+          print("Failed to find nearest postal code.");
           SnackBarCustom(
             title: StringAssetsConstants.locationError,
             message: StringAssetsConstants.pleaseSelectLocationNearCeties,
           ).show();
-          if (locationType.value == 0) {
-            isLoadingStartAdress.value = false;
-          } else {
-            isLoadingEndAdress.value = false;
-          }
-          return; // Exit the function without updating variables
+          isLoadingStartAdress.value = false;
+          isLoadingEndAdress.value = false;
+          return;
         }
 
-        // Format the address
         selectedAddress.value = _formatAddress(baladia, city, country);
         locationController.text = selectedAddress.value;
+        print("Formatted Address: ${selectedAddress.value}");
 
-        // Update variables based on location type
         if (locationType.value == 0) {
           startWilaya.value = city;
           startLocationController.text = selectedAddress.value;
           startCodePostal.value = postalCode;
+          print(
+              "Start Wilaya: $city, Start Postal Code: ${startCodePostal.value}");
+
           if (postalCode.length >= 2) {
             startWilayaCode.value =
                 int.tryParse(postalCode.substring(0, 2)) ?? 0;
-           
+            print("Start Wilaya Code: ${startWilayaCode.value}");
           }
         } else {
           endWilaya.value = city;
           endLocationController.text = selectedAddress.value;
           endCodePostal.value = postalCode;
+          print("End Wilaya: $city, End Postal Code: $postalCode");
+
           if (postalCode.length >= 2) {
             endWilayaCode.value = int.tryParse(postalCode.substring(0, 2)) ?? 0;
-           
+            print("End Wilaya Code: ${endWilayaCode.value}");
           }
         }
 
-        if (locationType.value == 0) {
-          isLoadingStartAdress.value = false;
-        } else {
-          isLoadingEndAdress.value = false;
-        }
+        isLoadingStartAdress.value = false;
+        isLoadingEndAdress.value = false;
+        print("Address fetching complete, drawing polylines...");
         drawPolylines();
       } else {
+        print("Failed to fetch address, setting default message.");
         selectedAddress.value = 'Address not found';
-        if (locationType.value == 0) {
-          isLoadingStartAdress.value = false;
-        } else {
-          isLoadingEndAdress.value = false;
-        }
-      }
-    } catch (e) {
-      selectedAddress.value = 'Failed to fetch address';
-      if (locationType.value == 0) {
         isLoadingStartAdress.value = false;
-      } else {
         isLoadingEndAdress.value = false;
       }
+    } catch (e) {
+      print("Error fetching address: $e");
+      selectedAddress.value = 'Failed to fetch address';
+      isLoadingStartAdress.value = false;
+      isLoadingEndAdress.value = false;
     }
-    updateLocationText();
   }
 
   Future<String?> fetchNearestPostalCode(LatLng location) async {
-    // Define a radius in meters (50 km)
+    print("Attempting to fetch nearest postal code...");
+
     double radiusInMeters = 50000;
+    double radiusInDegrees = radiusInMeters / 111000;
 
-    // Convert radius from meters to degrees
-    double radiusInDegrees = radiusInMeters / 111000; // Approximate conversion
-
-    // Define four directional shifts
     List<LatLng> directions = [
-      LatLng(location.latitude,
-          location.longitude - radiusInDegrees), // Left (West)
-      LatLng(location.latitude,
-          location.longitude + radiusInDegrees), // Right (East)
-      LatLng(location.latitude + radiusInDegrees,
-          location.longitude), // Top (North)
-      LatLng(location.latitude - radiusInDegrees,
-          location.longitude), // Bottom (South)
+      LatLng(location.latitude, location.longitude - radiusInDegrees),
+      LatLng(location.latitude, location.longitude + radiusInDegrees),
+      LatLng(location.latitude + radiusInDegrees, location.longitude),
+      LatLng(location.latitude - radiusInDegrees, location.longitude),
     ];
 
     for (LatLng newLocation in directions) {
       final String url =
           'https://nominatim.openstreetmap.org/reverse?format=json&lat=${newLocation.latitude}&lon=${newLocation.longitude}&accept-language=ar';
+      print(
+          "Trying alternative location: ${newLocation.latitude}, ${newLocation.longitude}");
 
       try {
         final response = await http.get(Uri.parse(url));
+        print("Response status: ${response.statusCode}");
+
         if (response.statusCode == 200) {
           final data = json.decode(response.body);
+          print("Response data: $data");
+
           String? postalCode = data['address']['postcode'];
           if (postalCode != null) {
-            return postalCode; // Return the first valid postal code found
+            print("Found nearest postal code: $postalCode");
+            return postalCode;
           }
         }
       } catch (e) {
         print(
-            'Error fetching postal code at ${newLocation.latitude}, ${newLocation.longitude}: $e');
+            "Error fetching postal code at ${newLocation.latitude}, ${newLocation.longitude}: $e");
       }
     }
 
-    return null; // Return null if no postal code is found after all attempts
+    print("No postal code found in nearby areas.");
+    return null;
   }
 
   String _formatAddress(String? baladia, String? city, String? country) {
@@ -277,7 +275,9 @@ class GoogleMapViewController extends GetxController {
     if (baladia != null) parts.add(baladia);
     if (city != null) parts.add(city);
     if (country != null) parts.add(country);
-    return parts.join(', ');
+    String formattedAddress = parts.join(', ');
+    print("Formatted Address: $formattedAddress");
+    return formattedAddress;
   }
 
   Future<void> searchLocation(String query) async {
@@ -305,19 +305,6 @@ class GoogleMapViewController extends GetxController {
     // Clear previous polylines immediately
     polylines.clear();
 
-    // Show a temporary animated loading polyline
-    polylines.add(
-      Polyline(
-        polylineId: PolylineId('loading'),
-        points: [start, end], // A simple line between start and end
-        color: Colors.grey.withOpacity(0.5),
-        width: 4,
-        patterns: [PatternItem.dash(10), PatternItem.gap(10)],
-        geodesic: true,
-        visible: true,
-      ),
-    );
-
     onFetchingDistance.value = true;
 
     try {
@@ -326,6 +313,7 @@ class GoogleMapViewController extends GetxController {
         final String url =
             'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?overview=full';
 
+        print("Fetching route from: $start to $end");
         final response = await http.get(Uri.parse(url));
 
         if (response.statusCode == 200) {
@@ -335,15 +323,25 @@ class GoogleMapViewController extends GetxController {
           if (routes.isNotEmpty) {
             distance.value =
                 double.parse((routes[0]['distance'] / 1000).toStringAsFixed(1));
-            price.value = calculateTripPrice(distance.value);
+
             final String encodedPolyline = routes[0]['geometry'];
             final List<LatLng> routePoints = decodePolyline(encodedPolyline);
+            price.value = calculateTripPrice(distance.value);
+            // Directly set the polylines in one shot without animation
+            polylines.add(
+              Polyline(
+                polylineId: PolylineId('route'),
+                points: routePoints,
+                color: MainColors.primaryColor,
+                width: 4,
+                patterns: [PatternItem.dash(20), PatternItem.gap(10)],
+                geodesic: true,
+                zIndex: 1,
+                visible: true,
+              ),
+            );
 
-            // Clear the temporary loading polyline
-            polylines.clear();
-
-            // Animate polyline drawing dynamically
-            animatePolylineDrawing(routePoints);
+            print("Route drawn with ${routePoints.length} points.");
           }
         } else {
           throw Exception('Failed to load route');

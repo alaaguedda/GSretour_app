@@ -22,7 +22,7 @@ import 'package:raynaa_app/app/modules/A%20renter/seek%20help/renter_seek_help_v
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/add_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/transportation_type_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/vehical_type_view.dart';
-import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/my_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_view.dart';
@@ -37,8 +37,8 @@ class RenterHomePageView extends StatelessWidget {
     final TripController tripController = Get.put(TripController());
     final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
-  final RenterGoogleMapController googleMapViewController =
-      Get.put(RenterGoogleMapController());
+  // final GoogleMapViewController googleMapViewController =
+  //     Get.put(GoogleMapViewController());
   final FirebaseRealTimeService firebaseRealTimeService = FirebaseRealTimeService();
   RenterHomePageView({
     Key? key,

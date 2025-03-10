@@ -23,6 +23,7 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_accepted
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_pending_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_details_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/orders/views/trip_detail_view.dart';
 
 class OrdersView extends GetView<HomeController> {
   final TripController tripController = Get.put(TripController());
@@ -136,7 +137,9 @@ class OrdersView extends GetView<HomeController> {
                                   child: MyTripComponent(
                                     tripData: MyTripData,
                                     state: MyTripData.status,
-                                    onPressedDetails: () {},
+                                    onPressedDetails: () {
+                                      Get.to(TripDetailView(tripId:MyTripData.tripId ,));
+                                    },
                                     onPressedShipments: () {
                                       Get.to(TripAcceptedOrderView(
                                           tripId: MyTripData.tripId));

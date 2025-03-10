@@ -138,6 +138,36 @@ Future<PaginationModel<ShipmentModel>?> driverFetchBookmarkedShipmentList({
   }
 
 
+Future<PaginationModel<ShipmentModel>?> driverFetchTripShipmentsList({
+    int? page,
+    int? tripId,
+    
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+   
+
+    ApiResponse? response = await HttpClientService.sendRequest(
+        endPoint: '/shipment/get?page=$page',
+        requestType: HttpRequestTypes.post,
+        onLoading: () => onLoading(),
+        onFinal: () => onFinal(),
+        data: dio.FormData.fromMap({
+          'trip_id':tripId,
+        }));
+
+    print('API Response: ${response?.body}');
+
+    if (response != null && response.body['data'] != null) {
+      print('Fetching Shipment list...');
+      return PaginationModel.fromJson(
+          response.body['data'], ShipmentModel.fromJson);
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
+  }
+
   /////////////////////////////////////
 
   Future<bool> UpdateShipmentRenter({

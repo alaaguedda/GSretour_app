@@ -10,7 +10,7 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
-import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
 import 'package:raynaa_app/app/providers/A%20driver/trip_provider.dart';
 import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
@@ -81,6 +81,61 @@ class TripController extends GetxController {
       distance.value = dist;
     });
   }
+
+
+
+////////////////// FETCH TRIP DETAILS /////////////////
+RxBool onLoadingTripDetail = false.obs;
+Rx<TripModel?> currentTripDetail = Rx<TripModel?>(null);
+
+Future<void> fetchTripDetail(int tripId) async {
+    try {
+      onLoadingTripDetail.value = true; // Start loading
+      print('Fetching trip Detail data...');
+
+      final fetchedTripDetails = await TripProvider().fetchTripDetails(
+        tripId: tripId,
+        onLoading: () {
+          onLoadingTripDetail(true);
+          print('trip detail fetch in progress...');
+        },
+        onFinal: () {
+          onLoadingTripDetail(false);
+          print('trip detail fetch process completed.');
+        },
+      );
+
+      if (fetchedTripDetails != null) {
+        print('✅ trip Detail fetched successfully: $fetchedTripDetails');
+
+        // Print some trip data
+        print('Trip ID: ${fetchedTripDetails.tripId}');
+        print('Starting Wilaya: ${fetchedTripDetails.startingWilaya}');
+        print('Arrival Wilaya: ${fetchedTripDetails.arrivalWilaya}');
+        print('Status: ${fetchedTripDetails.status}');
+        print('Distance: ${fetchedTripDetails.distance}');
+        print('Starts At: ${fetchedTripDetails.startsAt}');
+        print('Created At: ${fetchedTripDetails.createdAt}');
+
+        // ✅ Ensure role updates before navigation logic
+        currentTripDetail.value = fetchedTripDetails;
+        print('✅ Updated currentTripDetail: ${currentTripDetail.value}');
+      } else {
+        print('⚠️ No trip data received from API.');
+      }
+    } catch (error, stackTrace) {
+      print('❌ Error fetching trip: $error');
+      print('📌 Stack trace: $stackTrace');
+    } finally {
+      onLoadingTripDetail.value = false; // End loading
+    }
+}
+
+
+
+
+
+
 
   var currentPageMyTrip = 1;
   RxBool onLoadingMyTrip = false.obs;
