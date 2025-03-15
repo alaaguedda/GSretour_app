@@ -13,6 +13,7 @@ class TripModel {
   final double startingPointLatitude;
   final double arrivalPointLongitude;
   final double arrivalPointLatitude;
+  final bool isBookmarked;
   final TruckModel? truck;
   final double distance;
   final String status;
@@ -36,6 +37,7 @@ class TripModel {
     required this.startingPointLatitude,
     required this.arrivalPointLongitude,
     required this.arrivalPointLatitude,
+    required this.isBookmarked,
     this.truck,
     required this.status,
     required this.distance,
@@ -62,6 +64,7 @@ class TripModel {
       arrivalWilaya: json['arrival_wilaya'] ?? '',
       startingWilayaId: json['starting_wilaya_id'] ?? 0,
       arrivalWilayaId: json['arrival_wilaya_id'] ?? 0,
+      isBookmarked: json['is_favored'] ?? 0,
       startingPointLongitude: parseDouble(json['starting_point_longitude']),
       startingPointLatitude: parseDouble(json['starting_point_latitude']),
       arrivalPointLongitude: parseDouble(json['arrival_point_longitude']),

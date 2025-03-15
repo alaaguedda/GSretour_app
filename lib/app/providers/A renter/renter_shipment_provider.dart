@@ -14,8 +14,6 @@ import 'package:raynaa_app/app/models/shipment_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 
 class RenterShipmentProvider {
-  /////////////////////
-  ///
   // Future<bool> LinkShipmentWithTrip({
   //   int? shipmentId,
   //   int? TripId,
@@ -37,14 +35,7 @@ class RenterShipmentProvider {
   //   return response?.body != null;
   // }
 
-  ///
-  ///
-  ///
-  ///
-  ///
-  ///
-  ///
-  Future<bool> submitShipmentRenter({ 
+  Future<bool> submitShipmentRenter({
     int? startingWilayaId,
     int? arrivalWilayaId,
     double? startingPointLongitude,
@@ -53,8 +44,8 @@ class RenterShipmentProvider {
     double? arrivalPointLatitude,
     double? distance,
     String? shippingDate,
-    int? truckTypeId, 
-    int? shipmentTypeId, 
+    int? truckTypeId,
+    int? shipmentTypeId,
     int? waitingHours, // Added
     double? price, // Added
     int? weight, // Added
@@ -99,61 +90,49 @@ class RenterShipmentProvider {
     return response?.body != null;
   }
 
-
 ////////////// DRIVER FETCH SHIPMENT LIST ///////////////////////
 
-Future<PaginationModel<ShipmentModel>?> driverFetchBookmarkedShipmentList({
+  Future<PaginationModel<ShipmentModel>?> driverFetchBookmarkedShipmentList({
     int? page,
-    int? startingWilayaId,
-    int? arrivalWilayaId,
     required Function onLoading,
     required Function onFinal,
   }) async {
-    if (startingWilayaId != null) {
-      print('Starting Wilaya ID ::::::::::: $startingWilayaId');
-    }
-    if (arrivalWilayaId != null) {
-      print('Arrival Wilaya ID ::::::::::: $arrivalWilayaId');
-    }
-
     ApiResponse? response = await HttpClientService.sendRequest(
-        endPoint: '/favorite/get?page=$page',
-        requestType: HttpRequestTypes.get,
-        onLoading: () => onLoading(),
-        onFinal: () => onFinal(),
-        data: dio.FormData.fromMap({
-          
-        }));
+      endPoint: '/favorite/get?page=$page',
+      requestType: HttpRequestTypes.get,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+    );
 
     print('API Response: ${response?.body}');
 
-    if (response != null && response.body['data'] != null) {
+    if (response == null || response.body == null) {
+      print('API response is null.');
+      return null;
+    }
+    if (response != null) {
       print('Fetching Shipment list...');
       return PaginationModel.fromJson(
-          response.body['data'], ShipmentModel.fromJson);
+          {'data': response.body['data']}, ShipmentModel.fromJson);
     } else {
       print('API Response Message ::::::::::: ${response?.body['message']}');
       return null;
     }
   }
 
-
-Future<PaginationModel<ShipmentModel>?> driverFetchTripShipmentsList({
+  Future<PaginationModel<ShipmentModel>?> driverFetchTripShipmentsList({
     int? page,
     int? tripId,
-    
     required Function onLoading,
     required Function onFinal,
   }) async {
-   
-
     ApiResponse? response = await HttpClientService.sendRequest(
         endPoint: '/shipment/get?page=$page',
         requestType: HttpRequestTypes.post,
         onLoading: () => onLoading(),
         onFinal: () => onFinal(),
         data: dio.FormData.fromMap({
-          'trip_id':tripId,
+          'trip_id': tripId,
         }));
 
     print('API Response: ${response?.body}');
@@ -167,6 +146,37 @@ Future<PaginationModel<ShipmentModel>?> driverFetchTripShipmentsList({
       return null;
     }
   }
+
+  ////////////////////////// FETCH FILTERED SHIPMENT ///////////////
+  Future<PaginationModel<ShipmentModel>?> fetchFilteredShipments({
+  int? page,
+  int? startingWilayaCode,
+  int? arrivalWilayaCode,
+  required Function onLoading,
+  required Function onFinal,
+}) async {
+  ApiResponse? response = await HttpClientService.sendRequest(
+    endPoint: '/shipment/get?page=$page',
+    requestType: HttpRequestTypes.post,
+    onLoading: () => onLoading(),
+    onFinal: () => onFinal(),
+    data: dio.FormData.fromMap({
+      if (startingWilayaCode != null) 'starting_wilaya_id': startingWilayaCode,
+      if (arrivalWilayaCode != null) 'arrival_wilaya_id': arrivalWilayaCode,
+    }),
+  );
+
+  print('API Response: ${response?.body}');
+
+  if (response != null && response.body['data'] != null) {
+    print('Fetching Shipment list...');
+    return PaginationModel.fromJson(
+        response.body['data'], ShipmentModel.fromJson);
+  } else {
+    print('API Response Message ::::::::::: ${response?.body['message']}');
+    return null;
+  }
+}
 
   /////////////////////////////////////
 
@@ -228,9 +238,7 @@ Future<PaginationModel<ShipmentModel>?> driverFetchTripShipmentsList({
         requestType: HttpRequestTypes.post,
         onLoading: () => onLoading(),
         onFinal: () => onFinal(),
-        data: dio.FormData.fromMap({
-          
-        }));
+        data: dio.FormData.fromMap({}));
 
     print('API Response: ${response?.body}');
 
@@ -244,14 +252,11 @@ Future<PaginationModel<ShipmentModel>?> driverFetchTripShipmentsList({
     }
   }
 
-  Future<PaginationModel<ShipmentModel>?>  fetchMyShipmentListRenter({
-    
+  Future<PaginationModel<ShipmentModel>?> fetchMyShipmentListRenter({
     int? page,
-    
     required Function onLoading,
     required Function onFinal,
   }) async {
-   
     ;
 
     ApiResponse? response = await HttpClientService.sendRequest(
@@ -260,9 +265,9 @@ Future<PaginationModel<ShipmentModel>?> driverFetchTripShipmentsList({
         onLoading: () => onLoading(),
         onFinal: () => onFinal(),
         data: dio.FormData.fromMap({
-         'renter_id': await LocalStorageService.loadData(
-          key: StorageKeysConstants.userId, type: DataTypes.int),
-          'has_trip':"yes",
+          'renter_id': await LocalStorageService.loadData(
+              key: StorageKeysConstants.userId, type: DataTypes.int),
+          'has_trip': "yes",
         }));
     print('API Response: ${response?.body}');
     if (response != null && response.body['data'] != null) {
@@ -297,46 +302,39 @@ Future<PaginationModel<ShipmentModel>?> driverFetchTripShipmentsList({
     }
   }
 
-
   //////////////// FETCH SHIPMENT NO TRIP /////////////////////////
-  
 
   Future<PaginationModel<ShipmentModel>?> fetchMyShipmentNoTripListRenter({
-  int? page,
-  required Function onLoading,
-  required Function onFinal,
-}) async {
-  ApiResponse? response = await HttpClientService.sendRequest(
-    endPoint: '/shipment/get?page=$page',
-    requestType: HttpRequestTypes.post,
-    onLoading: () => onLoading(),
-    onFinal: () => onFinal(),
-    data: dio.FormData.fromMap({
-      'renter_id': await LocalStorageService.loadData(
-          key: StorageKeysConstants.userId, type: DataTypes.int),
-      'has_trip': "no",
-    }),
-  );
-  print('API Response: ${response?.body}');
-  if (response != null && response.body['data'] != null) {
-    print('Fetching MY ShipmentNoTrip list...');
-    return PaginationModel.fromJson(
-        response.body['data'], ShipmentModel.fromJson);
-  } else {
-    print('API Response Message ::::::::::: ${response?.body['message']}');
-    return null;
+    int? page,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/shipment/get?page=$page',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        'renter_id': await LocalStorageService.loadData(
+            key: StorageKeysConstants.userId, type: DataTypes.int),
+        'has_trip': "no",
+      }),
+    );
+    print('API Response: ${response?.body}');
+    if (response != null && response.body['data'] != null) {
+      print('Fetching MY ShipmentNoTrip list...');
+      return PaginationModel.fromJson(
+          response.body['data'], ShipmentModel.fromJson);
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
   }
-}
-
-
-
 
   ////////////////// fetch shipment Type ///////////////////////
-  
 
   Future<PaginationModel<ShipmentTypeModel>?> fetchShipmentType({
     int? page,
-    
     int? subCategory,
     required Function onLoading,
     required Function onFinal,
@@ -346,10 +344,7 @@ Future<PaginationModel<ShipmentModel>?> driverFetchTripShipmentsList({
         requestType: HttpRequestTypes.post,
         onLoading: () => onLoading(),
         onFinal: () => onFinal(),
-        data: dio.FormData.fromMap({
-          
-          
-        }));
+        data: dio.FormData.fromMap({}));
     print('API Response: ${response?.body}');
     if (response != null && response.body['data'] != null) {
       return PaginationModel.fromJson(
@@ -360,5 +355,4 @@ Future<PaginationModel<ShipmentModel>?> driverFetchTripShipmentsList({
       return null;
     }
   }
-
 }

@@ -22,6 +22,7 @@ class ShipmentModel {
   final DateTime shippingDate;
   final String shippingDateOnly;
   final String shippingTimeOnly;
+  final bool? bookmarked;
   final int truckTypeId;
   final int shipmentTypeId;
   final String status;
@@ -41,6 +42,7 @@ class ShipmentModel {
     required this.startingPointLatitude,
     required this.arrivalPointLongitude,
     required this.arrivalPointLatitude,
+     this.bookmarked,
     required this.price,
     required this.distance,
     required this.weight,
@@ -86,6 +88,7 @@ class ShipmentModel {
       arrivalWilaya: json['arrival_wilaya'] ?? '',
       startingWilayaId: json['starting_wilaya_id'] ?? 0,
       arrivalWilayaId: json['arrival_wilaya_id'] ?? 0,
+      bookmarked: json['is_favored'] ?? false,
       startingPointLongitude: parseDouble(json['starting_point_longitude']),
       startingPointLatitude: parseDouble(json['starting_point_latitude']),
       arrivalPointLongitude: parseDouble(json['arrival_point_longitude']),

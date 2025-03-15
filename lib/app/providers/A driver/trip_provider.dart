@@ -21,31 +21,28 @@ class TripProvider {
 ////////////////// FETCH TRIP DETAILS ///////////////////////////
 
   Future<TripModel?> fetchTripDetails({
-  required int tripId,
-  required Function onLoading,
-  required Function onFinal,
-}) async {
-  ApiResponse? response = await HttpClientService.sendRequest(
-    endPoint: '/trip/get',
-    requestType: HttpRequestTypes.post,
-    onLoading: onLoading,
-    onFinal: onFinal,
-    data: dio.FormData.fromMap({'trip_id': tripId}),
-  );
+    required int tripId,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/trip/get',
+      requestType: HttpRequestTypes.post,
+      onLoading: onLoading,
+      onFinal: onFinal,
+      data: dio.FormData.fromMap({'id': tripId}),
+    );
 
-  if (response != null && response.body['status'] == 1) {
-    var responseData = response.body['data']; // Extract the main data object
-    if (responseData != null && responseData['data'] != null) {
-      List<dynamic> tripList = responseData['data']; // Get the actual list
-      if (tripList.isNotEmpty) {
-        print('🛠 Extracting first trip: ${tripList[0]}'); // Debugging
-        return TripModel.fromJson(tripList[0]);  // Parse the first trip
+    if (response != null && response.body['status'] == 1) {
+      var responseData = response.body['data']; // Extract the main data object
+      if (responseData != null) {
+        print('🛠 Extracting trip data: $responseData'); // Debugging
+        return TripModel.fromJson(
+            responseData); // Parse the trip object directly
       }
     }
+    return null;
   }
-  return null; // Handle empty list or unexpected response
-}
-
 
 //////////////////// SUBMIT TRIP ////////////////
   Future<bool> submitTrip({
@@ -80,6 +77,37 @@ class TripProvider {
         'distance': distance,
         'starts_at': startsAt,
       }),
+    );
+
+    print('Trip response::: ${response?.body}');
+
+    if (response?.statusCode == 200 || response?.statusCode == 201) {
+      return true;
+    } else {
+      String errorMessage = response?.message ?? 'An unexpected error occurred';
+
+      SnackBarCustom(
+        title: StringAssetsConstants.inputError,
+        message: errorMessage,
+      ).show();
+
+      return false;
+    }
+  }
+
+  //////////////////////// Update Trip Status /////////////////////
+  Future<bool> updateTrip({
+    int? tripId,
+    String? newStatus,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/trip/update',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({'id': tripId, 'status': newStatus}),
     );
 
     print('Trip response::: ${response?.body}');
@@ -134,6 +162,7 @@ class TripProvider {
     }
   }
 
+//////////////// FETCH NORMAL TRIP LIST ///////////////////////
   Future<PaginationModel<TripModel>?> fetchTripList({
     int? page,
     int? startingWilayaId,
@@ -164,6 +193,36 @@ class TripProvider {
       print('Fetching trip list...');
       return PaginationModel.fromJson(
           response.body['data'], TripModel.fromJson);
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
+  }
+
+  /////////////////////// FETCH TRIP BOOKMARK ///////////////////////
+  ///
+  Future<PaginationModel<TripModel>?> renterFetchBookmarkedTripList({
+    int? page,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+        endPoint: '/favorite/get?page=$page',
+        requestType: HttpRequestTypes.get,
+        onLoading: () => onLoading(),
+        onFinal: () => onFinal(),
+        );
+
+    print('API Response printed: ${response?.body}');
+
+    if (response == null || response.body == null) {
+      print('API response is null.');
+      return null;
+    }
+    if (response != null) {
+      print('Fetching Shipment list...');
+      return PaginationModel.fromJson(
+          {'data': response.body['data']}, TripModel.fromJson);
     } else {
       print('API Response Message ::::::::::: ${response?.body['message']}');
       return null;

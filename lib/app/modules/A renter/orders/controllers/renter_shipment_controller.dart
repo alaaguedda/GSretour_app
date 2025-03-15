@@ -38,6 +38,7 @@ class RenterShipmentController extends GetxController {
     myShipmentScroll();
     myShipmentNoTripScroll();
     TripShipmentsScroll();
+    filteredShipmentScroll();
 
     updateShippingDate();
     ever(googleMapViewController.startSelectedLocation, (location) {
@@ -70,10 +71,11 @@ class RenterShipmentController extends GetxController {
     });
   }
 
-void updateStartLocation(){
-  startingWilayaId.value = googleMapViewController.startWilayaCode.value; // Set the initial value
+  void updateStartLocation() {
+    startingWilayaId.value =
+        googleMapViewController.startWilayaCode.value; // Set the initial value
+  }
 
-}
   var selectedDuration = Rxn<Duration>();
   var selectedDate = Rxn<DateTime>();
   var shipmentId = RxnInt();
@@ -171,6 +173,62 @@ void updateStartLocation(){
         } else {
           fetchedShipmentList()?.data?.addAll(Shipment.data ?? []);
           fetchedShipmentList.refresh();
+        }
+      } else {
+        print(
+            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+      }
+    });
+  }
+
+//////////////////// FILTERED SHIPMENT LOGIC //////////////
+  var currentPageFilteredShipment = 1;
+  RxBool onLoadingFilteredShipment = false.obs;
+  ScrollController filteredShipmentScrollController = ScrollController();
+
+  void filteredShipmentScroll() {
+    filteredShipmentScrollController.addListener(() {
+      double maxScroll =
+          filteredShipmentScrollController.position.maxScrollExtent;
+      if (filteredShipmentScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingFilteredShipment()) {
+          if (currentPageFilteredShipment <
+              (fetchedFilteredShipmentList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageFilteredShipment');
+            print(
+                'this is meta lastPage: ${fetchedFilteredShipmentList()?.meta?.lastPage}');
+            currentPageFilteredShipment++;
+            fetchFilteredShipments();
+          }
+        }
+      }
+    });
+  }
+
+  Rx<PaginationModel<ShipmentModel>?> fetchedFilteredShipmentList =
+      PaginationModel<ShipmentModel>().obs;
+
+  Future<void> fetchFilteredShipments() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading Filtered Shipments :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+    await RenterShipmentProvider()
+        .fetchFilteredShipments(
+      page: currentPageFilteredShipment,
+      startingWilayaCode: startingWilayaId.value,
+      arrivalWilayaCode: arrivalWilayaId.value,
+      onLoading: () => onLoadingFilteredShipment(true),
+      onFinal: () => onLoadingFilteredShipment(false),
+    )
+        .then((Shipment) {
+      if (Shipment != null) {
+        if (currentPageFilteredShipment == 1) {
+          fetchedFilteredShipmentList(Shipment);
+          print(
+              'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+        } else {
+          fetchedFilteredShipmentList()?.data?.addAll(Shipment.data ?? []);
+          fetchedFilteredShipmentList.refresh();
         }
       } else {
         print(
@@ -404,6 +462,61 @@ void updateStartLocation(){
       } else {
         print(
             'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+      }
+    });
+  }
+
+  ///////////////////// DRIVER BOOKMARKED SHIPMENT /////////////////////
+  ///
+  var currentPageBookmarkedShipment = 1;
+  RxBool onLoadingBookmarkedShipment = false.obs;
+  ScrollController BookmarkedShipmentScrollController = ScrollController();
+
+  void BookmarkedShipmentScroll() {
+    BookmarkedShipmentScrollController.addListener(() {
+      double maxScroll =
+          BookmarkedShipmentScrollController.position.maxScrollExtent;
+      if (BookmarkedShipmentScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingBookmarkedShipment()) {
+          if (currentPageBookmarkedShipment <
+              (fetchedBookmarkedShipmentList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageBookmarkedShipment');
+            print(
+                'this is meta lastPage: ${fetchedBookmarkedShipmentList()?.meta?.lastPage}');
+            currentPageBookmarkedShipment++;
+            fetchBookmarkedShipments();
+          }
+        }
+      }
+    });
+  }
+
+  Rx<PaginationModel<ShipmentModel>?> fetchedBookmarkedShipmentList =
+      PaginationModel<ShipmentModel>().obs;
+
+  Future<void> fetchBookmarkedShipments() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading BookmarkedShipments :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+    await RenterShipmentProvider()
+        .driverFetchBookmarkedShipmentList(
+      page: currentPageBookmarkedShipment,
+      onLoading: () => onLoadingBookmarkedShipment(true),
+      onFinal: () => onLoadingBookmarkedShipment(false),
+    )
+        .then((BookmarkedShipment) {
+      if (BookmarkedShipment != null) {
+        if (currentPageBookmarkedShipment == 1) {
+          fetchedBookmarkedShipmentList(BookmarkedShipment);
+          print('api BookmarkedShipments are fetched');
+        } else {
+          fetchedBookmarkedShipmentList()
+              ?.data
+              ?.addAll(BookmarkedShipment.data ?? []);
+          fetchedBookmarkedShipmentList.refresh();
+        }
+      } else {
+        print('api no BookmarkedShipments found');
       }
     });
   }

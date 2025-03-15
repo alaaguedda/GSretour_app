@@ -22,7 +22,7 @@ class GoogleMapView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-       resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           // Map (Bottom 70%)
@@ -41,7 +41,6 @@ class GoogleMapView extends StatelessWidget {
                       ? controller.startSelectedLocation.value = location
                       : controller.endSelectedLocation.value = location;
                   controller.fetchAddress(location);
-                  
                 },
                 markers: {
                   if (controller.startSelectedLocation.value != null &&
@@ -362,7 +361,10 @@ class GoogleMapView extends StatelessWidget {
                                     : Row(
                                         children: [
                                           placeHolderText(
-                                            text: controller.calculateTripPrice(controller.distance.value).toStringAsFixed(2),
+                                            text: controller
+                                                .calculateTripPrice(
+                                                    controller.distance.value)
+                                                .toStringAsFixed(2),
                                             fontSize: 26.sp,
                                             fontFamily:
                                                 FontsFamilyAssetsConstants.bold,
@@ -403,11 +405,11 @@ class GoogleMapView extends StatelessWidget {
                       'location': controller.selectedLocation.value,
                       'address': controller.selectedAddress.value,
                     });
-                  } else{
-                     SnackBarCustom(
-                          title: 'error',
-                          message: StringAssetsConstants.pleaseSelectLocation)
-                      .show();
+                  } else {
+                    SnackBarCustom(
+                            title: 'error',
+                            message: StringAssetsConstants.pleaseSelectLocation)
+                        .show();
                   }
                 } else if (controller.locationType.value == 1) {
                   if (controller.selectedAddress.value.isNotEmpty &&
@@ -418,11 +420,11 @@ class GoogleMapView extends StatelessWidget {
                       'location': controller.selectedLocation.value,
                       'address': controller.selectedAddress.value,
                     });
-                  }else{
+                  } else {
                     SnackBarCustom(
-                          title: 'error',
-                          message: StringAssetsConstants.pleaseSelectLocation)
-                      .show();
+                            title: 'error',
+                            message: StringAssetsConstants.pleaseSelectLocation)
+                        .show();
                   }
                 } else {
                   SnackBarCustom(

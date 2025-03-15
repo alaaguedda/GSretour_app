@@ -14,13 +14,13 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 
-class TripPendingOrderComponent extends StatelessWidget {
+class TripPendingIncomingOrderComponent extends StatelessWidget {
   final OrderController orderController = Get.find<OrderController>();
 
   final OrderModel orderData;
   final VoidCallback onPressesAccept;
   final VoidCallback onPressedReject;
-  TripPendingOrderComponent({
+  TripPendingIncomingOrderComponent({
     Key? key,
     required this.orderData,
     required this.onPressesAccept,

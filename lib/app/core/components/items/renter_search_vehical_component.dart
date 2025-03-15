@@ -18,11 +18,13 @@ class RenterSearchVehicalComponent extends StatelessWidget {
   final TripModel Trip;
   final VoidCallback onPressedButton;
   final VoidCallback onPressedFavorite;
+  final bool isBookmarked;
   // Constructor with named parameters and default values
   const RenterSearchVehicalComponent({
     required this.Trip,
     required this.onPressedButton,
     required this.onPressedFavorite,
+    required this.isBookmarked,
     Key? key,
   }) : super(key: key);
 
@@ -138,7 +140,7 @@ class RenterSearchVehicalComponent extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         FavoriteToggle(
-                          isBookmarked: false,
+                          isBookmarked: isBookmarked,
                           itemId: Trip.tripId,
                         )
                       ],

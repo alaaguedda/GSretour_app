@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
-import 'package:raynaa_app/app/core/components/items/order_state_component.dart';
+import 'package:raynaa_app/app/core/components/items/trip_state_component.dart';
 import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -18,53 +19,66 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_con
 class TripDetailView extends StatelessWidget {
   final int tripId;
   final TripController tripController = Get.put(TripController());
-  
-  TripDetailView({super.key ,required this.tripId,});
+
+  TripDetailView({
+    super.key,
+    required this.tripId,
+  });
 
   @override
   Widget build(BuildContext context) {
-
+    // tripController.tripId.value = tripId;
     tripController.fetchTripDetail(tripId);
     return RefreshIndicator(
-      onRefresh: ()async{},
+      onRefresh: () async {},
       child: Scaffold(
         backgroundColor: MainColors.whiteColor,
-        body: Obx((){
+        body: Obx(() {
           if (tripController.onLoadingTripDetail.value) {
-            return Center(child: CircularProgressIndicator()); // Show loading
+            return Center(child: WaitAnimation()); // Show loading
           }
-      
+
           // ✅ Ensure data is available before accessing properties
           if (tripController.currentTripDetail.value == null) {
             return Center(child: Text("No trip details available"));
           }
           final trip = tripController.currentTripDetail.value!;
-          final String TripState = tripController.currentTripDetail.value?.status ?? "unknown";
+          final String TripState =
+              tripController.currentTripDetail.value?.status ?? "unknown";
 
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Column(
               children: [
-                Text(trip.startingWilaya!),
                 SizedBox(
-                  height: 50.h,
+                  height: 40.h,
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                Container(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+                  width: double.infinity,
+                  color: MainColors.whiteColor,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      GestureDetector(
-                          onTap: () {
-                            Get.back();
-                          },
-                          child: Icon(Icons.arrow_back)),
-                      placeHolderText(
-                          text: StringAssetsConstants.orderDetails,
-                          fontSize: 28.sp,
-                          fontFamily: FontsFamilyAssetsConstants.extraBold),
+                      Container(
+                        child: IconButton(
+                            onPressed: () {
+                              Get.back();
+                            },
+                            icon: Icon(Icons.arrow_back_ios)),
+                      ),
+                      Container(
+                        width: 250.w,
+                        child: Center(
+                          child: placeHolderText(
+                              text: StringAssetsConstants.tripDetails,
+                              fontSize: 32.sp,
+                              fontFamily: FontsFamilyAssetsConstants.extraBold),
+                        ),
+                      ),
                       SizedBox(
-                        width: 20.w,
+                        width: 55.w,
                       )
                     ],
                   ),
@@ -74,86 +88,98 @@ class TripDetailView extends StatelessWidget {
                     child: Column(
                       children: [
                         SizedBox(
-                          height: 0.h,
-                        ),
-          
-                        SizedBox(
                           height: 20.h,
                         ),
-                       
-                        
-                       
-                        
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: 30.w,
-                            ),
-                            placeHolderText(
-                                text: StringAssetsConstants.orderState,
-                                fontSize: 20.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold)
-                          ],
-                        ),
+
                         SizedBox(
                           height: 6.sp,
                         ),
-                       TripState != null
-    ? Padding(
-        padding: const EdgeInsets.all(12.0).r,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AnimationAllDirection(
-              direction: Direction.right,
-              delay: 450,
-              child: OrderStateComponent(
-                stateActivatable: TripState == "pending",
-                height: TripState == "pending" ? 66.h : 50.h,
-                width: TripState == "pending" ? 66.w : 50.w,
-                text: StringAssetsConstants.onWaiting,
-                icon: IconsConstatns.clock,
-                circleColor: TripState == "pending"
-                    ? MainColors.primaryColor
-                    : MainColors.grey,
-              ),
-            ),
-            AnimationAllDirection(
-              direction: Direction.right,
-              delay: 350,
-              child: OrderStateComponent(
-                stateActivatable: TripState == "ongoing",
-                height: TripState == "ongoing" ? 66.h : 50.h,
-                width: TripState == "ongoing" ? 66.w : 50.w,
-                text: StringAssetsConstants.onDoing,
-                icon: IconsConstatns.onDoing,
-                circleColor: TripState == "ongoing"
-                    ? MainColors.primaryColor
-                    : MainColors.grey,
-              ),
-            ),
-            AnimationAllDirection(
-              direction: Direction.right,
-              delay: 300,
-              child: OrderStateComponent(
-                stateActivatable: TripState == "completed",
-                height: TripState == "completed" ? 66.h : 50.h,
-                width: TripState == "completed" ? 66.w : 50.w,
-                text: StringAssetsConstants.completed,
-                icon: IconsConstatns.tickSquar,
-                circleColor: TripState == "completed"
-                    ? MainColors.primaryColor
-                    : MainColors.grey,
-              ),
-            ),
-          ],
-        ),
-      )
-    : SizedBox(), // Return an empty widget if TripState is null
+                        TripState != null
+                            ? Padding(
+                                padding: const EdgeInsets.all(12.0).r,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    AnimationAllDirection(
+                                      direction: Direction.right,
+                                      delay: 450,
+                                      child: TripStateComponent(
+                                        state: TripState,
+                                        showAnimation: TripState == "pending",
+                                        onPressedNextStage: () {
+                                          tripController.updateTrip(
+                                              tripId, "ongoing");
+                                        },
+                                        stateActivatable:
+                                            TripState == "pending",
+                                        height: TripState == "pending"
+                                            ? 66.h
+                                            : 50.h,
+                                        width: TripState == "pending"
+                                            ? 66.w
+                                            : 50.w,
+                                        text: StringAssetsConstants.onWaiting,
+                                        icon: IconsConstatns.clock,
+                                        circleColor: TripState == "pending"
+                                            ? MainColors.primaryColor
+                                            : MainColors.grey,
+                                      ),
+                                    ),
+                                    AnimationAllDirection(
+                                      direction: Direction.right,
+                                      delay: 350,
+                                      child: TripStateComponent(
+                                        state: TripState,
+                                        showAnimation: TripState == "ongoing",
+                                        onPressedNextStage: () {
+                                          tripController.updateTrip(
+                                              tripId, "completed");
+                                        },
+                                        stateActivatable:
+                                            TripState == "ongoing",
+                                        height: TripState == "ongoing"
+                                            ? 66.h
+                                            : 50.h,
+                                        width: TripState == "ongoing"
+                                            ? 66.w
+                                            : 50.w,
+                                        text: StringAssetsConstants.onDoing,
+                                        icon: IconsConstatns.onDoing,
+                                        circleColor: TripState == "ongoing"
+                                            ? MainColors.blue
+                                            : MainColors.grey,
+                                      ),
+                                    ),
+                                    AnimationAllDirection(
+                                      direction: Direction.right,
+                                      delay: 300,
+                                      child: TripStateComponent(
+                                        state: TripState,
+                                        showAnimation: TripState == "completed",
+                                        stateActivatable:
+                                            TripState == "completed",
+                                        height: TripState == "completed"
+                                            ? 66.h
+                                            : 50.h,
+                                        width: TripState == "completed"
+                                            ? 66.w
+                                            : 50.w,
+                                        text: StringAssetsConstants.completed,
+                                        icon: IconsConstatns.tickSquar,
+                                        circleColor: TripState == "completed"
+                                            ? MainColors.green
+                                            : MainColors.grey,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            : SizedBox(), // Return an empty widget if TripState is null
 
                         SizedBox(
                           height: 10.h,
                         ),
+                        TripState == "pending"?
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -164,14 +190,29 @@ class TripDetailView extends StatelessWidget {
                               onPressed: () {},
                               color1: Color.fromARGB(197, 244, 67, 54),
                               color2: const Color.fromARGB(255, 156, 38, 30),
-                              shadowColor: const Color.fromARGB(255, 109, 23, 16),
+                              shadowColor:
+                                  const Color.fromARGB(255, 109, 23, 16),
+                            ),
+                          ],
+                        ): Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            NormalButton(
+                              height: 50.h,
+                              width: 150.w,
+                              text: StringAssetsConstants.pause,
+                              onPressed: () {},
+                              color1: Color.fromARGB(197, 244, 67, 54),
+                              color2: const Color.fromARGB(255, 156, 38, 30),
+                              shadowColor:
+                                  const Color.fromARGB(255, 109, 23, 16),
                             ),
                           ],
                         ),
                         SizedBox(
                           height: 10.h,
                         ),
-          
+
                         Padding(
                           padding: EdgeInsets.all(12.0).r,
                           child: FadedDivider(
@@ -188,7 +229,8 @@ class TripDetailView extends StatelessWidget {
                             placeHolderText(
                                 text: StringAssetsConstants.theWay,
                                 fontSize: 20.sp,
-                                fontFamily: FontsFamilyAssetsConstants.extraBold)
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold)
                           ],
                         ),
                         Padding(
@@ -215,13 +257,15 @@ class TripDetailView extends StatelessWidget {
                                               color: MainColors.blackColor,
                                               fontSize: 17.sp,
                                               fontFamily:
-                                                  FontsFamilyAssetsConstants.bold)),
+                                                  FontsFamilyAssetsConstants
+                                                      .bold)),
                                     ],
                                   ),
                                 ),
                                 // Line
                                 Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 2.5.w),
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: 2.5.w),
                                   child: Container(
                                     width: 2.w,
                                     height: 20.h,
@@ -241,12 +285,15 @@ class TripDetailView extends StatelessWidget {
                                             color: Colors.black),
                                       ),
                                       SizedBox(width: 8.w),
-                                      Text(tripController.currentTripDetail.value!.startingWilaya!,
+                                      Text(
+                                          tripController.currentTripDetail
+                                              .value!.startingWilaya!,
                                           style: TextStyle(
                                               color: MainColors.blackColor,
                                               fontSize: 17.sp,
                                               fontFamily:
-                                                  FontsFamilyAssetsConstants.bold)),
+                                                  FontsFamilyAssetsConstants
+                                                      .bold)),
                                     ],
                                   ),
                                 ),
@@ -270,7 +317,8 @@ class TripDetailView extends StatelessWidget {
                             placeHolderText(
                                 text: StringAssetsConstants.theWantedVehical,
                                 fontSize: 20.sp,
-                                fontFamily: FontsFamilyAssetsConstants.extraBold)
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold)
                           ],
                         ),
                         Row(
@@ -298,13 +346,17 @@ class TripDetailView extends StatelessWidget {
                               child: Column(
                                 children: [
                                   placeHolderText(
-                                      text:tripController.currentTripDetail.value!.TruckTypeName!,
+                                      text: tripController.currentTripDetail
+                                          .value!.TruckTypeName!,
                                       fontSize: 20.sp,
-                                      fontFamily: FontsFamilyAssetsConstants.bold),
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold),
                                   placeHolderText(
-                                      text: tripController.currentTripDetail.value!.TruckTypeName!,
+                                      text: tripController.currentTripDetail
+                                          .value!.TruckTypeName!,
                                       fontSize: 20.sp,
-                                      fontFamily: FontsFamilyAssetsConstants.bold),
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold),
                                 ],
                               ),
                             ),
@@ -326,7 +378,8 @@ class TripDetailView extends StatelessWidget {
                             placeHolderText(
                                 text: StringAssetsConstants.tripDateAndTime,
                                 fontSize: 20.sp,
-                                fontFamily: FontsFamilyAssetsConstants.extraBold),
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold),
                           ],
                         ),
                         Padding(
@@ -340,13 +393,15 @@ class TripDetailView extends StatelessWidget {
                                     placeHolderText(
                                         text: StringAssetsConstants.tripDate,
                                         fontSize: 22.sp,
-                                        fontFamily:
-                                            FontsFamilyAssetsConstants.extraBold),
+                                        fontFamily: FontsFamilyAssetsConstants
+                                            .extraBold),
                                     TypingText(
-                                        text: tripController.currentTripDetail.value!.startAtDate!,
+                                        text: tripController.currentTripDetail
+                                            .value!.startAtDate!,
                                         style: TextStyle(
                                             fontFamily:
-                                                FontsFamilyAssetsConstants.bold))
+                                                FontsFamilyAssetsConstants
+                                                    .bold))
                                   ],
                                 ),
                               ),
@@ -359,13 +414,15 @@ class TripDetailView extends StatelessWidget {
                                     placeHolderText(
                                         text: StringAssetsConstants.tripTime,
                                         fontSize: 22.sp,
-                                        fontFamily:
-                                            FontsFamilyAssetsConstants.extraBold),
+                                        fontFamily: FontsFamilyAssetsConstants
+                                            .extraBold),
                                     TypingText(
-                                        text: tripController.currentTripDetail.value!.startAtTime!,
+                                        text: tripController.currentTripDetail
+                                            .value!.startAtTime!,
                                         style: TextStyle(
                                             fontFamily:
-                                                FontsFamilyAssetsConstants.bold))
+                                                FontsFamilyAssetsConstants
+                                                    .bold))
                                   ],
                                 ),
                               ),
@@ -414,7 +471,7 @@ class TripDetailView extends StatelessWidget {
                         //     ],
                         //   ),
                         // ),
-          
+
                         // // Fifth indicator row
                         // Padding(
                         //   padding: const EdgeInsets.all(8.0),
@@ -435,14 +492,7 @@ class TripDetailView extends StatelessWidget {
                         //     ],
                         //   ),
                         // ),
-                        Padding(
-                          padding: EdgeInsets.all(12.0).r,
-                          child: FadedDivider(
-                            color: MainColors.dividerGrey,
-                            thickness: 1.2,
-                            width: 350.w,
-                          ),
-                        ),
+
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Row(
@@ -509,9 +559,8 @@ class TripDetailView extends StatelessWidget {
                 ),
               ],
             ),
-          );}
-          
-        ),
+          );
+        }),
       ),
     );
   }

@@ -37,9 +37,9 @@ class MyTripComponent extends StatelessWidget {
         return MainColors.primaryColor; // Ongoing
       case "canceled":
         return MainColors.red; // Completed
-      case "":
+      case "ongoing":
         return MainColors.blue; // Planned
-      case "":
+      case "paused":
         return MainColors.grey; // Pending
 
       default:
@@ -55,14 +55,15 @@ class MyTripComponent extends StatelessWidget {
       case "pending":
         return IconsConstatns.clock; // Ongoing
       case "cancled":
-        return IconsConstatns.cancelSign; // Completed
-      case "":
-        return IconsConstatns.doubleAccepted; // Planned
-      case "":
-        return IconsConstatns.onDoing; // Pending
+        return IconsConstatns.cancelSign;
+      case "ongoing":
+        return IconsConstatns.onDoing; // Completed
+      case "paused":
+        return IconsConstatns.about; // Planned
+      // Pending
 
       default:
-        return IconsConstatns.Facebook; // Default icon
+        return IconsConstatns.about; // Default icon
     }
   }
 
@@ -77,7 +78,7 @@ class MyTripComponent extends StatelessWidget {
         return StringAssetsConstants.cancelled; // Completed
       case "":
         return StringAssetsConstants.accepted; // Planned
-      case "":
+      case "ongoing":
         return StringAssetsConstants.onDoing; // Pending
 
       default:
@@ -350,22 +351,30 @@ class MyTripComponent extends StatelessWidget {
                             height: 66.h,
                             width: 120.w,
                             text: StringAssetsConstants.orders,
-                            onPressed:
-                                onPressedOrders, // Directly pass the function reference
+                            onPressed: onPressedOrders,
+                            color1: Color.fromARGB(255, 222, 222, 222),
+                            color2: const Color.fromARGB(255, 192, 192, 192),
+                            shadowColor: Color.fromARGB(255, 148, 148, 148),
                           ),
                           NormalButton(
                             height: 66.h,
                             width: 120.w,
                             text: StringAssetsConstants.shipments,
-                            onPressed:
-                                onPressedShipments, // Directly pass the function reference
+                            onPressed: onPressedShipments,
+                            color1: Color.fromARGB(255, 222, 222, 222),
+                            color2: const Color.fromARGB(255, 192, 192, 192),
+                            shadowColor: Color.fromARGB(255, 148, 148,
+                                148), // Directly pass the function reference
                           ),
                           NormalButton(
                             height: 66.h,
                             width: 120.w,
                             text: StringAssetsConstants.details,
-                            onPressed:
-                                onPressedDetails, // Directly pass the function reference
+                            onPressed: onPressedDetails,
+                            color1: Color.fromARGB(255, 222, 222, 222),
+                            color2: const Color.fromARGB(255, 192, 192, 192),
+                            shadowColor: Color.fromARGB(255, 148, 148,
+                                148), // Directly pass the function reference
                           ),
                         ],
                       )

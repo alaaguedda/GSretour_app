@@ -3,7 +3,7 @@ import 'package:geolocator/geolocator.dart';
 
 class FirebaseRealTimeService {
   // Send location to Firebase
-  Future<void> sendLocation(String driverId, double latitude, double longitude) async {
+  Future<void> sendLocation(int driverId, double latitude, double longitude) async {
     try {
       DatabaseReference ref = FirebaseDatabase.instance.ref("drivers/$driverId/location");
       await ref.set({
@@ -18,7 +18,7 @@ class FirebaseRealTimeService {
   }
 
   // Listen for real-time location updates from Firebase
-  void listenToLocation(String driverId) {
+  void listenToLocation(int driverId) {
     DatabaseReference ref = FirebaseDatabase.instance.ref("drivers/$driverId/location");
     ref.onValue.listen((event) {
       final data = event.snapshot.value as Map<dynamic, dynamic>;

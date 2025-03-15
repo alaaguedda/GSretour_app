@@ -3,8 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/controllers/bookmark_controller.dart';
 import 'package:raynaa_app/app/controllers/order_controller.dart';
-import 'package:raynaa_app/app/core/components/items/shipment_pending_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_pending_incoming_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/driver_search_shipment_component.dart';
 import 'package:raynaa_app/app/core/components/items/renter_search_vehical_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
@@ -31,38 +32,36 @@ import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_filter_view
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 
 class RenterBookmarkView extends GetView<HomeController> {
-  final TripController tripController = Get.put(TripController());
+  final TripController bookmarkedTripController = Get.put(TripController());
   final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
-        final OrderController orderController = Get.find<OrderController>();
+  final OrderController orderController = Get.find<OrderController>();
+  final BookmarkController bookmarkController = Get.find<BookmarkController>();
 
   RenterBookmarkView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    tripController.currentPagetrip = 1;
-    tripController.fetchedtripList(PaginationModel<TripModel>(data: []));
-    tripController.fetchtrips();
+    bookmarkedTripController.currentPageBookmarkedTrip = 1;
+    bookmarkedTripController
+        .fetchedBookmarkedTripList(PaginationModel<TripModel>(data: []));
+    bookmarkedTripController.fetchBookmarkedTrips();
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       body: RefreshIndicator(
         color: MainColors.primaryColor,
         backgroundColor: MainColors.whiteColor,
         onRefresh: () async {
-          tripController.fetchedtripList(
-              PaginationModel<TripModel>(data: []));
-          tripController.currentPagetrip =
-              1; // Reset to the first page if needed
-
-          // Call the fetch function to load new data
-          tripController.fetchtrips();
+          bookmarkedTripController
+              .fetchedBookmarkedTripList(PaginationModel<TripModel>(data: []));
+          bookmarkedTripController.currentPageBookmarkedTrip = 1;
+          bookmarkedTripController.fetchBookmarkedTrips();
         },
         child: Column(
           children: [
             SizedBox(
               height: 40.h,
             ),
-            // Fixed Row acting as an AppBar
             Container(
               padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
               width: double.infinity,
@@ -70,52 +69,41 @@ class RenterBookmarkView extends GetView<HomeController> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                 
                   placeHolderText(
                       text: StringAssetsConstants.favorite,
                       fontSize: 32.sp,
-                      fontFamily: FontsFamilyAssetsConstants.extraBold
-                      ),
-                  
+                      fontFamily: FontsFamilyAssetsConstants.extraBold),
                 ],
               ),
             ),
-        
-            // Main Content
             Expanded(
               child: SingleChildScrollView(
-                controller: tripController.tripScrollController,
+                controller:
+                    bookmarkedTripController.BookmarkedTripScrollController,
                 child: Column(
                   children: [
                     Obx(() {
-                      // Show shimmer list while loading (only on initial load)
-                      if (tripController.onLoadingtrip.value &&
-                          tripController.currentPagetrip == 1) {
-                        // return Column(
-                        //   children: List.generate(
-                        //     6, // 6 shimmer placeholders
-                        //     (index) => Padding(
-                        //       padding: const EdgeInsets.all(8.0),
-                        //       child: ShimmerComponent(
-                        //         borderRadius: 32.r,
-                        //         height: 250.h,
-                        //         width: 390.w,
-                        //       ),
-                        //     ),
-                        //   ),
-                        // );
+                      if (bookmarkedTripController
+                              .onLoadingBookmarkedTrip.value &&
+                          bookmarkedTripController.currentPageBookmarkedTrip ==
+                              1) {
                         return Column(
                           children: [
-                            SizedBox(height: 300.h,),
+                            SizedBox(
+                              height: 300.h,
+                            ),
                             Center(
                               child: WaitAnimation(),
                             ),
                           ],
                         );
                       }
-        
-                      // If no trips are available, display a message
-                      if (tripController.fetchedtripList()!.data!.isEmpty && !tripController.onLoadingtrip.value) {
+                      if (bookmarkedTripController
+                              .fetchedBookmarkedTripList()!
+                              .data!
+                              .isEmpty &&
+                          !bookmarkedTripController
+                              .onLoadingBookmarkedTrip.value) {
                         return Column(
                           children: [
                             SizedBox(height: 200.h),
@@ -132,42 +120,50 @@ class RenterBookmarkView extends GetView<HomeController> {
                           ],
                         );
                       }
-        
-                      // Display the list of trips once loaded
                       return Column(
                         children: [
                           ListView.builder(
                             padding: EdgeInsets.zero,
-                            shrinkWrap:
-                                true, // Prevents ListView from taking infinite space
-                            physics:
-                                NeverScrollableScrollPhysics(), // Disable ListView scrolling
-                            itemCount:
-                                tripController.fetchedtripList()!.data!.length,
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemCount: bookmarkedTripController
+                                .fetchedBookmarkedTripList()!
+                                .data!
+                                .length,
                             itemBuilder: (context, index) {
-                              final tripData =
-                                  tripController.fetchedtripList()!.data![index];
+                              final bookmarkedTripData =
+                                  bookmarkedTripController
+                                      .fetchedBookmarkedTripList()!
+                                      .data![index];
                               return Padding(
                                 padding: EdgeInsets.only(bottom: 10.h),
                                 child: AnimationAllDirection(
-                                  delay: index * 20 +200,
+                                  delay: index * 20 + 200,
                                   child: RenterSearchVehicalComponent(
-                                    onPressedFavorite: (){},
-                                    Trip: tripData,
+                                    isBookmarked:
+                                        bookmarkedTripData.isBookmarked,
+                                    onPressedFavorite: () {
+                                      bookmarkController.selectedItemId =
+                                          bookmarkedTripData.tripId;
+                                    },
+                                    Trip: bookmarkedTripData,
                                     onPressedButton: () {
-                                       HapticFeedback.heavyImpact();
-                                      orderController.tripId.value= tripData.tripId;
-                                      Get.to(RenterShipmentToLinkWithOrderView());
+                                      HapticFeedback.heavyImpact();
+                                      orderController.tripId.value =
+                                          bookmarkedTripData.tripId;
+                                      Get.to(
+                                          RenterShipmentToLinkWithOrderView());
                                     },
                                   ),
                                 ),
                               );
                             },
                           ),
-        
-                          // Show loading spinner at the bottom when fetching more data
-                          if (tripController.onLoadingtrip.value &&
-                              tripController.currentPagetrip > 1)
+                          if (bookmarkedTripController
+                                  .onLoadingBookmarkedTrip.value &&
+                              bookmarkedTripController
+                                      .currentPageBookmarkedTrip >
+                                  1)
                             Padding(
                               padding: EdgeInsets.only(top: 16.h),
                               child: Center(child: WaitAnimation()),

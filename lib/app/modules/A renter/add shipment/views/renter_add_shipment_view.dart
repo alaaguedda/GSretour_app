@@ -390,6 +390,7 @@ class RenterAddShipmentView extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.all(8.0).r,
                       child: CustomTextField(
+                        maxLength: 6,
                         keyboardType: TextInputType.number,
                         onChanged: (weight) {
                           renterShipmentController.weight.value =

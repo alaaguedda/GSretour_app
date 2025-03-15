@@ -27,17 +27,42 @@ class AddTripView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-      appBar: AppBar(
-        backgroundColor: MainColors.whiteColor,
-        title: placeHolderText(
-            text: StringAssetsConstants.addTrip,
-            fontSize: 30.sp,
-            fontFamily: FontsFamilyAssetsConstants.extraBold),
-        centerTitle: true,
-      ),
+     
       body: SingleChildScrollView(
         child: Column(
           children: [
+             SizedBox(
+                height: 40.h,
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+                width: double.infinity,
+                color: MainColors.whiteColor,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Container(
+                      child: IconButton(
+                          onPressed: () {
+                            Get.back();
+                          },
+                          icon: Icon(Icons.arrow_back_ios)),
+                    ),
+                    Container(
+                      width: 250.w,
+                      child: Center(
+                        child: placeHolderText(
+                            text: StringAssetsConstants.addTrip,
+                            fontSize: 32.sp,
+                            fontFamily: FontsFamilyAssetsConstants.extraBold),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 55.w,
+                    )
+                  ],
+                ),
+              ),
             SizedBox(
               height: 16.h,
             ),
@@ -228,7 +253,7 @@ class AddTripView extends StatelessWidget {
             //       //             '0.0',
             //       //       fontSize: 20.sp,
             //       //       fontFamily: FontsFamilyAssetsConstants.bold);}
-                    
+
             //       // ),
             //     ],
             //   ),
@@ -308,7 +333,7 @@ class AddTripView extends StatelessWidget {
             SizedBox(
               height: 120.h,
             ),
-            
+
             SizedBox(
               height: 180.h,
             ),

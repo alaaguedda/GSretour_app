@@ -39,9 +39,9 @@ class TripToLinkWithOrderComponent extends StatelessWidget {
         return MainColors.primaryColor; // Ongoing
       case "canceled":
         return MainColors.red; // Completed
-      case "":
+      case "ongoing":
         return MainColors.blue; // Planned
-      case "":
+      case "paused":
         return MainColors.grey; // Pending
 
       default:
@@ -57,14 +57,15 @@ class TripToLinkWithOrderComponent extends StatelessWidget {
       case "pending":
         return IconsConstatns.clock; // Ongoing
       case "cancled":
-        return IconsConstatns.cancelSign; // Completed
-      case "":
-        return IconsConstatns.doubleAccepted; // Planned
-      case "":
-        return IconsConstatns.onDoing; // Pending
+        return IconsConstatns.cancelSign;
+      case "ongoing":
+        return IconsConstatns.onDoing; // Completed
+      case "paused":
+        return IconsConstatns.about; // Planned
+      // Pending
 
       default:
-        return IconsConstatns.Facebook; // Default icon
+        return IconsConstatns.about; // Default icon
     }
   }
 
@@ -79,7 +80,7 @@ class TripToLinkWithOrderComponent extends StatelessWidget {
         return StringAssetsConstants.cancelled; // Completed
       case "":
         return StringAssetsConstants.accepted; // Planned
-      case "":
+      case "ongoing":
         return StringAssetsConstants.onDoing; // Pending
 
       default:

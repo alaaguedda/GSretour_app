@@ -4,12 +4,14 @@ import 'package:raynaa_app/app/models/trip_model.dart';
 class OrderModel {
   final int orderId;
   final String status;
+  final String? type;
   final ShipmentModel? shipment;
   final TripModel? trip;
 
   OrderModel({
     required this.orderId,
     required this.status,
+    this.type,
     this.shipment,
     this.trip,
   });
@@ -18,6 +20,7 @@ class OrderModel {
     return OrderModel(
       orderId: json['id'] ?? -1,
       status: json['status'] ?? '',
+      type: json['type'] ?? '',
       shipment: json['shipment'] != null ? ShipmentModel.fromJson(json['shipment']) : null,
       trip: json['trip'] != null ? TripModel.fromJson(json['trip']) : null,
     );

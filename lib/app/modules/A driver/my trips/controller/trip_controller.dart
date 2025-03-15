@@ -53,6 +53,7 @@ class TripController extends GetxController {
     super.onInit();
     MyTripScroll();
     tripScroll();
+    BookmarkedTripScroll();
     updateStartsAt();
 
     ever(googleMapViewController.startSelectedLocation, (location) {
@@ -82,13 +83,11 @@ class TripController extends GetxController {
     });
   }
 
-
-
 ////////////////// FETCH TRIP DETAILS /////////////////
-RxBool onLoadingTripDetail = false.obs;
-Rx<TripModel?> currentTripDetail = Rx<TripModel?>(null);
+  RxBool onLoadingTripDetail = false.obs;
+  Rx<TripModel?> currentTripDetail = Rx<TripModel?>(null);
 
-Future<void> fetchTripDetail(int tripId) async {
+  Future<void> fetchTripDetail(int tripId) async {
     try {
       onLoadingTripDetail.value = true; // Start loading
       print('Fetching trip Detail data...');
@@ -129,13 +128,7 @@ Future<void> fetchTripDetail(int tripId) async {
     } finally {
       onLoadingTripDetail.value = false; // End loading
     }
-}
-
-
-
-
-
-
+  }
 
   var currentPageMyTrip = 1;
   RxBool onLoadingMyTrip = false.obs;
@@ -167,7 +160,6 @@ Future<void> fetchTripDetail(int tripId) async {
 
     await TripProvider()
         .fetchMyTripList(
-      
       page: currentPageMyTrip,
       onLoading: () => onLoadingMyTrip(true),
       onFinal: () => onLoadingMyTrip(false),
@@ -318,4 +310,86 @@ Future<void> fetchTripDetail(int tripId) async {
       }
     });
   }
+////////////////////// Trip update //////////////////////////
+
+  RxBool onLoadingUpdateTrip = false.obs;
+
+  Future<void> updateTrip(int tripId, String newStatus) async {
+    onLoadingUpdateTrip(true);
+
+    TripProvider()
+        .updateTrip(
+          tripId: tripId,
+          newStatus: newStatus,
+      onLoading: () => onLoadingUpdateTrip(true),
+      onFinal: () => onLoadingUpdateTrip(false),
+    )
+        .then((value) {
+      if (value) {
+        print('trip updated Successfully');
+        currentPagetrip = 1;
+        
+        Get.dialog(
+          SubmitSuccessDialog(
+            successText: StringAssetsConstants.tripCreatedSeccessfully,
+          ),
+          barrierDismissible: false,
+        ).then((_) {
+          fetchTripDetail(tripId);
+        });
+      }
+    });
+  }
+
+  ////////////////////// FETCH BOOKMARKED TRIPS /////////////////////
+ var currentPageBookmarkedTrip = 1;
+  RxBool onLoadingBookmarkedTrip = false.obs;
+  ScrollController BookmarkedTripScrollController = ScrollController();
+
+  void BookmarkedTripScroll() {
+    BookmarkedTripScrollController.addListener(() {
+      double maxScroll = BookmarkedTripScrollController.position.maxScrollExtent;
+      if (BookmarkedTripScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingBookmarkedTrip()) {
+          if (currentPageBookmarkedTrip < (fetchedBookmarkedTripList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageBookmarkedTrip');
+            print(
+                'this is meta lastPage: ${fetchedBookmarkedTripList()?.meta?.lastPage}');
+            currentPageBookmarkedTrip++;
+            fetchBookmarkedTrips();
+          }
+        }
+      }
+    });
+  }
+
+  Rx<PaginationModel<TripModel>?> fetchedBookmarkedTripList =
+      PaginationModel<TripModel>().obs;
+
+  Future<void> fetchBookmarkedTrips() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading BookmarkedTrips :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+    await TripProvider()
+        .renterFetchBookmarkedTripList(
+      page: currentPageBookmarkedTrip,
+      onLoading: () => onLoadingBookmarkedTrip(true),
+      onFinal: () => onLoadingBookmarkedTrip(false),
+    )
+        .then((BookmarkedTrip) {
+      if (BookmarkedTrip != null) {
+        if (currentPageBookmarkedTrip == 1) {
+          fetchedBookmarkedTripList(BookmarkedTrip);
+          print('api BookmarkedTrips are fetched');
+        } else {
+          fetchedBookmarkedTripList()?.data?.addAll(BookmarkedTrip.data ?? []);
+          fetchedBookmarkedTripList.refresh();
+        }
+      } else {
+        print('api no BookmarkedTrips found');
+      }
+    });
+  }
+
+  ///
 }

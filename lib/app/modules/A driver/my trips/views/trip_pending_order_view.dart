@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/controllers/order_controller.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/trip_pending_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/trip_pending_outgoing_order_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/shimmer_component.dart';
@@ -21,30 +22,37 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_con
 class TripPendingOrderView extends StatelessWidget {
   final int tripId;
   final OrderController tripOrderController = Get.put(OrderController());
+  final driverTripOrderToggleController toggleController =
+      Get.put(driverTripOrderToggleController());
 
   TripPendingOrderView({Key? key, required this.tripId}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    tripOrderController.currentPageTripPendingOrder = 1;
+    tripOrderController.currentPageTripPendingIncomingOrder = 1;
     tripOrderController.tripId.value = tripId;
-    tripOrderController
-        .fetchedTripPendingOrderList(PaginationModel<OrderModel>(data: []));
+    tripOrderController.fetchedTripPendingIncomingOrderList(
+        PaginationModel<OrderModel>(data: []));
 
-    tripOrderController.fetchTripPendingOrder(tripId);
+    tripOrderController.fetchTripPendingIncomingOrder(tripId);
     return Scaffold(
       backgroundColor: Colors.white,
       body: RefreshIndicator(
         color: MainColors.primaryColor,
         backgroundColor: MainColors.whiteColor,
         onRefresh: () async {
-          tripOrderController.fetchedTripPendingOrderList(
-              PaginationModel<OrderModel>(data: []));
-          tripOrderController.currentPageTripPendingOrder =
-              1; // Reset to the first page if needed
-
-          // Call the fetch function to load new data
-          tripOrderController.fetchTripPendingOrder(tripId);
+          if (toggleController.isIncomingSelected.value) {
+            tripOrderController.fetchedTripPendingIncomingOrderList(
+                PaginationModel<OrderModel>(data: []));
+            tripOrderController.currentPageTripPendingIncomingOrder = 1;
+            tripOrderController.fetchTripPendingIncomingOrder(tripId);
+            // Outgoing orders refresh logic
+          } else {
+            tripOrderController.fetchedTripPendingOutgoingOrderList(
+                PaginationModel<OrderModel>(data: []));
+            tripOrderController.currentPageTripPendingOutgoingOrder = 1;
+            tripOrderController.fetchTripPendingOutgoingOrder(tripId);
+          }
         },
         child: Column(
           children: [
@@ -67,7 +75,7 @@ class TripPendingOrderView extends StatelessWidget {
                         icon: Icon(Icons.arrow_back_ios)),
                   ),
                   placeHolderText(
-                      text: StringAssetsConstants.myTrips,
+                      text: StringAssetsConstants.orders,
                       fontSize: 32.sp,
                       fontFamily: FontsFamilyAssetsConstants.extraBold),
                   SizedBox(
@@ -76,121 +84,320 @@ class TripPendingOrderView extends StatelessWidget {
                 ],
               ),
             ),
-
-            // Main Content
-            Expanded(
-              child: SingleChildScrollView(
-                controller:
-                    tripOrderController.tripPendingOrderScrollController,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+            Obx(
+              () => Container(
+                height: 60.h,
+                width: 390.w,
+                margin: EdgeInsets.symmetric(horizontal: 16.w),
+                padding: EdgeInsets.all(4.w),
+                decoration: BoxDecoration(
+                  color: Colors.grey[200],
+                  borderRadius: BorderRadius.circular(16.r),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    Obx(() {
-                      // Show shimmer list while loading (only on initial load)
-                      if (tripOrderController.onLoadingTripPendingOrder.value &&
-                          tripOrderController.currentPageTripPendingOrder ==
-                              1) {
-                        print('we are fetching the pending orders');
-                        return Column(
-                          children: [
-                            SizedBox(
-                              height: 300.h,
+                    // Accepted Orders Toggle
+                    GestureDetector(
+                      onTap: () {
+                        tripOrderController
+                            .currentPageTripPendingIncomingOrder = 1;
+                        tripOrderController.fetchedTripPendingIncomingOrderList(
+                            PaginationModel<OrderModel>(data: []));
+                        tripOrderController
+                            .fetchTripPendingIncomingOrder(tripId);
+                        toggleController.isIncomingSelected.value = true;
+                      },
+                      child: Container(
+                        width: 185.w,
+                        height: 50.h,
+                        decoration: BoxDecoration(
+                          color: toggleController.isIncomingSelected.value
+                              ? MainColors.primaryColor
+                              : Colors.grey[200],
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        child: Center(
+                          child: Text(
+                            StringAssetsConstants.rentersOrders,
+                            style: TextStyle(
+                              fontFamily: FontsFamilyAssetsConstants.extraBold,
+                              fontSize: 18.sp,
+                              color: toggleController.isIncomingSelected.value
+                                  ? Colors.white
+                                  : Colors.black,
+                              fontWeight: FontWeight.bold,
                             ),
-                            Center(
-                              child: WaitAnimation(),
-                            ),
-                          ],
-                        );
-                      }
-
-                      // If no MyTrips are available, display a message
-                      if (tripOrderController
-                              .fetchedTripPendingOrderList()!
-                              .data!
-                              .isEmpty &&
-                          !tripOrderController
-                              .onLoadingTripPendingOrder.value) {
-                        return Column(
-                          children: [
-                            SizedBox(height: 200.h),
-                            Container(
-                              height: 600.h,
-                              width: 320.w,
-                              child: Center(
-                                child: RobotLottieCompoenet(
-                                  text: StringAssetsConstants.notAvailable,
-                                  fontsize: 21.sp,
-                                ),
-                              ),
-                            ),
-                          ],
-                        );
-                      }
-
-                      // Display the list of MyTrips once loaded
-                      return Column(
-                        children: [
-                          ListView.builder(
-                            padding: EdgeInsets.zero,
-                            shrinkWrap:
-                                true, // Prevents ListView from taking infinite space
-                            physics:
-                                NeverScrollableScrollPhysics(), // Disable ListView scrolling
-                            itemCount: tripOrderController
-                                .fetchedTripPendingOrderList()!
-                                .data!
-                                .length,
-                            itemBuilder: (context, index) {
-                              final tripPendingOrderData = tripOrderController
-                                  .fetchedTripPendingOrderList()!
-                                  .data![index];
-                              return Padding(
-                                padding: EdgeInsets.only(bottom: 10.h),
-                                child: AnimationAllDirection(
-                                  delay: index * 20 + 200,
-                                  child: TripPendingOrderComponent(
-                                    orderData: tripPendingOrderData,
-                                    onPressesAccept: () {
-                                      tripOrderController.selectedOrderId
-                                          .value = tripPendingOrderData.orderId;
-                                      tripOrderController.updateOrder(
-                                          context,
-                                          tripPendingOrderData.orderId,
-                                          "accepted");
-                                    },
-                                    onPressedReject: () {
-                                      tripOrderController.selectedOrderId
-                                          .value = tripPendingOrderData.orderId;
-                                      tripOrderController.updateOrder(
-                                          context,
-                                          tripPendingOrderData.orderId,
-                                          "rejected");
-                                    },
-                                  ),
-                                ),
-                              );
-                            },
                           ),
-
-                          // Show loading spinner at the bottom when fetching more data
-                          if (tripOrderController
-                                  .onLoadingTripPendingOrder.value &&
-                              tripOrderController.currentPageTripPendingOrder >
-                                  1)
-                            Padding(
-                              padding: EdgeInsets.only(top: 16.h),
-                              child: Center(child: WaitAnimation()),
+                        ),
+                      ),
+                    ),
+                    // Orders in Wait Toggle
+                    GestureDetector(
+                      onTap: () {
+                        tripOrderController
+                            .currentPageTripPendingOutgoingOrder = 1;
+                        tripOrderController.fetchedTripPendingOutgoingOrderList(
+                            PaginationModel<OrderModel>(data: []));
+                        tripOrderController
+                            .fetchTripPendingOutgoingOrder(tripId);
+                        toggleController.isIncomingSelected.value = false;
+                      },
+                      child: Container(
+                        width: 185.w,
+                        height: 50.h,
+                        decoration: BoxDecoration(
+                          color: !toggleController.isIncomingSelected.value
+                              ? MainColors.primaryColor
+                              : Colors.grey[200],
+                          borderRadius: BorderRadius.circular(16.r),
+                        ),
+                        child: Center(
+                          child: Text(
+                            StringAssetsConstants.myOrders,
+                            style: TextStyle(
+                              fontFamily: FontsFamilyAssetsConstants.extraBold,
+                              fontSize: 18.sp,
+                              color: !toggleController.isIncomingSelected.value
+                                  ? Colors.white
+                                  : Colors.black,
+                              fontWeight: FontWeight.bold,
                             ),
-                        ],
-                      );
-                    }),
+                          ),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
             ),
+            Obx(() {
+              if (toggleController.isIncomingSelected.value) {
+                // Show Accepted Orders (Shipments)
+                return _buildPendingIncomingOrders();
+              } else {
+                // Show Orders in Wait
+                return _buildPendingOutgoingOrders();
+              }
+            }),
           ],
         ),
       ),
     );
   }
+
+  Widget _buildPendingIncomingOrders() {
+    return Expanded(
+      child: SingleChildScrollView(
+        controller:
+            tripOrderController.tripPendingIncomingOrderScrollController,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Obx(() {
+              // Show shimmer list while loading (only on initial load)
+              if (tripOrderController.onLoadingTripPendingIncomingOrder.value &&
+                  tripOrderController.currentPageTripPendingIncomingOrder ==
+                      1) {
+                print('we are fetching the pending incoming orders');
+                return Column(
+                  children: [
+                    SizedBox(
+                      height: 300.h,
+                    ),
+                    Center(
+                      child: WaitAnimation(),
+                    ),
+                  ],
+                );
+              }
+
+              // If no MyTrips are available, display a message
+              if (tripOrderController
+                      .fetchedTripPendingIncomingOrderList()!
+                      .data!
+                      .isEmpty &&
+                  !tripOrderController
+                      .onLoadingTripPendingIncomingOrder.value) {
+                return Column(
+                  children: [
+                    SizedBox(height: 200.h),
+                    Container(
+                      height: 600.h,
+                      width: 320.w,
+                      child: Center(
+                        child: RobotLottieCompoenet(
+                          text: StringAssetsConstants.notAvailable,
+                          fontsize: 21.sp,
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              }
+
+              // Display the list of MyTrips once loaded
+              return Column(
+                children: [
+                  ListView.builder(
+                    padding: EdgeInsets.zero,
+                    shrinkWrap:
+                        true, // Prevents ListView from taking infinite space
+                    physics:
+                        NeverScrollableScrollPhysics(), // Disable ListView scrolling
+                    itemCount: tripOrderController
+                        .fetchedTripPendingIncomingOrderList()!
+                        .data!
+                        .length,
+                    itemBuilder: (context, index) {
+                      final tripPendingIncomingOrderData = tripOrderController
+                          .fetchedTripPendingIncomingOrderList()!
+                          .data![index];
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 10.h),
+                        child: AnimationAllDirection(
+                          delay: index * 20 + 200,
+                          child: TripPendingIncomingOrderComponent(
+                            orderData: tripPendingIncomingOrderData,
+                            onPressesAccept: () {
+                              tripOrderController.selectedOrderId.value =
+                                  tripPendingIncomingOrderData.orderId;
+                              tripOrderController.updateOrder(
+                                  context,
+                                  tripPendingIncomingOrderData.orderId,
+                                  "accepted");
+                            },
+                            onPressedReject: () {
+                              tripOrderController.selectedOrderId.value =
+                                  tripPendingIncomingOrderData.orderId;
+                              tripOrderController.updateOrder(
+                                  context,
+                                  tripPendingIncomingOrderData.orderId,
+                                  "rejected");
+                            },
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+
+                  // Show loading spinner at the bottom when fetching more data
+                  if (tripOrderController
+                          .onLoadingTripPendingIncomingOrder.value &&
+                      tripOrderController.currentPageTripPendingIncomingOrder >
+                          1)
+                    Padding(
+                      padding: EdgeInsets.only(top: 16.h),
+                      child: Center(child: WaitAnimation()),
+                    ),
+                ],
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPendingOutgoingOrders() {
+    return Expanded(
+      child: SingleChildScrollView(
+        controller:
+            tripOrderController.tripPendingOutgoingOrderScrollController,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Obx(() {
+              // Show shimmer list while loading (only on initial load)
+              if (tripOrderController.onLoadingTripPendingOutgoingOrder.value &&
+                  tripOrderController.currentPageTripPendingOutgoingOrder ==
+                      1) {
+                print('we are fetching the pending outgoing orders');
+                return Column(
+                  children: [
+                    SizedBox(
+                      height: 300.h,
+                    ),
+                    Center(
+                      child: WaitAnimation(),
+                    ),
+                  ],
+                );
+              }
+
+              // If no MyTrips are available, display a message
+              if (tripOrderController
+                      .fetchedTripPendingOutgoingOrderList()!
+                      .data!
+                      .isEmpty &&
+                  !tripOrderController
+                      .onLoadingTripPendingOutgoingOrder.value) {
+                return Column(
+                  children: [
+                    SizedBox(height: 200.h),
+                    Container(
+                      height: 600.h,
+                      width: 320.w,
+                      child: Center(
+                        child: RobotLottieCompoenet(
+                          text: StringAssetsConstants.notAvailable,
+                          fontsize: 21.sp,
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              }
+
+              // Display the list of MyTrips once loaded
+              return Column(
+                children: [
+                  ListView.builder(
+                    padding: EdgeInsets.zero,
+                    shrinkWrap:
+                        true, // Prevents ListView from taking infinite space
+                    physics:
+                        NeverScrollableScrollPhysics(), // Disable ListView scrolling
+                    itemCount: tripOrderController
+                        .fetchedTripPendingOutgoingOrderList()!
+                        .data!
+                        .length,
+                    itemBuilder: (context, index) {
+                      final tripPendingOutgoingOrderData = tripOrderController
+                          .fetchedTripPendingOutgoingOrderList()!
+                          .data![index];
+                      return Padding(
+                        padding: EdgeInsets.only(bottom: 10.h),
+                        child: AnimationAllDirection(
+                          delay: index * 20 + 200,
+                          child: TripPendingOutgoingOrderComponent(
+                            orderData: tripPendingOutgoingOrderData,
+                            onPressedCancel: () {},
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+
+                  // Show loading spinner at the bottom when fetching more data
+                  if (tripOrderController
+                          .onLoadingTripPendingOutgoingOrder.value &&
+                      tripOrderController.currentPageTripPendingOutgoingOrder >
+                          1)
+                    Padding(
+                      padding: EdgeInsets.only(top: 16.h),
+                      child: Center(child: WaitAnimation()),
+                    ),
+                ],
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class driverTripOrderToggleController extends GetxController {
+  var isIncomingSelected = true.obs; // Default selection is "Accepted Orders"
 }

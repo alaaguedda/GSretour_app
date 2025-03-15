@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/controllers/order_controller.dart';
-import 'package:raynaa_app/app/core/components/items/shipment_pending_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_pending_incoming_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/driver_search_shipment_component.dart';
 import 'package:raynaa_app/app/core/components/items/search_orders_component.dart';
@@ -20,6 +20,7 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
@@ -31,7 +32,8 @@ class SearchView extends GetView<HomeController> {
   final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
   final OrderController orderController = Get.put(OrderController());
-
+  final GoogleMapViewController googleMapViewController =
+      Get.put(GoogleMapViewController());
   SearchView({Key? key}) : super(key: key);
 
   @override
@@ -42,20 +44,45 @@ class SearchView extends GetView<HomeController> {
     renterShipmentController.fetchShipments();
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: MainColors.whiteColor,
-        title: placeHolderText(
-            text: StringAssetsConstants.searchForOrders,
-            fontSize: 30.sp,
-            fontFamily: FontsFamilyAssetsConstants.extraBold),
-      ),
       body: Padding(
         padding: EdgeInsets.all(0.0.r),
         child: Column(
           children: [
+            SizedBox(
+              height: 40.h,
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+              width: double.infinity,
+              color: MainColors.whiteColor,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Container(
+                    child: IconButton(
+                        onPressed: () {
+                          Get.back();
+                        },
+                        icon: Icon(Icons.arrow_back_ios)),
+                  ),
+                  Container(
+                    width: 250.w,
+                    child: Center(
+                      child: placeHolderText(
+                          text: StringAssetsConstants.shipments,
+                          fontSize: 32.sp,
+                          fontFamily: FontsFamilyAssetsConstants.extraBold),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 55.w,
+                  )
+                ],
+              ),
+            ),
             GestureDetector(
               onTap: () {
+                googleMapViewController.resetLocationData();
                 Get.to(OrderFilterView());
               },
               child: Padding(
@@ -180,8 +207,9 @@ class SearchView extends GetView<HomeController> {
                                 child: AnimationAllDirection(
                                   delay: index * 20 + 200,
                                   child: driverSearchShipmentComponent(
-                                    onPressedFavorite: (){},
-                                    isBookmarked: true,
+                                    onPressedFavorite: () {},
+                                    isBookmarked:
+                                        shipmentData.bookmarked ?? false,
                                     shipmentData: shipmentData,
                                     onPressedSendOrder: () {
                                       orderController.shipmentId.value =

@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/controllers/bookmark_controller.dart';
 import 'package:raynaa_app/app/controllers/order_controller.dart';
-import 'package:raynaa_app/app/core/components/items/shipment_pending_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_pending_incoming_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/driver_search_shipment_component.dart';
 import 'package:raynaa_app/app/core/components/items/search_orders_component.dart';
@@ -39,52 +39,49 @@ class BookmarkView extends GetView<HomeController> {
 
   @override
   Widget build(BuildContext context) {
-    renterShipmentController.currentPageShipment = 1;
+    renterShipmentController.currentPageBookmarkedShipment = 1;
     renterShipmentController
-        .fetchedShipmentList(PaginationModel<ShipmentModel>(data: []));
-    renterShipmentController.fetchShipments();
+        .fetchedBookmarkedShipmentList(PaginationModel<ShipmentModel>(data: []));
+    renterShipmentController.fetchBookmarkedShipments();
 
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: MainColors.whiteColor,
-        title: placeHolderText(
-            text: StringAssetsConstants.favorite,
-            fontSize: 30.sp,
-            fontFamily: FontsFamilyAssetsConstants.extraBold),
-      ),
+      
       body: RefreshIndicator(
         color: MainColors.primaryColor,
         backgroundColor: MainColors.whiteColor,
         onRefresh: () async {
-          renterShipmentController.currentPageShipment = 1;
-          renterShipmentController
-              .fetchedShipmentList(PaginationModel<ShipmentModel>(data: []));
-          renterShipmentController.fetchShipments();
+          renterShipmentController.currentPageBookmarkedShipment = 1;
+    renterShipmentController
+        .fetchedBookmarkedShipmentList(PaginationModel<ShipmentModel>(data: []));
+    renterShipmentController.fetchBookmarkedShipments();
         },
         child: Column(
           children: [
-            // Padding(
-            //   padding:  EdgeInsets.only(bottom: 22.r,right: 18.r,left: 18.r),
-            //   child: Row(
-            //     children: [
-            //       placeHolderText(
-            //           text: 'جميع العروض',
-            //           fontSize: 20.sp,
-            //           fontFamily: FontsFamilyAssetsConstants.bold)
-            //     ],
-            //   ),
-            // ),
+            SizedBox(height: 40.h,),
+           Container(
+              padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+              width: double.infinity,
+              color: MainColors.whiteColor,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  placeHolderText(
+                      text: StringAssetsConstants.favorite,
+                      fontSize: 32.sp,
+                      fontFamily: FontsFamilyAssetsConstants.extraBold),
+                ],
+              ),
+            ),
             Expanded(
               child: SingleChildScrollView(
-                controller: renterShipmentController.ShipmentScrollController,
+                controller: renterShipmentController.BookmarkedShipmentScrollController,
                 child: Column(
                   children: [
                     Obx(() {
                       // Show shimmer list while loading (only on initial load)
-                      if (renterShipmentController.onLoadingShipment.value &&
-                          renterShipmentController.currentPageShipment == 1) {
+                      if (renterShipmentController.onLoadingBookmarkedShipment.value &&
+                          renterShipmentController.currentPageBookmarkedShipment == 1) {
                         return Column(
                           children: [
                             SizedBox(
@@ -99,10 +96,10 @@ class BookmarkView extends GetView<HomeController> {
 
                       // If no trips are available, display a message
                       if (renterShipmentController
-                              .fetchedShipmentList()!
+                              .fetchedBookmarkedShipmentList()!
                               .data!
                               .isEmpty &&
-                          !renterShipmentController.onLoadingShipment.value) {
+                          !renterShipmentController.onLoadingBookmarkedShipment.value) {
                         return Column(
                           children: [
                             SizedBox(height: 200.h),
@@ -129,12 +126,12 @@ class BookmarkView extends GetView<HomeController> {
                             physics:
                                 NeverScrollableScrollPhysics(), // Disable ListView scrolling
                             itemCount: renterShipmentController
-                                .fetchedShipmentList()!
+                                .fetchedBookmarkedShipmentList()!
                                 .data!
                                 .length,
                             itemBuilder: (context, index) {
                               final shipmentData = renterShipmentController
-                                  .fetchedShipmentList()!
+                                  .fetchedBookmarkedShipmentList()!
                                   .data![index];
                               return Padding(
                                 padding: EdgeInsets.only(bottom: 10.h),
@@ -161,8 +158,8 @@ class BookmarkView extends GetView<HomeController> {
 
                           // Show loading spinner at the bottom when fetching more data
                           if (renterShipmentController
-                                  .onLoadingShipment.value &&
-                              renterShipmentController.currentPageShipment > 1)
+                                  .onLoadingBookmarkedShipment.value &&
+                              renterShipmentController.currentPageBookmarkedShipment > 1)
                             Padding(
                               padding: EdgeInsets.only(top: 16.h),
                               child: Center(child: WaitAnimation()),

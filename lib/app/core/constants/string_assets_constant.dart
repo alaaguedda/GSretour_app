@@ -1,6 +1,9 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+  static String get pause => "pause".tr;
+  static String get nextStage => "nextStage".tr;
+  static String get tripDetails => "tripDetails".tr;
   static String get selectAShipment => "selectAShipment".tr;
  
 

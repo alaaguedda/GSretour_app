@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/controllers/order_controller.dart';
-import 'package:raynaa_app/app/core/components/items/shipment_pending_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/shipment_pending_incoming_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/driver_search_shipment_component.dart';
 import 'package:raynaa_app/app/core/components/items/renter_search_vehical_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
@@ -154,9 +154,10 @@ class RenterSearchVehicalView extends GetView<RenterHomePageController> {
                                   tripController.fetchedtripList()!.data![index];
                               return Padding(
                                 padding: EdgeInsets.only(bottom: 10.h),
-                                child: AnimationAllDirection(
+                                child: AnimationAllDirection( 
                                   delay: index * 20 +200,
                                   child: RenterSearchVehicalComponent(
+                                    isBookmarked: tripData.isBookmarked,
                                     onPressedFavorite: (){},
                                     Trip: tripData,
                                     onPressedButton: () {

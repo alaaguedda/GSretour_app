@@ -21,7 +21,7 @@ import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_vie
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/my_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_view.dart';
-import 'package:raynaa_app/app/modules/A%20driver/search%20orders/search_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/search%20orders/views/search_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/seek%20help/seek_help_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';

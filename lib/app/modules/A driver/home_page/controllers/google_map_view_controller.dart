@@ -22,7 +22,7 @@ class GoogleMapViewController extends GetxController {
   RxString selectedAddress = ''.obs;
   RxBool isLoadingStartAdress = false.obs;
   RxBool isLoadingEndAdress = false.obs;
-  RxBool isFetchingLocation = true.obs;
+  RxBool isFetchingLocation = false.obs;
   RxBool onFetchingDistance = false.obs;
   TextEditingController locationController = TextEditingController();
   TextEditingController startLocationController = TextEditingController();
@@ -421,5 +421,27 @@ class GoogleMapViewController extends GetxController {
 
   void drawPolylines() {
     fetchRoutePoints(startSelectedLocation.value!, endSelectedLocation.value!);
+  }
+
+  void resetLocationData() {
+    locationType.value = 0; // Reset to start location
+    distance.value = 0.0;
+    selectedLocation.value = null;
+    startSelectedLocation.value = null;
+    endSelectedLocation.value = null;
+    selectedAddress.value = '';
+    isLoadingStartAdress.value = false;
+    isLoadingEndAdress.value = false;
+    isFetchingLocation.value = false;
+    onFetchingDistance.value = false;
+    locationController.clear();
+    startLocationController.clear();
+    endLocationController.clear();
+    initialPosition = null;
+    isPopupVisible.value = true;
+    startWilaya.value = null;
+    endWilaya.value = null;
+    startWilayaCode.value = null;
+    endWilayaCode.value = null;
   }
 }
