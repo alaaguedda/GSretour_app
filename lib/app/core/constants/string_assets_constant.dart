@@ -1,10 +1,19 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+  static String get shipmentUpdatedSuccessfully => "shipmentUpdatedSuccessfully".tr;
+  static String get rateTheTrip => "rateTheTrip".tr;
+  static String get trips => "trips".tr;
+  static String get opinion => "opinion".tr;
+  static String get raviewAddedSeccessfully => "raviewAddedSeccessfully".tr;
+  static String get unknown => "unknown".tr;
   static String get pause => "pause".tr;
+  static String get tripUpdatedSeccessfully => "tripUpdatedSeccessfully".tr;
+  static String get update => "update".tr;
   static String get nextStage => "nextStage".tr;
   static String get tripDetails => "tripDetails".tr;
   static String get selectAShipment => "selectAShipment".tr;
+  static String get delivered => "delivered".tr;
  
 
 ///

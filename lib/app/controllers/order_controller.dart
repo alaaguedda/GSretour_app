@@ -227,7 +227,32 @@ class OrderController extends GetxController {
     });
   }
 
-  ////////////////////// Trip Submit //////////////////////////
+//////////////////// DELETE ORDER //////////////////////////
+
+  RxBool onLoadingDeleteOrder = false.obs;
+
+  Future<bool> deleteOrder(BuildContext context, int orderId) async {
+  onLoadingSubmitOrder(true);
+
+  bool result = await OrderProvider().deleteOrder(
+    orderId: orderId,
+    onLoading: () => onLoadingDeleteOrder(true),
+    onFinal: () => onLoadingDeleteOrder(false),
+  );
+
+  onLoadingSubmitOrder(false);
+
+  if (result) {
+    print('Order deleted Successfully');
+    SuccessSheet.show(context);
+    return true;
+  } else {
+    // Optional: show error sheet here
+    return false;
+  }
+}
+
+  ////////////////////// UPDATE ORDER //////////////////////////
 
   RxBool onLoadingUpdateOrder = false.obs;
 
@@ -312,64 +337,62 @@ class OrderController extends GetxController {
     });
   }
 
-
-
   //////////////////////// SHIPMENT PENFING OUTGOING ORDERS /////////////////////
-var currentPageShipmentPendingOutgoingOrder = 1;
-RxBool onLoadingShipmentPendingOutgoingOrder = false.obs;
-ScrollController shipmentPendingOutgoingOrderScrollController =
-    ScrollController();
+  var currentPageShipmentPendingOutgoingOrder = 1;
+  RxBool onLoadingShipmentPendingOutgoingOrder = false.obs;
+  ScrollController shipmentPendingOutgoingOrderScrollController =
+      ScrollController();
 
-void shipmentPendingOutgoingOrderScroll() {
-  shipmentPendingOutgoingOrderScrollController.addListener(() {
-    double maxScroll =
-        shipmentPendingOutgoingOrderScrollController.position.maxScrollExtent;
-    if (shipmentPendingOutgoingOrderScrollController.offset >
-        maxScroll * 0.99) {
-      if (!onLoadingShipmentPendingOutgoingOrder()) {
-        if (currentPageShipmentPendingOutgoingOrder <
-            (fetchedShipmentPendingOutgoingOrderList()?.meta?.lastPage ?? 0)) {
-          print(
-              'this is current page: $currentPageShipmentPendingOutgoingOrder');
-          print(
-              'this is meta lastPage: ${fetchedShipmentPendingOutgoingOrderList()?.meta?.lastPage}');
-          currentPageShipmentPendingOutgoingOrder++;
-          fetchShipmentPendingOutgoingOrder(shipmentId.value!);
+  void shipmentPendingOutgoingOrderScroll() {
+    shipmentPendingOutgoingOrderScrollController.addListener(() {
+      double maxScroll =
+          shipmentPendingOutgoingOrderScrollController.position.maxScrollExtent;
+      if (shipmentPendingOutgoingOrderScrollController.offset >
+          maxScroll * 0.99) {
+        if (!onLoadingShipmentPendingOutgoingOrder()) {
+          if (currentPageShipmentPendingOutgoingOrder <
+              (fetchedShipmentPendingOutgoingOrderList()?.meta?.lastPage ??
+                  0)) {
+            print(
+                'this is current page: $currentPageShipmentPendingOutgoingOrder');
+            print(
+                'this is meta lastPage: ${fetchedShipmentPendingOutgoingOrderList()?.meta?.lastPage}');
+            currentPageShipmentPendingOutgoingOrder++;
+            fetchShipmentPendingOutgoingOrder(shipmentId.value!);
+          }
         }
       }
-    }
-  });
-}
+    });
+  }
 
-Rx<PaginationModel<OrderModel>?> fetchedShipmentPendingOutgoingOrderList =
-    PaginationModel<OrderModel>().obs;
+  Rx<PaginationModel<OrderModel>?> fetchedShipmentPendingOutgoingOrderList =
+      PaginationModel<OrderModel>().obs;
 
-Future<void> fetchShipmentPendingOutgoingOrder(int shipmentId) async {
-  print(
-      'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading shipments :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+  Future<void> fetchShipmentPendingOutgoingOrder(int shipmentId) async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading shipments :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
 
-  await OrderProvider()
-      .fetchShipmentPendingOutgoingOrderList(
-    shipmentId: shipmentId,
-    page: currentPageShipmentPendingOutgoingOrder,
-    onLoading: () => onLoadingShipmentPendingOutgoingOrder(true),
-    onFinal: () => onLoadingShipmentPendingOutgoingOrder(false),
-  )
-      .then((shipment) {
-    if (shipment != null) {
-      if (currentPageShipmentPendingOutgoingOrder == 1) {
-        fetchedShipmentPendingOutgoingOrderList(shipment);
-        print('api Shipments are fetched');
+    await OrderProvider()
+        .fetchShipmentPendingOutgoingOrderList(
+      shipmentId: shipmentId,
+      page: currentPageShipmentPendingOutgoingOrder,
+      onLoading: () => onLoadingShipmentPendingOutgoingOrder(true),
+      onFinal: () => onLoadingShipmentPendingOutgoingOrder(false),
+    )
+        .then((shipment) {
+      if (shipment != null) {
+        if (currentPageShipmentPendingOutgoingOrder == 1) {
+          fetchedShipmentPendingOutgoingOrderList(shipment);
+          print('api Shipments are fetched');
+        } else {
+          fetchedShipmentPendingOutgoingOrderList()
+              ?.data
+              ?.addAll(shipment.data ?? []);
+          fetchedShipmentPendingOutgoingOrderList.refresh();
+        }
       } else {
-        fetchedShipmentPendingOutgoingOrderList()
-            ?.data
-            ?.addAll(shipment.data ?? []);
-        fetchedShipmentPendingOutgoingOrderList.refresh();
+        print('api no shipments found');
       }
-    } else {
-      print('api no shipments found');
-    }
-  });
-}
-
+    });
+  }
 }

@@ -360,7 +360,7 @@ class TripPendingOutgoingOrderComponent extends StatelessWidget {
                             orderController.selectedOrderId.value ==
                                 orderData.orderId;
                         final isLoading =
-                            orderController.onLoadingUpdateOrder.value;
+                            orderController.onLoadingDeleteOrder.value;
 
                         if (isSelected && isLoading) {
                           return WaitAnimation(); // Ensure WaitAnimation is returned

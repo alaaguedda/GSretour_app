@@ -68,11 +68,13 @@ class HttpClientService {
           ToastComponent().showToast(Get.context!,
               message: 'server error', type: ToastTypes.error);
         } else if (response?.requestStatus == RequestStatus.clientError) {
+          if (response?.statusCode == 400) {
+            return response;
+            
+          }
           if (response?.statusCode == 401) {
-            // ToastComponent().showToast(Get.context!,
-            //     message: StringsAssetsConstants.sessionExpired,
-            //     type: ToastTypes.error);
-            //Get.find<UserController>().clearUser();
+
+            return response;
           }
         } else {
           ToastComponent().showToast(Get.context!,

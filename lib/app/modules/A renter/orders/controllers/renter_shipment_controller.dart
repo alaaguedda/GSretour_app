@@ -76,6 +76,79 @@ class RenterShipmentController extends GetxController {
         googleMapViewController.startWilayaCode.value; // Set the initial value
   }
 
+
+////////////////// UPDATE SHIPMENT  ////////////////////
+  RxBool onLoadingUpdateShipment = false.obs;
+
+Future<void> updateShipment(int shipmentId, String newStatus) async {
+  onLoadingUpdateShipment(true);
+
+  RenterShipmentProvider()
+      .UpdateShipmentRenter(
+    shipmentId: shipmentId,
+    newStatus: newStatus,
+    onLoading: () => onLoadingUpdateShipment(true),
+    onFinal: () => onLoadingUpdateShipment(false),
+  )
+      .then((value) {
+    if (value) {
+      print('shipment updated Successfully');
+      currentPageShipment = 1;
+
+      Get.dialog(
+        SubmitSuccessDialog(
+          successText: StringAssetsConstants.shipmentUpdatedSuccessfully,
+        ),
+        barrierDismissible: false,
+      ).then((_) {
+        fetchShipmentDetail(shipmentId);
+      });
+    }
+  });
+}
+
+//////////////////// FETCH SHIPMENT DETAIL /////////////////
+RxBool onLoadingShipmentDetail = false.obs;
+Rx<ShipmentModel?> currentShipmentDetail = Rx<ShipmentModel?>(null);
+
+Future<void> fetchShipmentDetail(int shipmentId) async {
+  try {
+    onLoadingShipmentDetail.value = true; // Start loading
+    print('Fetching shipment Detail data...');
+
+    final fetchedShipmentDetails = await RenterShipmentProvider().fetchShipmentDetails(
+      shipmentId: shipmentId,
+      onLoading: () {
+        onLoadingShipmentDetail(true);
+        print('shipment detail fetch in progress...');
+      },
+      onFinal: () {
+        onLoadingShipmentDetail(false);
+        print('shipment detail fetch process completed.');
+      },
+    );
+
+    if (fetchedShipmentDetails != null) {
+      print('✅ shipment Detail fetched successfully: $fetchedShipmentDetails');
+
+     
+
+      currentShipmentDetail.value = fetchedShipmentDetails;
+      print('✅ Updated currentShipmentDetail: ${currentShipmentDetail.value}');
+    } else {
+      print('⚠️ No shipment data received from API.');
+    }
+  } catch (error, stackTrace) {
+    print('❌ Error fetching shipment: $error');
+    print('📌 Stack trace: $stackTrace');
+  } finally {
+    onLoadingShipmentDetail.value = false; // End loading
+  }
+}
+
+
+/////////////////////////////////////////////////////
+
   var selectedDuration = Rxn<Duration>();
   var selectedDate = Rxn<DateTime>();
   var shipmentId = RxnInt();

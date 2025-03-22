@@ -4,6 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -17,151 +19,201 @@ import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart
 import 'package:raynaa_app/app/controllers/user_controller.dart';
 
 class EditVehicalInformationView extends StatelessWidget {
-  final TruckController truckController = Get.find<TruckController>();
-  final UserController userController =
-      Get.find<UserController>();
+  final TruckController truckController = Get.put(TruckController());
+  final UserController userController = Get.find<UserController>();
   final RxList<int> selectedIndexes = <int>[].obs;
 
   EditVehicalInformationView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    truckController.fetchtruck();
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SizedBox(
-                height: 50.h,
-              ),
-              // Top Row with Back Arrow and Title
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  GestureDetector(
-                    onTap: () => Get.back(),
-                    child: Icon(Icons.arrow_back, size: 24.w),
-                  ),
-                  Text(
-                    StringAssetsConstants.editVehicalInformation,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 26.sp,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: FontsFamilyAssetsConstants.bold,
+      body: Obx(() {
+        if (truckController.currentTruck.value == null ||
+            userController.currentUser.value == null) {
+          return Center(child: WaitAnimation());
+        } else {
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
+            child: Column(
+              children: [
+                 SizedBox(
+                          height: 40.h,
+                        ),
+                        Container(
+                          padding:
+                              EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+                          width: double.infinity,
+                          color: MainColors.whiteColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              Container(
+                                child: IconButton(
+                                    onPressed: () {
+                                      Get.back();
+                                    },
+                                    icon: Icon(Icons.arrow_back_ios)),
+                              ),
+                              Container(
+                                width: 280.w,
+                                child: Center(
+                                  child: placeHolderText(
+                                      text: StringAssetsConstants.editVehicalInformation,
+                                      fontSize: 30.sp,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.extraBold),
+                                ),
+                              ),
+                              SizedBox(
+                                width: 55.w,
+                              )
+                            ],
+                          ),
+                        ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                       
+                  
+                        // Big PNG Image
+                        BoomAnimation(
+                          child: Center(
+                            child: Image.asset(
+                              ImagesConstants.carryingGmc,
+                              height: 200.h,
+                              width: 380.w,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 26.h),
+                  
+                        // Orange Divider
+                        FadedDivider(
+                          color: MainColors.primaryColor,
+                          thickness: 3,
+                          width: 390.w,
+                        ),
+                        SizedBox(height: 16.h),
+                  
+                        // First Row with Text
+                        Row(
+                          children: [
+                            TypingText(
+                              text: StringAssetsConstants.vehicalInformation,
+                              style: TextStyle(
+                                fontSize: 20.sp,
+                                fontWeight: FontWeight.w600,
+                                fontFamily: FontsFamilyAssetsConstants.extraBold,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 16.h),
+                  
+                        // First Row with Two Texts
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Text(
+                              StringAssetsConstants.type,
+                              style: TextStyle(
+                                  fontFamily: FontsFamilyAssetsConstants.bold,
+                                  fontSize: 16.sp),
+                            ),
+                            SizedBox(
+                              width: 40.w,
+                            ),
+                            Text(
+                              truckController.currentTruck.value!.truckType!,
+                              style: TextStyle(
+                                  fontFamily: FontsFamilyAssetsConstants.bold,
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 4.h),
+                  
+                        // Similar Rows
+                        _buildDetailRow(StringAssetsConstants.vehicalModel,
+                            truckController.currentTruck.value!.truckType!),
+                        // _buildDetailRow(StringAssetsConstants.vehicalWeight, "2022"),
+                        _buildDetailRow(StringAssetsConstants.vehicalNumber,
+                            truckController.currentTruck.value!.serialNumber!),
+                        SizedBox(height: 16.h),
+                  
+                        // Section Header
+                        Row(
+                          children: [
+                            TypingText(
+                              text: StringAssetsConstants.photosAndPapers,
+                              style: TextStyle(
+                                fontSize: 20.sp,
+                                fontWeight: FontWeight.w600,
+                                fontFamily: FontsFamilyAssetsConstants.extraBold,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 16.h),
+                  
+                        // Feature Rows with Checkboxes
+                        _buildFeatureRow(0, StringAssetsConstants.vehicalPhotos,
+                            userController.currentUser.value!.truck!.images != null),
+                        _buildFeatureRow(
+                            1,
+                            StringAssetsConstants.greyCard,
+                            userController.currentUser.value!.truck!.grayCard !=
+                                null),
+                        _buildFeatureRow(
+                            2,
+                            StringAssetsConstants.drivingLicense,
+                            userController.currentUser.value!.truck!.drivingLicense !=
+                                null),
+                        _buildFeatureRow(
+                            3,
+                            StringAssetsConstants.insuranceCertificate,
+                            userController
+                                    .currentUser.value!.truck!.insuranceCertificate !=
+                                null),
+                        _buildFeatureRow(
+                            4,
+                            StringAssetsConstants.scannerCertificate,
+                            userController.currentUser.value!.truck!
+                                    .inspectionCertificate !=
+                                null),
+                        _buildFeatureRow(
+                            5,
+                            StringAssetsConstants.agencyDocuments,
+                            userController.currentUser.value!.truck!.agencyDocument !=
+                                null),
+                        SizedBox(height: 36.h),
+                  
+                        // Empty Container
+                        PrimaryButton(
+                            text: StringAssetsConstants.EDIT,
+                            onPressed: () {
+                              truckController.fetchcategories();
+                              userController.updateTruckState.value = true;
+                              print(
+                                  "this is the step ${userController.currentStep.value}");
+                              Get.to(SignInAsDriverView());
+                            })
+                      ],
                     ),
-                  ),
-                  SizedBox(width: 24.w), // Placeholder for alignment
-                ],
-              ),
-              SizedBox(height: 24.h),
-
-              // Big PNG Image
-              BoomAnimation(
-                child: Center(
-                  child: Image.asset(
-                    ImagesConstants.carryingGmc,
-                    height: 200.h,
-                    width: 380.w,
-                    fit: BoxFit.cover,
                   ),
                 ),
-              ),
-              SizedBox(height: 26.h),
-
-              // Orange Divider
-              FadedDivider(
-                color: MainColors.primaryColor,
-                thickness: 3,
-                width: 390.w,
-              ),
-              SizedBox(height: 16.h),
-
-              // First Row with Text
-              Row(
-                children: [
-                  TypingText(
-                    text: StringAssetsConstants.vehicalInformation,
-                    style: TextStyle(
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: FontsFamilyAssetsConstants.extraBold,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 16.h),
-
-              // First Row with Two Texts
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Text(
-                    StringAssetsConstants.type,
-                    style: TextStyle(
-                        fontFamily: FontsFamilyAssetsConstants.bold,
-                        fontSize: 16.sp),
-                  ),
-                  SizedBox(
-                    width: 40.w,
-                  ),
-                  Text(
-                    "Toyota",
-                    style: TextStyle(
-                        fontFamily: FontsFamilyAssetsConstants.bold,
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-              SizedBox(height: 4.h),
-
-              // Similar Rows
-              _buildDetailRow(StringAssetsConstants.vehicalModel, "Corolla"),
-              _buildDetailRow(StringAssetsConstants.vehicalWeight, "2022"),
-              _buildDetailRow(StringAssetsConstants.vehicalNumber, "White"),
-              SizedBox(height: 16.h),
-
-              // Section Header
-              Row(
-                children: [
-                  TypingText(
-                    text: StringAssetsConstants.photosAndPapers,
-                    style: TextStyle(
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w600,
-                      fontFamily: FontsFamilyAssetsConstants.extraBold,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 16.h),
-
-              // Feature Rows with Checkboxes
-              _buildFeatureRow(0, StringAssetsConstants.vehicalPhotos),
-              _buildFeatureRow(1, StringAssetsConstants.greyCard),
-              _buildFeatureRow(2, StringAssetsConstants.drivingLicense),
-              _buildFeatureRow(3, StringAssetsConstants.insuranceCertificate),
-              _buildFeatureRow(4, StringAssetsConstants.scannerCertificate),
-              _buildFeatureRow(5, StringAssetsConstants.agencyDocuments),
-              SizedBox(height: 36.h),
-
-              // Empty Container
-              PrimaryButton(
-                  text: StringAssetsConstants.EDIT,
-                  onPressed: () {
-                    truckController.fetchcategories();
-                    userController.updateTruckState.value = true;
-                    print("this is the step ${userController.currentStep.value}");
-                    Get.to(SignInAsDriverView());
-                  })
-            ],
-          ),
-        ),
-      ),
+              ],
+            ),
+          );
+        }
+      }),
     );
   }
 
@@ -193,56 +245,43 @@ class EditVehicalInformationView extends StatelessWidget {
   }
 
   // Helper Method for Feature Rows with Checkboxes
-  Widget _buildFeatureRow(int index, String feature) {
-    return Obx(() {
-      final isSelected = selectedIndexes.contains(index);
-
-      return Padding(
-        padding: EdgeInsets.all(2.0.r),
-        child: GestureDetector(
-          onTap: () {
-            if (isSelected) {
-              selectedIndexes.remove(index);
-            } else {
-              selectedIndexes.add(index);
-            }
-          },
-          child: AnimationAllDirection(
-            delay: index * 30 + 300,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  feature,
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontFamily: FontsFamilyAssetsConstants.bold,
-                  ),
-                ),
-                Container(
-                  height: 28.h,
-                  width: 28.w,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6.r),
-                    color: isSelected ? Colors.orange : Colors.transparent,
-                    border: Border.all(
-                      color: isSelected ? Colors.orange : Colors.grey,
-                      width: 1.5.w,
-                    ),
-                  ),
-                  child: isSelected
-                      ? Icon(
-                          Icons.check,
-                          size: 16.w,
-                          color: Colors.white,
-                        )
-                      : null,
-                ),
-              ],
+  Widget _buildFeatureRow(int index, String feature, bool isSelected) {
+    return Padding(
+      padding: EdgeInsets.all(2.0.r),
+      child: AnimationAllDirection(
+        delay: index * 30 + 300,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              feature,
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontFamily: FontsFamilyAssetsConstants.bold,
+              ),
             ),
-          ),
+            Container(
+              height: 28.h,
+              width: 28.w,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6.r),
+                color: isSelected ? Colors.orange : Colors.transparent,
+                border: Border.all(
+                  color: isSelected ? Colors.orange : Colors.grey,
+                  width: 1.5.w,
+                ),
+              ),
+              child: isSelected
+                  ? Icon(
+                      Icons.check,
+                      size: 16.w,
+                      color: Colors.white,
+                    )
+                  : null,
+            ),
+          ],
         ),
-      );
-    });
+      ),
+    );
   }
 }

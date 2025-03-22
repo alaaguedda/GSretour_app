@@ -44,6 +44,28 @@ class OrderProvider {
     return response?.body != null;
   }
 
+  //////////////////// DELETE ORDER ////////////////////
+  Future<bool> deleteOrder({
+    int? orderId,
+    
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+   
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/order/delete',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        'id': orderId,
+        
+      }),
+    );
+
+    return response?.body != null;
+  }
+
   /////////////////////////////////////
 
   Future<bool> UpdateOrder({

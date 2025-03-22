@@ -133,6 +133,7 @@ void main() async {
   );
 
   Get.put(GoogleSignInService());
+  // Get.put(LocationTracker());
   
   await TranslationsAssetsReader.initialize();
   await TranslationUtil.initialize();
@@ -149,25 +150,25 @@ void main() async {
     print("ERROR" + error.toString());
   });
 
-  final LocationTracker locationTracker = LocationTracker();
-  locationTracker.startTracking();
+  // final LocationTracker locationTracker = Get.put(LocationTracker()) ;
+  // locationTracker.startTracking();
 
   // Perform initialization
 }
 
-Future<void> autoLogout() async {
-  try {
-    final googleSignInService =
-        Get.find<GoogleSignInService>(); // Get the instance
-    final userController = Get.find<UserController>(); // Get the instance
+// Future<void> autoLogout() async {
+//   try {
+//     final googleSignInService =
+//         Get.find<GoogleSignInService>(); // Get the instance
+//     final userController = Get.find<UserController>(); // Get the instance
 
-    await googleSignInService.signOut();
-    await userController.logoutUser();
-    Get.offAll(SplashView()); // Navigate to SplashView after logout
-  } catch (e) {
-    print('Error during auto logout: $e');
-  }
-}
+//     await googleSignInService.signOut();
+//     await userController.logoutUser();
+//     Get.offAll(SplashView()); // Navigate to SplashView after logout
+//   } catch (e) {
+//     print('Error during auto logout: $e');
+//   }
+// }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

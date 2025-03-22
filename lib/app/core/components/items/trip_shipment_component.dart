@@ -11,12 +11,12 @@ import 'package:raynaa_app/app/core/styles/floating_animation.dart';
 import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 
-class TripAcceptedOrderComponent extends StatelessWidget {
+class TripShipmentComponent extends StatelessWidget {
   final ShipmentModel shipmentData;
   
 
   // Constructor with named parameters and default values
-  const TripAcceptedOrderComponent({
+   TripShipmentComponent({
     Key? key,
     required this.shipmentData,
   }) : super(key: key);
@@ -24,13 +24,13 @@ class TripAcceptedOrderComponent extends StatelessWidget {
   // Method to get state color
   Color _getStateColor(String state) {
     switch (state) {
-      case "completed":
+      case "delivered":
         return MainColors.green; // Started
       case "pending":
         return MainColors.primaryColor; // Ongoing
       case "canceled":
         return MainColors.red; // Completed
-      case "":
+      case "shipped":
         return MainColors.blue; // Planned
       case "":
         return MainColors.grey; // Pending
@@ -43,7 +43,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
   // Method to get state icon
   String _getStateIcon(String state) {
     switch (state) {
-      case "completed":
+      case "delivered":
         return IconsConstatns.tickSquar; // Started
       case "pending":
         return IconsConstatns.clock; // Ongoing
@@ -51,7 +51,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
         return IconsConstatns.cancelSign; // Completed
       case "":
         return IconsConstatns.doubleAccepted; // Planned
-      case "":
+      case "shipped":
         return IconsConstatns.onDoing; // Pending
 
       default:
@@ -62,7 +62,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
   // Method to get state text
   String _getStateText(String state) {
     switch (state) {
-      case "completed":
+      case "delivered":
         return StringAssetsConstants.completed; // Started
       case "pending":
         return StringAssetsConstants.onWaiting; // Ongoing
@@ -70,7 +70,7 @@ class TripAcceptedOrderComponent extends StatelessWidget {
         return StringAssetsConstants.cancelled; // Completed
       case "":
         return StringAssetsConstants.accepted; // Planned
-      case "":
+      case "shipped":
         return StringAssetsConstants.onDoing; // Pending
 
       default:

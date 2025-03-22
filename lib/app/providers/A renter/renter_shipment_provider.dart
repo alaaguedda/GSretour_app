@@ -14,26 +14,32 @@ import 'package:raynaa_app/app/models/shipment_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 
 class RenterShipmentProvider {
-  // Future<bool> LinkShipmentWithTrip({
-  //   int? shipmentId,
-  //   int? TripId,
-  //   required Function onLoading,
-  //   required Function onFinal,
-  // }) async {
-  //   ApiResponse? response = await HttpClientService.sendRequest(
-  //     endPoint: '/order/create',
-  //     requestType: HttpRequestTypes.post,
-  //     onLoading: () => onLoading(),
-  //     onFinal: () => onFinal(),
-  //     data: dio.FormData.fromMap({
-  //       'shipment_id': shipmentId,
-  //       'trip_id': TripId,
-  //     }),
-  //   );
 
-  //   print('shipment response::: ${response?.body}');
-  //   return response?.body != null;
-  // }
+  ///////////////// FETCH SHIPMENT DETAILS /////////////////
+  Future<ShipmentModel?> fetchShipmentDetails({
+  required int shipmentId,
+  required Function onLoading,
+  required Function onFinal,
+}) async {
+  ApiResponse? response = await HttpClientService.sendRequest(
+    endPoint: '/shipment/get',
+    requestType: HttpRequestTypes.post,
+    onLoading: onLoading,
+    onFinal: onFinal,
+    data: dio.FormData.fromMap({'id': shipmentId}),
+  );
+
+  if (response != null && response.body['status'] == 1) {
+    var responseData = response.body['data']; // Extract the main data object
+    if (responseData != null) {
+      print('🛠 Extracting shipment data: $responseData'); // Debugging
+      return ShipmentModel.fromJson(
+          responseData); // Parse the shipment object directly
+    }
+  }
+  return null;
+}
+
 
   Future<bool> submitShipmentRenter({
     int? startingWilayaId,
@@ -149,68 +155,52 @@ class RenterShipmentProvider {
 
   ////////////////////////// FETCH FILTERED SHIPMENT ///////////////
   Future<PaginationModel<ShipmentModel>?> fetchFilteredShipments({
-  int? page,
-  int? startingWilayaCode,
-  int? arrivalWilayaCode,
-  required Function onLoading,
-  required Function onFinal,
-}) async {
-  ApiResponse? response = await HttpClientService.sendRequest(
-    endPoint: '/shipment/get?page=$page',
-    requestType: HttpRequestTypes.post,
-    onLoading: () => onLoading(),
-    onFinal: () => onFinal(),
-    data: dio.FormData.fromMap({
-      if (startingWilayaCode != null) 'starting_wilaya_id': startingWilayaCode,
-      if (arrivalWilayaCode != null) 'arrival_wilaya_id': arrivalWilayaCode,
-    }),
-  );
-
-  print('API Response: ${response?.body}');
-
-  if (response != null && response.body['data'] != null) {
-    print('Fetching Shipment list...');
-    return PaginationModel.fromJson(
-        response.body['data'], ShipmentModel.fromJson);
-  } else {
-    print('API Response Message ::::::::::: ${response?.body['message']}');
-    return null;
-  }
-}
-
-  /////////////////////////////////////
-
-  Future<bool> UpdateShipmentRenter({
-    int? startingWilayaId,
-    int? arrivalWilayaId,
-    double? startingPointLongitude,
-    double? startingPointLatitude,
-    double? arrivalPointLongitude,
-    double? arrivalPointLatitude,
-    double? distance,
-    String? startsAt,
+    int? page,
+    int? startingWilayaCode,
+    int? arrivalWilayaCode,
     required Function onLoading,
     required Function onFinal,
   }) async {
-    print(await LocalStorageService.loadData(
-        key: StorageKeysConstants.userToken, type: DataTypes.string));
-    print(
-        'Shipment details: $startingWilayaId, $arrivalWilayaId, $startingPointLongitude, $startingPointLatitude, $arrivalPointLongitude, $arrivalPointLatitude, $distance, $startsAt');
-
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/Shipment/update',
+      endPoint: '/shipment/get?page=$page',
       requestType: HttpRequestTypes.post,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
       data: dio.FormData.fromMap({
-        'starting_wilaya_id': startingWilayaId,
-        'arrival_wilaya_id': arrivalWilayaId,
-        'starting_point_longitude': startingPointLongitude,
-        'starting_point_latitude': startingPointLatitude,
-        'arrival_point_longitude': arrivalPointLongitude,
-        'arrival_point_latitude': arrivalPointLatitude,
-        'distance': distance,
-        'starts_at': startsAt,
+        if (startingWilayaCode != null)
+          'starting_wilaya_id': startingWilayaCode,
+        if (arrivalWilayaCode != null) 'arrival_wilaya_id': arrivalWilayaCode,
+      }),
+    );
+
+    print('API Response: ${response?.body}');
+
+    if (response != null && response.body['data'] != null) {
+      print('Fetching Shipment list...');
+      return PaginationModel.fromJson(
+          response.body['data'], ShipmentModel.fromJson);
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
+  }
+
+  /////////////////////////////////////
+
+  Future<bool> UpdateShipmentRenter({
+    int? shipmentId,
+    String? newStatus,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/shipment/update',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        'id': shipmentId,
+        'status': newStatus,
       }),
     );
 

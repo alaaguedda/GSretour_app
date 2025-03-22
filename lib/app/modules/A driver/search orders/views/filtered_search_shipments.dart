@@ -4,13 +4,13 @@ import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/controllers/order_controller.dart';
 import 'package:raynaa_app/app/core/components/items/shipment_pending_incoming_order_component.dart';
+import 'package:raynaa_app/app/core/components/items/my_trip_compoenet.dart';
 import 'package:raynaa_app/app/core/components/items/driver_search_shipment_component.dart';
-import 'package:raynaa_app/app/core/components/items/renter_search_vehical_component.dart';
+import 'package:raynaa_app/app/core/components/items/search_orders_component.dart';
 import 'package:raynaa_app/app/core/components/items/transportation_type_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/raynaa_wait_animation.dart';
-import 'package:raynaa_app/app/core/components/others/shimmer_component.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
@@ -18,49 +18,41 @@ import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
-import 'package:raynaa_app/app/models/trip_model.dart';
-import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
-import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_home_page_controller.dart';
+import 'package:raynaa_app/app/models/shipment_model.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_to_link_with_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_filter_view.dart';
-import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_shipment_to_link_with_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
-import 'package:flutter/services.dart';
-class RenterSearchVehicalView extends GetView<RenterHomePageController> {
-  final TripController tripController = Get.put(TripController());
-  final OrderController orderController = Get.put(OrderController());
+
+class FilteredSearchShipments extends StatelessWidget {
   final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
-  RenterSearchVehicalView({Key? key}) : super(key: key);
+  final OrderController orderController = Get.put(OrderController());
+  final GoogleMapViewController googleMapViewController =
+      Get.find<GoogleMapViewController>();
+
+  FilteredSearchShipments({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    tripController.currentPagetrip = 1;
-    tripController.fetchedtripList(PaginationModel<TripModel>(data: []));
-    tripController.fetchtrips();
+    renterShipmentController.currentPageFilteredShipment = 1;
+    renterShipmentController
+        .fetchedFilteredShipmentList(PaginationModel<ShipmentModel>(data: []));
+    renterShipmentController.fetchFilteredShipments();
+
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-      body: RefreshIndicator(
-        color: MainColors.primaryColor,
-        backgroundColor: MainColors.whiteColor,
-        onRefresh: () async {
-          tripController.fetchedtripList(
-              PaginationModel<TripModel>(data: []));
-          tripController.currentPagetrip =
-              1; // Reset to the first page if needed
-
-          // Call the fetch function to load new data
-          tripController.fetchtrips();
-        },
+      body: Padding(
+        padding: EdgeInsets.all(0.0.r),
         child: Column(
           children: [
             SizedBox(
               height: 40.h,
             ),
-            // Fixed Row acting as an AppBar
             Container(
               padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
               width: double.infinity,
@@ -75,52 +67,47 @@ class RenterSearchVehicalView extends GetView<RenterHomePageController> {
                         },
                         icon: Icon(Icons.arrow_back_ios)),
                   ),
-                  placeHolderText(
-                      text: StringAssetsConstants.searchForVehical,
-                      fontSize: 32.sp,
-                      fontFamily: FontsFamilyAssetsConstants.extraBold),
+                  Container(
+                    width: 250.w,
+                    child: Center(
+                      child: placeHolderText(
+                          text: StringAssetsConstants.shipments,
+                          fontSize: 32.sp,
+                          fontFamily: FontsFamilyAssetsConstants.extraBold),
+                    ),
+                  ),
                   SizedBox(
                     width: 55.w,
                   )
                 ],
               ),
             ),
-        
-            // Main Content
             Expanded(
               child: SingleChildScrollView(
-                controller: tripController.tripScrollController,
+                controller:
+                    renterShipmentController.filteredShipmentScrollController,
                 child: Column(
                   children: [
                     Obx(() {
-                      // Show shimmer list while loading (only on initial load)
-                      if (tripController.onLoadingtrip.value &&
-                          tripController.currentPagetrip == 1) {
-                        // return Column(
-                        //   children: List.generate(
-                        //     6, // 6 shimmer placeholders
-                        //     (index) => Padding(
-                        //       padding: const EdgeInsets.all(8.0),
-                        //       child: ShimmerComponent(
-                        //         borderRadius: 32.r,
-                        //         height: 250.h,
-                        //         width: 390.w,
-                        //       ),
-                        //     ),
-                        //   ),
-                        // );
+                      if (renterShipmentController
+                              .onLoadingFilteredShipment.value &&
+                          renterShipmentController
+                                  .currentPageFilteredShipment ==
+                              1) {
                         return Column(
                           children: [
-                            SizedBox(height: 300.h,),
-                            Center(
-                              child: WaitAnimation(),
-                            ),
+                            SizedBox(height: 300.h),
+                            Center(child: WaitAnimation()),
                           ],
                         );
                       }
-        
-                      // If no trips are available, display a message
-                      if (tripController.fetchedtripList()!.data!.isEmpty && !tripController.onLoadingtrip.value) {
+
+                      if (renterShipmentController
+                              .fetchedFilteredShipmentList()!
+                              .data!
+                              .isEmpty &&
+                          !renterShipmentController
+                              .onLoadingFilteredShipment.value) {
                         return Column(
                           children: [
                             SizedBox(height: 200.h),
@@ -137,43 +124,45 @@ class RenterSearchVehicalView extends GetView<RenterHomePageController> {
                           ],
                         );
                       }
-        
-                      // Display the list of trips once loaded
+
                       return Column(
                         children: [
                           ListView.builder(
                             padding: EdgeInsets.zero,
-                            shrinkWrap:
-                                true, // Prevents ListView from taking infinite space
-                            physics:
-                                NeverScrollableScrollPhysics(), // Disable ListView scrolling
-                            itemCount:
-                                tripController.fetchedtripList()!.data!.length,
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemCount: renterShipmentController
+                                .fetchedFilteredShipmentList()!
+                                .data!
+                                .length,
                             itemBuilder: (context, index) {
-                              final tripData =
-                                  tripController.fetchedtripList()!.data![index];
+                              final shipmentData = renterShipmentController
+                                  .fetchedFilteredShipmentList()!
+                                  .data![index];
                               return Padding(
                                 padding: EdgeInsets.only(bottom: 10.h),
-                                child: AnimationAllDirection( 
-                                  delay: index * 20 +200,
-                                  child: RenterSearchVehicalComponent(
-                                    isBookmarked: tripData.isBookmarked,
-                                    onPressedFavorite: (){},
-                                    Trip: tripData,
-                                    onPressedButton: () {
-                                      HapticFeedback.heavyImpact();
-                                      orderController.tripId.value= tripData.tripId;
-                                      Get.to(RenterShipmentToLinkWithOrderView());
+                                child: AnimationAllDirection(
+                                  delay: index * 20 + 200,
+                                  child: driverSearchShipmentComponent(
+                                    onPressedFavorite: () {},
+                                    isBookmarked:
+                                        shipmentData.bookmarked ?? false,
+                                    shipmentData: shipmentData,
+                                    onPressedSendOrder: () {
+                                      orderController.shipmentId.value =
+                                          shipmentData.shipmentId;
+                                      Get.to(TripToLinkWithOrderView());
                                     },
                                   ),
                                 ),
                               );
                             },
                           ),
-        
-                          // Show loading spinner at the bottom when fetching more data
-                          if (tripController.onLoadingtrip.value &&
-                              tripController.currentPagetrip > 1)
+                          if (renterShipmentController
+                                  .onLoadingFilteredShipment.value &&
+                              renterShipmentController
+                                      .currentPageFilteredShipment >
+                                  1)
                             Padding(
                               padding: EdgeInsets.only(top: 16.h),
                               child: Center(child: WaitAnimation()),

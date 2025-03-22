@@ -24,13 +24,13 @@ class RenterShipmentComponent extends StatelessWidget {
   // Method to get state color
   Color _getStateColor(String state) {
     switch (state) {
-      case "completed":
+      case "delivred":
         return MainColors.green; // Started
       case "pending":
         return MainColors.primaryColor; // Ongoing
       case "canceled":
         return MainColors.red; // Completed
-      case "":
+      case "shipped":
         return MainColors.blue; // Planned
       case "":
         return MainColors.grey; // Pending
@@ -43,7 +43,7 @@ class RenterShipmentComponent extends StatelessWidget {
   // Method to get state icon
   String _getStateIcon(String state) {
     switch (state) {
-      case "completed":
+      case "delivred":
         return IconsConstatns.tickSquar; // Started
       case "pending":
         return IconsConstatns.clock; // Ongoing
@@ -51,7 +51,7 @@ class RenterShipmentComponent extends StatelessWidget {
         return IconsConstatns.cancelSign; // Completed
       case "":
         return IconsConstatns.doubleAccepted; // Planned
-      case "":
+      case "shipped":
         return IconsConstatns.onDoing; // Pending
 
       default:
@@ -62,7 +62,7 @@ class RenterShipmentComponent extends StatelessWidget {
   // Method to get state text
   String _getStateText(String state) {
     switch (state) {
-      case "completed":
+      case "delivred":
         return StringAssetsConstants.completed; // Started
       case "pending":
         return StringAssetsConstants.onWaiting; // Ongoing
@@ -70,7 +70,7 @@ class RenterShipmentComponent extends StatelessWidget {
         return StringAssetsConstants.cancelled; // Completed
       case "":
         return StringAssetsConstants.accepted; // Planned
-      case "":
+      case "shipped":
         return StringAssetsConstants.onDoing; // Pending
 
       default:

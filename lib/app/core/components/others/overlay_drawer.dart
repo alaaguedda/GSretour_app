@@ -18,11 +18,10 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_vi
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/edit_vehical_information_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/language_selector.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
+
 
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/views/profile_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
@@ -164,7 +163,7 @@ class OverlayDrawer extends StatelessWidget {
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.profile,
                                 text: StringAssetsConstants.profile,
-                                onPressed: () {},
+                                onPressed: () {Get.to(ProfileView());},
                               ),
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.money,

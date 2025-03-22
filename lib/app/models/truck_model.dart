@@ -1,3 +1,5 @@
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+
 class TruckModel {
   final int id;
   final String? truckType;
@@ -35,12 +37,12 @@ class TruckModel {
 
   factory TruckModel.fromJson(Map<String, dynamic> json) {
     return TruckModel(
-      id: json['id'],
-      truckType: json['truck_type'],
-      truckTypeId: json['truck_type_id'],
-      subcategoryId: json['subcategory_id'],
-      categoryId: json['category_id'],
-      serialNumber: json['serial_number'], // No conversion needed
+      id: json['id'] ?? 0,
+      truckType: json['truck_type'] ?? StringAssetsConstants.unknown,
+      truckTypeId: json['truck_type_id'] ?? 0,
+      subcategoryId: json['subcategory_id'] ?? 0,
+      categoryId: json['category_id'] ?? 0,
+      serialNumber: json['serial_number'] ?? StringAssetsConstants.unknown,
       grayCard: json['gray_card'],
       drivingLicense: json['driving_license'],
       insuranceCertificate: json['insurance_certificate'],
@@ -49,13 +51,13 @@ class TruckModel {
       nextInspectionDate: json['next_inspection_date'],
       affiliatedWithAgency: json['affiliated_with_agency'] != null
           ? json['affiliated_with_agency'] as int
-          : null, // Handle null safely
+          : null,
       agencyDocument: json['agency_document'],
-      images: json['images'] != null ? List<String>.from(json['images']) : [],
+      images: json['images'] != null && json['images'] is List
+          ? List<String>.from(json['images'])
+          : [],
     );
   }
-
-
 
   Map<String, dynamic> toJson() {
     return {

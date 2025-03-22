@@ -21,7 +21,7 @@ import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/home_page_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_accepted_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_pending_order_view.dart';
-import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_details_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/orders/views/driver_shipment_detail_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/trip_detail_view.dart';
 

@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart';
+import 'package:raynaa_app/app/controllers/order_controller.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/styles/floating_animation.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 
 class TripStateComponent extends StatelessWidget {
+  final TripController tripController = Get.find<TripController>();
   final String state;
   final String text;
   final String icon;
@@ -17,7 +22,7 @@ class TripStateComponent extends StatelessWidget {
   final bool? showAnimation;
   final VoidCallback? onPressedNextStage;
 
-  const TripStateComponent({
+  TripStateComponent({
     Key? key,
     required this.state,
     required this.text,
@@ -93,34 +98,41 @@ class TripStateComponent extends StatelessWidget {
               : iconContainer,
           SizedBox(height: 32.0.h),
           stateActivatable
-              ? GestureDetector(
-                  onTap: onPressedNextStage,
-                  child: Container(
-                    width: 120.w,
-                    height: 40.h,
-                    padding: EdgeInsets.symmetric(
-                        vertical: 6.0.h, horizontal: 16.0.w),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20.0.r),
-                      gradient: LinearGradient(
-                        colors: [stateColor, stateColor.withOpacity(0.8)],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                      ),
-                    ),
-                    child: Center(
-                      child: Text(
-                        StringAssetsConstants.nextStage,
-                        style: TextStyle(
-                          fontFamily: FontsFamilyAssetsConstants.bold,
-                          fontSize: 16.0.sp,
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
+              ? Obx(() {
+                  if (tripController.onLoadingUpdateTrip.value) {
+                    return Container(height: 40.h,
+                      child: WaitAnimation(color: stateColor,));
+                  } else {
+                    return GestureDetector(
+                      onTap: onPressedNextStage,
+                      child: Container(
+                        width: 120.w,
+                        height: 40.h,
+                        padding: EdgeInsets.symmetric(
+                            vertical: 6.0.h, horizontal: 16.0.w),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20.0.r),
+                          gradient: LinearGradient(
+                            colors: [stateColor, stateColor.withOpacity(0.8)],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                          ),
+                        ),
+                        child: Center(
+                          child: Text(
+                            StringAssetsConstants.nextStage,
+                            style: TextStyle(
+                              fontFamily: FontsFamilyAssetsConstants.bold,
+                              fontSize: 16.0.sp,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                )
+                    );
+                  }
+                })
               : SizedBox(),
         ],
       ),

@@ -37,6 +37,8 @@ class UserController extends GetxController {
   var updateTruckState = false.obs; // Ensure this exists in your controller
 
 
+
+
 @override
   void onReady() {
     super.onReady();

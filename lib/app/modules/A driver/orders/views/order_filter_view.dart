@@ -15,7 +15,7 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/truck_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
-import 'package:raynaa_app/app/modules/A%20driver/search%20orders/views/filtered_search_orders.dart';
+import 'package:raynaa_app/app/modules/A%20driver/search%20orders/views/filtered_search_shipments.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 
 class OrderFilterView extends StatelessWidget {
@@ -318,7 +318,7 @@ class OrderFilterView extends StatelessWidget {
                     PrimaryButton(
                         text: StringAssetsConstants.search,
                         onPressed: () {
-                          Get.to(FilteredSearchOrders());
+                          Get.to(FilteredSearchShipments());
                         }),
                   ],
                 ),

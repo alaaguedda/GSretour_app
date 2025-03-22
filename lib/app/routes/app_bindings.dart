@@ -15,6 +15,7 @@ class AppBindings extends Bindings {
     Get.put<OrderController>(OrderController());
     Get.put<BookmarkController>(BookmarkController());
     Get.put<TripController>(TripController());
-    Get.lazyPut<RenterShipmentController>(() => RenterShipmentController());
+    Get.put<RenterShipmentController>(RenterShipmentController());
+    // Get.lazyPut<RenterShipmentController>(() => RenterShipmentController());
   }
 }

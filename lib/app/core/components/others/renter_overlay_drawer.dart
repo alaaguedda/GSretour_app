@@ -23,6 +23,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
+import 'package:raynaa_app/app/modules/A%20driver/profile/views/profile_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/profile/views/renter_profile_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
@@ -161,10 +163,11 @@ class RenterOverlayDrawer extends StatelessWidget {
                         Expanded(
                           child: ListView(
                             children: [
+
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.profile,
                                 text: StringAssetsConstants.profile,
-                                onPressed: () {},
+                                onPressed: () {Get.to(RenterProfileView());},
                               ),
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.money,

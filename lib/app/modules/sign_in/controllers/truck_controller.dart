@@ -14,6 +14,8 @@ import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class TruckController extends GetxController {
   late UserController userController;
+    Rx<TruckModel?> currentTruck = Rx<TruckModel?>(null);
+
 
   @override
   void onReady() {
@@ -22,8 +24,42 @@ class TruckController extends GetxController {
     print("TruckController: UserController is initialized");
   }
 
+/////////////////////////// FETCH TRUCK /////////////////////
 
+////////////////// FETCH TRIP DETAILS /////////////////
+  RxBool onLoadingtruck = false.obs;
+  Rx<TruckModel?> currenttruck = Rx<TruckModel?>(null);
 
+  Future<void> fetchtruck() async {
+    try {
+      onLoadingtruck.value = true; // Start loading
+      print('Fetching Truck data...');
+
+      final fetchedtruck = await TruckProvider().fetchTruck(
+        onLoading: () {
+          onLoadingtruck(true);
+        },
+        onFinal: () {
+          onLoadingtruck(false);
+          print('Truck data fetch process completed.');
+        },
+      );
+
+      if (fetchedtruck != null) {
+        print('✅ Truck data fetched successfully: $fetchedtruck');
+
+        currentTruck.value = fetchedtruck;
+        print('✅ Updated currenttruck: ${currentTruck.value}');
+      } else {
+        print('⚠️ No trip data received from API.');
+      }
+    } catch (error, stackTrace) {
+      print('❌ Error fetching trip: $error');
+      print('📌 Stack trace: $stackTrace');
+    } finally {
+      onLoadingtruck.value = false; // End loading
+    }
+  }
 
 ///////////////////
   var currentPageCategories = 1;
@@ -250,8 +286,7 @@ class TruckController extends GetxController {
         userController.fetchUser().then((_) {
           Get.dialog(
             SubmitSuccessDialog(
-              successText: StringAssetsConstants.TruckCreatedSeccessfully
-            ),
+                successText: StringAssetsConstants.TruckCreatedSeccessfully),
             barrierDismissible: false,
           ).then((_) {
             // After fetching user data and closing the dialog, go to MainPage
@@ -290,7 +325,7 @@ class TruckController extends GetxController {
         userController.fetchUser().then((_) {
           Get.dialog(
             SubmitSuccessDialog(
-              successText:  StringAssetsConstants.TruckUpdatedSeccessfully,
+              successText: StringAssetsConstants.TruckUpdatedSeccessfully,
             ),
             barrierDismissible: false,
           ).then((_) {

@@ -372,7 +372,22 @@ class TripPendingOrderView extends StatelessWidget {
                           delay: index * 20 + 200,
                           child: TripPendingOutgoingOrderComponent(
                             orderData: tripPendingOutgoingOrderData,
-                            onPressedCancel: () {},
+                            onPressedCancel: () async {
+                              tripOrderController.selectedOrderId.value =
+                                  tripPendingOutgoingOrderData.orderId;
+
+                              bool isDeleted =
+                                  await tripOrderController.deleteOrder(
+                                context,
+                                tripPendingOutgoingOrderData.orderId,
+                              );
+
+                              if (isDeleted) {
+                                // Only fetch if the delete was successful
+                                await tripOrderController
+                                    .fetchTripPendingOutgoingOrder(tripId);
+                              }
+                            },
                           ),
                         ),
                       );

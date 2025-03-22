@@ -1,12 +1,19 @@
 import 'dart:io';
-
+import 'dart:convert';
+import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
+import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:intl/intl.dart';
 import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.dart';
-import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
-import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
@@ -15,6 +22,8 @@ import 'package:raynaa_app/app/providers/A%20driver/trip_provider.dart';
 import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class TripController extends GetxController {
+  Rx<LatLng?> seekHelpLocation = Rx<LatLng?>(null);
+
   var selectedTime = Rxn<DateTime>();
   GoogleMapViewController googleMapViewController =
       Get.put(GoogleMapViewController());
@@ -80,6 +89,117 @@ class TripController extends GetxController {
 
     ever(googleMapViewController.distance, (dist) {
       distance.value = dist;
+    });
+  }
+
+  ////////////////////// SEEK HELP TRIP //////////////////
+
+  var currentPageSeekHelpTrip = 1;
+  RxBool onLoadingSeekHelpTrip = false.obs;
+  ScrollController seekHelpTripScrollController = ScrollController();
+
+  void seekHelpTripScroll() {
+    seekHelpTripScrollController.addListener(() {
+      double maxScroll = seekHelpTripScrollController.position.maxScrollExtent;
+      if (seekHelpTripScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingSeekHelpTrip()) {
+          if (currentPageSeekHelpTrip <
+              (fetchedSeekHelpTripList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageSeekHelpTrip');
+            print(
+                'this is meta lastPage: ${fetchedSeekHelpTripList()?.meta?.lastPage}');
+            currentPageSeekHelpTrip++;
+            fetchSeekHelpTrips();
+          }
+        }
+      }
+    });
+  }
+
+  Rx<PaginationModel<TripModel>?> fetchedSeekHelpTripList =
+      PaginationModel<TripModel>().obs;
+
+  Future<void> fetchSeekHelpTrips() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading Seek Help Trips :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+    await TripProvider()
+        .fetchSeekHelpTrip(
+      locationLat: seekHelpLocation.value!.latitude,
+      locationLang: seekHelpLocation.value!.longitude,
+      page: currentPageSeekHelpTrip,
+      onLoading: () => onLoadingSeekHelpTrip(true),
+      onFinal: () => onLoadingSeekHelpTrip(false),
+    )
+        .then((trip) {
+      if (trip != null) {
+        if (currentPageSeekHelpTrip == 1) {
+          fetchedSeekHelpTripList(trip);
+          print(
+              'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+        } else {
+          fetchedSeekHelpTripList()?.data?.addAll(trip.data ?? []);
+          fetchedSeekHelpTripList.refresh();
+        }
+      } else {
+        print(
+            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+      }
+    });
+  }
+
+//////////////////// FILTERED TRIP LOGIC //////////////
+  var currentPageFilteredTrip = 1;
+  RxBool onLoadingFilteredTrip = false.obs;
+  ScrollController filteredTripScrollController = ScrollController();
+
+  void filteredTripScroll() {
+    filteredTripScrollController.addListener(() {
+      double maxScroll = filteredTripScrollController.position.maxScrollExtent;
+      if (filteredTripScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingFilteredTrip()) {
+          if (currentPageFilteredTrip <
+              (fetchedFilteredTripList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageFilteredTrip');
+            print(
+                'this is meta lastPage: ${fetchedFilteredTripList()?.meta?.lastPage}');
+            currentPageFilteredTrip++;
+            fetchFilteredTrips();
+          }
+        }
+      }
+    });
+  }
+
+  Rx<PaginationModel<TripModel>?> fetchedFilteredTripList =
+      PaginationModel<TripModel>().obs;
+
+  Future<void> fetchFilteredTrips() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading Filtered Trips :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+    await TripProvider()
+        .fetchFilteredTrips(
+      page: currentPageFilteredTrip,
+      startingWilayaCode: startingWilayaId.value,
+      arrivalWilayaCode: arrivalWilayaId.value,
+      onLoading: () => onLoadingFilteredTrip(true),
+      onFinal: () => onLoadingFilteredTrip(false),
+    )
+        .then((trip) {
+      if (trip != null) {
+        if (currentPageFilteredTrip == 1) {
+          fetchedFilteredTripList(trip);
+          print(
+              'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+        } else {
+          fetchedFilteredTripList()?.data?.addAll(trip.data ?? []);
+          fetchedFilteredTripList.refresh();
+        }
+      } else {
+        print(
+            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+      }
     });
   }
 
@@ -319,8 +439,8 @@ class TripController extends GetxController {
 
     TripProvider()
         .updateTrip(
-          tripId: tripId,
-          newStatus: newStatus,
+      tripId: tripId,
+      newStatus: newStatus,
       onLoading: () => onLoadingUpdateTrip(true),
       onFinal: () => onLoadingUpdateTrip(false),
     )
@@ -328,10 +448,10 @@ class TripController extends GetxController {
       if (value) {
         print('trip updated Successfully');
         currentPagetrip = 1;
-        
+
         Get.dialog(
           SubmitSuccessDialog(
-            successText: StringAssetsConstants.tripCreatedSeccessfully,
+            successText: StringAssetsConstants.tripUpdatedSeccessfully,
           ),
           barrierDismissible: false,
         ).then((_) {
@@ -342,16 +462,18 @@ class TripController extends GetxController {
   }
 
   ////////////////////// FETCH BOOKMARKED TRIPS /////////////////////
- var currentPageBookmarkedTrip = 1;
+  var currentPageBookmarkedTrip = 1;
   RxBool onLoadingBookmarkedTrip = false.obs;
   ScrollController BookmarkedTripScrollController = ScrollController();
 
   void BookmarkedTripScroll() {
     BookmarkedTripScrollController.addListener(() {
-      double maxScroll = BookmarkedTripScrollController.position.maxScrollExtent;
+      double maxScroll =
+          BookmarkedTripScrollController.position.maxScrollExtent;
       if (BookmarkedTripScrollController.offset > maxScroll * 0.99) {
         if (!onLoadingBookmarkedTrip()) {
-          if (currentPageBookmarkedTrip < (fetchedBookmarkedTripList()?.meta?.lastPage ?? 0)) {
+          if (currentPageBookmarkedTrip <
+              (fetchedBookmarkedTripList()?.meta?.lastPage ?? 0)) {
             print('this is current page: $currentPageBookmarkedTrip');
             print(
                 'this is meta lastPage: ${fetchedBookmarkedTripList()?.meta?.lastPage}');

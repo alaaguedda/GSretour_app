@@ -5,7 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class WaitAnimation extends StatefulWidget {
-  const WaitAnimation({Key? key}) : super(key: key);
+  final Color? color;
+   WaitAnimation({Key? key,this.color = MainColors.primaryColor}) : super(key: key);
 
   @override
   _WaitAnimationState createState() => _WaitAnimationState();
@@ -63,7 +64,7 @@ class _WaitAnimationState extends State<WaitAnimation>
                   width: 6.w,
                   height: _animations[index].value,
                   decoration: BoxDecoration(
-                    color: MainColors.primaryColor,
+                    color: widget.color,
                     borderRadius: BorderRadius.circular(5),
                   ),
                 ),

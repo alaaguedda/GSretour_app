@@ -84,6 +84,8 @@ class GoogleMapViewController extends GetxController {
     determinePosition();
   }
 
+
+////////////////////// DETEMINE POSITION /////////////////
   Future<void> determinePosition() async {
     isFetchingLocation.value = true;
     try {
@@ -105,6 +107,25 @@ class GoogleMapViewController extends GetxController {
       isFetchingLocation.value = false;
     }
   }
+
+
+
+////////////////////// RAW  CURRENT POSITION /////////////////
+
+  Future<LatLng?> RawGetCurrentPosition() async {
+  isFetchingLocation.value = true;
+  try {
+    Position position = await Geolocator.getCurrentPosition();
+    return LatLng(position.latitude, position.longitude);
+  } catch (e) {
+    print('Failed to fetch location: $e');
+    return null;
+  } finally {
+    isFetchingLocation.value = false;
+  }
+}
+
+
 
   var startCodePostal = RxnString();
   var endCodePostal = RxnString();

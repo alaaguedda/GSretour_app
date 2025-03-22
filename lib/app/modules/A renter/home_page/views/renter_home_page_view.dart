@@ -17,7 +17,7 @@ import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_g
 import 'package:raynaa_app/app/modules/A%20renter/home_page/views/renter_follow_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_my_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
-import 'package:raynaa_app/app/modules/A%20renter/search%20orders/renter_search_vehical_view.dart.dart';
+import 'package:raynaa_app/app/modules/A%20renter/seek%20help/renter_search_vehical_view.dart.dart';
 import 'package:raynaa_app/app/modules/A%20renter/seek%20help/renter_seek_help_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/add_trip_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/add%20trip/views/transportation_type_view.dart';

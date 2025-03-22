@@ -9,6 +9,7 @@ import 'package:raynaa_app/app/core/components/items/reminder_box.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/services/location_tracker_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
@@ -28,9 +29,11 @@ import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart
 import 'package:raynaa_app/app/controllers/user_controller.dart'; // For SVG handling
 
 class HomeView extends StatelessWidget {
-  final UserController userController =
-      Get.find<UserController>();
-final TruckController truckController = Get.find<TruckController>();  final TripController tripController = Get.put(TripController());
+  final UserController userController = Get.find<UserController>();
+  final TruckController truckController = Get.find<TruckController>();
+  final GoogleMapViewController googleMapViewController =
+      Get.find<GoogleMapViewController>();
+  final TripController tripController = Get.put(TripController());
 
   final HomeController homeController = Get.put(HomeController());
   HomeView({
@@ -149,7 +152,7 @@ final TruckController truckController = Get.find<TruckController>();  final Trip
                               width: 180.w,
                               svgPath: IconsConstatns.MyTrip,
                               indicatorText: StringAssetsConstants.myTrips,
-                              onTap: ()  {
+                              onTap: () {
                                 tripController.currentPageMyTrip = 1;
 
                                 Get.to(MyTripView());
@@ -185,8 +188,7 @@ final TruckController truckController = Get.find<TruckController>();  final Trip
                                       }, onPressedButton2: () {
                                         Get.back();
                                       });
-                              }
-                              ),
+                              }),
                         ),
                       ],
                     ),
@@ -201,8 +203,22 @@ final TruckController truckController = Get.find<TruckController>();  final Trip
                               width: 180.w,
                               svgPath: IconsConstatns.seekHelp,
                               indicatorText: StringAssetsConstants.seekHelp,
-                              onTap: () {
-                                Get.to(SeekHelpView());
+                              onTap: () async {
+                                if (tripController.seekHelpLocation.value !=
+                                    null) {
+                                  Get.to(SeekHelpView(
+                                    seekHelpLocation:
+                                        tripController.seekHelpLocation.value!,
+                                  ));
+                                } else {
+                                  tripController.seekHelpLocation.value =
+                                      await googleMapViewController
+                                          .RawGetCurrentPosition();
+                                  Get.to(SeekHelpView(
+                                    seekHelpLocation:
+                                        tripController.seekHelpLocation.value!,
+                                  ));
+                                }
                               }),
                         ),
                         AnimationAllDirection(

@@ -72,7 +72,7 @@ class RenterShipmentPendingOrderView extends StatelessWidget {
                       icon: Icon(Icons.arrow_back_ios)),
                 ),
                 placeHolderText(
-                    text: StringAssetsConstants.selectAShipment,
+                    text: StringAssetsConstants.orders,
                     fontSize: 32.sp,
                     fontFamily: FontsFamilyAssetsConstants.extraBold),
                 SizedBox(
@@ -351,7 +351,11 @@ class RenterShipmentPendingOrderView extends StatelessWidget {
                         delay: index * 20 + 200,
                         child: ShipmentPendingOutgoingOrderComponent(
                           orderData: shipmentOrderData,
-                          onPressedcancel: () {},
+                          onPressedcancel: () {
+                            orderController.selectedOrderId.value =
+                                shipmentOrderData.orderId;
+                                orderController.deleteOrder(context, shipmentOrderData.orderId);
+                          },
                         ),
                       );
                     },

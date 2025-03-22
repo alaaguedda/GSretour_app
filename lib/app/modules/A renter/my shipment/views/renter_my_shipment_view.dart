@@ -12,8 +12,10 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
+import 'package:raynaa_app/app/modules/A%20driver/orders/views/trip_detail_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_shipment_pending_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
+import 'package:raynaa_app/app/modules/A%20renter/trips/views/renter_trip_detail_view.dart';
 
 class RenterMyShipmentView extends StatelessWidget {
   final RenterShipmentController renterShipmentController =
@@ -41,7 +43,7 @@ class RenterMyShipmentView extends StatelessWidget {
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
         title: placeHolderText(
-          text: StringAssetsConstants.myOrders,
+          text: StringAssetsConstants.Myshipments,
           fontSize: 30.sp,
           fontFamily: FontsFamilyAssetsConstants.extraBold,
         ),
@@ -227,9 +229,15 @@ class RenterMyShipmentView extends StatelessWidget {
                             .data![index];
                         return AnimationAllDirection(
                           delay: index * 20 + 200,
-                          child: RenterShipmentComponent(
-                            shipmentData: shipmentData,
-                            state: shipmentData.status,
+                          child: GestureDetector(
+                            onTap: () {
+                              Get.to(RenterTripDetailView(
+                                  tripId: shipmentData.tripId));
+                            },
+                            child: RenterShipmentComponent(
+                              shipmentData: shipmentData,
+                              state: shipmentData.status,
+                            ),
                           ),
                         );
                       },
@@ -330,9 +338,10 @@ class RenterMyShipmentView extends StatelessWidget {
                           delay: index * 20 + 200,
                           child: ShipmentNoTripComponent(
                             shipmentData: shipmentNoTripData,
-                            state:"noTrip",
-                            onPressedOrders: (){
-                              Get.to(RenterShipmentPendingOrderView(shipmentId: shipmentNoTripData.shipmentId));
+                            state: "noTrip",
+                            onPressedOrders: () {
+                              Get.to(RenterShipmentPendingOrderView(
+                                  shipmentId: shipmentNoTripData.shipmentId));
                             },
                           ),
                         );

@@ -43,9 +43,7 @@ class MyTripView extends StatelessWidget {
         },
         child: Column(
           children: [
-            SizedBox(
-              height: 40.h,
-            ),
+           
             // Fixed Row acting as an AppBar
             SizedBox(
                 height: 40.h,

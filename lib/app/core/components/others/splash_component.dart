@@ -264,7 +264,7 @@ class _SplashSignInViewState extends State<SplashComponent>
         ),
         SizedBox(height: 20.h),
         GestureDetector(
-          onTap: () => Get.to(MainPage()),
+          // onTap: () => Get.to(MainPage()),
           child: AnimationAllDirection(
             delay: 900,
             direction: Direction.right,
