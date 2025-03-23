@@ -2,33 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/payment_method_view.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/invoice_model.dart';
 
 class BillComponent extends StatelessWidget {
-  final String date;
-  final String title;
-  final String description1;
-  final String price1;
-  final String description2;
-  final String status;
-  final String buttonText;
-  final bool isPayed;
+  final InvoiceModel invoiceData;
 
   const BillComponent({
     Key? key,
-    required this.date,
-    required this.title,
-    required this.description1,
-    required this.price1,
-    required this.description2,
-    required this.status,
-    required this.buttonText,
-    required this.isPayed,
+    required this.invoiceData,  
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    bool isPayed = invoiceData.invoiceStatus == "paid";
     return Container(
       height: isPayed ? 230.h : 280.h,
       padding: EdgeInsets.all(16.w),
@@ -52,7 +41,7 @@ class BillComponent extends StatelessWidget {
           Row(
             children: [
               Text(
-                date,
+                invoiceData.month,
                 style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.black,
@@ -72,7 +61,7 @@ class BillComponent extends StatelessWidget {
           SizedBox(height: 12.h),
           // Main title
           Text(
-            title,
+            'فاتورة',
             style: TextStyle(
               color: isPayed ? Colors.black : MainColors.primaryColor,
               fontSize: 18.sp,
@@ -86,7 +75,7 @@ class BillComponent extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                description1,
+                StringAssetsConstants.AmountDue,
                 style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.black,
@@ -94,7 +83,7 @@ class BillComponent extends StatelessWidget {
                 ),
               ),
               Text(
-                price1,
+                invoiceData.totalAmount.toString(),
                 style: TextStyle(
                   color: isPayed ? Colors.green : const Color(0xFFD70B0B),
                   fontSize: 22.sp,
@@ -110,7 +99,7 @@ class BillComponent extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                description2,
+                StringAssetsConstants.status,
                 style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.black,
@@ -118,7 +107,7 @@ class BillComponent extends StatelessWidget {
                 ),
               ),
               Text(
-                status,
+                invoiceData.invoiceStatus,
                 style: TextStyle(
                   color: isPayed ? Colors.green : const Color(0xFFD70B0B),
                   fontSize: 20.sp,
@@ -137,7 +126,7 @@ class BillComponent extends StatelessWidget {
             ),
           SizedBox(height: 12.h),
           // Payment button
-          if (!isPayed)
+          if (!isPayed && invoiceData.invoiceStatus != "unpayable")
             GestureDetector(
               onTap: () {
                 Get.to(PaymentMethodsView());
@@ -152,7 +141,7 @@ class BillComponent extends StatelessWidget {
                     borderRadius: BorderRadius.circular(30.r),
                   ),
                   child: Text(
-                    buttonText,
+                    StringAssetsConstants.Pay,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 18.sp,

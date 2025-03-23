@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:dio/dio.dart' as dio;
 import 'package:dio/dio.dart' ;
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/components/others/toast_component.dart';
 import 'package:raynaa_app/app/core/constants/endpoint_constants.dart';
 
@@ -65,8 +66,7 @@ class HttpClientService {
         //     message: "${response?.message}", type: ToastTypes.error);
         if (response?.requestStatus == RequestStatus.serverError) {
           print('this is base url $endPoint');
-          ToastComponent().showToast(Get.context!,
-              message: 'server error', type: ToastTypes.error);
+          SnackBarCustom(title: StringAssetsConstants.error, message: StringAssetsConstants.serverError).show();
         } else if (response?.requestStatus == RequestStatus.clientError) {
           if (response?.statusCode == 400) {
             return response;
@@ -77,8 +77,8 @@ class HttpClientService {
             return response;
           }
         } else {
-          ToastComponent().showToast(Get.context!,
-              message: 'internet error', type: ToastTypes.error);
+                    SnackBarCustom(title: StringAssetsConstants.error, message: StringAssetsConstants.internetError).show();
+
         }
         if (onError != null)
           onError(convertResponseErrorsToString(response!), response);

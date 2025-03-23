@@ -13,6 +13,7 @@ import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/others/dialog_component.dart';
 import 'package:raynaa_app/app/core/components/others/iconic_text_field.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -27,7 +28,6 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/home_page_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/account_info_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/driver_user_controller.dart';
-import 'package:raynaa_app/app/modules/A%20driver/profile/views/account_info_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/language_selector.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
@@ -66,20 +66,27 @@ class ProfileView extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    Container(
-                      child: IconButton(
-                          onPressed: () {
-                            Get.back();
-                          },
-                          icon: Icon(Icons.arrow_back_ios)),
+                    AnimationAllDirection(
+                      direction: Direction.right,
+                      delay: 500,
+                      child: Container(
+                        child: IconButton(
+                            onPressed: () {
+                              Get.back();
+                            },
+                            icon: Icon(Icons.arrow_back_ios)),
+                      ),
                     ),
-                    Container(
-                      width: 250.w,
-                      child: Center(
-                        child: placeHolderText(
-                            text: StringAssetsConstants.EditProfile,
-                            fontSize: 32.sp,
-                            fontFamily: FontsFamilyAssetsConstants.extraBold),
+                    AnimationAllDirection(
+                      delay: 500,
+                      child: Container(
+                        width: 250.w,
+                        child: Center(
+                          child: placeHolderText(
+                              text: StringAssetsConstants.EditProfile,
+                              fontSize: 32.sp,
+                              fontFamily: FontsFamilyAssetsConstants.extraBold),
+                        ),
                       ),
                     ),
                     SizedBox(
@@ -103,7 +110,6 @@ class ProfileView extends StatelessWidget {
                         AnimationAllDirection(
                           direction: Direction.up,
                           delay: 500,
-                          howFar: 300.h,
                           child: Stack(
                             children: [
                               Padding(
@@ -119,13 +125,12 @@ class ProfileView extends StatelessWidget {
                                         radius: 78
                                             .r, // Slightly smaller radius to show the ring
                                         backgroundImage: userController
-                                                    .pickedFile.value !=
+                                                    .pickedUserImage.value !=
                                                 null
-                                            ? FileImage(
-                                                    userController.pickedFile.value!)
+                                            ? FileImage(userController
+                                                    .pickedUserImage.value!)
                                                 as ImageProvider<Object>
-                                            : (userController.currentUser.value
-                                                        ?.image !=
+                                            : (userController.currentUser.value?.image !=
                                                     null
                                                 ? NetworkImage(userController
                                                         .currentUser
@@ -170,23 +175,48 @@ class ProfileView extends StatelessWidget {
                     SizedBox(
                       height: 40.h,
                     ),
-                    IconicTextField(
-                        icon: IconsConstatns.list,
-                        label: StringAssetsConstants.fullName,
-                        hintText: "mohammed mohammed",
-                        iconColor: MainColors.primaryColor),
+                    AnimationAllDirection(
+                      delay: 500,
+                      direction: Direction.right,
+                      child: IconicTextField(
+                          onChanged: (value) {
+                            userController.userName.value = value;
+                          },
+                          icon: IconsConstatns.list,
+                          label: StringAssetsConstants.fullName,
+                          hintText: "mohammed mohammed",
+                          iconColor: MainColors.primaryColor),
+                    ),
                     SizedBox(
                       height: 16.h,
                     ),
-                    IconicTextField(
-                        icon: IconsConstatns.phoneCall,
-                        label: StringAssetsConstants.phoneNumber,
-                        hintText: "0777777777",
-                        iconColor: MainColors.primaryColor),
-                        SizedBox(
+                    AnimationAllDirection(
+                      delay: 500,
+                      child: IconicTextField(
+                          keyboardType: TextInputType.number,
+                          maxLength: 10,
+                          onChanged: (value) {
+                            userController.phoneNumber.value = value;
+                          },
+                          icon: IconsConstatns.phoneCall,
+                          label: StringAssetsConstants.phoneNumber,
+                          hintText: "0777777777",
+                          iconColor: MainColors.primaryColor),
+                    ),
+                    SizedBox(
                       height: 150.h,
                     ),
-                    PrimaryButton(text: StringAssetsConstants.update, onPressed: (){})
+                    Obx(() {
+                      if (userController.onLoadingUpdateUserProfile.value) {
+                        return WaitAnimation();
+                      } else {
+                        return PrimaryButton(
+                            text: StringAssetsConstants.update,
+                            onPressed: () {
+                              userController.updateUserProfile();
+                            });
+                      }
+                    })
                   ],
                 ),
               ))

@@ -7,27 +7,28 @@ import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/styles/http_client_service.dart';
 import 'package:raynaa_app/app/models/api_respoces.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/balance_model.dart';
+import 'package:raynaa_app/app/models/pagination_model.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/invoice_model.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet_model.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/deposit_model.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/payment_account_info_response.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
 
 class WalletProvider {
-  @override
-  Future<depositModel> walletDeposit({
-    required String amount,
-    required String paymentMethod,
-    required File receipt,
-    required String account,
+  Future<bool> walletDeposit({
+    String? amount,
+    String? paymentMethod,
+    File? receipt,
+    String? account,
     required Function onLoading,
     required Function onFinal,
   }) async {
     // Print the receipt path for debugging
-    print('Receipt path: ${receipt.path}');
+    print('Receipt path: ${receipt!.path}');
 
     // Convert the receipt file to a MultipartFile
     MultipartFile imageFile = await MultipartFile.fromFile(
-      receipt.path,
+      receipt!.path,
       filename: receipt.path.split('/').last,
     );
 
@@ -41,7 +42,7 @@ class WalletProvider {
 
     // Send the request using HttpClientService
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: 'deposit/create::::::::::::::::::::::::::::',
+      endPoint: '/wallet/charge',
       requestType: HttpRequestTypes.post,
       data: formData,
       onLoading: () => onLoading(),
@@ -54,64 +55,44 @@ class WalletProvider {
     // Handle the response
     if (response?.statusCode == 200 || response?.statusCode == 201) {
       // Parse the response data into a depositModel instance
-      return depositModel.fromJson(response!.body);
+      return true;
     } else {
-      String errorMessage = response?.message ?? 'An unexpected error occurred';
-
-      SnackBarCustom(
-        title: 'Deposit Error',
-        message: errorMessage,
-      ).show();
-
-      throw Exception(errorMessage);
+      return false;
     }
   }
 
-  @override
-  Future<WalletTransactionsListModel?> getAllWalletTransactions({
+  Future<PaginationModel<InvoiceModel>?> fetchInvoices({
+    int? page,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/invoice/get?page=$page',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+    );
+
+    print('API Response: ${response?.body}');
+
+    if (response != null && response.body['data'] != null) {
+      print('Fetching invoice list...');
+      return PaginationModel.fromJson(
+          response.body['data'], InvoiceModel.fromJson);
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
+  }
+
+///////////////////////////////// FETCH WALLET TRANSACTIONS ////////////////
+  Future<WalletTransactionModel?> getAllWalletTransactions({
     required Function onLoading,
     required Function onFinal,
   }) async {
     ApiResponse? response = await HttpClientService.sendRequest(
       endPoint: '',
       requestType: HttpRequestTypes.post,
-      onLoading: onLoading(),
-      onFinal: onFinal(),
-    );
-
-    // Print the response for debugging
-    print('Wallet transactions response::: ${response?.body}');
-
-    // Handle the response
-    if (response?.statusCode == 200 || response?.statusCode == 201) {
-      return WalletTransactionsListModel.fromJson(response?.body);
-    } else {
-      // Handle error cases
-      String errorMessage = response?.message ?? 'An unexpected error occurred';
-
-      // Show an error message using a custom SnackBar
-      SnackBarCustom(
-        title: 'Transactions Error',
-        message: errorMessage,
-      ).show();
-
-      // Return null to indicate failure
-      return null;
-    }
-  }
-
-  @override
-  Future<WalletTransactionsListModel?> fetchWalletTransactions({
-    required Function onLoading,
-    required Function onFinal,
-  }) async {
-    // Show loading state
-    onLoading();
-
-    // Send the request using HttpClientService
-    ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: ' Api.walletTransactions',
-      requestType: HttpRequestTypes.get, // Use GET request type
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
     );
@@ -121,8 +102,7 @@ class WalletProvider {
 
     // Handle the response
     if (response?.statusCode == 200 || response?.statusCode == 201) {
-      // Parse the response data into a WalletTransactionsListModel instance
-      return WalletTransactionsListModel.fromJson(response?.body);
+      return WalletTransactionModel.fromJson(response?.body);
     } else {
       // Handle error cases
       String errorMessage = response?.message ?? 'An unexpected error occurred';
@@ -138,8 +118,42 @@ class WalletProvider {
     }
   }
 
+  ////////////////////////////////////// FETCH WALLET TRANSACTION /////////////////////
+ Future<PaginationModel<WalletTransactionModel>?> fetchTransactionList({
+  int? page,
+  required Function onLoading,
+  required Function onFinal,
+}) async {
+  ApiResponse? response = await HttpClientService.sendRequest(
+    endPoint: '/transaction/get?page=$page',
+    requestType: HttpRequestTypes.post,
+    onLoading: () => onLoading(),
+    onFinal: () => onFinal(),
+  );
+
+  print('API Response printed: ${response?.body}');
+
+  if (response == null || response.body == null) {
+    print('API response is null.');
+    return null;
+  }
+  if (response != null) {
+    print('Fetching Transaction list...');
+    return PaginationModel.fromJson(
+      response.body['data'],
+      (item) => WalletTransactionModel.fromJson(item),
+    );
+  } else {
+    print('API Response Message ::::::::::: ${response?.body['message']}');
+    return null;
+  }
+}
+
+
+////////////////////////////////////////////////////////////////////
+
   @override
-  Future<BalanceModel?> getWalletBalance({
+  Future<WalletModel?> getWalletBalance({
     required Function onLoading,
     required Function onFinal,
   }) async {
@@ -148,8 +162,8 @@ class WalletProvider {
 
     // Send the request using HttpClientService
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: ' Api.walletBalance',
-      requestType: HttpRequestTypes.get, // Use GET request type
+      endPoint: '/wallet/get',
+      requestType: HttpRequestTypes.get,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
     );
@@ -159,8 +173,8 @@ class WalletProvider {
 
     // Handle the response
     if (response?.statusCode == 200 || response?.statusCode == 201) {
-      // Parse the response data into a BalanceModel instance
-      return BalanceModel.fromJson(response?.body);
+      // Parse the response data into a WalletModel instance
+      return WalletModel.fromJson(response?.body);
     } else {
       // Handle error cases
       String errorMessage = response?.message ?? 'An unexpected error occurred';
@@ -176,7 +190,6 @@ class WalletProvider {
     }
   }
 
-  @override
   Future<PaymentAccountInfoResponse?> getPaymentAccountInfo({
     required Function onLoading,
     required Function onFinal,

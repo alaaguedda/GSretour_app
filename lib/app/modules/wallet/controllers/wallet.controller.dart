@@ -3,23 +3,19 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
+import 'package:raynaa_app/app/core/components/others/success_sheet.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/user_model.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/balance_model.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/invoice_model.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet_model.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/wallet_provider.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
 
 class WalletController extends GetxController {
-  Rx<File?> baridiMobReceipt = Rx(null);
-  Future<void> pickBaridiMobReceipt() async {
-    // (await _courseDetailsUseCase.pickFile()).fold(
-    //   (failure) {
-    //     // CustomToastification.error(failure.message);
-    //   },
-    //   (data) {
-    //     baridiMobReceipt(data);
-    //   },
-    // );
-  }
+ 
+ 
   Future<void> removeBaridiMobReceiptt() async {
     baridiMobReceipt.value = null;
   }
@@ -29,16 +25,13 @@ class WalletController extends GetxController {
 // RxBool payFromBaridiMobState=false.obs;
   TextEditingController reciverController = TextEditingController();
   TextEditingController AmountToThisAccount = TextEditingController();
-  TextEditingController AmountFromAccount = TextEditingController();
-  TextEditingController RechargeAmount = TextEditingController();
   Rx<RxStatus> payFromBaridiMobState = Rx(RxStatus.success());
   late final GlobalKey<FormState> paymentFromBaridiMobKey;
   RxBool isLoadingGetAllWalletTransaction = false.obs;
   RxBool isLoadingwalletDeposit = false.obs;
-  Rx<WalletTransactionsListModel> walletTransactionsListModel =
-      WalletTransactionsListModel().obs;
+
   RxString ccpAccountNumber = "".obs;
-  Rx<BalanceModel> walletBalance = BalanceModel().obs;
+
   // Rxn<File> avatarFile = Rxn<File>();
   // void onSelectAvatarFile(File? avatar) {
   //   avatarFile(avatar);
@@ -49,11 +42,63 @@ class WalletController extends GetxController {
     // await EasyLoadingManager.showToast(AppStrings.copy.tr);
   }
 
+  ///////////////////////// FETCH INVOICES ///////////////////
 
+////////////////////// FETCH INVOICES /////////////////////
+  var currentPageInvoices = 1;
+  RxBool onLoadingInvoices = false.obs;
+  ScrollController invoicesScrollController = ScrollController();
+
+  void invoicesScrollListener() {
+    invoicesScrollController.addListener(() {
+      double maxScroll = invoicesScrollController.position.maxScrollExtent;
+      if (invoicesScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingInvoices()) {
+          if (currentPageInvoices <
+              (fetchedInvoicesList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageInvoices');
+            print(
+                'this is meta lastPage: ${fetchedInvoicesList()?.meta?.lastPage}');
+            currentPageInvoices++;
+            fetchInvoices();
+          }
+        }
+      }
+    });
+  }
+
+  Rx<PaginationModel<InvoiceModel>?> fetchedInvoicesList =
+      PaginationModel<InvoiceModel>().obs;
+
+  Future<void> fetchInvoices() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading Invoices :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+    await WalletProvider()
+        .fetchInvoices(
+      page: currentPageInvoices,
+      onLoading: () => onLoadingInvoices(true),
+      onFinal: () => onLoadingInvoices(false),
+    )
+        .then((invoice) {
+      if (invoice != null) {
+        if (currentPageInvoices == 1) {
+          fetchedInvoicesList(invoice);
+          print('api Invoices fetched');
+        } else {
+          fetchedInvoicesList()?.data?.addAll(invoice.data ?? []);
+          fetchedInvoicesList.refresh();
+        }
+      } else {
+        print('api no Invoices found');
+      }
+    });
+  }
 
 ///////////////////////// FETCH WALLER BALANCE /////////////////////
+  Rx<WalletModel> walletData = WalletModel().obs;
   RxBool onLoadingWalletBalance = false.obs;
-  Future<void> getAllWalletBalance() async {
+  Future<void> fetchWalletBalance() async {
     print("getAllWalletTransaction");
     WalletProvider()
         .getWalletBalance(
@@ -62,67 +107,107 @@ class WalletController extends GetxController {
     )
         .then((value) {
       if (value != null) {
-        walletBalance(value);
+        walletData(value);
       } else {}
     });
     print("getAllWalletTransaction ::: is final");
   }
 
+///////////////////// FETCH WALLET TRANSACTIONS ////////////////////////
 
+////////////////////// FETCH TRANSACTIONS /////////////////////
+  var currentPageTransaction = 1;
+  RxBool onLoadingTransaction = false.obs;
+  ScrollController transactionScrollController = ScrollController();
 
-///////////////////// FETCH WALLET TRANSACRIONS ////////////////////////
-  RxBool onLoadingWalletTransactions = false.obs;
-  Future<void> getAllWalletTransaction() async {
-    print("getAllWalletTransaction");
-    WalletProvider()
-        .getAllWalletTransactions(
-      onLoading: () => onLoadingWalletTransactions(true),
-      onFinal: () => onLoadingWalletTransactions(false),
+  void transactionScroll() {
+    transactionScrollController.addListener(() {
+      double maxScroll = transactionScrollController.position.maxScrollExtent;
+      if (transactionScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingTransaction()) {
+          if (currentPageTransaction <
+              (fetchedTransactionList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageTransaction');
+            print(
+                'this is meta lastPage: ${fetchedTransactionList()?.meta?.lastPage}');
+            currentPageTransaction++;
+            fetchTransactions();
+          }
+        }
+      }
+    });
+  }
+
+  Rx<PaginationModel<WalletTransactionModel>?> fetchedTransactionList =
+      PaginationModel<WalletTransactionModel>().obs;
+
+  Future<void> fetchTransactions() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading Transactions :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+    await WalletProvider()
+        .fetchTransactionList(
+      page: currentPageTransaction,
+      onLoading: () => onLoadingTransaction(true),
+      onFinal: () => onLoadingTransaction(false),
+    )
+        .then((transaction) {
+      if (transaction != null) {
+        if (currentPageTransaction == 1) {
+          fetchedTransactionList(transaction);
+          print('api Transactions are fetched');
+        } else {
+          fetchedTransactionList()?.data?.addAll(transaction.data ?? []);
+          fetchedTransactionList.refresh();
+        }
+      } else {
+        print('api no Transactions found');
+      }
+    });
+  }
+
+////////////////////////////  WALLET DEPOSIT ///////////////////////////////////
+  var paymentMethod = RxnString();
+  var RechargeAmount = RxnString();
+  var AmountFromAccount = RxnString();
+   Rx<File?> baridiMobReceipt = Rx(null);
+   Rx<File?> CIBreceipt = Rx(null);
+  RxBool onLoadingWalletdeposit = false.obs;
+  Future<void> walletDeposit(BuildContext context) async {
+    // if (paymentFromBaridiMobKey.currentState!.validate()) {
+    //   if (baridiMobReceipt.value == null) {
+    //     // CustomToastification.error(AppStrings.uploadReceipt.tr);
+    //     return;
+    //   }
+    payFromBaridiMobState(RxStatus.loading());
+    await WalletProvider()
+        .walletDeposit(
+      amount: RechargeAmount.value!,
+      paymentMethod: paymentMethod.value!,
+      receipt: baridiMobReceipt.value!,
+      account: AmountFromAccount.value!,
+      onLoading: () => onLoadingWalletdeposit(true),
+      onFinal: () => onLoadingWalletdeposit(false),
     )
         .then((value) {
-      if (value != null) {
-        walletTransactionsListModel(value);
-      } else {}
-    });
-    print("getAllWalletTransaction ::: is final");
-  }
-
-  RxBool onLoadingWalletdeposit = false.obs;
-  void walletDeposit() async {
-    if (paymentFromBaridiMobKey.currentState!.validate()) {
-      if (baridiMobReceipt.value == null) {
-        // CustomToastification.error(AppStrings.uploadReceipt.tr);
-        return;
-      }
-      payFromBaridiMobState(RxStatus.loading());
-      await WalletProvider()
-          .walletDeposit(
-        amount: RechargeAmount.text,
-        paymentMethod: "poste",
-        receipt: baridiMobReceipt.value!,
-        account: AmountFromAccount.text,
-        onLoading: () => onLoadingWalletdeposit(true),
-        onFinal: () => onLoadingWalletdeposit(false),
-      )
-          .then((value) {
-        payFromBaridiMobState(RxStatus.success());
-        if (value.statusCode == true) {
-          getAllWalletTransaction();
-          Get.back();
-          RechargeAmount.text = "";
+      // payFromBaridiMobState(RxStatus.success());
+      if (value) {
+        SuccessSheet.show(context);
+        // getAllWalletTransaction();
+        // Get.back();
+        RechargeAmount.value = null;
 // baridiMobReceipt.value!=null;
-          AmountFromAccount.text = "";
-          removeBaridiMobReceiptt();
-          // CustomToastification.success("تم الشحن بنجاح");
-        } else {
-          Get.back();
+        AmountFromAccount.value = null;
+        removeBaridiMobReceiptt();
+        // CustomToastification.success("تم الشحن بنجاح");
+      } else {
+        Get.back();
 
-          // CustomToastification.error("فشلت عملية الشخن حاول مجدد");
-        }
-      });
-    }
+        // CustomToastification.error("فشلت عملية الشخن حاول مجدد");
+      }
+    });
+    // }
   }
-
 
 ///////////////////// FETCH ACCOUNT NUMBER ////////////////////////
 
@@ -146,9 +231,9 @@ class WalletController extends GetxController {
 
   @override
   void onInit() {
-    getAllWalletTransaction();
-    getAllWalletBalance();
-    getAccountNumber();
+    // getAllWalletTransaction();
+    // fetchWalletBalance();
+    // getAccountNumber();
     paymentFromBaridiMobKey = GlobalKey<FormState>();
     super.onInit();
   }
@@ -162,4 +247,33 @@ class WalletController extends GetxController {
   void onReady() {
     super.onReady();
   }
+
+  void depositCheck(BuildContext context) {
+  // Validate each field and return early if any are null or empty
+  if (paymentMethod.value == null || paymentMethod.value!.isEmpty) {
+    SnackBarCustom(title: StringAssetsConstants.inputError, message: StringAssetsConstants.pleaseSelectAPaymentMethod).show();
+    return;
+  }
+  
+  if (AmountFromAccount.value == null || AmountFromAccount.value!.isEmpty) {
+    SnackBarCustom(title: StringAssetsConstants.inputError, message: StringAssetsConstants.pleaseEnterAccount).show();
+    return;
+  }
+  if (paymentMethod.value == "baridi" && baridiMobReceipt.value == null) {
+    SnackBarCustom(title: StringAssetsConstants.inputError, message: StringAssetsConstants.pleaseSelectAReciept).show();
+    return;
+  }
+  if (RechargeAmount.value == null || RechargeAmount.value!.isEmpty) {
+    SnackBarCustom(title: StringAssetsConstants.inputError, message: StringAssetsConstants.pleaseAddMoneyAmount).show();
+    return;
+  }
+  if (paymentMethod.value == "golden_card" && CIBreceipt.value == null) {
+    SnackBarCustom(title: StringAssetsConstants.inputError, message: StringAssetsConstants.pleaseSelectAReciept).show();
+    return;
+  }
+
+  // If all fields are valid, proceed to deposit
+  walletDeposit(context);
+}
+
 }

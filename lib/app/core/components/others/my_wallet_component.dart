@@ -4,13 +4,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/payment_method_view.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
 
 class MyWalletComponent extends StatelessWidget {
+  final WalletController walletController = Get.put(WalletController());
+
   final String title1;
   final String price1;
   final String title2;
@@ -29,7 +33,7 @@ class MyWalletComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 250.h,
+      height: 266.h,
       width: 400.w,
       padding: EdgeInsets.all(32.r),
       decoration: BoxDecoration(
@@ -49,7 +53,6 @@ class MyWalletComponent extends StatelessWidget {
         borderRadius: BorderRadius.circular(32.r),
       ),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -69,15 +72,50 @@ class MyWalletComponent extends StatelessWidget {
                   ),
                 ],
               ),
-              Text(
-                price1,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20.sp,
-                  fontFamily: FontsFamilyAssetsConstants.bold,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              Obx(() {
+                if (walletController.onLoadingWalletBalance.value) {
+                  return Container(
+                      height: 44.h,
+                      width: 66.w,
+                      child: WaitAnimation(
+                        color: Colors.white,
+                      ));
+                } else {
+                  return Container(
+                    height: 44.h,
+                    width: 160.w,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Text(
+                              price1,
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 30.sp,
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 10.w,
+                            ),
+                            placeHolderText(
+                                color: Colors.white,
+                                text: StringAssetsConstants.DA,
+                                fontSize: 28.sp,
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold)
+                          ],
+                        ),
+                      ],
+                    ),
+                  );
+                }
+              }),
             ],
           ),
           SizedBox(height: 16),
@@ -93,7 +131,7 @@ class MyWalletComponent extends StatelessWidget {
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20.sp,
-                  fontFamily: FontsFamilyAssetsConstants.bold,
+                      fontFamily: FontsFamilyAssetsConstants.bold,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -102,11 +140,11 @@ class MyWalletComponent extends StatelessWidget {
               Text(
                 price2,
                 style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 20.sp,
+                  color: Colors.white,
+                  fontSize: 20.sp,
                   fontFamily: FontsFamilyAssetsConstants.bold,
-                    fontWeight: FontWeight.bold,
-                    ),
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -120,7 +158,9 @@ class MyWalletComponent extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               GestureDetector(
-                onTap: (){Get.to(PaymentMethodsView());},
+                onTap: () {
+                  Get.to(PaymentMethodsView());
+                },
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(26.r),

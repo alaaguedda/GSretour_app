@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/baridy_mob_sheet.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/golden_card_sheet.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
 
 class PaymentMethodController extends GetxController {
   var selectedIndex = (-1).obs;
@@ -16,12 +17,14 @@ class PaymentMethodController extends GetxController {
 }
 
 class PaymentMethodComponent extends StatelessWidget {
+  final WalletController walletController = Get.put(WalletController());
+
   final int index;
   final String text;
   final String svgPath;
   final PaymentMethodController controller;
 
-  const PaymentMethodComponent({
+  PaymentMethodComponent({
     Key? key,
     required this.index,
     required this.text,
@@ -35,12 +38,7 @@ class PaymentMethodComponent extends StatelessWidget {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) {
-        return BaridyMobSheet(
-          title: 'Payment Details',
-          numbersToCopy: '1234 5678 9012 3456',
-          textBelowNumbers: 'Copy this number to use it later.',
-          textBelowField: 'Enter any additional information:',
-        );
+        return BaridyMobSheet();
       },
     );
   }
@@ -51,17 +49,11 @@ class PaymentMethodComponent extends StatelessWidget {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) {
-        return GoldenCardSheet(
-          title: 'Payment Details',
-          numbersToCopy: '1234 5678 9012 3456',
-          textBelowNumbers: 'Copy this number to use it later.',
-          textBelowField: 'Enter any additional information:',
-        );
+        return GoldenCardSheet();
       },
     );
   }
 
-  @override
   Widget build(BuildContext context) {
     return Obx(() {
       final isSelected = controller.selectedIndex.value == index;
@@ -69,11 +61,20 @@ class PaymentMethodComponent extends StatelessWidget {
       return GestureDetector(
         onTap: () {
           controller.selectMethod(index);
-          controller.selectedIndex.value == 0
-              ? showBaridyMobsheet(context)
-              : controller.selectedIndex.value == 1
-                  ? showGolderCardSheet(context)
-                  : [];
+
+          if (index == 0) {
+            walletController.paymentMethod.value = "baridi";
+            showBaridyMobsheet(context);
+          } else if (index == 1) {
+            walletController.paymentMethod.value = "golden_card";
+
+            showGolderCardSheet(context);
+          } else if (index == 2) {
+            walletController.paymentMethod.value = "ccp";
+
+            // Do something else for index 2
+            print('Index 2 clicked');
+          }
         },
         child: Container(
           height: 70.h,

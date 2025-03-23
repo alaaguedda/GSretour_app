@@ -78,7 +78,7 @@ class DriverShipmentDetailView extends StatelessWidget {
                         width: 250.w,
                         child: Center(
                           child: placeHolderText(
-                              text: StringAssetsConstants.tripDetails,
+                              text: StringAssetsConstants.shipmentDetails,
                               fontSize: 32.sp,
                               fontFamily: FontsFamilyAssetsConstants.extraBold),
                         ),
@@ -92,9 +92,10 @@ class DriverShipmentDetailView extends StatelessWidget {
                 Expanded(
                   child: SingleChildScrollView(
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         SizedBox(
-                          height: 20.h,
+                          height: 220.h,
                         ),
 
                         SizedBox(
@@ -171,7 +172,7 @@ class DriverShipmentDetailView extends StatelessWidget {
                                         showAnimation:
                                             ShipmentState == "delivered",
                                         stateActivatable:
-                                            ShipmentState == "delivered",
+                                            false,
                                         height: ShipmentState == "delivered"
                                             ? 66.h
                                             : 50.h,
@@ -194,39 +195,7 @@ class DriverShipmentDetailView extends StatelessWidget {
                         SizedBox(
                           height: 10.h,
                         ),
-                        ShipmentState == "pending" || ShipmentState == "paused"
-                            ? Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  NormalButton(
-                                    height: 50.h,
-                                    width: 150.w,
-                                    text: StringAssetsConstants.cancelTrip,
-                                    onPressed: () {},
-                                    color1: Color.fromARGB(197, 244, 67, 54),
-                                    color2:
-                                        const Color.fromARGB(255, 156, 38, 30),
-                                    shadowColor:
-                                        const Color.fromARGB(255, 109, 23, 16),
-                                  ),
-                                ],
-                              )
-                            : Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  NormalButton(
-                                    height: 50.h,
-                                    width: 150.w,
-                                    text: StringAssetsConstants.pause,
-                                    onPressed: () {},
-                                    color1: Color.fromARGB(197, 244, 67, 54),
-                                    color2:
-                                        const Color.fromARGB(255, 156, 38, 30),
-                                    shadowColor:
-                                        const Color.fromARGB(255, 109, 23, 16),
-                                  ),
-                                ],
-                              ),
+                        
                       ],
                     ),
                   ),

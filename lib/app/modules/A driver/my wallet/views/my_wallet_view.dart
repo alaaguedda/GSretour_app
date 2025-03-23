@@ -4,41 +4,94 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/items/bill_component.dart';
 import 'package:raynaa_app/app/core/components/items/transaction_component.dart';
 import 'package:raynaa_app/app/core/components/others/my_wallet_component.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/bill_details_view.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/invoice_model.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
 
 class MyWalletView extends StatelessWidget {
-  const MyWalletView({Key? key}) : super(key: key);
+  final WalletController walletController = Get.put(WalletController());
+
+  MyWalletView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    walletController
+        .fetchedInvoicesList(PaginationModel<InvoiceModel>(data: []));
+    walletController.currentPageInvoices =
+        1; // Reset to the first page if needed
+
+    // Call the fetch function to load new data
+    walletController.fetchInvoices();
+
+    walletController.fetchedTransactionList(
+        PaginationModel<WalletTransactionModel>(data: []));
+    walletController.currentPageTransaction =
+        1; // Reset to the first page if needed
+
+    // Call the fetch function to load new data
+    walletController.fetchTransactions();
     final ToggleController controller = Get.put(ToggleController());
+
+    // Fetch wallet balance on view load
+    walletController.fetchWalletBalance();
 
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-      appBar: AppBar(
-        backgroundColor: MainColors.whiteColor,
-        centerTitle: true,
-        title: Text(
-          StringAssetsConstants.wallet,
-          style: TextStyle(fontSize: 30.sp,fontFamily: FontsFamilyAssetsConstants.extraBold),
-        ),
-      ),
       body: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
+        
         children: [
-          // Non-scrollable MyWalletComponent at the top
+           SizedBox(
+                height: 40.h,
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+                width: double.infinity,
+                color: MainColors.whiteColor,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Container(
+                      child: IconButton(
+                          onPressed: () {
+                            Get.back();
+                          },
+                          icon: Icon(Icons.arrow_back_ios)),
+                    ),
+                    Container(
+                      width: 250.w,
+                      child: Center(
+                        child: placeHolderText(
+                            text: StringAssetsConstants.wallet,
+                            fontSize: 32.sp,
+                            fontFamily: FontsFamilyAssetsConstants.extraBold),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 55.w,
+                    )
+                  ],
+                ),
+              ),
+          // Wallet Balance Section with Loading State
           Center(
-            child: MyWalletComponent(
-              title1: StringAssetsConstants.yourCurrentBalance,
-              price1: '\$150.00',
-              title2: StringAssetsConstants.adminstrationTax,
-              price2: '\$20.00',
-              buttonText: StringAssetsConstants.addFunds,
-            ),
+            child: Obx(() {
+              return MyWalletComponent(
+                title1: StringAssetsConstants.yourCurrentBalance,
+                price1: '${walletController.walletData.value.balance ?? 0}',
+                title2: StringAssetsConstants.adminstrationTax,
+                price2: '\$20.00', // You can also make this dynamic later
+                buttonText: StringAssetsConstants.addFunds,
+              );
+            }),
           ),
           SizedBox(height: 16.h),
           // Toggle for Bills and Wallets
@@ -55,7 +108,6 @@ class MyWalletView extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  // Bills option
                   GestureDetector(
                     onTap: () => controller.isBillsSelected.value = true,
                     child: Container(
@@ -82,7 +134,6 @@ class MyWalletView extends StatelessWidget {
                       ),
                     ),
                   ),
-                  // Wallets option
                   GestureDetector(
                     onTap: () => controller.isBillsSelected.value = false,
                     child: Container(
@@ -96,7 +147,7 @@ class MyWalletView extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                           StringAssetsConstants.myBills,
+                          StringAssetsConstants.myBills,
                           style: TextStyle(
                             fontFamily: FontsFamilyAssetsConstants.extraBold,
                             fontSize: 18.sp,
@@ -114,82 +165,210 @@ class MyWalletView extends StatelessWidget {
             ),
           ),
           SizedBox(height: 16.h),
-          // Scrollable list showing BillComponents or MyWalletComponents
+          // Scrollable list showing BillComponents or Transactions
           Obx(
-            () => Expanded(
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Column(
-                    children: controller.isBillsSelected.value
-                        ? [
-                            // Show 2 BillComponents if "Bills" is selected
-                            AnimationAllDirection(
-                              child: GestureDetector(
-                                onTap:() {Get.to(BillDetailsView());},
-                                child: BillComponent(
-                                  date: '20 Dec 2024',
-                                  title: 'Electricity Bill',
-                                  description1: StringAssetsConstants.AmountDue,
-                                  price1: '\$50.00',
-                                  description2: StringAssetsConstants.status,
-                                  status: 'done',
-                                  buttonText: StringAssetsConstants.Pay,
-                                  isPayed: false,
-                                  
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: 16.h),
-                            AnimationAllDirection(
-                              child: BillComponent(
-                               date: '20 Dec 2024',
-                                  title: 'Electricity Bill',
-                                  description1: StringAssetsConstants.AmountDue,
-                                  price1: '\$50.00',
-                                  description2: StringAssetsConstants.status,
-                                  status: 'done',
-                                  buttonText: StringAssetsConstants.Pay,
-                                isPayed: true,
-                                
-                              ),
-                            ),
-                            SizedBox(height: 50.h,)
-                          ]
-                        : [
-                            // Show 2 MyWalletComponents if "Wallets" is selected
-                            TransactionComponent(
-                              title: 'معاملات شهر نوفمبر',
-                              date: '20 december 2024',
-                              from: 'نيو يورك سيتي',
-                              to: 'حي الشهداء',
-                              tax: 1000,
-                              credit: 12000,
-                              
-                            ),
-                            SizedBox(height: 16.h),
-                            TransactionComponent(
-                              title: 'معاملات شهر فيفري',
-                              date: '20 december 2024',
-                              from: 'نيو يورك سيتي',
-                              to: 'حي الشهداء',
-                              tax: 5122,
-                              credit: 11564,
-                              
-                            ),
-                            SizedBox(height: 50.h,)
-                          ],
-                  ),
-                ),
-              ),
+            () => Padding(
+              padding:  EdgeInsets.symmetric(horizontal:16.r ),
+              child: controller.isBillsSelected.value
+                  ? _buildBillsView()
+                  : _buildTransactionView(),
             ),
           ),
         ],
       ),
     );
   }
+
+  Widget _buildBillsView() {
+    return Expanded(
+      child: RefreshIndicator(
+        color: MainColors.primaryColor,
+        backgroundColor: MainColors.whiteColor,
+        onRefresh: () async {
+          walletController
+              .fetchedInvoicesList(PaginationModel<InvoiceModel>(data: []));
+          walletController.currentPageInvoices =
+              1; // Reset to the first page if needed
+
+          // Call the fetch function to load new data
+          walletController.fetchInvoices();
+        },
+        child: SingleChildScrollView(
+          controller: walletController.invoicesScrollController,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Obx(() {
+                if (walletController.onLoadingInvoices.value &&
+                    walletController.currentPageInvoices == 1) {
+                  return Column(
+                    children: [
+                      SizedBox(height: 300.h),
+                      Center(
+                        child: WaitAnimation(),
+                      ),
+                    ],
+                  );
+                }
+
+                // If no shipments are available, display a message
+                if (walletController.fetchedInvoicesList()!.data!.isEmpty &&
+                    !walletController.onLoadingInvoices.value) {
+                  return Column(
+                    children: [
+                      SizedBox(height: 200.h),
+                      Container(
+                        height: 600.h,
+                        width: 320.w,
+                        child: Center(
+                          child: RobotLottieCompoenet(
+                            text: StringAssetsConstants.notAvailable,
+                            fontsize: 21.sp,
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                }
+
+                // Display the list of shipments once loaded
+                return Column(
+                  children: [
+                    ListView.builder(
+                      padding: EdgeInsets.zero,
+                      shrinkWrap:
+                          true, // Prevents ListView from taking infinite space
+                      physics:
+                          NeverScrollableScrollPhysics(), // Disable ListView scrolling
+                      itemCount:
+                          walletController.fetchedInvoicesList()!.data!.length,
+                      itemBuilder: (context, index) {
+                        final invoicesData = walletController
+                            .fetchedInvoicesList()!
+                            .data![index];
+                        return AnimationAllDirection(
+                          delay: index * 20 + 200,
+                          child: BillComponent(
+                            invoiceData: invoicesData,
+                          ),
+                        );
+                      },
+                    ),
+
+                    // Show loading spinner at the bottom when fetching more data
+                    if (walletController.onLoadingInvoices.value &&
+                        walletController.currentPageInvoices > 1)
+                      Padding(
+                        padding: EdgeInsets.only(top: 16.h),
+                        child: Center(child: WaitAnimation()),
+                      ),
+                  ],
+                );
+              }),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTransactionView() {
+    
+    return Expanded(
+      child: RefreshIndicator(
+        color: MainColors.primaryColor,
+        backgroundColor: MainColors.whiteColor,
+        onRefresh: () async {
+          walletController.fetchedTransactionList(
+              PaginationModel<WalletTransactionModel>(data: []));
+          walletController.currentPageTransaction =
+              1; // Reset to the first page if needed
+
+          // Call the fetch function to load new data
+          walletController.fetchTransactions();
+        },
+        child: SingleChildScrollView(
+          controller: walletController.transactionScrollController,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Obx(() {
+                if (walletController.onLoadingTransaction.value &&
+                    walletController.currentPageTransaction == 1) {
+                  return Column(
+                    children: [
+                      SizedBox(height: 300.h),
+                      Center(
+                        child: WaitAnimation(),
+                      ),
+                    ],
+                  );
+                }
+
+                // If no shipments are available, display a message
+                if (walletController.fetchedTransactionList()!.data!.isEmpty &&
+                    !walletController.onLoadingTransaction.value) {
+                  return Column(
+                    children: [
+                      SizedBox(height: 200.h),
+                      Container(
+                        height: 600.h,
+                        width: 320.w,
+                        child: Center(
+                          child: RobotLottieCompoenet(
+                            text: StringAssetsConstants.notAvailable,
+                            fontsize: 21.sp,
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                }
+
+                // Display the list of shipments once loaded
+                return Column(
+                  children: [
+                    ListView.builder(
+                      padding: EdgeInsets.zero,
+                      shrinkWrap:
+                          true, // Prevents ListView from taking infinite space
+                      physics:
+                          NeverScrollableScrollPhysics(), // Disable ListView scrolling
+                      itemCount: walletController
+                          .fetchedTransactionList()!
+                          .data!
+                          .length,
+                      itemBuilder: (context, index) {
+                        final transactionData = walletController
+                            .fetchedTransactionList()!
+                            .data![index];
+                        return AnimationAllDirection(
+                          delay: index * 20 + 200,
+                          child: TransactionComponent(
+                            transactionData: transactionData,
+                          ),
+                        );
+                      },
+                    ),
+
+                    // Show loading spinner at the bottom when fetching more data
+                    if (walletController.onLoadingTransaction.value &&
+                        walletController.currentPageTransaction > 1)
+                      Padding(
+                        padding: EdgeInsets.only(top: 16.h),
+                        child: Center(child: WaitAnimation()),
+                      ),
+                  ],
+                );
+              }),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class ToggleController extends GetxController {
-  var isBillsSelected = true.obs; // Initial selection is "Bills"
+  var isBillsSelected = false.obs; // Initial selection is "Bills"
 }

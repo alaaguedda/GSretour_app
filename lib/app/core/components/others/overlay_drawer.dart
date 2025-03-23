@@ -18,8 +18,6 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_vi
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/edit_vehical_information_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/language_selector.dart';
 
-
-
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/profile_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
@@ -30,11 +28,7 @@ import 'package:raynaa_app/app/controllers/user_controller.dart';
 class OverlayDrawer extends StatelessWidget {
   final GoogleSignInService googleSignInService = GoogleSignInService();
   final TruckController truckController = Get.find<TruckController>();
-  final UserController userController =
-      Get.find<UserController>();
-  final String avatarUrl = IconsConstatns.list; // Example Avatar URL
-  final String userName = 'عيسى علي'; // Example User Name
-  final String userType = 'سائق';
+  final UserController userController = Get.find<UserController>();
 
   OverlayDrawer({Key? key}) : super(key: key);
 
@@ -111,22 +105,38 @@ class OverlayDrawer extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Container(
-                                height: 100.r,
-                                width: 100.r,
-                                child: Image.asset(
-                                  height: 100.h,
-                                  ImagesConstants.driverFace,
-                                  fit: BoxFit
-                                      .cover, // Ensure the image fits well within the CircleAvatar
-                                ),
-                              ),
+                              Obx(() {
+                                if (userController.currentUser.value?.image !=
+                                    null) {
+                                  return Container(
+                                    height: 100.r,
+                                    width: 100.r,
+                                    child: Image.network(
+                                      height: 100.h,
+                                      userController.currentUser.value!.image!,
+                                      fit: BoxFit
+                                          .cover, // Ensure the image fits well within the CircleAvatar
+                                    ),
+                                  );
+                                } else {
+                                  return Container(
+                                    height: 100.r,
+                                    width: 100.r,
+                                    child: Image.asset(
+                                      height: 100.h,
+                                      ImagesConstants.driverFace,
+                                      fit: BoxFit
+                                          .cover, // Ensure the image fits well within the CircleAvatar
+                                    ),
+                                  );
+                                }
+                              }),
                               SizedBox(width: 16.w),
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    userName,
+                                    userController.currentUser.value!.name,
                                     style: TextStyle(
                                       fontFamily:
                                           FontsFamilyAssetsConstants.extraBold,
@@ -136,7 +146,7 @@ class OverlayDrawer extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    userType,
+                                    StringAssetsConstants.driver,
                                     style: TextStyle(
                                       fontFamily:
                                           FontsFamilyAssetsConstants.bold,
@@ -163,7 +173,9 @@ class OverlayDrawer extends StatelessWidget {
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.profile,
                                 text: StringAssetsConstants.profile,
-                                onPressed: () {Get.to(ProfileView());},
+                                onPressed: () {
+                                  Get.to(ProfileView());
+                                },
                               ),
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.money,

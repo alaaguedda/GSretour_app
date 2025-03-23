@@ -5,35 +5,29 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/others/image_picker_component.dart';
 import 'package:raynaa_app/app/core/components/others/multi_image_picker.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/components/others/success_sheet.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
 
 class BaridyMobSheet extends StatelessWidget {
-  final String title;
-  final String numbersToCopy;
-  final String textBelowNumbers;
-  final String textBelowField;
-
-  const BaridyMobSheet({
+  final WalletController walletController = Get.put(WalletController());
+  BaridyMobSheet({
     Key? key,
-    required this.title,
-    required this.numbersToCopy,
-    required this.textBelowNumbers,
-    required this.textBelowField,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    TextEditingController numericFieldController = TextEditingController();
-
     return Container(
-      height: 670.h,
-      padding: EdgeInsets.all(16.w),
+      height: 680.h,
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.only(
@@ -47,11 +41,14 @@ class BaridyMobSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Title
+            SizedBox(
+              height: 16.h,
+            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  title,
+                  StringAssetsConstants.paymentDetails,
                   style: TextStyle(
                     fontFamily: FontsFamilyAssetsConstants.extraBold,
                     fontSize: 22.sp,
@@ -61,7 +58,15 @@ class BaridyMobSheet extends StatelessWidget {
               ],
             ),
             SizedBox(height: 22.h),
-      
+            Row(
+              children: [
+                placeHolderText(
+                    text: StringAssetsConstants.sendMoneyAmountToThisAccount,
+                    fontSize: 22.sp,
+                    fontFamily: FontsFamilyAssetsConstants.bold)
+              ],
+            ),
+            SizedBox(height: 6.h),
             // Wide Container with Numbers and Copy Icon
             Container(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
@@ -74,7 +79,7 @@ class BaridyMobSheet extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    numbersToCopy,
+                    '0000 7777 8888 9999',
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.bold,
@@ -83,7 +88,8 @@ class BaridyMobSheet extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      Clipboard.setData(ClipboardData(text: numbersToCopy));
+                      Clipboard.setData(
+                          ClipboardData(text: '0000 7777 8888 9999'));
                       SnackBarCustom(
                         gradient: LinearGradient(
                           colors: [
@@ -107,17 +113,17 @@ class BaridyMobSheet extends StatelessWidget {
               ),
             ),
             SizedBox(height: 32.h),
-      
+
             // Text Below Numbers
             Text(
-              'ادخل حسابك هنا',
+              StringAssetsConstants.enterYourAccountHere,
               style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.black,
                   fontFamily: FontsFamilyAssetsConstants.bold),
             ),
             SizedBox(height: 8.h),
-      
+
             // Numeric Text Field
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w),
@@ -127,7 +133,9 @@ class BaridyMobSheet extends StatelessWidget {
                 borderRadius: BorderRadius.circular(15.r),
               ),
               child: TextField(
-                controller: numericFieldController,
+                onChanged: (value) {
+                  walletController.AmountFromAccount.value = value;
+                },
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
                   border: InputBorder.none,
@@ -135,7 +143,33 @@ class BaridyMobSheet extends StatelessWidget {
               ),
             ),
             SizedBox(height: 32.h),
-      
+            Text(
+              StringAssetsConstants.enterMoneyAmount,
+              style: TextStyle(
+                  fontSize: 16.sp,
+                  color: Colors.black,
+                  fontFamily: FontsFamilyAssetsConstants.bold),
+            ),
+            SizedBox(height: 8.h),
+
+            // Numeric Text Field
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              decoration: BoxDecoration(
+                border: Border.all(
+                    color: const Color.fromARGB(255, 0, 0, 0), width: 1.r),
+                borderRadius: BorderRadius.circular(15.r),
+              ),
+              child: TextField(
+                onChanged: (value) {
+                  walletController.RechargeAmount.value = value;
+                },
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  border: InputBorder.none,
+                ),
+              ),
+            ),
             // Text Below Numeric Field
             Text(
               'إرفع صورة الوصل هنا',
@@ -145,19 +179,32 @@ class BaridyMobSheet extends StatelessWidget {
                   fontFamily: FontsFamilyAssetsConstants.bold),
             ),
             SizedBox(height: 8.h),
-      
+
             // Image Picker Component
-            MultiImagePickerComponent(
+            ImagePickerComponent(
               initialSvg: ImagesConstants.addImage,
-              componentKey: 'bottom_sheet_image_picker',
-              onImagesPicked: (List<File> images) {
-               
+              componentKey: 'baridy_mob',
+              onImagePicked: (File? image) {
+                walletController.baridiMobReceipt.value = image;
               },
             ),
             SizedBox(
               height: 80.h,
             ),
-            PrimaryButton(text: StringAssetsConstants.finishOrder, onPressed: (){SuccessSheet.show(context);})
+            Obx(() {
+              if (walletController.onLoadingWalletdeposit.value) {
+                return WaitAnimation();
+              } else {
+                return PrimaryButton(
+                    text: StringAssetsConstants.finishOrder,
+                    onPressed: () {
+                      walletController.depositCheck(context);
+                    });
+              }
+            }),
+            SizedBox(
+              height: 100.h,
+            ),
           ],
         ),
       ),

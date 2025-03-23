@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/others/image_picker_component.dart';
 import 'package:raynaa_app/app/core/components/others/image_with_title_component.dart';
 import 'package:raynaa_app/app/core/components/others/multi_image_picker.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
@@ -15,24 +16,18 @@ import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
 
 class GoldenCardSheet extends StatelessWidget {
-  final String title;
-  final String numbersToCopy;
-  final String textBelowNumbers;
-  final String textBelowField;
+final WalletController walletController = Get.put(WalletController());
 
-  const GoldenCardSheet({
+   GoldenCardSheet({
     Key? key,
-    required this.title,
-    required this.numbersToCopy,
-    required this.textBelowNumbers,
-    required this.textBelowField,
+    
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    TextEditingController numericFieldController = TextEditingController();
 
     return Container(
       height: 670.h,
@@ -49,13 +44,15 @@ class GoldenCardSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 20.sp,),
+            SizedBox(
+              height: 20.sp,
+            ),
             // Title
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  title,
+                  StringAssetsConstants.paymentDetails,
                   style: TextStyle(
                     fontFamily: FontsFamilyAssetsConstants.extraBold,
                     fontSize: 22.sp,
@@ -65,7 +62,7 @@ class GoldenCardSheet extends StatelessWidget {
               ],
             ),
             SizedBox(height: 22.h),
-      
+
             // Wide Container with Numbers and Copy Icon
             Container(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
@@ -78,7 +75,7 @@ class GoldenCardSheet extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    numbersToCopy,
+                    "0888888888",
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.bold,
@@ -87,7 +84,7 @@ class GoldenCardSheet extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      Clipboard.setData(ClipboardData(text: numbersToCopy));
+                      Clipboard.setData(ClipboardData(text: "0888888888"));
                       SnackBarCustom(
                         gradient: LinearGradient(
                           colors: [
@@ -111,7 +108,7 @@ class GoldenCardSheet extends StatelessWidget {
               ),
             ),
             SizedBox(height: 32.h),
-      
+
             // Text Below Numbers
             Text(
               StringAssetsConstants.enterYourAccountHere,
@@ -128,12 +125,12 @@ class GoldenCardSheet extends StatelessWidget {
                     svgPath: ImagesConstants.sheck, title: 'هنا كيفية '),
               ],
             )
-      
+
             // Numeric Text Field
-      
+
             ,
             SizedBox(height: 32.h),
-      
+
             // Text Below Numeric Field
             Text(
               StringAssetsConstants.uploadPostalRecieptPhotHere,
@@ -143,20 +140,26 @@ class GoldenCardSheet extends StatelessWidget {
                   fontFamily: FontsFamilyAssetsConstants.bold),
             ),
             SizedBox(height: 8.h),
-      
+
             // Image Picker Component
-            MultiImagePickerComponent(
+            ImagePickerComponent(
               initialSvg: ImagesConstants.addImage,
               componentKey: StorageKeysConstants.goldenCardImagePicker,
-              onImagesPicked: (List<File> images) {
-                
+              onImagePicked: (File? image) {
+                walletController.CIBreceipt.value = image;
               },
             ),
             SizedBox(
               height: 80.h,
             ),
-            PrimaryButton(text: StringAssetsConstants.finishOrder, onPressed: () {SuccessSheet.show(context);}),
-            SizedBox(height: 20.sp,),
+            PrimaryButton(
+                text: StringAssetsConstants.finishOrder,
+                onPressed: () {
+                  walletController.depositCheck(context);
+                }),
+            SizedBox(
+              height: 20.sp,
+            ),
           ],
         ),
       ),

@@ -5,23 +5,15 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/payment_method_view.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
 
 class TransactionComponent extends StatelessWidget {
-  final String date;
-  final String title;
-  final String from;
-  final String to;
-  final int tax;
-  final int credit;
+  WalletTransactionModel transactionData;
 
-  const TransactionComponent({
+   TransactionComponent({
     Key? key,
-    required this.date,
-    required this.title,
-    required this.from,
-    required this.to,
-    required this.tax,
-    required this.credit,
+    required this.transactionData,
+   
   }) : super(key: key);
 
   @override
@@ -49,7 +41,7 @@ class TransactionComponent extends StatelessWidget {
           Row(
             children: [
               Text(
-                date,
+                "--------",
                 style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.black,
@@ -86,7 +78,7 @@ class TransactionComponent extends StatelessWidget {
                               shape: BoxShape.circle, color: Colors.black),
                         ),
                         SizedBox(width: 8.w),
-                        Text(from,
+                        Text(transactionData.trip.startingWilaya,
                             style: TextStyle(
                                 color: MainColors.blackColor,
                                 fontSize: 17.sp,
@@ -115,7 +107,7 @@ class TransactionComponent extends StatelessWidget {
                               shape: BoxShape.circle, color: Colors.black),
                         ),
                         SizedBox(width: 8.w),
-                        Text(to,
+                        Text(transactionData.trip.arrivalWilaya,
                             style: TextStyle(
                                 color: MainColors.blackColor,
                                 fontSize: 17.sp,
@@ -141,7 +133,7 @@ class TransactionComponent extends StatelessWidget {
                 ),
               ),
               Text(
-                tax.toString(),
+                transactionData.taxAmount.toString(),
                 style: TextStyle(
                   color: Color(0xFFD70B0B),
                   fontSize: 22.sp,
@@ -165,7 +157,7 @@ class TransactionComponent extends StatelessWidget {
                 ),
               ),
               Text(
-                credit.toString(),
+                transactionData.totalAmount.toString(),
                 style: TextStyle(
                   color: Colors.green,
                   fontSize: 20.sp,

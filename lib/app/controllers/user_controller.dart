@@ -29,7 +29,7 @@ class UserController extends GetxController {
   RxBool isLoadingUser = false.obs;
   RxBool isLoadingLogoutUser = false.obs;
   Rx<UserModel?> currentUser = Rx<UserModel?>(null);
-  var pickedFile = Rxn<File>();
+  var pickedUserImage = Rxn<File>();
   var currentStep = 0.obs;
   var vihecalConfirmation = false.obs;
   var confirmation = false.obs;
@@ -61,6 +61,47 @@ class UserController extends GetxController {
       }
     });
   }
+
+
+
+/////////////////////// UPDATE USER PROFILE /////////////////////////
+ RxBool onLoadingUpdateUserProfile = false.obs;
+  Future<bool> updateUserProfile() async {
+    return UserProvider()
+        .updateUser(
+      fullName: userName.value,
+      phoneNumber: phoneNumber.value,
+     image: pickedUserImage.value,
+      onLoading: () => onLoadingUpdateUserProfile(true),
+      onFinal: () => onLoadingUpdateUserProfile(false),
+    )
+        .then((value) {
+      if (value) {
+        print('this is the new name ${userName.value}');
+        print('this is the new number ${phoneNumber.value}');
+        print('request sent success');
+        Get.dialog(
+          SubmitSuccessDialog(
+            successText: StringAssetsConstants.userInfoUpdated,
+          ),
+          barrierDismissible: false,
+        ).then((_) {
+          
+        });
+        fetchUser();
+        return true;
+      } else {
+        SnackBarCustom(
+            title: StringAssetsConstants.error,
+            message: StringAssetsConstants.thereIsErrorTryAgain);
+        print('request not sent');
+        return false;
+      }
+    });
+  }
+
+////////////////////////////////////////////////////
+
 
   Future<void> nextStep() async {
     if (currentStep.value == 0 || chosenRole.value == "renter") {
@@ -102,7 +143,7 @@ class UserController extends GetxController {
   }
 
   void updateImage(File file) {
-    pickedFile.value = file;
+    pickedUserImage.value = file;
   }
 
   // Function to set gender
@@ -189,6 +230,8 @@ class UserController extends GetxController {
       }
     });
   }
+
+
 
   ///
 

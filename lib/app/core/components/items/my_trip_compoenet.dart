@@ -347,14 +347,44 @@ class MyTripComponent extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          NormalButton(
-                            height: 66.h,
-                            width: 120.w,
-                            text: StringAssetsConstants.orders,
-                            onPressed: onPressedOrders,
-                            color1: Color.fromARGB(255, 222, 222, 222),
-                            color2: const Color.fromARGB(255, 192, 192, 192),
-                            shadowColor: Color.fromARGB(255, 148, 148, 148),
+                          Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              NormalButton(
+                                height: 66.h,
+                                width: 120.w,
+                                text: StringAssetsConstants.orders,
+                                onPressed: onPressedOrders,
+                                color1: Color.fromARGB(255, 222, 222, 222),
+                                color2:
+                                    const Color.fromARGB(255, 192, 192, 192),
+                                shadowColor: Color.fromARGB(255, 148, 148, 148),
+                              ),
+                              if (tripData.ordersCount != null &&
+                                  tripData.ordersCount! > 0)
+                                Positioned(
+                                  top: -6.h, // adjust this to your liking
+                                  left: -2.w,
+                                  child: Container(
+                                    padding: EdgeInsets.all(9.w),
+                                    decoration: BoxDecoration(
+                                      color: MainColors.primaryColor,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        '${tripData.ordersCount}',
+                                        style: TextStyle(
+                                          fontFamily: FontsFamilyAssetsConstants.extraBold,
+                                          color: Colors.white,
+                                          fontSize: 16.sp,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
                           NormalButton(
                             height: 66.h,

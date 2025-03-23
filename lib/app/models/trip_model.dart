@@ -4,7 +4,8 @@ import 'package:raynaa_app/app/models/truck_model.dart';
 
 class TripModel {
   final int tripId;
-  final String? TruckTypeName;
+  final String TruckTypeName;
+  final String SubcategoryName;
   final String startingWilaya;
   final String arrivalWilaya;
   final int startingWilayaId;
@@ -22,13 +23,15 @@ class TripModel {
   final DriverModel? driver;
   final List<TripHistoryModel> history;
   final List<ShipmentModel> shipments;
+  final int? ordersCount;
 
   final String startAtDate;
   final String startAtTime;
 
   TripModel({
     required this.tripId,
-    this.TruckTypeName,
+    required this.TruckTypeName,
+   required this.SubcategoryName,
     required this.startingWilaya,
     required this.arrivalWilaya,
     required this.startingWilayaId,
@@ -39,6 +42,7 @@ class TripModel {
     required this.arrivalPointLatitude,
     required this.isBookmarked,
     this.truck,
+    this.ordersCount,
     required this.status,
     required this.distance,
     required this.startsAt,
@@ -60,6 +64,7 @@ class TripModel {
     return TripModel(
       tripId: json['id'] ?? -1,
       TruckTypeName: json["truck_type"] ?? '',
+      SubcategoryName: json["subcategory"] ?? '',
       startingWilaya: json['starting_wilaya'] ?? '',
       arrivalWilaya: json['arrival_wilaya'] ?? '',
       startingWilayaId: json['starting_wilaya_id'] ?? 0,
@@ -71,6 +76,7 @@ class TripModel {
       arrivalPointLatitude: parseDouble(json['arrival_point_latitude']),
       truck: json['truck'] != null ? TruckModel.fromJson(json['truck']) : null,
       status: json['status'] ?? '',
+      ordersCount: json['orders_count'] ?? 0,
       distance: parseDouble(json['distance']),
       startsAt: json['starts_at'] ?? '',
       createdAt: json['created_at'] ?? '',
@@ -124,6 +130,7 @@ class TripModel {
 
 class DriverModel {
   final int id;
+  final double? rating;
   final String name;
   final String phone;
   final String? image;
@@ -132,12 +139,14 @@ class DriverModel {
     required this.id,
     required this.name,
     required this.phone,
+    this.rating,
     this.image,
   });
 
   factory DriverModel.fromJson(Map<String, dynamic> json) {
     return DriverModel(
       id: json['id'] ?? -1,
+      rating: json['rating'],
       name: json['name'] ?? '',
       phone: json['phone'] ?? '',
       image: json['image'],

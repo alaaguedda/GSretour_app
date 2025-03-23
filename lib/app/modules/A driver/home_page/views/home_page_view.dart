@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/others/dialog_component.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
 import 'package:raynaa_app/app/core/components/items/reminder_box.dart';
@@ -63,16 +64,31 @@ class HomeView extends StatelessWidget {
           children: [
             Stack(
               children: [
-                Container(
-                  height: 60.r,
-                  width: 60.r,
-                  child: Image.asset(
-                    height: 60.h,
-                    ImagesConstants.driverFace,
-                    fit: BoxFit
-                        .cover, // Ensure the image fits well within the CircleAvatar
-                  ),
-                ),
+                Obx(() {
+                  if (userController.currentUser.value?.image != null) {
+                    return Container(
+                      height: 60.r,
+                      width: 60.r,
+                      child: Image.network(
+                        height: 60.h,
+                        userController.currentUser.value!.image!,
+                        fit: BoxFit
+                            .cover, // Ensure the image fits well within the CircleAvatar
+                      ),
+                    );
+                  } else {
+                    return Container(
+                      height: 60.r,
+                      width: 60.r,
+                      child: Image.asset(
+                        height: 60.h,
+                        ImagesConstants.driverFace,
+                        fit: BoxFit
+                            .cover, // Ensure the image fits well within the CircleAvatar
+                      ),
+                    );
+                  }
+                }),
                 Positioned(
                   bottom: 2.h,
                   right: 2.w,
@@ -198,28 +214,40 @@ class HomeView extends StatelessWidget {
                         AnimationAllDirection(
                           delay: 550,
                           direction: Direction.right,
-                          child: NavigatorButton(
-                              height: 160.h,
-                              width: 180.w,
-                              svgPath: IconsConstatns.seekHelp,
-                              indicatorText: StringAssetsConstants.seekHelp,
-                              onTap: () async {
-                                if (tripController.seekHelpLocation.value !=
-                                    null) {
-                                  Get.to(SeekHelpView(
-                                    seekHelpLocation:
-                                        tripController.seekHelpLocation.value!,
-                                  ));
-                                } else {
-                                  tripController.seekHelpLocation.value =
-                                      await googleMapViewController
-                                          .RawGetCurrentPosition();
-                                  Get.to(SeekHelpView(
-                                    seekHelpLocation:
-                                        tripController.seekHelpLocation.value!,
-                                  ));
-                                }
-                              }),
+                          child: Obx(() {
+                            if (googleMapViewController
+                                .onFetchingRawCurrentPositon.value) {
+                              return Container(
+                                height: 160.h,
+                                  width: 180.w,
+                                child: WaitAnimation(),
+                              );
+                            } else {
+                              return NavigatorButton(
+                                  height: 160.h,
+                                  width: 180.w,
+                                  svgPath: IconsConstatns.seekHelp,
+                                  indicatorText: StringAssetsConstants.seekHelp,
+                                  onTap: () async {
+                                    
+                                    if (tripController.seekHelpLocation.value !=
+                                        null) {
+                                      Get.to(SeekHelpView(
+                                        seekHelpLocation: tripController
+                                            .seekHelpLocation.value!,
+                                      ));
+                                    } else {
+                                      tripController.seekHelpLocation.value =
+                                          await googleMapViewController
+                                              .RawGetCurrentPosition();
+                                      Get.to(SeekHelpView(
+                                        seekHelpLocation: tripController
+                                            .seekHelpLocation.value!,
+                                      ));
+                                    }
+                                  });
+                            }
+                          }),
                         ),
                         AnimationAllDirection(
                           direction: Direction.right,

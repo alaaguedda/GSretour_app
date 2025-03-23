@@ -41,6 +41,7 @@ class UserProvider {
     String? password,
     String? confirmPassword,
     String? role,
+    File? image,
     File? IdCard,
     File? selfieIdCard,
     required Function onLoading,
@@ -60,9 +61,14 @@ class UserProvider {
       onLoading: onLoading,
       onFinal: onFinal,
       data: dio.FormData.fromMap({
-        'name': fullName,
+        if (fullName != null && fullName.isNotEmpty)'name': fullName,
         if (phoneNumber != null && phoneNumber.isNotEmpty) 'phone': phoneNumber,
         if (password != null && password.isNotEmpty) 'password': password,
+        if (image != null)
+          'image': await dio.MultipartFile.fromFile(
+            image.path,
+            filename: image.path.split('/').last,
+          ),
         if (IdCard != null)
           'id_card': await dio.MultipartFile.fromFile(
             IdCard.path,
@@ -73,7 +79,7 @@ class UserProvider {
             selfieIdCard.path,
             filename: selfieIdCard.path.split('/').last,
           ),
-        'role': role,
+       if (password != null && password.isNotEmpty) 'role': role,
       }),
     );
 

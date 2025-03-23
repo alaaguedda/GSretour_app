@@ -23,6 +23,7 @@ class GoogleMapViewController extends GetxController {
   RxBool isLoadingStartAdress = false.obs;
   RxBool isLoadingEndAdress = false.obs;
   RxBool isFetchingLocation = false.obs;
+  RxBool onFetchingRawCurrentPositon = false.obs;
   RxBool onFetchingDistance = false.obs;
   TextEditingController locationController = TextEditingController();
   TextEditingController startLocationController = TextEditingController();
@@ -113,7 +114,7 @@ class GoogleMapViewController extends GetxController {
 ////////////////////// RAW  CURRENT POSITION /////////////////
 
   Future<LatLng?> RawGetCurrentPosition() async {
-  isFetchingLocation.value = true;
+  onFetchingRawCurrentPositon.value = true;
   try {
     Position position = await Geolocator.getCurrentPosition();
     return LatLng(position.latitude, position.longitude);
@@ -121,7 +122,7 @@ class GoogleMapViewController extends GetxController {
     print('Failed to fetch location: $e');
     return null;
   } finally {
-    isFetchingLocation.value = false;
+    onFetchingRawCurrentPositon.value = false;
   }
 }
 

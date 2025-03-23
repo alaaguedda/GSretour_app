@@ -28,7 +28,6 @@ class IconsConstatns {
   static String location = 'assets/icons/location.svg';
   static String massage = 'assets/icons/message.svg';
   static String mince = 'assets/icons/mince.svg';
-  static String noSign = 'assets/icons/no_sign.svg';
   static String notification = 'assets/icons/notification.svg';
   static String removeFilled = 'assets/icons/ramove_filled.svg';
   static String raynaaLik = 'assets/icons/raynaa_lik.svg';
@@ -42,7 +41,6 @@ class IconsConstatns {
   static String starSquar = 'assets/icons/star_squar.svg';
   static String star = 'assets/icons/star.svg';
   static String stethoscope = 'assets/icons/stethoscope.svg';
-  static String user = 'assets/icons/user.svg';
   static String verified = 'assets/icons/verified.svg';
   static String whatsapp = 'assets/icons/whatsapp.png';
   static String whatsappLogo = 'assets/icons/whatsapp_logo.png';

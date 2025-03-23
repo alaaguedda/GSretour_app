@@ -1,7 +1,20 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
-  static String get shipmentUpdatedSuccessfully => "shipmentUpdatedSuccessfully".tr;
+  static String get shipmentUpdatedSuccessfully =>
+      "shipmentUpdatedSuccessfully".tr;
+  static String get sendMoneyAmountToThisAccount => "sendMoneyAmountToThisAccount".tr;
+  static String get choosePaymentMethod => "choosePaymentMethod".tr;
+  static String get pleaseSelectAPaymentMethod => "pleaseSelectAPaymentMethod".tr;
+  static String get serverError => "serverError".tr;
+  static String get internetError => "internetError".tr;
+  static String get DA => "DA".tr;
+  static String get pleaseSelectAReciept => "pleaseSelectAReciept".tr;
+  static String get pleaseEnterAccount => "pleaseEnterAccount".tr;
+  static String get pleaseAddMoneyAmount => "pleaseAddMoneyAmount".tr;
+  static String get enterMoneyAmount => "enterMoneyAmount".tr;
+  static String get shipmentDetails => "shipmentDetails".tr;
+  static String get paymentDetails => "paymentDetails".tr;
   static String get rateTheTrip => "rateTheTrip".tr;
   static String get trips => "trips".tr;
   static String get opinion => "opinion".tr;
@@ -14,13 +27,10 @@ class StringAssetsConstants {
   static String get tripDetails => "tripDetails".tr;
   static String get selectAShipment => "selectAShipment".tr;
   static String get delivered => "delivered".tr;
- 
 
-///
- static String get shippingDateMustBeAfterTheCurrentDate => "shippingDateMustBeAfterTheCurrentDate".tr;
-
-
-
+  ///
+  static String get shippingDateMustBeAfterTheCurrentDate =>
+      "shippingDateMustBeAfterTheCurrentDate".tr;
 
   static String get shipmentCreatedSeccessfully =>
       "shipmentCreatedSeccessfully".tr;

@@ -158,8 +158,7 @@ class TripDetailView extends StatelessWidget {
                                       child: TripStateComponent(
                                         state: TripState,
                                         showAnimation: TripState == "completed",
-                                        stateActivatable:
-                                            TripState == "completed",
+                                        stateActivatable: false,
                                         height: TripState == "completed"
                                             ? 66.h
                                             : 50.h,
@@ -197,7 +196,7 @@ class TripDetailView extends StatelessWidget {
                               ),
                             ],
                           ),
-                        if (TripState != "pending" && TripState != "paused")
+                        if (TripState == "ongoing")
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -257,7 +256,9 @@ class TripDetailView extends StatelessWidget {
                                             color: Colors.black),
                                       ),
                                       SizedBox(width: 8.w),
-                                      Text(trip.startingWilaya!,
+                                      Text(
+                                          tripController.currentTripDetail
+                                              .value!.startingWilaya!,
                                           style: TextStyle(
                                               color: MainColors.blackColor,
                                               fontSize: 17.sp,
@@ -292,7 +293,7 @@ class TripDetailView extends StatelessWidget {
                                       SizedBox(width: 8.w),
                                       Text(
                                           tripController.currentTripDetail
-                                              .value!.startingWilaya!,
+                                              .value!.arrivalWilaya!,
                                           style: TextStyle(
                                               color: MainColors.blackColor,
                                               fontSize: 17.sp,
@@ -352,7 +353,7 @@ class TripDetailView extends StatelessWidget {
                                 children: [
                                   placeHolderText(
                                       text: tripController.currentTripDetail
-                                          .value!.TruckTypeName!,
+                                          .value!.SubcategoryName!,
                                       fontSize: 20.sp,
                                       fontFamily:
                                           FontsFamilyAssetsConstants.bold),
@@ -400,6 +401,9 @@ class TripDetailView extends StatelessWidget {
                                         fontSize: 22.sp,
                                         fontFamily: FontsFamilyAssetsConstants
                                             .extraBold),
+                                    SizedBox(
+                                      width: 6.w,
+                                    ),
                                     TypingText(
                                         text: tripController.currentTripDetail
                                             .value!.startAtDate!,
@@ -421,6 +425,9 @@ class TripDetailView extends StatelessWidget {
                                         fontSize: 22.sp,
                                         fontFamily: FontsFamilyAssetsConstants
                                             .extraBold),
+                                    SizedBox(
+                                      width: 6.w,
+                                    ),
                                     TypingText(
                                         text: tripController.currentTripDetail
                                             .value!.startAtTime!,
@@ -507,50 +514,32 @@ class TripDetailView extends StatelessWidget {
                                   text: StringAssetsConstants.rateTheDriver,
                                   fontSize: 20.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  AnimationAllDirection(
-                                    direction: Direction.left,
-                                    delay: 400,
-                                    child: Icon(
-                                      Icons.star,
-                                      color: MainColors.primaryColor,
+                              Container(
+                                height: 40.h,
+                                width: 100.w,
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(18.r),
+                                    color: MainColors.primaryColor),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      child: Icon(
+                                        Icons.star,
+                                        color: Colors.white,
+                                      ),
                                     ),
-                                  ),
-                                  AnimationAllDirection(
-                                    direction: Direction.left,
-                                    delay: 410,
-                                    child: Icon(
-                                      Icons.star,
-                                      color: MainColors.primaryColor,
+                                    Container(
+                                      child: placeHolderText(
+                                          color: Colors.white,
+                                          text:
+                                              '${tripController.currentTripDetail.value!.driver!.rating}',
+                                          fontSize: 28.sp,
+                                          fontFamily: FontsFamilyAssetsConstants
+                                              .extraBold),
                                     ),
-                                  ),
-                                  AnimationAllDirection(
-                                    direction: Direction.left,
-                                    delay: 420,
-                                    child: Icon(
-                                      Icons.star,
-                                      color: MainColors.primaryColor,
-                                    ),
-                                  ),
-                                  AnimationAllDirection(
-                                    direction: Direction.left,
-                                    delay: 430,
-                                    child: Icon(
-                                      Icons.star,
-                                      color: MainColors.primaryColor,
-                                    ),
-                                  ),
-                                  AnimationAllDirection(
-                                    direction: Direction.left,
-                                    delay: 440,
-                                    child: Icon(
-                                      Icons.star,
-                                      color: MainColors.primaryColor,
-                                    ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               )
                             ],
                           ),
