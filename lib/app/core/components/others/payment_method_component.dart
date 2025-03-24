@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/baridy_mob_sheet.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/ccp_sheet.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/golden_card_sheet.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
 
@@ -54,6 +55,17 @@ class PaymentMethodComponent extends StatelessWidget {
     );
   }
 
+  void showCcpSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) {
+        return CcpSheet();
+      },
+    );
+  }
+
   Widget build(BuildContext context) {
     return Obx(() {
       final isSelected = controller.selectedIndex.value == index;
@@ -66,17 +78,18 @@ class PaymentMethodComponent extends StatelessWidget {
             walletController.paymentMethod.value = "baridi";
             showBaridyMobsheet(context);
           } else if (index == 1) {
-            walletController.paymentMethod.value = "golden_card";
+            walletController.paymentMethod.value = "chargily";
 
             showGolderCardSheet(context);
           } else if (index == 2) {
             walletController.paymentMethod.value = "ccp";
 
             // Do something else for index 2
-            print('Index 2 clicked');
+           showCcpSheet(context);
           }
         },
         child: Container(
+          width: 388.w,
           height: 70.h,
           decoration: BoxDecoration(
             border: Border.all(

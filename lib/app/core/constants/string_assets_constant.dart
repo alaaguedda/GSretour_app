@@ -3,9 +3,17 @@ import 'package:get/get.dart';
 class StringAssetsConstants {
   static String get shipmentUpdatedSuccessfully =>
       "shipmentUpdatedSuccessfully".tr;
-  static String get sendMoneyAmountToThisAccount => "sendMoneyAmountToThisAccount".tr;
+  static String get sendMoneyAmountToThisAccount =>
+      "sendMoneyAmountToThisAccount".tr;
   static String get choosePaymentMethod => "choosePaymentMethod".tr;
-  static String get pleaseSelectAPaymentMethod => "pleaseSelectAPaymentMethod".tr;
+  static String get pleaseSelectAPaymentMethod =>
+      "pleaseSelectAPaymentMethod".tr;
+  static String get noInvoicesWerePublishedYet =>
+      "noInvoicesWerePublishedYet".tr;
+  static String get LocationPermissionIsRequiredOpenSettings =>
+      "LocationPermissionIsRequiredOpenSettings".tr;
+  static String get YouCanPayByTheEndOfTheMonth => "YouCanPayByTheEndOfTheMonth".tr;
+  static String get settings => "settings".tr;
   static String get serverError => "serverError".tr;
   static String get internetError => "internetError".tr;
   static String get DA => "DA".tr;

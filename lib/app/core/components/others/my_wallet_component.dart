@@ -3,6 +3,7 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
+import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
@@ -33,7 +34,7 @@ class MyWalletComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 266.h,
+      height: 190.h,
       width: 400.w,
       padding: EdgeInsets.all(32.r),
       decoration: BoxDecoration(
@@ -118,47 +119,47 @@ class MyWalletComponent extends StatelessWidget {
               }),
             ],
           ),
-          SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Icon(Icons.attach_money, color: Colors.white),
-                  SizedBox(width: 8),
-                  Text(
-                    title2,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 20.sp,
-                      fontFamily: FontsFamilyAssetsConstants.bold,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
-              Text(
-                price2,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 20.sp,
-                  fontFamily: FontsFamilyAssetsConstants.bold,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
+          // SizedBox(height: 16),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //   children: [
+          //     Row(
+          //       children: [
+          //         Icon(Icons.attach_money, color: Colors.white),
+          //         SizedBox(width: 8),
+          //         Text(
+          //           title2,
+          //           style: TextStyle(
+          //             color: Colors.white,
+          //             fontSize: 20.sp,
+          //             fontFamily: FontsFamilyAssetsConstants.bold,
+          //             fontWeight: FontWeight.bold,
+          //           ),
+          //         ),
+          //       ],
+          //     ),
+          //     Text(
+          //       price2,
+          //       style: TextStyle(
+          //         color: Colors.white,
+          //         fontSize: 20.sp,
+          //         fontFamily: FontsFamilyAssetsConstants.bold,
+          //         fontWeight: FontWeight.bold,
+          //       ),
+          //     ),
+          //   ],
+          // ),
+          SizedBox(height: 12.h),
+          FadedDivider(
+            color: MainColors.shadeColor,
           ),
-          SizedBox(height: 16),
-          Divider(
-            thickness: 3,
-            color: Colors.orange,
-          ),
-          SizedBox(height: 16),
+          SizedBox(height: 16.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               GestureDetector(
                 onTap: () {
+                  walletController.wantToDeposit.value = true;
                   Get.to(PaymentMethodsView());
                 },
                 child: Container(

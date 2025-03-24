@@ -172,7 +172,7 @@ class BaridyMobSheet extends StatelessWidget {
             ),
             // Text Below Numeric Field
             Text(
-              'إرفع صورة الوصل هنا',
+              StringAssetsConstants.uploadPostalRecieptPhotHere,
               style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.black,
@@ -192,7 +192,7 @@ class BaridyMobSheet extends StatelessWidget {
               height: 80.h,
             ),
             Obx(() {
-              if (walletController.onLoadingWalletdeposit.value) {
+              if (walletController.onLoadingWalletdeposit.value || walletController.onLoadingWalletPayInvoice.value) {
                 return WaitAnimation();
               } else {
                 return PrimaryButton(

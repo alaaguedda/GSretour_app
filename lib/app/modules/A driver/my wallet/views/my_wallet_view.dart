@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/items/bill_component.dart';
 import 'package:raynaa_app/app/core/components/items/transaction_component.dart';
@@ -8,11 +9,13 @@ import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/bill_details_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/payment_method_view.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/invoice_model.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
@@ -26,18 +29,14 @@ class MyWalletView extends StatelessWidget {
   Widget build(BuildContext context) {
     walletController
         .fetchedInvoicesList(PaginationModel<InvoiceModel>(data: []));
-    walletController.currentPageInvoices =
-        1; // Reset to the first page if needed
+    walletController.currentPageInvoices = 1;
 
-    // Call the fetch function to load new data
     walletController.fetchInvoices();
 
     walletController.fetchedTransactionList(
         PaginationModel<WalletTransactionModel>(data: []));
-    walletController.currentPageTransaction =
-        1; // Reset to the first page if needed
+    walletController.currentPageTransaction = 1;
 
-    // Call the fetch function to load new data
     walletController.fetchTransactions();
     final ToggleController controller = Get.put(ToggleController());
 
@@ -47,40 +46,39 @@ class MyWalletView extends StatelessWidget {
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       body: Column(
-        
         children: [
-           SizedBox(
-                height: 40.h,
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
-                width: double.infinity,
-                color: MainColors.whiteColor,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Container(
-                      child: IconButton(
-                          onPressed: () {
-                            Get.back();
-                          },
-                          icon: Icon(Icons.arrow_back_ios)),
-                    ),
-                    Container(
-                      width: 250.w,
-                      child: Center(
-                        child: placeHolderText(
-                            text: StringAssetsConstants.wallet,
-                            fontSize: 32.sp,
-                            fontFamily: FontsFamilyAssetsConstants.extraBold),
-                      ),
-                    ),
-                    SizedBox(
-                      width: 55.w,
-                    )
-                  ],
+          SizedBox(
+            height: 40.h,
+          ),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+            width: double.infinity,
+            color: MainColors.whiteColor,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Container(
+                  child: IconButton(
+                      onPressed: () {
+                        Get.back();
+                      },
+                      icon: Icon(Icons.arrow_back_ios)),
                 ),
-              ),
+                Container(
+                  width: 250.w,
+                  child: Center(
+                    child: placeHolderText(
+                        text: StringAssetsConstants.wallet,
+                        fontSize: 32.sp,
+                        fontFamily: FontsFamilyAssetsConstants.extraBold),
+                  ),
+                ),
+                SizedBox(
+                  width: 55.w,
+                )
+              ],
+            ),
+          ),
           // Wallet Balance Section with Loading State
           Center(
             child: Obx(() {
@@ -109,7 +107,14 @@ class MyWalletView extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   GestureDetector(
-                    onTap: () => controller.isBillsSelected.value = true,
+                    onTap: () {
+                      controller.isBillsSelected.value = true;
+                      walletController.fetchedInvoicesList(
+                          PaginationModel<InvoiceModel>(data: []));
+                      walletController.currentPageInvoices = 1;
+
+                      walletController.fetchInvoices();
+                    },
                     child: Container(
                       width: 185.w,
                       height: 50.h,
@@ -121,7 +126,7 @@ class MyWalletView extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          StringAssetsConstants.myTransactions,
+                          StringAssetsConstants.myBills,
                           style: TextStyle(
                             fontFamily: FontsFamilyAssetsConstants.extraBold,
                             fontSize: 18.sp,
@@ -135,7 +140,14 @@ class MyWalletView extends StatelessWidget {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () => controller.isBillsSelected.value = false,
+                    onTap: () {
+                       walletController.fetchedTransactionList(
+        PaginationModel<WalletTransactionModel>(data: []));
+    walletController.currentPageTransaction = 1;
+
+    walletController.fetchTransactions();
+                      controller.isBillsSelected.value = false;
+                    },
                     child: Container(
                       width: 185.w,
                       height: 50.h,
@@ -147,7 +159,7 @@ class MyWalletView extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          StringAssetsConstants.myBills,
+                          StringAssetsConstants.myTransactions,
                           style: TextStyle(
                             fontFamily: FontsFamilyAssetsConstants.extraBold,
                             fontSize: 18.sp,
@@ -168,7 +180,7 @@ class MyWalletView extends StatelessWidget {
           // Scrollable list showing BillComponents or Transactions
           Obx(
             () => Padding(
-              padding:  EdgeInsets.symmetric(horizontal:16.r ),
+              padding: EdgeInsets.symmetric(horizontal: 16.r),
               child: controller.isBillsSelected.value
                   ? _buildBillsView()
                   : _buildTransactionView(),
@@ -221,9 +233,20 @@ class MyWalletView extends StatelessWidget {
                         height: 600.h,
                         width: 320.w,
                         child: Center(
-                          child: RobotLottieCompoenet(
-                            text: StringAssetsConstants.notAvailable,
-                            fontsize: 21.sp,
+                          child: Column(
+                            children: [
+                              SvgPicture.asset(
+                                  height: 80.h, IconsConstatns.emptyInvoice),
+                              SizedBox(
+                                height: 16.h,
+                              ),
+                              placeHolderText(
+                                  text: StringAssetsConstants
+                                      .noInvoicesWerePublishedYet,
+                                  fontSize: 28.sp,
+                                  fontFamily:
+                                      FontsFamilyAssetsConstants.extraBold)
+                            ],
                           ),
                         ),
                       ),
@@ -250,6 +273,10 @@ class MyWalletView extends StatelessWidget {
                           delay: index * 20 + 200,
                           child: BillComponent(
                             invoiceData: invoicesData,
+                            onPressedPay: () {
+                              walletController.wantToPayInvoice.value = true;
+                              Get.to(PaymentMethodsView());
+                            },
                           ),
                         );
                       },
@@ -273,7 +300,6 @@ class MyWalletView extends StatelessWidget {
   }
 
   Widget _buildTransactionView() {
-    
     return Expanded(
       child: RefreshIndicator(
         color: MainColors.primaryColor,

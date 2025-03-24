@@ -14,9 +14,10 @@ import 'package:raynaa_app/app/modules/wallet/controllers/wallet_provider.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
 
 class WalletController extends GetxController {
- 
- 
-  Future<void> removeBaridiMobReceiptt() async {
+  var wantToDeposit = RxnBool();
+  var wantToPayInvoice = RxnBool();
+
+  Future<void> removeBaridiMobReceipt() async {
     baridiMobReceipt.value = null;
   }
 
@@ -170,18 +171,40 @@ class WalletController extends GetxController {
   var paymentMethod = RxnString();
   var RechargeAmount = RxnString();
   var AmountFromAccount = RxnString();
-   Rx<File?> baridiMobReceipt = Rx(null);
-   Rx<File?> CIBreceipt = Rx(null);
+  Rx<File?> baridiMobReceipt = Rx(null);
+  Rx<File?> CIBreceipt = Rx(null);
   RxBool onLoadingWalletdeposit = false.obs;
   Future<void> walletDeposit(BuildContext context) async {
-    // if (paymentFromBaridiMobKey.currentState!.validate()) {
-    //   if (baridiMobReceipt.value == null) {
-    //     // CustomToastification.error(AppStrings.uploadReceipt.tr);
-    //     return;
-    //   }
     payFromBaridiMobState(RxStatus.loading());
     await WalletProvider()
         .walletDeposit(
+      amount: RechargeAmount.value,
+      paymentMethod: paymentMethod.value,
+      receipt: baridiMobReceipt.value,
+      account: AmountFromAccount.value,
+      onLoading: () => onLoadingWalletdeposit(true),
+      onFinal: () => onLoadingWalletdeposit(false),
+    )
+        .then((value) {
+      if (value) {
+        SuccessSheet.show(context);
+        RechargeAmount.value = null;
+        paymentMethod.value = null;
+        AmountFromAccount.value = null;
+        
+      } else {
+        Get.back();
+      }
+    });
+  }
+
+////////////////////////////// PAY INVOICE /////////////////////////
+
+  RxBool onLoadingWalletPayInvoice = false.obs;
+  Future<void> payInvoice(BuildContext context) async {
+    payFromBaridiMobState(RxStatus.loading());
+    await WalletProvider()
+        .payInvoice(
       amount: RechargeAmount.value!,
       paymentMethod: paymentMethod.value!,
       receipt: baridiMobReceipt.value!,
@@ -190,23 +213,15 @@ class WalletController extends GetxController {
       onFinal: () => onLoadingWalletdeposit(false),
     )
         .then((value) {
-      // payFromBaridiMobState(RxStatus.success());
       if (value) {
         SuccessSheet.show(context);
-        // getAllWalletTransaction();
-        // Get.back();
         RechargeAmount.value = null;
-// baridiMobReceipt.value!=null;
+        paymentMethod.value = null;
         AmountFromAccount.value = null;
-        removeBaridiMobReceiptt();
-        // CustomToastification.success("تم الشحن بنجاح");
       } else {
         Get.back();
-
-        // CustomToastification.error("فشلت عملية الشخن حاول مجدد");
       }
     });
-    // }
   }
 
 ///////////////////// FETCH ACCOUNT NUMBER ////////////////////////
@@ -249,31 +264,47 @@ class WalletController extends GetxController {
   }
 
   void depositCheck(BuildContext context) {
-  // Validate each field and return early if any are null or empty
-  if (paymentMethod.value == null || paymentMethod.value!.isEmpty) {
-    SnackBarCustom(title: StringAssetsConstants.inputError, message: StringAssetsConstants.pleaseSelectAPaymentMethod).show();
-    return;
-  }
-  
-  if (AmountFromAccount.value == null || AmountFromAccount.value!.isEmpty) {
-    SnackBarCustom(title: StringAssetsConstants.inputError, message: StringAssetsConstants.pleaseEnterAccount).show();
-    return;
-  }
-  if (paymentMethod.value == "baridi" && baridiMobReceipt.value == null) {
-    SnackBarCustom(title: StringAssetsConstants.inputError, message: StringAssetsConstants.pleaseSelectAReciept).show();
-    return;
-  }
-  if (RechargeAmount.value == null || RechargeAmount.value!.isEmpty) {
-    SnackBarCustom(title: StringAssetsConstants.inputError, message: StringAssetsConstants.pleaseAddMoneyAmount).show();
-    return;
-  }
-  if (paymentMethod.value == "golden_card" && CIBreceipt.value == null) {
-    SnackBarCustom(title: StringAssetsConstants.inputError, message: StringAssetsConstants.pleaseSelectAReciept).show();
-    return;
-  }
+    // Validate each field and return early if any are null or empty
+    if (paymentMethod.value == null || paymentMethod.value!.isEmpty) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.pleaseSelectAPaymentMethod)
+          .show();
+      return;
+    }
 
-  // If all fields are valid, proceed to deposit
-  walletDeposit(context);
-}
-
+    if ((AmountFromAccount.value == null || AmountFromAccount.value!.isEmpty)) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.pleaseEnterAccount)
+          .show();
+      return;
+    }
+    if (paymentMethod.value == "baridi" && baridiMobReceipt.value == null) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.pleaseSelectAReciept)
+          .show();
+      return;
+    }
+    if ((RechargeAmount.value == null || RechargeAmount.value!.isEmpty)) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.pleaseAddMoneyAmount)
+          .show();
+      return;
+    }
+    if (paymentMethod.value == "chargily" && CIBreceipt.value == null) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.pleaseSelectAReciept)
+          .show();
+      return;
+    }
+    if (wantToDeposit.value!) {
+      walletDeposit(context);
+    } else if (wantToPayInvoice.value!) {
+      payInvoice(context);
+    }
+  }
 }

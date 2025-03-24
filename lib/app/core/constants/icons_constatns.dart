@@ -95,5 +95,6 @@ class IconsConstatns {
   static String heartOrange = 'assets/icons/heart_orange.svg';
   static String arrowDouble = 'assets/icons/double_arrow.svg';
   static String phoneCalling = 'assets/icons/call-calling.svg';
+  static String emptyInvoice = 'assets/icons/empty_invoice.svg';
   
 }

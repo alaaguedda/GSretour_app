@@ -28,6 +28,7 @@ import 'package:raynaa_app/app/modules/A%20driver/seek%20help/seek_help_view.dar
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
 import 'package:raynaa_app/app/controllers/user_controller.dart'; // For SVG handling
+import 'package:geolocator/geolocator.dart';
 
 class HomeView extends StatelessWidget {
   final UserController userController = Get.find<UserController>();
@@ -217,10 +218,13 @@ class HomeView extends StatelessWidget {
                           child: Obx(() {
                             if (googleMapViewController
                                 .onFetchingRawCurrentPositon.value) {
-                              return Container(
-                                height: 160.h,
+                              return Padding(
+                                padding:  EdgeInsets.all(8.0.r),
+                                child: Container(
+                                  height: 160.h,
                                   width: 180.w,
-                                child: WaitAnimation(),
+                                  child: WaitAnimation(),
+                                ),
                               );
                             } else {
                               return NavigatorButton(
@@ -229,21 +233,53 @@ class HomeView extends StatelessWidget {
                                   svgPath: IconsConstatns.seekHelp,
                                   indicatorText: StringAssetsConstants.seekHelp,
                                   onTap: () async {
-                                    
-                                    if (tripController.seekHelpLocation.value !=
-                                        null) {
-                                      Get.to(SeekHelpView(
-                                        seekHelpLocation: tripController
-                                            .seekHelpLocation.value!,
-                                      ));
+                                    if (await googleMapViewController
+                                        .checkLocationPermission()) {
+                                      if (tripController
+                                              .seekHelpLocation.value !=
+                                          null) {
+                                        Get.to(SeekHelpView(
+                                          seekHelpLocation: tripController
+                                              .seekHelpLocation.value!,
+                                        ));
+                                      } else {
+                                        tripController.seekHelpLocation.value =
+                                            await googleMapViewController
+                                                .RawGetCurrentPosition();
+                                        if (tripController
+                                                .seekHelpLocation.value !=
+                                            null) {
+                                          Get.to(SeekHelpView(
+                                            seekHelpLocation: tripController
+                                                .seekHelpLocation.value!,
+                                          ));
+                                        }
+                                      }
                                     } else {
-                                      tripController.seekHelpLocation.value =
-                                          await googleMapViewController
-                                              .RawGetCurrentPosition();
-                                      Get.to(SeekHelpView(
-                                        seekHelpLocation: tripController
-                                            .seekHelpLocation.value!,
-                                      ));
+                                      // Show dialog to remind user to enable location permission
+                                      showCustomDialog(
+                                        context,
+                                        dialogText: StringAssetsConstants
+                                            .LocationPermissionIsRequiredOpenSettings,
+                                        dialogTextColor: Colors.black,
+                                        dialogBackgroundColor: Colors.white,
+                                        dialogBorderColor: Colors.black,
+                                        buttonText1:
+                                            StringAssetsConstants.settings,
+                                        buttonTextColor1: Colors.white,
+                                        buttonBackgroundColor1:
+                                            MainColors.primaryColor,
+                                        buttonText2:
+                                            StringAssetsConstants.cancel,
+                                        buttonTextColor2: Colors.black,
+                                        onPressedButton1: () async {
+                                          Get.back();
+                                          await Geolocator.openAppSettings();
+                                        },
+                                        onPressedButton2: () {
+                                          Get.back();
+                                        },
+                                      );
                                     }
                                   });
                             }

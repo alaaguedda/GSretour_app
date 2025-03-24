@@ -16,6 +16,45 @@ import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_mod
 
 class WalletProvider {
   Future<bool> walletDeposit({
+  String? amount,
+  String? paymentMethod,
+  File? receipt,
+  String? account,
+  required Function onLoading,
+  required Function onFinal,
+}) async {
+  // Prepare MultipartFile if receipt is present
+  MultipartFile? imageFile;
+  if (receipt != null) {
+    imageFile = await MultipartFile.fromFile(
+      receipt.path,
+      filename: receipt.path.split('/').last,
+    );
+  }
+
+  // Send the request using HttpClientService with conditional map
+  ApiResponse? response = await HttpClientService.sendRequest(
+    endPoint: '/wallet/charge',
+    requestType: HttpRequestTypes.post,
+    onLoading: () => onLoading(),
+    onFinal: () => onFinal(),
+    data: dio.FormData.fromMap({
+      if (amount != null && amount.isNotEmpty) "amount": amount,
+      if (paymentMethod != null && paymentMethod.isNotEmpty) "payment_method": paymentMethod,
+      if (account != null && account.isNotEmpty) "account": account,
+      if (imageFile != null) "receipt": imageFile,
+    }),
+  );
+
+  print('Wallet deposit response::: ${response?.body}');
+
+  return response?.statusCode == 200 || response?.statusCode == 201;
+}
+
+
+/////////////////////////// PAY INVOICE //////////////////////
+
+  Future<bool> payInvoice({
     String? amount,
     String? paymentMethod,
     File? receipt,
@@ -33,34 +72,31 @@ class WalletProvider {
     );
 
     // Prepare the form data
-    FormData formData = FormData.fromMap({
-      "amount": amount,
-      "payment_method": paymentMethod,
-      "receipt": imageFile,
-      "account": account,
-    });
 
     // Send the request using HttpClientService
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/wallet/charge',
+      endPoint: '/invoice/pay',
       requestType: HttpRequestTypes.post,
-      data: formData,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        "amount": amount,
+        "payment_method": paymentMethod,
+        "receipt": imageFile,
+        "account": account,
+      }),
     );
 
-    // Print the response for debugging
-    print('Wallet deposit response::: ${response?.body}');
+    print('pay invoice response::: ${response?.body}');
 
-    // Handle the response
     if (response?.statusCode == 200 || response?.statusCode == 201) {
-      // Parse the response data into a depositModel instance
       return true;
     } else {
       return false;
     }
   }
 
+  ///////////////////////////////////////////////////////////
   Future<PaginationModel<InvoiceModel>?> fetchInvoices({
     int? page,
     required Function onLoading,
@@ -119,36 +155,35 @@ class WalletProvider {
   }
 
   ////////////////////////////////////// FETCH WALLET TRANSACTION /////////////////////
- Future<PaginationModel<WalletTransactionModel>?> fetchTransactionList({
-  int? page,
-  required Function onLoading,
-  required Function onFinal,
-}) async {
-  ApiResponse? response = await HttpClientService.sendRequest(
-    endPoint: '/transaction/get?page=$page',
-    requestType: HttpRequestTypes.post,
-    onLoading: () => onLoading(),
-    onFinal: () => onFinal(),
-  );
-
-  print('API Response printed: ${response?.body}');
-
-  if (response == null || response.body == null) {
-    print('API response is null.');
-    return null;
-  }
-  if (response != null) {
-    print('Fetching Transaction list...');
-    return PaginationModel.fromJson(
-      response.body['data'],
-      (item) => WalletTransactionModel.fromJson(item),
+  Future<PaginationModel<WalletTransactionModel>?> fetchTransactionList({
+    int? page,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/transaction/get?page=$page',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
     );
-  } else {
-    print('API Response Message ::::::::::: ${response?.body['message']}');
-    return null;
-  }
-}
 
+    print('API Response printed: ${response?.body}');
+
+    if (response == null || response.body == null) {
+      print('API response is null.');
+      return null;
+    }
+    if (response != null) {
+      print('Fetching Transaction list...');
+      return PaginationModel.fromJson(
+        response.body['data'],
+        (item) => WalletTransactionModel.fromJson(item),
+      );
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
+  }
 
 ////////////////////////////////////////////////////////////////////
 
