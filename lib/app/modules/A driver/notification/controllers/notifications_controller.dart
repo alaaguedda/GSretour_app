@@ -5,30 +5,29 @@ import 'package:raynaa_app/app/models/notification_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/providers/notification_provider.dart';
 
-
 class NotificationsController extends GetxController {
   ScrollController notificationsScrollController = ScrollController();
 
-  RxBool isLoadingGetNotifications = false.obs;
+  RxBool onLoadingNotifications = false.obs;
 
-  int notificationsCurrentPage = 1;
+  int currentPageNotifications = 1;
 
-  Rx<PaginationModel<NotificationModel>?> notificationsData =
+  Rx<PaginationModel<NotificationModel>?> fetchedNotiificationList =
       PaginationModel<NotificationModel>().obs;
 
   void refreshNotifications() {
-    notificationsCurrentPage = 1;
-    notificationsData()?.data = null;
-    notificationsData.refresh();
-    getNotifications();
+    currentPageNotifications = 1;
+    fetchedNotiificationList()?.data = null;
+    fetchedNotiificationList.refresh();
+    fetchNotifications();
   }
 
-  Future<void> getNotifications() async {
+  Future<void> fetchNotifications() async {
     await NotificationProvider()
-        .getNotifications(
-      page: notificationsCurrentPage,
-      onLoading: () => isLoadingGetNotifications(true),
-      onFinal: () => isLoadingGetNotifications(false),
+        .fetchNotifications(
+      page: currentPageNotifications,
+      onLoading: () => onLoadingNotifications(true),
+      onFinal: () => onLoadingNotifications(false),
     )
         .then((notifications) {
       if (notifications != null) {
@@ -39,23 +38,23 @@ class NotificationsController extends GetxController {
           return dateTimeB.compareTo(dateTimeA);
         });
 
-        if (notificationsCurrentPage == 1) {
-          notificationsData(notifications);
-          notificationsData.refresh();
+        if (currentPageNotifications == 1) {
+          fetchedNotiificationList(notifications);
+          fetchedNotiificationList.refresh();
           print("start notifications:");
-          notificationsData()?.data?.forEach((element) {
+          fetchedNotiificationList()?.data?.forEach((element) {
             print(element.toJson());
           });
         } else {
           // Append sorted notifications to existing data
-          notificationsData()?.data?.addAll(notifications.data ?? []);
-          notificationsData()?.meta?.currentPage = notificationsCurrentPage;
-          notificationsData()?.meta?.lastPage = notifications.meta?.lastPage;
+          fetchedNotiificationList()?.data?.addAll(notifications.data ?? []);
+          fetchedNotiificationList()?.meta?.currentPage = currentPageNotifications;
+          fetchedNotiificationList()?.meta?.lastPage = notifications.meta?.lastPage;
 
-          notificationsData.refresh();
+          fetchedNotiificationList.refresh();
 
           print("notifications:");
-          notificationsData()?.data?.forEach((element) {
+          fetchedNotiificationList()?.data?.forEach((element) {
             print(element.toJson());
           });
         }
@@ -79,12 +78,12 @@ class NotificationsController extends GetxController {
       }
       double maxScroll = notificationsScrollController.position.maxScrollExtent;
       if (notificationsScrollController.offset > maxScroll * 0.8) {
-        if (!isLoadingGetNotifications()) {
-          if (notificationsCurrentPage <
-              (notificationsData()?.meta?.lastPage ?? 0)) {
-            notificationsCurrentPage++;
+        if (!onLoadingNotifications()) {
+          if (currentPageNotifications <
+              (fetchedNotiificationList()?.meta?.lastPage ?? 0)) {
+            currentPageNotifications++;
 
-            getNotifications();
+            fetchNotifications();
           }
         }
       }
@@ -92,12 +91,12 @@ class NotificationsController extends GetxController {
   }
 
   // void getAllNotification() {
-  //   notificationsData()?.data?.forEach((element) {
+  //   fetchedNotiificationList()?.data?.forEach((element) {
   //     print(element.createdAt);
   //   });
   // }
-  Future<void> getAllNotification()async {
-    List<NotificationModel> notifications = notificationsData()?.data ?? [];
+  Future<void> getAllNotification() async {
+    List<NotificationModel> notifications = fetchedNotiificationList()?.data ?? [];
 
     // يتم ترتيب العناصر بناءً على الوقت النسبي للتاريخ
     notifications.sort((a, b) {
@@ -109,13 +108,9 @@ class NotificationsController extends GetxController {
       }
       return 0;
     });
-
-    
   }
 
-  void deleteNotification(int notificationId) async {
-   
-  }
+  void deleteNotification(int notificationId) async {}
 
   void onInit() {
     refreshNotifications();
@@ -130,7 +125,6 @@ class NotificationsController extends GetxController {
 
   @override
   void onClose() {
-   
     super.onClose();
   }
 }

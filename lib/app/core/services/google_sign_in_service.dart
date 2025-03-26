@@ -41,7 +41,7 @@ class GoogleSignInService {
         final response = await HttpClientService.sendRequest(
           endPoint: '/auth/login',
           requestType: HttpRequestTypes.post,
-          data: {'uid': uid, 'fcm_token': fcmToken},
+          data: {'uid': uid, 'device_token': fcmToken},
         );
         print('this is fcmToken ::::::::::::::::::::::$fcmToken');
 

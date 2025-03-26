@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:raynaa_app/app/core/constants/endpoint_constants.dart';
 import 'package:raynaa_app/app/core/styles/http_client_service.dart';
 import 'package:raynaa_app/app/models/api_respoces.dart';
@@ -5,13 +6,13 @@ import 'package:raynaa_app/app/models/notification_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 
 class NotificationProvider {
-  Future<PaginationModel<NotificationModel>?> getNotifications({
+  Future<PaginationModel<NotificationModel>?> fetchNotifications({
     required int page,
     required Function onLoading,
     required Function onFinal,
   }) async {
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '${EndpointConstants.notification}?page=$page',
+      endPoint: '/notification/get?page=$page',
       requestType: HttpRequestTypes.post,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
@@ -25,7 +26,7 @@ class NotificationProvider {
 }
 
   Future<bool> NotificationRead({
-    required companyId,
+    required NotificationId,
     required Function onLoading,
     required Function onFinal,
   }) async {
@@ -35,7 +36,7 @@ class NotificationProvider {
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
       data: {
-        'notification_id': companyId,
+        'notification_id': NotificationId,
       },
     );
 

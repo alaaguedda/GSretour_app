@@ -1,47 +1,54 @@
-import 'dart:ffi';
-
 class NotificationModel {
-  int? id;
-  String? title;
-  String? content;
-  bool? isRead;
-  int? companyId;
+  int id;
+  int type;
+  String title;
+  String content;
+  int? priority;
+  String? image;
+  Map<String, dynamic> metadata; // Ensuring it's always a valid Map
+  bool isRead;
   String? readAt;
-  String? createdAt;
-  String? imagePath;
-  int? maxperstar;
+  String createdAt;
+
   NotificationModel({
-    this.id,
-    this.content,
-    this.isRead,
+    required this.id,
+    required this.type,
+    required this.title,
+    required this.content,
+    this.priority,
+    this.metadata = const {}, // Default empty map to prevent null issues
+    required this.isRead,
     this.readAt,
-    this.createdAt,
-    this.imagePath,
+    required this.createdAt,
   });
 
-  NotificationModel.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    title = json['title'];
-    content = json['content'];
-    isRead = json['is_read'];
-    readAt = json['read_at'];
-    createdAt = json['created_at'];
-    companyId = json['company_id'];
-    maxperstar = json['max_per_star'];
-    imagePath = json['image'];
+  // Factory constructor for creating an instance from JSON
+  factory NotificationModel.fromJson(Map<String, dynamic> json) {
+    return NotificationModel(
+      id: json['id'],
+      type: json['type'],
+      title: json['title'],
+      content: json['content'],
+      priority: json['priority'],
+      metadata: json['meteadata'] as Map<String, dynamic>? ?? {}, // Ensuring safe conversion
+      isRead: json['is_read'] ?? false,
+      readAt: json['read_at'],
+      createdAt: json['created_at'],
+    );
   }
 
+  // Converts the instance to a JSON map
   Map<String, dynamic> toJson() {
-    final data = <String, dynamic>{};
-    data['id'] = id;
-    data['title'] = title;
-    data['content'] = content;
-    data['is_read'] = isRead;
-    data['read_at'] = readAt;
-    data['created_at'] = createdAt;
-    data['max_per_star'] = maxperstar;
-    data['image'] = imagePath;
-    return data;
+    return {
+      'id': id,
+      'type': type,
+      'title': title,
+      'content': content,
+      'priority': priority,
+      'metadata': metadata, // Ensure metadata is included properly
+      'is_read': isRead,
+      'read_at': readAt,
+      'created_at': createdAt,
+    };
   }
 }
-

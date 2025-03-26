@@ -6,25 +6,59 @@ import 'package:intl/intl.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/models/notification_model.dart';
 
 class NotificationCompoenent extends StatelessWidget {
+  final NotificationModel notificationData;
   NotificationCompoenent({
-    super.key,
-    required this.notificationType,
-    required this.title,
-    required this.content,
-    required this.createdAt,
-    required this.isRead,
+    Key? key,
+    required this.notificationData,
   });
-
-  final int notificationType; // Integer for notification type
-  final String title;
-  final String content;
-  final String createdAt;
-  final bool isRead;
 
   @override
   Widget build(BuildContext context) {
+    bool isAdmin = false;
+    bool isProfileActivated = false;
+    bool isProfileDeactivated = false;
+    bool isProfileDisActivated = false;
+    bool isTripUpdated = false;
+    bool isShipmentUpdated = false;
+    bool isWalletCharged = false;
+    bool isInvoicePaid = false;
+    bool isDriverReceivedOrder = false;
+    bool isRenterReceivedOrder = false;
+    bool isDriverReviewed = false;
+
+    if (notificationData.type == 0) {
+      isAdmin = true;
+    } else if (notificationData.type == 1) {
+      if (notificationData.metadata['status'] == "active") {
+        isProfileActivated = true;
+      } else if (notificationData.metadata['status'] == "inactive") {
+        isProfileDisActivated = true;
+      }
+    } else if (notificationData.type == 2) {
+      isTripUpdated = true;
+    } else if (notificationData.type == 3) {
+      isShipmentUpdated = true;
+    } else if (notificationData.type == 6) {
+      if (notificationData.metadata['status'] == "paid") {
+        if (notificationData.metadata['type'] == "wallet") {
+          isWalletCharged = true;
+        } else if (notificationData.metadata['type'] == "invoice") {
+          isInvoicePaid = true;
+        }
+      }
+    } else if (notificationData.type == 4) {
+      if (notificationData.metadata.containsKey('trip_id')) {
+        isDriverReceivedOrder = true;
+      } else if (notificationData.metadata.containsKey('shipment_id')) {
+        isRenterReceivedOrder = true;
+      }
+    } else if (notificationData.type == 5) {
+      isDriverReviewed = true;
+    }
+
     return GestureDetector(
       onTap: () {
         // Handle tap
@@ -40,13 +74,13 @@ class NotificationCompoenent extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 border: Border.all(
-                  color: isRead
+                  color: notificationData.isRead
                       ? Colors.grey.withOpacity(0.3)
                       : MainColors.primaryColor,
                   width: 1.r,
                 ),
                 borderRadius: BorderRadius.circular(25.r),
-                boxShadow: isRead
+                boxShadow: notificationData.isRead
                     ? null
                     : [
                         BoxShadow(
@@ -64,7 +98,7 @@ class NotificationCompoenent extends StatelessWidget {
                     width: 0.28 * 380.w, // 28% of the parent container width
                     height: 120.h, // Full height of the parent container
                     decoration: BoxDecoration(
-                      gradient: isRead
+                      gradient: notificationData.isRead
                           ? LinearGradient(
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
@@ -83,21 +117,22 @@ class NotificationCompoenent extends StatelessWidget {
                                     .primaryColor, // Primary color gradient
                               ],
                             ),
-                            
-                      borderRadius: Get.locale?.languageCode == 'ar'?BorderRadius.only(
-                        topRight: Radius.circular(25.r),
-                        bottomRight: Radius.circular(25.r)):BorderRadius.only(
-                        topLeft: Radius.circular(25.r),
-                        bottomLeft: Radius.circular(25.r)
-                      ),
+                      borderRadius: Get.locale?.languageCode == 'ar'
+                          ? BorderRadius.only(
+                              topRight: Radius.circular(25.r),
+                              bottomRight: Radius.circular(25.r))
+                          : BorderRadius.only(
+                              topLeft: Radius.circular(25.r),
+                              bottomLeft: Radius.circular(25.r)),
                     ),
                     child: Container(
                       height: 50.h,
                       width: 50.w,
                       alignment: Alignment.center, // Center the icon
                       child: SvgPicture.asset(
-                        IconsConstatns.gsNotification, // Static icon path for this type
-                        
+                        IconsConstatns
+                            .gsNotification, // Static icon path for this type
+
                         height: 50.h, // Set a fixed size for the icon
                         width: 50.w, // Adjust width if necessary
                         fit: BoxFit
@@ -114,12 +149,11 @@ class NotificationCompoenent extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              title,
+                              notificationData.title,
                               style: TextStyle(
                                 fontFamily:
                                     FontsFamilyAssetsConstants.extraBold,
@@ -132,7 +166,7 @@ class NotificationCompoenent extends StatelessWidget {
                               child: Text(
                                 DateFormat('HH:mm').format(
                                   DateFormat('yyyy-MM-ddTHH:mm:ss.SSSSSSZ')
-                                      .parse(createdAt),
+                                      .parse(notificationData.createdAt),
                                 ),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w600,
@@ -149,7 +183,7 @@ class NotificationCompoenent extends StatelessWidget {
                             Container(
                               width: 240.w,
                               child: Text(
-                                content,
+                                notificationData.content,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
