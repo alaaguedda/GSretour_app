@@ -33,9 +33,9 @@ import 'package:raynaa_app/app/modules/A%20driver/orders/views/order_filter_view
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 
 class NotificationView extends GetView<HomeController> {
-    final NotificationsController notificationsController = Get.find<NotificationsController>();
+  final NotificationsController notificationsController =
+      Get.find<NotificationsController>();
 
-  
   NotificationView({Key? key}) : super(key: key);
 
   @override
@@ -47,20 +47,21 @@ class NotificationView extends GetView<HomeController> {
 
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-      
       body: RefreshIndicator(
         color: MainColors.primaryColor,
         backgroundColor: MainColors.whiteColor,
         onRefresh: () async {
           notificationsController.currentPageNotifications = 1;
-    notificationsController
-        .fetchedNotiificationList(PaginationModel<NotificationModel>(data: []));
-    notificationsController.fetchedNotiificationList();
+          notificationsController.fetchedNotiificationList(
+              PaginationModel<NotificationModel>(data: []));
+          notificationsController.fetchNotifications();
         },
         child: Column(
           children: [
-            SizedBox(height: 40.h,),
-           Container(
+            SizedBox(
+              height: 40.h,
+            ),
+            Container(
               padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
               width: double.infinity,
               color: MainColors.whiteColor,
@@ -76,13 +77,16 @@ class NotificationView extends GetView<HomeController> {
             ),
             Expanded(
               child: SingleChildScrollView(
-                controller: notificationsController.notificationsScrollController,
+                controller:
+                    notificationsController.notificationsScrollController,
                 child: Column(
                   children: [
                     Obx(() {
                       // Show shimmer list while loading (only on initial load)
-                      if (notificationsController.onLoadingNotifications.value &&
-                          notificationsController.currentPageNotifications == 1) {
+                      if (notificationsController
+                              .onLoadingNotifications.value &&
+                          notificationsController.currentPageNotifications ==
+                              1) {
                         return Column(
                           children: [
                             SizedBox(
@@ -100,7 +104,8 @@ class NotificationView extends GetView<HomeController> {
                               .fetchedNotiificationList()!
                               .data!
                               .isEmpty &&
-                          !notificationsController.onLoadingNotifications.value) {
+                          !notificationsController
+                              .onLoadingNotifications.value) {
                         return Column(
                           children: [
                             SizedBox(height: 200.h),
@@ -139,7 +144,7 @@ class NotificationView extends GetView<HomeController> {
                                 child: AnimationAllDirection(
                                   delay: index * 20 + 200,
                                   child: NotificationCompoenent(
-                                   notificationData: Notifications,
+                                    notificationData: Notifications,
                                   ),
                                 ),
                               );
@@ -149,7 +154,8 @@ class NotificationView extends GetView<HomeController> {
                           // Show loading spinner at the bottom when fetching more data
                           if (notificationsController
                                   .onLoadingNotifications.value &&
-                              notificationsController.currentPageNotifications > 1)
+                              notificationsController.currentPageNotifications >
+                                  1)
                             Padding(
                               padding: EdgeInsets.only(top: 16.h),
                               child: Center(child: WaitAnimation()),

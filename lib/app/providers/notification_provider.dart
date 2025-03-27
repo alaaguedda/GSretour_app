@@ -13,7 +13,7 @@ class NotificationProvider {
   }) async {
     ApiResponse? response = await HttpClientService.sendRequest(
       endPoint: '/notification/get?page=$page',
-      requestType: HttpRequestTypes.post,
+      requestType: HttpRequestTypes.get,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
     );

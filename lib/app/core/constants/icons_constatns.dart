@@ -96,5 +96,16 @@ class IconsConstatns {
   static String arrowDouble = 'assets/icons/double_arrow.svg';
   static String phoneCalling = 'assets/icons/call-calling.svg';
   static String emptyInvoice = 'assets/icons/empty_invoice.svg';
+
+
+  static String walletCharged = 'assets/icons/wallet-income.svg';
+  static String tripUpdate = 'assets/icons/trip_update.svg';
+  static String shipmentUpdate = 'assets/icons/shipment_update.svg';
+  static String orderReceived = 'assets/icons/order_reveived.svg';
+  static String orderDecline = 'assets/icons/order_decline.svg';
+  static String orderAccept = 'assets/icons/order_accept.svg';
+  static String invoicePaid = 'assets/icons/invoice_paid.svg';
+  static String review = 'assets/icons/feedback-review.svg';
+  static String userActivate = 'assets/icons/user_activate.svg';
   
 }
