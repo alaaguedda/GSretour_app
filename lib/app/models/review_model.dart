@@ -17,12 +17,12 @@ class ReviewModel {
   });
 
   factory ReviewModel.fromJson(Map<String, dynamic> json) {
-    return ReviewModel(
-      id: json['id'],
-      tripId: json['trip_id'],
-      rating: json['rating'],
-      note: json['note'],
-      user: json['user'],
-    );
-  }
+  return ReviewModel(
+    id: json['id'],
+    tripId: json['trip_id'],
+    rating: (json['rating'] as num).toDouble(), // ✅ Convert int to double safely
+    note: json['note'],
+    user: UserModel.fromJson(json['user']), // ✅ Fix user parsing
+  );
+}
 }

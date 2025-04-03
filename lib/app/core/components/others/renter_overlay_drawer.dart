@@ -24,6 +24,7 @@ import 'package:get/get.dart';
 
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/profile_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_my_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/profile/views/renter_profile_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
@@ -114,16 +115,34 @@ class RenterOverlayDrawer extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Container(
-                                height: 100.r,
-                                width: 100.r,
-                                child: Image.asset(
-                                  height: 100.h,
-                                  ImagesConstants.driverFace,
-                                  fit: BoxFit
-                                      .cover, // Ensure the image fits well within the CircleAvatar
-                                ),
-                              ),
+                              Obx(() {
+                                if (userController.currentUser.value?.image !=
+                                    null) {
+                                  return ClipOval(
+                                    child: Container(
+                                      height: 100.r,
+                                      width: 100.r,
+                                      child: Image.network(
+                                        height: 100.h,
+                                        userController.currentUser.value!.image!,
+                                        fit: BoxFit
+                                            .cover, // Ensure the image fits well within the CircleAvatar
+                                      ),
+                                    ),
+                                  );
+                                } else {
+                                  return Container(
+                                    height: 100.r,
+                                    width: 100.r,
+                                    child: Image.asset(
+                                      height: 100.h,
+                                      ImagesConstants.driverFace,
+                                      fit: BoxFit
+                                          .cover, // Ensure the image fits well within the CircleAvatar
+                                    ),
+                                  );
+                                }
+                              }),
                               SizedBox(width: 16.w),
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,20 +186,16 @@ class RenterOverlayDrawer extends StatelessWidget {
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.profile,
                                 text: StringAssetsConstants.profile,
-                                onPressed: () {Get.to(RenterProfileView());},
-                              ),
-                              _DrawerRowBuilder(
-                                svgIconPath: IconsConstatns.money,
-                                text: StringAssetsConstants.wallet,
                                 onPressed: () {
-                                  Get.to(MyWalletView());
-                                },
+                                  userController.fetchUser();
+                                  Get.to(RenterProfileView());},
                               ),
+                              
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.map,
-                                text: StringAssetsConstants.myTrips,
+                                text: StringAssetsConstants.Myshipments,
                                 onPressed: () {
-                                  Get.to(MyTripView());
+                                  Get.to(RenterMyShipmentView());
                                 },
                               ),
                              

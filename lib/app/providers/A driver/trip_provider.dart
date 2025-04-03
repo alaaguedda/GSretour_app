@@ -18,69 +18,69 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 
 class TripProvider {
-
 ////////////////////////// FETCH SEEK HELP TRIPS ///////////////////////////////
 
-Future<PaginationModel<TripModel>?> fetchSeekHelpTrip({
-  int? page,
-  double? locationLat,
-  double? locationLang,
-  required Function onLoading,
-  required Function onFinal,
-}) async {
-  ApiResponse? response = await HttpClientService.sendRequest(
-    endPoint: '/driver/nearby?page=$page',
-    requestType: HttpRequestTypes.post,
-    onLoading: () => onLoading(),
-    onFinal: () => onFinal(),
-    data: dio.FormData.fromMap({
-      if (locationLat != null) 'latitude': locationLat,
-      if (locationLang != null) 'longitude': locationLang,
-    }),
-  );
+  Future<PaginationModel<TripModel>?> fetchSeekHelpTrip({
+    int? page,
+    double? locationLat,
+    double? locationLang,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/driver/nearby?page=$page',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        if (locationLat != null) 'latitude': locationLat,
+        if (locationLang != null) 'longitude': locationLang,
+      }),
+    );
 
-  print('API Response: ${response?.body}');
+    print('API Response: ${response?.body}');
 
-  if (response != null && response.body['data'] != null) {
-    print('Fetching Trip list...');
-    return PaginationModel.fromJson(
-        response.body['data'], TripModel.fromJson);
-  } else {
-    print('API Response Message ::::::::::: ${response?.body['message']}');
-    return null;
+    if (response != null && response.body['data'] != null) {
+      print('Fetching Trip list...');
+      return PaginationModel.fromJson(
+          response.body['data'], TripModel.fromJson);
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
   }
-}
 /////////////////////////// FETCH FILTERED TRIPS /////////////////
 
   Future<PaginationModel<TripModel>?> fetchFilteredTrips({
-  int? page,
-  int? startingWilayaCode,
-  int? arrivalWilayaCode,
-  required Function onLoading,
-  required Function onFinal,
-}) async {
-  ApiResponse? response = await HttpClientService.sendRequest(
-    endPoint: '/trip/get?page=$page',
-    requestType: HttpRequestTypes.post,
-    onLoading: () => onLoading(),
-    onFinal: () => onFinal(),
-    data: dio.FormData.fromMap({
-      if (startingWilayaCode != null) 'starting_wilaya_id': startingWilayaCode,
-      if (arrivalWilayaCode != null) 'arrival_wilaya_id': arrivalWilayaCode,
-    }),
-  );
+    int? page,
+    int? startingWilayaCode,
+    int? arrivalWilayaCode,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/trip/get?page=$page',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        if (startingWilayaCode != null)
+          'starting_wilaya_id': startingWilayaCode,
+        if (arrivalWilayaCode != null) 'arrival_wilaya_id': arrivalWilayaCode,
+      }),
+    );
 
-  print('API Response: ${response?.body}');
+    print('API Response: ${response?.body}');
 
-  if (response != null && response.body['data'] != null) {
-    print('Fetching Trip list...');
-    return PaginationModel.fromJson(
-        response.body['data'], TripModel.fromJson);
-  } else {
-    print('API Response Message ::::::::::: ${response?.body['message']}');
-    return null;
+    if (response != null && response.body['data'] != null) {
+      print('Fetching Trip list...');
+      return PaginationModel.fromJson(
+          response.body['data'], TripModel.fromJson);
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
   }
-}
 
 ////////////////// FETCH TRIP DETAILS ///////////////////////////
 
@@ -107,7 +107,6 @@ Future<PaginationModel<TripModel>?> fetchSeekHelpTrip({
     }
     return null;
   }
-
 
 //////////////////// SUBMIT TRIP ////////////////
   Future<bool> submitTrip({
@@ -178,8 +177,6 @@ Future<PaginationModel<TripModel>?> fetchSeekHelpTrip({
     if (response?.statusCode == 200 || response?.statusCode == 201) {
       return true;
     } else {
-      
-
       SnackBarCustom(
         title: StringAssetsConstants.inputError,
         message: response?.message,
@@ -191,6 +188,7 @@ Future<PaginationModel<TripModel>?> fetchSeekHelpTrip({
 
   Future<PaginationModel<TripModel>?> fetchMyTripList({
     int? page,
+    int? shipmentId,
     int? startingWilayaId,
     int? arrivalWilayaId,
     required Function onLoading,
@@ -211,6 +209,7 @@ Future<PaginationModel<TripModel>?> fetchSeekHelpTrip({
         data: dio.FormData.fromMap({
           'driver_id': await LocalStorageService.loadData(
               key: StorageKeysConstants.userId, type: DataTypes.int),
+          if (shipmentId != null) 'shipment_id': shipmentId,
         }));
 
     print('API Response: ${response?.body}');

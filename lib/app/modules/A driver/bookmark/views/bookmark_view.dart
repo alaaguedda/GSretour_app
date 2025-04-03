@@ -148,7 +148,7 @@ class BookmarkView extends GetView<HomeController> {
                                           'this is shipment id ${shipmentData.shipmentId}');
                                       orderController.shipmentId.value =
                                           shipmentData.shipmentId;
-                                      Get.to(TripToLinkWithOrderView());
+                                      Get.to(TripToLinkWithOrderView(shipmentId: shipmentData.shipmentId,));
                                     },
                                   ),
                                 ),

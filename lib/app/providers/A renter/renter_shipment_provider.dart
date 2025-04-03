@@ -6,7 +6,9 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/core/styles/http_client_service.dart';
 import 'package:raynaa_app/app/models/api_respoces.dart';
@@ -187,7 +189,7 @@ class RenterShipmentProvider {
 
   /////////////////////////////////////
 
-  Future<bool> UpdateShipmentRenter({
+  Future<bool> driverUpdateShipment({
     int? shipmentId,
     String? newStatus,
     required Function onLoading,
@@ -205,7 +207,18 @@ class RenterShipmentProvider {
     );
 
     print('Shipment response::: ${response?.body}');
-    return response?.body != null;
+     if (response?.statusCode == 200 || response?.statusCode == 201) {
+      return true;
+    } else {
+      
+
+      SnackBarCustom(
+        title: StringAssetsConstants.inputError,
+        message: response?.message,
+      ).show();
+
+      return false;
+    }
   }
 
 //////////////////////////////////
@@ -296,6 +309,7 @@ class RenterShipmentProvider {
 
   Future<PaginationModel<ShipmentModel>?> fetchMyShipmentNoTripListRenter({
     int? page,
+    int? tripIdToLinkWith,
     required Function onLoading,
     required Function onFinal,
   }) async {
@@ -308,6 +322,7 @@ class RenterShipmentProvider {
         'renter_id': await LocalStorageService.loadData(
             key: StorageKeysConstants.userId, type: DataTypes.int),
         'has_trip': "no",
+       if(tripIdToLinkWith != null) 'trip_id':tripIdToLinkWith,
       }),
     );
     print('API Response: ${response?.body}');

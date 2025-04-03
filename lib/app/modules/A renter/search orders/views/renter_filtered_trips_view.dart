@@ -133,7 +133,7 @@ class RenterFilteredTripsView extends StatelessWidget {
                                     Trip: tripData, // If needed, rename this param in the component too
                                     onPressedButton: () {
                                       orderController.shipmentId.value = tripData.tripId;
-                                      Get.to(RenterShipmentToLinkWithOrderView());
+                                      Get.to(RenterShipmentToLinkWithOrderView(tripId:tripData.tripId ,));
                                     },
                                   ),
                                 ),

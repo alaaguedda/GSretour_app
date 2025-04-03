@@ -41,7 +41,7 @@ class CcpSheet extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          
           children: [
             SizedBox(
               height: 20.sp,

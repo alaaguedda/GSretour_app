@@ -9,6 +9,10 @@ class GoogleSignInService {
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
 
   Future<User?> signInWithGoogle() async {
+    await LocalStorageService.deleteData(key: StorageKeysConstants.userToken);
+    await LocalStorageService.deleteData(key: StorageKeysConstants.userId);
+    await LocalStorageService.deleteData(key: StorageKeysConstants.userRole);
+
     try {
       // Trigger the Google Sign-In flow
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
@@ -68,7 +72,7 @@ class GoogleSignInService {
                 key: StorageKeysConstants.userRole,
                 value: userRole,
                 type: DataTypes.int);
-          } 
+          }
         } else {
           print('Failed to retrieve Bearer token from backend.');
         }
@@ -85,9 +89,7 @@ class GoogleSignInService {
     await _googleSignIn.signOut();
     await _firebaseAuth.signOut();
 
-    // Optionally, delete the Bearer token from local storage on sign-out
     await LocalStorageService.deleteData(key: StorageKeysConstants.userToken);
     await LocalStorageService.deleteData(key: StorageKeysConstants.userId);
-    // Optionally, remove the Bearer token from HttpClientService headers
   }
 }

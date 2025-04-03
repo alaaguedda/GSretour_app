@@ -152,7 +152,7 @@ class RenterBookmarkView extends GetView<HomeController> {
                                       orderController.tripId.value =
                                           bookmarkedTripData.tripId;
                                       Get.to(
-                                          RenterShipmentToLinkWithOrderView());
+                                          RenterShipmentToLinkWithOrderView(tripId:  bookmarkedTripData.tripId,));
                                     },
                                   ),
                                 ),

@@ -126,7 +126,7 @@ class ShipmentStateComponent extends StatelessWidget {
                             StringAssetsConstants.nextStage,
                             style: TextStyle(
                               fontFamily: FontsFamilyAssetsConstants.bold,
-                              fontSize: 16.0.sp,
+                              fontSize: 14.0.sp,
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
                             ),

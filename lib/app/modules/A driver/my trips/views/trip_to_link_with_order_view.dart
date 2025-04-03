@@ -19,12 +19,15 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_con
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_pending_order_view.dart';
 
 class TripToLinkWithOrderView extends StatelessWidget {
-  final TripController tripController = Get.put(TripController());
-final OrderController orderController = Get.find<OrderController>();
-  TripToLinkWithOrderView({Key? key}) : super(key: key);
+  final int shipmentId;
+  final TripController tripController = Get.find<TripController>();
+  final OrderController orderController = Get.find<OrderController>();
+  TripToLinkWithOrderView({Key? key, required this.shipmentId})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    tripController.shipmentIdToOrder.value = shipmentId;
     tripController.fetchedMyTripList(PaginationModel<TripModel>(data: []));
     tripController.currentPageMyTrip = 1;
     tripController.fetchMyTrips();
@@ -141,9 +144,12 @@ final OrderController orderController = Get.find<OrderController>();
                                     tripData: MyTripData,
                                     state: MyTripData.status,
                                     onPressedSelect: () {
-                                      print('print is shipment id ${orderController.shipmentId.value}');
-                                      orderController.selectedTripId.value = MyTripData.tripId;
-                                      print('this is trip id ${MyTripData.tripId}');
+                                      print(
+                                          'print is shipment id ${orderController.shipmentId.value}');
+                                      orderController.selectedTripId.value =
+                                          MyTripData.tripId;
+                                      print(
+                                          'this is trip id ${MyTripData.tripId}');
                                       orderController.tripId.value =
                                           MyTripData.tripId;
                                       orderController.submitOrder(context);

@@ -179,12 +179,9 @@ class MyWalletView extends StatelessWidget {
           SizedBox(height: 16.h),
           // Scrollable list showing BillComponents or Transactions
           Obx(
-            () => Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.r),
-              child: controller.isBillsSelected.value
-                  ? _buildBillsView()
-                  : _buildTransactionView(),
-            ),
+            () => controller.isBillsSelected.value
+                ? _buildBillsView()
+                : _buildTransactionView(),
           ),
         ],
       ),
@@ -271,12 +268,17 @@ class MyWalletView extends StatelessWidget {
                             .data![index];
                         return AnimationAllDirection(
                           delay: index * 20 + 200,
-                          child: BillComponent(
-                            invoiceData: invoicesData,
-                            onPressedPay: () {
-                              walletController.wantToPayInvoice.value = true;
-                              Get.to(PaymentMethodsView());
+                          child: GestureDetector(
+                            onTap: (){
+                              Get.to(BillDetailsView(invoiceId: invoicesData.id));
                             },
+                            child: BillComponent(
+                              invoiceData: invoicesData,
+                              onPressedPay: () {
+                                walletController.wantToPayInvoice.value = true;
+                                Get.to(PaymentMethodsView());
+                              },
+                            ),
                           ),
                         );
                       },

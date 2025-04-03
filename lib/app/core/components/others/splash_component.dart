@@ -120,7 +120,7 @@ class _SplashSignInViewState extends State<SplashComponent>
 
   bool checkIfUserExists() {
     final user = FirebaseAuth.instance.currentUser;
-    print('======================== from firebase $user');
+    print('======================================= from firebase $user');
     return user != null;
 
     // Change to true to simulate an existing user
@@ -233,21 +233,21 @@ class _SplashSignInViewState extends State<SplashComponent>
               }),
         ),
         SizedBox(height: 20.h),
-        AnimationAllDirection(
-          direction: Direction.right,
-          after: 800,
-          delay: 450,
-          child: SignInButtonComponent(
-            height: 63.h,
-            width: 350.w,
-            logo: IconsConstatns.apple,
-            logoSize: 36.h,
-            text: StringAssetsConstants.continueWithApple,
-            borderRadius: 40.r,
-            onPressed: () => appSettingController.fetchAppSettings(),
-          ),
-        ),
-        SizedBox(height: 20.h),
+        // AnimationAllDirection(
+        //   direction: Direction.right,
+        //   after: 800,
+        //   delay: 450,
+        //   child: SignInButtonComponent(
+        //     height: 63.h,
+        //     width: 350.w,
+        //     logo: IconsConstatns.apple,
+        //     logoSize: 36.h,
+        //     text: StringAssetsConstants.continueWithApple,
+        //     borderRadius: 40.r,
+        //     onPressed: () => appSettingController.fetchAppSettings(),
+        //   ),
+        // ),
+        // SizedBox(height: 20.h),
         AnimationAllDirection(
           direction: Direction.right,
           after: 800,

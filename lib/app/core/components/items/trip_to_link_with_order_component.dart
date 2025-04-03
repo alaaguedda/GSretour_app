@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/controllers/order_controller.dart';
 import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
@@ -90,7 +91,6 @@ class TripToLinkWithOrderComponent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     // Get color, icon, and text based on state
     final Color stateColor = _getStateColor(state);
     final String stateIcon = _getStateIcon(state);
@@ -359,6 +359,12 @@ class TripToLinkWithOrderComponent extends StatelessWidget {
                           children: [
                             if (isSelected && isLoading)
                               WaitAnimation()
+                            else if (tripData.isOrdered!)
+                              placeHolderText(
+                                  text: StringAssetsConstants
+                                      .thisOrderAlreadyCreated,
+                                  fontSize: 20.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)
                             else
                               NormalButton(
                                 text: StringAssetsConstants.select,

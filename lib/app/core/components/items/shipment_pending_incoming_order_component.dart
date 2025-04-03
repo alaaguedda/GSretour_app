@@ -15,11 +15,11 @@ import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 
 class ShipmentPendingIncomingOrderComponent extends StatelessWidget {
-final OrderModel orderData;
+  final OrderModel orderData;
   final OrderController orderController = Get.find<OrderController>();
-final VoidCallback onPressesAccept;
+  final VoidCallback onPressesAccept;
   final VoidCallback onPressedReject;
-   ShipmentPendingIncomingOrderComponent({
+  ShipmentPendingIncomingOrderComponent({
     Key? key,
     required this.orderData,
     required this.onPressesAccept,
@@ -33,7 +33,7 @@ final VoidCallback onPressesAccept;
     // Get color, icon, and text based on state
 
     return Padding(
-      padding:  EdgeInsets.symmetric(horizontal: 16.w,vertical: 10.h),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
       child: Container(
         width: 386.w,
         height: 350.h,
@@ -57,15 +57,49 @@ final VoidCallback onPressesAccept;
               height: 110.h, // 20% height for the top section
               decoration: BoxDecoration(
                 color: Color.fromARGB(255, 232, 232, 232),
-                borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
+                borderRadius:
+                    BorderRadius.vertical(top: Radius.circular(16.0.r)),
               ),
               child: Padding(
                 padding: EdgeInsets.all(18.0).r,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    Container(
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Container(
+                              child: Container(
+                                height: 60.r,
+                                width: 60.r,
+                                child: orderData.trip!.driver!.image != null
+                                    ? Image.network(
+                                        height: 60.h,
+                                        orderData.trip!.driver!.image!,
+                                        fit: BoxFit
+                                            .cover, // Ensure the image fits well within the CircleAvatar
+                                      )
+                                    : Icon(
+                                        size: 58.h,
+                                        Icons.person_outline_outlined),
+                              ),
+                            ),
+                          ),
+                          Container(
+                            child: placeHolderText(
+                                text: orderData.trip!.driver!.name != null
+                                    ? orderData.trip!.driver!.name
+                                    : StringAssetsConstants.unknown,
+                                fontSize: 21.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold),
+                          )
+                        ],
+                      ),
+                    ),
                     // Left side: State and Icon
-      
+
                     // Right side: Start and End locations with dots
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,7 +113,8 @@ final VoidCallback onPressesAccept;
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: BoxDecoration(
-                                    shape: BoxShape.circle, color: Colors.black),
+                                    shape: BoxShape.circle,
+                                    color: Colors.black),
                               ),
                               SizedBox(width: 8.w),
                               Text(orderData.trip!.startingWilaya,
@@ -109,7 +144,8 @@ final VoidCallback onPressesAccept;
                                 width: 8.w,
                                 height: 8.w,
                                 decoration: BoxDecoration(
-                                    shape: BoxShape.circle, color: Colors.black),
+                                    shape: BoxShape.circle,
+                                    color: Colors.black),
                               ),
                               SizedBox(width: 8.w),
                               Text(orderData.trip!.arrivalWilaya,
@@ -174,14 +210,16 @@ final VoidCallback onPressesAccept;
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(orderData.trip!.TruckTypeName!,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -193,7 +231,7 @@ final VoidCallback onPressesAccept;
                           width: 350.w,
                         ),
                       ),
-      
+
                       // Second indicator row
                       Row(
                         children: [
@@ -207,14 +245,16 @@ final VoidCallback onPressesAccept;
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(orderData.trip!.startAtDate,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -235,29 +275,28 @@ final VoidCallback onPressesAccept;
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(StringAssetsConstants.waitTime,
+                            child: Text(StringAssetsConstants.DepartureTime,
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(orderData.trip!.startAtTime,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
-                     
-                      
+
                       // Fourth indicator row
-                     
-                     
-                      
+
                       // Fifth indicator row
-                     
+
                       SizedBox(
                         height: 22.h,
                       ),

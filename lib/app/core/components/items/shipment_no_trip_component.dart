@@ -433,11 +433,29 @@ class ShipmentNoTripComponent extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                   fontFamily:
                                       FontsFamilyAssetsConstants.extraBold)),
-                          Text(shipmentData.price.toString(),
-                              style: TextStyle(
-                                  color: MainColors.primaryColor,
-                                  fontSize: 19.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                          Container(
+                            width: 120.w,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Text(shipmentData.price.toString(),
+                                    style: TextStyle(
+                                        color: MainColors.primaryColor,
+                                        fontSize: 19.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold)),
+                                SizedBox(
+                                  width: 4.w,
+                                ),
+                                Text(StringAssetsConstants.DA,
+                                    style: TextStyle(
+                                        color: MainColors.primaryColor,
+                                        fontSize: 19.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold)),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                       SizedBox(height: 16.h,),

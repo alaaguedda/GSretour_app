@@ -439,11 +439,29 @@ class ShipmentToLinkWithOrderComponent extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                   fontFamily:
                                       FontsFamilyAssetsConstants.extraBold)),
-                          Text(shipmentData.price.toString(),
-                              style: TextStyle(
-                                  color: MainColors.primaryColor,
-                                  fontSize: 19.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                          Container(
+                            width: 120.w,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Text(shipmentData.price.toString(),
+                                    style: TextStyle(
+                                        color: MainColors.primaryColor,
+                                        fontSize: 19.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold)),
+                                SizedBox(
+                                  width: 4.w,
+                                ),
+                                Text(StringAssetsConstants.DA,
+                                    style: TextStyle(
+                                        color: MainColors.primaryColor,
+                                        fontSize: 19.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold)),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                       SizedBox(height: 20.h,),
@@ -459,6 +477,17 @@ class ShipmentToLinkWithOrderComponent extends StatelessWidget {
                           children: [
                             if (isSelected && isLoading)
                               WaitAnimation()
+                            else if (shipmentData.isOrdered!)
+                              Column(
+                                children: [
+                                  SizedBox(height: 10.h,),
+                                  placeHolderText(
+                                      text: StringAssetsConstants
+                                          .thisOrderAlreadyCreated,
+                                      fontSize: 20.sp,
+                                      fontFamily: FontsFamilyAssetsConstants.bold),
+                                ],
+                              )
                             else
                               NormalButton(
                                 text: StringAssetsConstants.select,

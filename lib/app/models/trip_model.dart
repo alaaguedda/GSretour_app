@@ -15,6 +15,7 @@ class TripModel {
   final double arrivalPointLongitude;
   final double arrivalPointLatitude;
   final bool isBookmarked;
+  final bool? isOrdered;
   final TruckModel? truck;
   final double distance;
   final String status;
@@ -31,7 +32,7 @@ class TripModel {
   TripModel({
     required this.tripId,
     required this.TruckTypeName,
-   required this.SubcategoryName,
+    required this.SubcategoryName,
     required this.startingWilaya,
     required this.arrivalWilaya,
     required this.startingWilayaId,
@@ -41,6 +42,7 @@ class TripModel {
     required this.arrivalPointLongitude,
     required this.arrivalPointLatitude,
     required this.isBookmarked,
+    this.isOrdered,
     this.truck,
     this.ordersCount,
     required this.status,
@@ -69,7 +71,8 @@ class TripModel {
       arrivalWilaya: json['arrival_wilaya'] ?? '',
       startingWilayaId: json['starting_wilaya_id'] ?? 0,
       arrivalWilayaId: json['arrival_wilaya_id'] ?? 0,
-      isBookmarked: json['is_favored'] ?? 0,
+      isBookmarked: json['is_favored'] ?? false,
+      isOrdered: json['is_ordered'] ?? false,
       startingPointLongitude: parseDouble(json['starting_point_longitude']),
       startingPointLatitude: parseDouble(json['starting_point_latitude']),
       arrivalPointLongitude: parseDouble(json['arrival_point_longitude']),
@@ -80,7 +83,8 @@ class TripModel {
       distance: parseDouble(json['distance']),
       startsAt: json['starts_at'] ?? '',
       createdAt: json['created_at'] ?? '',
-      driver: json['driver'] != null ? DriverModel.fromJson(json['driver']) : null,
+      driver:
+          json['driver'] != null ? DriverModel.fromJson(json['driver']) : null,
       history: (json['history'] as List?)
               ?.map((item) => TripHistoryModel.fromJson(item))
               .toList() ??
@@ -162,6 +166,7 @@ class DriverModel {
     };
   }
 }
+
 class TripHistoryModel {
   final String name;
   final String createdAt;

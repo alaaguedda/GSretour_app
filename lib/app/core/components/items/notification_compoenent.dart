@@ -7,6 +7,7 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/notification_model.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_accepted_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_pending_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/trip_detail_view.dart';
@@ -37,79 +38,6 @@ class NotificationCompoenent extends StatelessWidget {
     bool isRenterReceivedOrder = false;
     bool isDriverReviewed = false;
 
-    switch (notificationData.type) {
-      case 0:
-        isAdmin = true;
-        break;
-      case 1:
-        if (notificationData.metadata['status'] == "active") {
-          isProfileActivated = true;
-        } else {
-          isProfileDeactivated = true;
-        }
-        break;
-      case 2:
-        isTripUpdated = true;
-        tripId =
-            int.tryParse(notificationData.metadata['trip_id'].toString()) ?? 0;
-        // get to the renter trip detail page
-        break;
-      case 3:
-        isShipmentUpdated = true;
-        shipmentId =
-            int.tryParse(notificationData.metadata['shipment_id'].toString()) ??
-                0;
-        // get to the renter shipment detail page
-        break;
-      case 4:
-        if (notificationData.metadata.containsKey('trip_id')) {
-          tripId =
-              int.tryParse(notificationData.metadata['trip_id'].toString()) ??
-                  0;
-          // get to trip orders page
-          if (notificationData.metadata['status'] == "rejected") {
-            isRenterReceivedOrder = false;
-          } else if (notificationData.metadata['status'] == "accepted") {
-            isDriverReceivedOrder = true;
-          } else {
-            isRenterReceivedOrder = true;
-          }
-        } else if (notificationData.metadata.containsKey('shipment_id')) {
-          shipmentId = int.tryParse(
-                  notificationData.metadata['shipment_id'].toString()) ??
-              0;
-          // get shipment trip page
-          if (notificationData.metadata['status'] == "rejected") {
-            isRenterReceivedOrder = false;
-          } else if (notificationData.metadata['status'] == "accepted") {
-            isDriverReceivedOrder = true;
-          } else {
-            isRenterReceivedOrder = true;
-          }
-        } else {
-          isRenterReceivedOrder = true;
-        }
-        break;
-      case 5:
-        isDriverReviewed = true;
-        tripId =
-            int.tryParse(notificationData.metadata['trip_id'].toString()) ?? 0;
-        // get to trip detail
-        break;
-      case 6:
-        if (notificationData.metadata['status'] == "paid") {
-          if (notificationData.metadata['type'] == "wallet") {
-            isWalletCharged = true;
-            // get to the wallet page
-          } else {
-            isInvoicePaid = true;
-            // get to the wallet page cause it also containes invoices
-          }
-        }
-        break;
-      default:
-        break;
-    }
     void navigateToPage() {
       switch (notificationData.type) {
         case 0:
@@ -140,8 +68,13 @@ class NotificationCompoenent extends StatelessWidget {
             tripId =
                 int.tryParse(notificationData.metadata['trip_id'].toString()) ??
                     0;
-            Get.to(() => TripPendingOrderView(
-                tripId: tripId!)); // Navigate to trip orders page
+            if (notificationData.metadata['status'] == "rejected") {
+              Get.to(() => TripPendingOrderView(tripId: tripId!));
+            } else if (notificationData.metadata['status'] == "accepted") {
+              Get.to(() => TripAcceptedOrderView(tripId: tripId!));
+            } else {
+              Get.to(() => TripPendingOrderView(tripId: tripId!));
+            } // Navigate to trip orders page
           } else if (notificationData.metadata.containsKey('shipment_id')) {
             shipmentId = int.tryParse(
                     notificationData.metadata['shipment_id'].toString()) ??

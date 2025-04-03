@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'dart:ui';
-
+import 'package:image/image.dart' as img;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -107,15 +107,39 @@ class ImagePickerController extends GetxController {
   ImagePickerController(this.onImagePicked); // Constructor
 
   Future<void> pickImage() async {
-    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
-    if (pickedFile != null) {
-      File imageFile = File(pickedFile.path);
-      selectedImage.value = imageFile;
-      borderColor.value = Colors.orange;
+  final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+  if (pickedFile != null) {
+    File originalFile = File(pickedFile.path);
 
-      onImagePicked(imageFile); // Pass the picked image to the callback
-    }
+    // Compress the image
+    File compressedFile = await _compressImage(originalFile);
+
+    // Update UI with the compressed image
+    selectedImage.value = compressedFile;
+    borderColor.value = Colors.orange;
+
+    onImagePicked(compressedFile); // Pass the compressed image to callback
   }
+}
+
+// Function to compress and resize the image
+Future<File> _compressImage(File file) async {
+  final bytes = await file.readAsBytes();
+  img.Image? image = img.decodeImage(bytes);
+
+  if (image == null) return file; // Return original if decoding fails
+
+  // Resize the image to max 800px width (adjust as needed)
+  img.Image resized = img.copyResize(image, width: 800);
+
+  // Encode to JPEG with 70% quality
+  final compressedBytes = img.encodeJpg(resized, quality: 70);
+
+  // Save the compressed image
+  File compressedFile = File(file.path)..writeAsBytesSync(compressedBytes);
+
+  return compressedFile;
+}
 
   void removeImage() {
     selectedImage.value = null;

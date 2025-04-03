@@ -271,6 +271,7 @@ class TripController extends GetxController {
     });
   }
 
+var shipmentIdToOrder = RxnInt();
   Rx<PaginationModel<TripModel>?> fetchedMyTripList =
       PaginationModel<TripModel>().obs;
 
@@ -280,6 +281,7 @@ class TripController extends GetxController {
 
     await TripProvider()
         .fetchMyTripList(
+          shipmentId: shipmentIdToOrder.value,
       page: currentPageMyTrip,
       onLoading: () => onLoadingMyTrip(true),
       onFinal: () => onLoadingMyTrip(false),
@@ -456,6 +458,10 @@ class TripController extends GetxController {
           barrierDismissible: false,
         ).then((_) {
           fetchTripDetail(tripId);
+
+          fetchedMyTripList(PaginationModel<TripModel>(data: []));
+          currentPageMyTrip = 1;
+          fetchMyTrips();
         });
       }
     });
@@ -513,5 +519,11 @@ class TripController extends GetxController {
     });
   }
 
+
+ @override
+  void onClose() {
+    shipmentIdToOrder.value = null; // Reset value when closing
+    super.onClose();
+  }
   ///
 }

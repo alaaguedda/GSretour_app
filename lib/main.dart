@@ -14,6 +14,8 @@ import 'package:raynaa_app/app/core/utils/translation_util.dart';
 import 'package:raynaa_app/app/core/utils/translations/translation.dart';
 import 'package:raynaa_app/app/core/utils/translations/translations_assets_reader';
 import 'package:raynaa_app/app/models/push_notification_model.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_view.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -119,9 +121,11 @@ Future<void> fetchAndStoreUserLocation() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
   Get.put(UserController()); 
   await requestAndRegisterNotification();
-  await fetchAndStoreUserLocation(); // Fetch location during app initialization
+  
+  // await fetchAndStoreUserLocation(); // Fetch location during app initialization
   LocalNotificationService.initialize();
   await Firebase.initializeApp(
     options: const FirebaseOptions(
@@ -132,23 +136,25 @@ void main() async {
     ),
   );
 
-  Get.put(GoogleSignInService());
+   Get.put(GoogleSignInService());
+   Get.put(TripController());
+   Get.put(RenterShipmentController());
   // Get.put(LocationTracker());
   
   await TranslationsAssetsReader.initialize();
   await TranslationUtil.initialize();
   await initializeDateFormatting();
-  //  await autoLogout();
+    // await autoLogout();
 
   runApp(const MyApp());
 
   // Start tracking location
-  await Geolocator.requestPermission()
-      .then((value) {})
-      .onError((error, stackTrace) async {
-    await Geolocator.requestPermission();
-    print("ERROR" + error.toString());
-  });
+  // await Geolocator.requestPermission()
+  //     .then((value) {})
+  //     .onError((error, stackTrace) async {
+  //   await Geolocator.requestPermission();
+  //   print("ERROR" + error.toString());
+  // });
 
   // final LocationTracker locationTracker = Get.put(LocationTracker()) ;
   // locationTracker.startTracking();
@@ -156,19 +162,19 @@ void main() async {
   // Perform initialization
 }
 
-// Future<void> autoLogout() async {
-//   try {
-//     final googleSignInService =
-//         Get.find<GoogleSignInService>(); // Get the instance
-//     final userController = Get.find<UserController>(); // Get the instance
+Future<void> autoLogout() async {
+  try {
+    final googleSignInService =
+        Get.find<GoogleSignInService>(); // Get the instance
+    final userController = Get.find<UserController>(); // Get the instance
 
-//     await googleSignInService.signOut();
-//     await userController.logoutUser();
-//     Get.offAll(SplashView()); // Navigate to SplashView after logout
-//   } catch (e) {
-//     print('Error during auto logout: $e');
-//   }
-// }
+    await googleSignInService.signOut();
+    await userController.logoutUser();
+    Get.offAll(SplashView()); // Navigate to SplashView after logout
+  } catch (e) {
+    print('Error during auto logout: $e');
+  }
+}
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});

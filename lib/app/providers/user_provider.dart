@@ -61,7 +61,7 @@ class UserProvider {
       onLoading: onLoading,
       onFinal: onFinal,
       data: dio.FormData.fromMap({
-        if (fullName != null && fullName.isNotEmpty)'name': fullName,
+        if (fullName != null && fullName.isNotEmpty) 'name': fullName,
         if (phoneNumber != null && phoneNumber.isNotEmpty) 'phone': phoneNumber,
         if (password != null && password.isNotEmpty) 'password': password,
         if (image != null)
@@ -79,7 +79,7 @@ class UserProvider {
             selfieIdCard.path,
             filename: selfieIdCard.path.split('/').last,
           ),
-       if (password != null && password.isNotEmpty) 'role': role,
+        if (password != null && password.isNotEmpty) 'role': role,
       }),
     );
 
@@ -102,18 +102,33 @@ class UserProvider {
     required Function onLoading,
     required Function onFinal,
   }) async {
-    ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/account/get', // Replace with your actual user API endpoint
-      requestType: HttpRequestTypes.get,
-      onLoading: onLoading,
-      onFinal: onFinal,
-      // header: {'Authorization': 'Bearer $token'},
-    );
+    print("🚀 [fetchUser] Initiating API request to fetch user data...");
 
-    if (response != null && response.body['data'] != null) {
-      return UserModel.fromJson(response.body['data']);
-    } else {
-      return null; // Handle the case where user data is not fetched
+    try {
+      ApiResponse? response = await HttpClientService.sendRequest(
+        endPoint: '/account/get',
+        requestType: HttpRequestTypes.get,
+        onLoading: onLoading,
+        onFinal: onFinal,
+        // header: {'Authorization': 'Bearer $token'},
+      );
+print('this is raw respoooooooooooooooooooonse $response');
+      if (response != null) {
+        print(
+            "✅ [fetchUser] API request successful! Full Response: ${response.body}");
+
+        if (response.body.containsKey('data')) {
+          return UserModel.fromJson(response.body['data']);
+        } else {
+          print("⚠️ [fetchUser] Response does not contain 'data' key!");
+        }
+      } else {
+        print("⚠️ [fetchUser] API request failed. Response is null from the proviiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiider.");
+      }
+    } catch (e) {
+      print("❌ [fetchUser] Exception occurred: $e");
     }
+
+    return null;
   }
 }

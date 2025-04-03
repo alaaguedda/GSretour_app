@@ -185,6 +185,42 @@ class WalletProvider {
     }
   }
 
+  ///////////////////////////// FETCH INVOICE TRANSACTION LIST ///////////////////////////////
+
+Future<PaginationModel<WalletTransactionModel>?> fetchInvoiceTransactionList({
+    int? page,
+    required invoiceId,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/transaction/get?page=$page',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        'invoice_id':invoiceId
+      })
+    );
+
+    print('API Response printed: ${response?.body}');
+
+    if (response == null || response.body == null) {
+      print('API response is null.');
+      return null;
+    }
+    if (response != null) {
+      print('Fetching Transaction list...');
+      return PaginationModel.fromJson(
+        response.body['data'],
+        (item) => WalletTransactionModel.fromJson(item),
+      );
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
+  }
+
 ////////////////////////////////////////////////////////////////////
 
   @override

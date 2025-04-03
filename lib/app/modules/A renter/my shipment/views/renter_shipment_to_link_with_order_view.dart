@@ -18,16 +18,18 @@ import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_ship
 
 class RenterShipmentToLinkWithOrderView extends StatelessWidget {
   final OrderController orderController = Get.find<OrderController>();
-
+final int tripId;
   final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
 
   RenterShipmentToLinkWithOrderView({
     Key? key,
+    required this.tripId,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    renterShipmentController.tripIdToLinkWith.value = tripId;
     renterShipmentController.currentPageMyShipmentNoTrip = 1;
     renterShipmentController
         .fetchedMyShipmentNoTripList(PaginationModel<ShipmentModel>(data: []));

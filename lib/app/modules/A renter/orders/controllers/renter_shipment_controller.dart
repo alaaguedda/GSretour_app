@@ -12,6 +12,7 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
 import 'package:raynaa_app/app/providers/A%20driver/order_provider.dart';
 import 'package:raynaa_app/app/providers/A%20renter/renter_shipment_provider.dart';
@@ -19,7 +20,7 @@ import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class RenterShipmentController extends GetxController {
   GoogleMapViewController googleMapViewController =
-      Get.put(GoogleMapViewController());
+      Get.find<GoogleMapViewController>();
 
   void updateShippingDate() {
     if (selectedDate.value != null) {
@@ -84,7 +85,7 @@ Future<void> updateShipment(int shipmentId, String newStatus) async {
   onLoadingUpdateShipment(true);
 
   RenterShipmentProvider()
-      .UpdateShipmentRenter(
+      .driverUpdateShipment(
     shipmentId: shipmentId,
     newStatus: newStatus,
     onLoading: () => onLoadingUpdateShipment(true),
@@ -102,6 +103,7 @@ Future<void> updateShipment(int shipmentId, String newStatus) async {
         barrierDismissible: false,
       ).then((_) {
         fetchShipmentDetail(shipmentId);
+        
       });
     }
   });
@@ -447,7 +449,7 @@ Future<void> fetchShipmentDetail(int shipmentId) async {
       }
     });
   }
-
+var tripIdToLinkWith = RxnInt();
   Rx<PaginationModel<ShipmentModel>?> fetchedMyShipmentNoTripList =
       PaginationModel<ShipmentModel>().obs;
 
@@ -457,6 +459,7 @@ Future<void> fetchShipmentDetail(int shipmentId) async {
 
     await RenterShipmentProvider()
         .fetchMyShipmentNoTripListRenter(
+          tripIdToLinkWith: tripIdToLinkWith.value,
       page: currentPageMyShipmentNoTrip,
       onLoading: () => onLoadingMyShipmentNoTrip(true),
       onFinal: () => onLoadingMyShipmentNoTrip(false),

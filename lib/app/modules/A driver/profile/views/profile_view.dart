@@ -178,30 +178,34 @@ class ProfileView extends StatelessWidget {
                     AnimationAllDirection(
                       delay: 500,
                       direction: Direction.right,
-                      child: IconicTextField(
-                          onChanged: (value) {
-                            userController.userName.value = value;
-                          },
-                          icon: IconsConstatns.list,
-                          label: StringAssetsConstants.fullName,
-                          hintText: "mohammed mohammed",
-                          iconColor: MainColors.primaryColor),
+                      child: Obx(() {
+                        return IconicTextField(
+                            onChanged: (value) {
+                              userController.userName.value = value;
+                            },
+                            icon: IconsConstatns.list,
+                            label: StringAssetsConstants.fullName,
+                            hintText: userController.currentUser.value!.name,
+                            iconColor: MainColors.primaryColor);
+                      }),
                     ),
                     SizedBox(
                       height: 16.h,
                     ),
                     AnimationAllDirection(
                       delay: 500,
-                      child: IconicTextField(
-                          keyboardType: TextInputType.number,
-                          maxLength: 10,
-                          onChanged: (value) {
-                            userController.phoneNumber.value = value;
-                          },
-                          icon: IconsConstatns.phoneCall,
-                          label: StringAssetsConstants.phoneNumber,
-                          hintText: "0777777777",
-                          iconColor: MainColors.primaryColor),
+                      child: Obx(() {
+                        return IconicTextField(
+                            keyboardType: TextInputType.number,
+                            maxLength: 10,
+                            onChanged: (value) {
+                              userController.phoneNumber.value = value;
+                            },
+                            icon: IconsConstatns.phoneCall,
+                            label: StringAssetsConstants.phoneNumber,
+                            hintText: userController.currentUser.value!.phone!,
+                            iconColor: MainColors.primaryColor);
+                      }),
                     ),
                     SizedBox(
                       height: 150.h,

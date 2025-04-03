@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/others/dialog_component.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
@@ -44,6 +45,8 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isActive = userController.currentUser.value!.status! == "active";
+    bool isInActive = userController.currentUser.value!.status! == "inactive";
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
@@ -67,14 +70,16 @@ class HomeView extends StatelessWidget {
               children: [
                 Obx(() {
                   if (userController.currentUser.value?.image != null) {
-                    return Container(
-                      height: 60.r,
-                      width: 60.r,
-                      child: Image.network(
-                        height: 60.h,
-                        userController.currentUser.value!.image!,
-                        fit: BoxFit
-                            .cover, // Ensure the image fits well within the CircleAvatar
+                    return ClipOval(
+                      child: Container(
+                        height: 60.r,
+                        width: 60.r,
+                        child: Image.network(
+                          height: 60.h,
+                          userController.currentUser.value!.image!,
+                          fit: BoxFit
+                              .cover, // Ensure the image fits well within the CircleAvatar
+                        ),
                       ),
                     );
                   } else {
@@ -132,6 +137,32 @@ class HomeView extends StatelessWidget {
                 ),
               ],
             ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                SizedBox(
+                  width: 100.w,
+                ),
+                Container(
+                  child: Column(
+                    children: [
+                      placeHolderText(
+                        color: Colors.black.withOpacity(0.5),
+                          text: StringAssetsConstants.accountState,
+                          fontSize: 19.sp,
+                          fontFamily: FontsFamilyAssetsConstants.bold),
+                      placeHolderText(
+                        color: Colors.black.withOpacity(0.5),
+                          text: isActive
+                              ? StringAssetsConstants.active
+                              : StringAssetsConstants.inActive,
+                          fontSize: 24.sp,
+                          fontFamily: FontsFamilyAssetsConstants.bold),
+                    ],
+                  ),
+                ),
+              ],
+            )
           ],
         ),
       ),
@@ -142,18 +173,18 @@ class HomeView extends StatelessWidget {
             SizedBox(
               height: 50.h,
             ),
-            Obx(() {
-              return homeController.isReminderVisible.value
-                  ? ReminderBox(
-                      title: 'تذكير',
-                      description: StringAssetsConstants.youHaveToAddYourPaper,
-                      buttonText: StringAssetsConstants.completeFiles,
-                      onClose: () {
-                        homeController.isReminderVisible.value = false;
-                      })
-                  : SizedBox();
-            }),
-            SizedBox(height: 16.h),
+            // Obx(() {
+            //   return homeController.isReminderVisible.value
+            //       ? ReminderBox(
+            //           title: 'تذكير',
+            //           description: StringAssetsConstants.youHaveToAddYourPaper,
+            //           buttonText: StringAssetsConstants.completeFiles,
+            //           onClose: () {
+            //             homeController.isReminderVisible.value = false;
+            //           })
+            //       : SizedBox();
+            // }),
+            SizedBox(height: 40.h),
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
@@ -219,7 +250,7 @@ class HomeView extends StatelessWidget {
                             if (googleMapViewController
                                 .onFetchingRawCurrentPositon.value) {
                               return Padding(
-                                padding:  EdgeInsets.all(8.0.r),
+                                padding: EdgeInsets.all(8.0.r),
                                 child: Container(
                                   height: 160.h,
                                   width: 180.w,

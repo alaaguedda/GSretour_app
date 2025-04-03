@@ -49,6 +49,7 @@ class DurationPickerWidget extends StatelessWidget {
                       fontSize: 24.sp,
                       fontWeight: FontWeight.bold,
                       color: MainColors.primaryColor,
+                      fontFamily: FontsFamilyAssetsConstants.bold
                     ),
                   ),
                   SizedBox(height: 20.h),
@@ -80,7 +81,7 @@ class DurationPickerWidget extends StatelessWidget {
                                   fontWeight: FontWeight.w500,
                                   color: Colors.black87,
                                 ),
-                                items: List.generate(16, (index) => index * 5)
+                                items: List.generate(16, (index) => index * 4)
                                     .map((hour) => DropdownMenuItem(
                                           value: hour,
                                           child: Center(
@@ -90,6 +91,8 @@ class DurationPickerWidget extends StatelessWidget {
                                               style: TextStyle(
                                                 fontSize: 18.sp,
                                                 fontWeight: FontWeight.w500,
+                                                                      fontFamily: FontsFamilyAssetsConstants.bold
+
                                               ),
                                             ),
                                           ),
@@ -112,9 +115,11 @@ class DurationPickerWidget extends StatelessWidget {
                       TextButton(
                         onPressed: () => Get.back(),
                         child: Text(
-                          'Cancel',
+                          StringAssetsConstants.cancel,
                           style: TextStyle(
-                            fontSize: 18.sp,
+                                                  fontFamily: FontsFamilyAssetsConstants.bold
+
+                            ,fontSize: 18.sp,
                             color: Colors.grey[700],
                           ),
                         ),
@@ -132,11 +137,13 @@ class DurationPickerWidget extends StatelessWidget {
                               horizontal: 20.w, vertical: 10.h),
                         ),
                         child: Text(
-                          'OK',
+                          StringAssetsConstants.confirm,
                           style: TextStyle(
                             fontSize: 18.sp,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,
+                                                  fontFamily: FontsFamilyAssetsConstants.bold
+
                           ),
                         ),
                       ),
@@ -190,6 +197,8 @@ class DurationPickerWidget extends StatelessWidget {
                     fontSize: 18.sp,
                     color: Colors.black87,
                     fontWeight: FontWeight.w600,
+                                          fontFamily: FontsFamilyAssetsConstants.bold
+
                   ),
                 )),
           ],

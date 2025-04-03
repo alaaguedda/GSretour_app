@@ -93,7 +93,7 @@ class SeekHelpComponent extends StatelessWidget {
                               placeHolderText(
                                   text: tripData.driver != null
                                       ? tripData.driver!.name
-                                      : 'unkown',
+                                      : StringAssetsConstants.unknown,
                                   fontSize: 20.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold)
                             ],

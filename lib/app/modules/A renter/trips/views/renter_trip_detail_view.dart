@@ -4,10 +4,12 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/items/trip_state_component.dart';
+import 'package:raynaa_app/app/core/components/items/review_component.dart';
 import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/robot_lottie_compoenet.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
@@ -15,13 +17,15 @@ import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/models/pagination_model.dart';
+import 'package:raynaa_app/app/models/review_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/trips/controllers/review_controller.dart';
 
 class RenterTripDetailView extends StatelessWidget {
   final int tripId;
-  final TripController tripController = Get.put(TripController());
+  final TripController tripController = Get.find<TripController>();
   final ReviewController reviewController = Get.put(ReviewController());
 
   RenterTripDetailView({
@@ -31,10 +35,28 @@ class RenterTripDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    reviewController.currentPageReview = 1;
+    reviewController.selectedStarIndex.value = null;
+    reviewController.note.value = null;
+    reviewController.reviewTripId.value = tripId;
+    reviewController.fetchedReviewList(PaginationModel<ReviewModel>(data: []));
     // tripController.tripId.value = tripId;
+    reviewController.fetchReviews();
     tripController.fetchTripDetail(tripId);
+
     return RefreshIndicator(
-      onRefresh: () async {},
+      onRefresh: () async {
+            reviewController.currentPageReview = 1;
+
+        reviewController.selectedStarIndex.value = null;
+        reviewController.note.value = null;
+        reviewController.reviewTripId.value = tripId;
+        reviewController
+            .fetchedReviewList(PaginationModel<ReviewModel>(data: []));
+        // tripController.tripId.value = tripId;
+        reviewController.fetchReviews();
+        tripController.fetchTripDetail(tripId);
+      },
       child: Scaffold(
         backgroundColor: MainColors.whiteColor,
         body: Obx(() {
@@ -93,15 +115,6 @@ class RenterTripDetailView extends StatelessWidget {
                       children: [
                         SizedBox(
                           height: 20.h,
-                        ),
-
-                        Padding(
-                          padding: EdgeInsets.all(12.0).r,
-                          child: FadedDivider(
-                            color: MainColors.dividerGrey,
-                            thickness: 1.2,
-                            width: 350.w,
-                          ),
                         ),
                         Row(
                           children: [
@@ -169,7 +182,7 @@ class RenterTripDetailView extends StatelessWidget {
                                       SizedBox(width: 8.w),
                                       Text(
                                           tripController.currentTripDetail
-                                              .value!.startingWilaya!,
+                                              .value!.arrivalWilaya!,
                                           style: TextStyle(
                                               color: MainColors.blackColor,
                                               fontSize: 17.sp,
@@ -229,7 +242,7 @@ class RenterTripDetailView extends StatelessWidget {
                                 children: [
                                   placeHolderText(
                                       text: tripController.currentTripDetail
-                                          .value!.TruckTypeName!,
+                                          .value!.SubcategoryName!,
                                       fontSize: 20.sp,
                                       fontFamily:
                                           FontsFamilyAssetsConstants.bold),
@@ -252,18 +265,6 @@ class RenterTripDetailView extends StatelessWidget {
                             width: 350.w,
                           ),
                         ),
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: 12.w,
-                            ),
-                            placeHolderText(
-                                text: StringAssetsConstants.tripDateAndTime,
-                                fontSize: 20.sp,
-                                fontFamily:
-                                    FontsFamilyAssetsConstants.extraBold),
-                          ],
-                        ),
                         Padding(
                           padding: EdgeInsets.all(8.0).r,
                           child: Row(
@@ -277,6 +278,9 @@ class RenterTripDetailView extends StatelessWidget {
                                         fontSize: 22.sp,
                                         fontFamily: FontsFamilyAssetsConstants
                                             .extraBold),
+                                    SizedBox(
+                                      width: 10.w,
+                                    ),
                                     TypingText(
                                         text: tripController.currentTripDetail
                                             .value!.startAtDate!,
@@ -290,25 +294,30 @@ class RenterTripDetailView extends StatelessWidget {
                               SizedBox(
                                 width: 18.w,
                               ),
-                              Container(
-                                child: Row(
-                                  children: [
-                                    placeHolderText(
-                                        text: StringAssetsConstants.tripTime,
-                                        fontSize: 22.sp,
-                                        fontFamily: FontsFamilyAssetsConstants
-                                            .extraBold),
-                                    TypingText(
-                                        text: tripController.currentTripDetail
-                                            .value!.startAtTime!,
-                                        style: TextStyle(
-                                            fontFamily:
-                                                FontsFamilyAssetsConstants
-                                                    .bold))
-                                  ],
-                                ),
-                              ),
                             ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0).r,
+                          child: Container(
+                            child: Row(
+                              children: [
+                                placeHolderText(
+                                    text: StringAssetsConstants.tripTime,
+                                    fontSize: 22.sp,
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.extraBold),
+                                SizedBox(
+                                  width: 8.w,
+                                ),
+                                TypingText(
+                                    text: tripController
+                                        .currentTripDetail.value!.startAtTime!,
+                                    style: TextStyle(
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold))
+                              ],
+                            ),
                           ),
                         ),
                         Padding(
@@ -319,62 +328,6 @@ class RenterTripDetailView extends StatelessWidget {
                             width: 350.w,
                           ),
                         ),
-                        // Padding(
-                        //   padding: const EdgeInsets.all(8.0),
-                        //   child: Row(
-                        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //     children: [
-                        //       Text(StringAssetsConstants.totalPrice,
-                        //           style: TextStyle(
-                        //               fontSize: 17.sp,
-                        //               fontWeight: FontWeight.bold,
-                        //               fontFamily: FontsFamilyAssetsConstants.bold)),
-                        //       Text('25000دج',
-                        //           style: TextStyle(
-                        //               fontSize: 17.sp,
-                        //               fontFamily: FontsFamilyAssetsConstants.bold)),
-                        //     ],
-                        //   ),
-                        // ),
-                        // Padding(
-                        //   padding: const EdgeInsets.all(8.0),
-                        //   child: Row(
-                        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //     children: [
-                        //       Text(StringAssetsConstants.adminstrationTax,
-                        //           style: TextStyle(
-                        //               fontSize: 17.sp,
-                        //               fontWeight: FontWeight.bold,
-                        //               fontFamily: FontsFamilyAssetsConstants.bold)),
-                        //       Text('2000دج',
-                        //           style: TextStyle(
-                        //               fontSize: 17.sp,
-                        //               fontFamily: FontsFamilyAssetsConstants.bold)),
-                        //     ],
-                        //   ),
-                        // ),
-
-                        // // Fifth indicator row
-                        // Padding(
-                        //   padding: const EdgeInsets.all(8.0),
-                        //   child: Row(
-                        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //     children: [
-                        //       Text(StringAssetsConstants.yourBalanceInTheTrip,
-                        //           style: TextStyle(
-                        //               fontSize: 17.sp,
-                        //               fontWeight: FontWeight.bold,
-                        //               fontFamily:
-                        //                   FontsFamilyAssetsConstants.extraBold)),
-                        //       Text('27000دج',
-                        //           style: TextStyle(
-                        //               color: MainColors.primaryColor,
-                        //               fontSize: 19.sp,
-                        //               fontFamily: FontsFamilyAssetsConstants.bold)),
-                        //     ],
-                        //   ),
-                        // ),
-
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Row(
@@ -384,50 +337,35 @@ class RenterTripDetailView extends StatelessWidget {
                                   text: StringAssetsConstants.rateTheDriver,
                                   fontSize: 20.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  AnimationAllDirection(
-                                    direction: Direction.left,
-                                    delay: 400,
-                                    child: Icon(
-                                      Icons.star,
-                                      color: MainColors.primaryColor,
-                                    ),
+                              Container(
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(18.r),
+                                    color: MainColors.primaryColor),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 8.w, vertical: 4.h),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        child: Icon(
+                                          Icons.star,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      Container(
+                                        child: placeHolderText(
+                                          color: Colors.white,
+                                          text:
+                                              '${tripController.currentTripDetail.value!.driver!.rating?.toStringAsFixed(2) ?? StringAssetsConstants.NoRatings}',
+                                          fontSize: 28.sp,
+                                          fontFamily: FontsFamilyAssetsConstants
+                                              .extraBold,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  AnimationAllDirection(
-                                    direction: Direction.left,
-                                    delay: 410,
-                                    child: Icon(
-                                      Icons.star,
-                                      color: MainColors.primaryColor,
-                                    ),
-                                  ),
-                                  AnimationAllDirection(
-                                    direction: Direction.left,
-                                    delay: 420,
-                                    child: Icon(
-                                      Icons.star,
-                                      color: MainColors.primaryColor,
-                                    ),
-                                  ),
-                                  AnimationAllDirection(
-                                    direction: Direction.left,
-                                    delay: 430,
-                                    child: Icon(
-                                      Icons.star,
-                                      color: MainColors.primaryColor,
-                                    ),
-                                  ),
-                                  AnimationAllDirection(
-                                    direction: Direction.left,
-                                    delay: 440,
-                                    child: Icon(
-                                      Icons.star,
-                                      color: MainColors.primaryColor,
-                                    ),
-                                  ),
-                                ],
+                                ),
                               )
                             ],
                           ),
@@ -435,92 +373,221 @@ class RenterTripDetailView extends StatelessWidget {
                         SizedBox(
                           height: 50.h,
                         ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            placeHolderText(
-                                text: StringAssetsConstants.rateTheTrip,
-                                fontSize: 26.r,
-                                fontFamily: FontsFamilyAssetsConstants.bold)
-                          ],
-                        ),
-                        SizedBox(
-                          height: 10.h,
-                        ),
-                        Obx(() => Container(
-                              height: 60.h,
-                              width: 250.w,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(22.r),
-                                color: MainColors.whiteColor,
-                                boxShadow: [
-                                  BoxShadow(
-                                    spreadRadius: 2,
-                                    color:
-                                        MainColors.blackColor.withOpacity(0.2),
-                                    blurRadius: 5,
-                                  ),
-                                ],
-                              ),
-                              child: Row(
+
+                        ////////////////////////////////
+                        Obx(() {
+                          print(
+                              'Fetched Review Listtttttttttttttttttttttttttttttttttttttttttt: ${reviewController.fetchedReviewList()}');
+
+                          // Printing the data field specifically
+                          print(
+                              'Fetched Review Dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: ${reviewController.fetchedReviewList()?.data}');
+                          if ((reviewController
+                                      ?.fetchedReviewList()
+                                      ?.data
+                                      ?.isNotEmpty ??
+                                  true) &&
+                              (tripController.currentTripDetail.value?.status ==
+                                  "completed")) {
+                            return SingleChildScrollView(
+                              controller:
+                                  reviewController.reviewScrollController,
+                              child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
-                                    children: List.generate(5, (index) {
-                                      int selectedIndex = reviewController
-                                              .selectedStarIndex.value ??
-                                          0;
-
-                                      // if the index is less than selectedIndex, show filled star, else outlined
-                                      bool isFilled = index < selectedIndex;
-
-                                      return GestureDetector(
-                                        onTap: () {
-                                          reviewController
-                                              .updateStarIndex(index + 1);
-                                        },
-                                        child: Icon(
-                                          isFilled
-                                              ? Icons.star
-                                              : Icons.star_border,
-                                          color: isFilled
-                                              ? MainColors.primaryColor
-                                              : MainColors.primaryColor,
-                                          size: 40.w,
-                                        ),
+                                  Obx(() {
+                                    // Show shimmer list while loading (only on initial load)
+                                    if (reviewController
+                                            .onLoadingReview.value &&
+                                        reviewController.currentPageReview ==
+                                            1) {
+                                      return Column(
+                                        children: [
+                                          SizedBox(
+                                            height: 300.h,
+                                          ),
+                                          Center(
+                                            child: WaitAnimation(),
+                                          ),
+                                        ],
                                       );
-                                    }),
-                                  ),
+                                    }
+
+                                    if ((reviewController
+                                                .fetchedReviewList()
+                                                ?.data ==
+                                            null) &&
+                                        !reviewController
+                                            .onLoadingReview.value) {
+                                      return Column(
+                                        children: [
+                                          Container(
+                                            height: 600.h,
+                                            width: 320.w,
+                                            child: Center(
+                                              child: RobotLottieCompoenet(
+                                                text: StringAssetsConstants
+                                                    .notAvailable,
+                                                fontsize: 21.sp,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      );
+                                    }
+
+                                    // Display the list of MyTrips once loaded
+                                    return Column(
+                                      children: [
+                                        ListView.builder(
+                                          padding: EdgeInsets.zero,
+                                          shrinkWrap:
+                                              true, // Prevents ListView from taking infinite space
+                                          physics:
+                                              NeverScrollableScrollPhysics(), // Disable ListView scrolling
+                                          itemCount: reviewController
+                                              .fetchedReviewList()!
+                                              .data!
+                                              .length,
+                                          itemBuilder: (context, index) {
+                                            final reviewData = reviewController
+                                                .fetchedReviewList()!
+                                                .data![index];
+                                            return Padding(
+                                              padding:
+                                                  EdgeInsets.only(bottom: 10.h),
+                                              child: AnimationAllDirection(
+                                                delay: index * 20 + 200,
+                                                child: ReviewComponent(
+                                                  reviewData: reviewData,
+                                                ),
+                                              ),
+                                            );
+                                          },
+                                        ),
+
+                                        // Show loading spinner at the bottom when fetching more data
+                                        if (reviewController
+                                                .onLoadingReview.value &&
+                                            reviewController.currentPageReview >
+                                                1)
+                                          Padding(
+                                            padding: EdgeInsets.only(top: 16.h),
+                                            child:
+                                                Center(child: WaitAnimation()),
+                                          ),
+                                      ],
+                                    );
+                                  }),
                                 ],
                               ),
-                            )),
-                        SizedBox(
-                          height: 20.h,
-                        ),
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 8.r),
-                          child: CustomTextField(
-                              onChanged: (value) {
-                                reviewController.note.value = value;
-                              },
-                              labelText: StringAssetsConstants.opinion),
-                        ),
-                        SizedBox(
-                          height: 20.h,
-                        ),
-                        Obx(() {
-                          if (reviewController.onLoadingSubmitReview.value) {
-                            return WaitAnimation();
+                            );
                           } else {
-                            return PrimaryButton(
-                                text: StringAssetsConstants.send,
-                                onPressed: () {
-                                  reviewController.submitReview(tripId);
-                                });
+                            return Column(
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    placeHolderText(
+                                        text: StringAssetsConstants.rateTheTrip,
+                                        fontSize: 26.r,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold)
+                                  ],
+                                ),
+                                SizedBox(
+                                  height: 10.h,
+                                ),
+                                Obx(() => Container(
+                                      height: 60.h,
+                                      width: 250.w,
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(22.r),
+                                        color: MainColors.whiteColor,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            spreadRadius: 2,
+                                            color: MainColors.blackColor
+                                                .withOpacity(0.2),
+                                            blurRadius: 5,
+                                          ),
+                                        ],
+                                      ),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceEvenly,
+                                            children: List.generate(5, (index) {
+                                              int selectedIndex =
+                                                  reviewController
+                                                          .selectedStarIndex
+                                                          .value ??
+                                                      0;
+
+                                              // if the index is less than selectedIndex, show filled star, else outlined
+                                              bool isFilled =
+                                                  index < selectedIndex;
+
+                                              return GestureDetector(
+                                                onTap: () {
+                                                  reviewController
+                                                      .updateStarIndex(
+                                                          index + 1);
+                                                },
+                                                child: Icon(
+                                                  isFilled
+                                                      ? Icons.star
+                                                      : Icons.star_border,
+                                                  color: isFilled
+                                                      ? MainColors.primaryColor
+                                                      : MainColors.primaryColor,
+                                                  size: 40.w,
+                                                ),
+                                              );
+                                            }),
+                                          ),
+                                        ],
+                                      ),
+                                    )),
+                                SizedBox(
+                                  height: 20.h,
+                                ),
+                                Padding(
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: 8.r),
+                                  child: CustomTextField(
+                                      onChanged: (value) {
+                                        reviewController.note.value = value;
+                                      },
+                                      labelText: StringAssetsConstants.opinion),
+                                ),
+                                SizedBox(
+                                  height: 20.h,
+                                ),
+                                Obx(() {
+                                  if (reviewController
+                                      .onLoadingSubmitReview.value) {
+                                    return WaitAnimation();
+                                  } else {
+                                    return PrimaryButton(
+                                        text: StringAssetsConstants.send,
+                                        onPressed: () async {
+                                          reviewController
+                                              .checkReviewSubmit(tripId);
+                                        });
+                                  }
+                                }),
+                              ],
+                            );
                           }
-                        })
+                        }),
+                        SizedBox(
+                          height: 20.h,
+                        ),
                       ],
                     ),
                   ),

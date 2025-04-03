@@ -3,7 +3,7 @@ import 'package:raynaa_app/app/models/truck_model.dart';
 class UserModel {
   final int id;
   final String name;
-  final String email;
+  final String? email;
   final String? phone;
   final String? image;
   final String? idCard;
@@ -16,7 +16,7 @@ class UserModel {
   UserModel({
     required this.id,
     required this.name,
-    required this.email,
+     this.email,
     this.phone,
     this.image,
     this.idCard,
@@ -31,7 +31,7 @@ class UserModel {
     return UserModel(
       id: json['id'],
       name: json['name'],
-      email: json['email'],
+      email: json['email'] ?? "",
       phone: json['phone'],
       image: json['image'],
       idCard: json['id_card'],

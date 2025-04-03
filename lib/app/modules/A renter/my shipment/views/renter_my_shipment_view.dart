@@ -39,18 +39,42 @@ class RenterMyShipmentView extends StatelessWidget {
     renterShipmentController.fetchMyShipmentNoTrips();
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: MainColors.whiteColor,
-        title: placeHolderText(
-          text: StringAssetsConstants.Myshipments,
-          fontSize: 30.sp,
-          fontFamily: FontsFamilyAssetsConstants.extraBold,
-        ),
-      ),
+     
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          SizedBox(
+                height: 40.h,
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+                width: double.infinity,
+                color: MainColors.whiteColor,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Container(
+                      child: IconButton(
+                          onPressed: () {
+                            Get.back();
+                          },
+                          icon: Icon(Icons.arrow_back_ios)),
+                    ),
+                    Container(
+                      width: 250.w,
+                      child: Center(
+                        child: placeHolderText(
+                            text: StringAssetsConstants.Myshipments,
+                            fontSize: 32.sp,
+                            fontFamily: FontsFamilyAssetsConstants.extraBold),
+                      ),
+                    ),
+                    SizedBox(
+                      width: 55.w,
+                    )
+                  ],
+                ),
+              ),
           SizedBox(height: 16.h),
 
           // Toggle Button (Accepted Orders & Orders in Wait)

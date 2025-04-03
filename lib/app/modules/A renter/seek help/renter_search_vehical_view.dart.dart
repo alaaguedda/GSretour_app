@@ -210,7 +210,7 @@ class RenterSearchVehicalView extends GetView<RenterHomePageController> {
                                       orderController.tripId.value =
                                           tripData.tripId;
                                       Get.to(
-                                          RenterShipmentToLinkWithOrderView());
+                                          RenterShipmentToLinkWithOrderView(tripId: tripData.tripId,));
                                     },
                                   ),
                                 ),

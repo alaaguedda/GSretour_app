@@ -21,6 +21,7 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_con
 
 class TripPendingOrderView extends StatelessWidget {
   final int tripId;
+  final TripController tripController = Get.find<TripController>();
   final OrderController tripOrderController = Get.put(OrderController());
   final driverTripOrderToggleController toggleController =
       Get.put(driverTripOrderToggleController());
@@ -266,6 +267,7 @@ class TripPendingOrderView extends StatelessWidget {
                                   context,
                                   tripPendingIncomingOrderData.orderId,
                                   "accepted");
+                              
                             },
                             onPressedReject: () {
                               tripOrderController.selectedOrderId.value =

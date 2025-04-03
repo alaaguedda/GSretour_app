@@ -214,7 +214,7 @@ class SearchView extends GetView<HomeController> {
                                     onPressedSendOrder: () {
                                       orderController.shipmentId.value =
                                           shipmentData.shipmentId;
-                                      Get.to(TripToLinkWithOrderView());
+                                      Get.to(TripToLinkWithOrderView(shipmentId: shipmentData.shipmentId,));
                                     },
                                   ),
                                 ),

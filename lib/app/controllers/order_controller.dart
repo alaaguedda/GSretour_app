@@ -14,12 +14,17 @@ import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/shipment_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 import 'package:raynaa_app/app/providers/A%20driver/order_provider.dart';
 import 'package:raynaa_app/app/providers/A%20driver/trip_provider.dart';
 import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 import 'package:flutter/services.dart';
 
 class OrderController extends GetxController {
+  final TripController tripController = Get.find<TripController>();
+  final RenterShipmentController shipmentController =
+      Get.find<RenterShipmentController>();
   var tripId = RxnInt();
   var shipmentId = RxnInt();
   var selectedTripId = RxnInt(); // Track the selected trip ID
@@ -218,11 +223,23 @@ class OrderController extends GetxController {
       onLoading: () => onLoadingSubmitOrder(true),
       onFinal: () => onLoadingSubmitOrder(false),
     )
-        .then((value) {
+        .then((value) async {
       if (value) {
         print('order Created Successfully');
-
+        // var role = await LocalStorageService.loadData(
+        //     key: StorageKeysConstants.userRole, type: DataTypes.string);
         SuccessSheet.show(context);
+
+        Future.delayed(Duration(milliseconds: 1500), () async {
+          await tripController.fetchMyTrips();
+          await shipmentController.fetchShipments();
+          await shipmentController.fetchMyShipmentNoTrips();
+          await tripController.fetchtrips();
+        });
+      } else {
+        SnackBarCustom(
+            title: StringAssetsConstants.error,
+            message: StringAssetsConstants.notAvailable);
       }
     });
   }
@@ -232,25 +249,25 @@ class OrderController extends GetxController {
   RxBool onLoadingDeleteOrder = false.obs;
 
   Future<bool> deleteOrder(BuildContext context, int orderId) async {
-  onLoadingSubmitOrder(true);
+    onLoadingDeleteOrder(true);
 
-  bool result = await OrderProvider().deleteOrder(
-    orderId: orderId,
-    onLoading: () => onLoadingDeleteOrder(true),
-    onFinal: () => onLoadingDeleteOrder(false),
-  );
+    bool result = await OrderProvider().deleteOrder(
+      orderId: orderId,
+      onLoading: () => onLoadingDeleteOrder(true),
+      onFinal: () => onLoadingDeleteOrder(false),
+    );
 
-  onLoadingSubmitOrder(false);
+    onLoadingSubmitOrder(false);
 
-  if (result) {
-    print('Order deleted Successfully');
-    SuccessSheet.show(context);
-    return true;
-  } else {
-    // Optional: show error sheet here
-    return false;
+    if (result) {
+      print('Order deleted Successfully');
+      SuccessSheet.show(context);
+      return true;
+    } else {
+      // Optional: show error sheet here
+      return false;
+    }
   }
-}
 
   ////////////////////// UPDATE ORDER //////////////////////////
 
@@ -273,6 +290,12 @@ class OrderController extends GetxController {
         Get.back();
 
         SuccessSheet.show(context);
+        Future.delayed(const Duration(milliseconds: 1500), () {
+          tripController
+              .fetchedMyTripList(PaginationModel<TripModel>(data: []));
+          tripController.currentPageMyTrip = 1;
+          tripController.fetchMyTrips();
+        });
       }
     });
   }

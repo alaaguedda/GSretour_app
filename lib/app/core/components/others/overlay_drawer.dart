@@ -108,14 +108,16 @@ class OverlayDrawer extends StatelessWidget {
                               Obx(() {
                                 if (userController.currentUser.value?.image !=
                                     null) {
-                                  return Container(
-                                    height: 100.r,
-                                    width: 100.r,
-                                    child: Image.network(
-                                      height: 100.h,
-                                      userController.currentUser.value!.image!,
-                                      fit: BoxFit
-                                          .cover, // Ensure the image fits well within the CircleAvatar
+                                  return ClipOval(
+                                    child: Container(
+                                      height: 100.r,
+                                      width: 100.r,
+                                      child: Image.network(
+                                        height: 100.h,
+                                        userController.currentUser.value!.image!,
+                                        fit: BoxFit
+                                            .cover, // Ensure the image fits well within the CircleAvatar
+                                      ),
                                     ),
                                   );
                                 } else {

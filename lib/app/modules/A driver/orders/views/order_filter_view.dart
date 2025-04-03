@@ -67,7 +67,7 @@ class OrderFilterView extends StatelessWidget {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                   
+                   SizedBox(height: 200.h,),
                     // Start Location TextField
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -216,103 +216,103 @@ class OrderFilterView extends StatelessWidget {
                     SizedBox(
                       height: 50.h,
                     ),
-                    AnimationAllDirection(
-                      direction: Direction.down,
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0).r,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            placeHolderText(
-                                text: 'حدد وزن',
-                                fontSize: 20.sp,
-                                fontFamily: FontsFamilyAssetsConstants.extraBold)
-                          ],
-                        ),
-                      ),
-                    ),
-                    AnimationAllDirection(
-                      direction: Direction.down,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CustomDropdown<CategoryModel>(
-                            unClickable: truckController.onLoadingcategories.value,
-                            dropdownKey: "category",
-                            hintText: "Select Category",
-                            items:
-                                truckController.fetchedCategoryList.value?.data ?? [],
-                            getName: (category) => category.name,
-                            getId: (category) => category.id,
-                            onChanged: (selectedCategory) {
-                              truckController.categoryId.value = selectedCategory.id;
-                              truckController.chosenCategoryName.value =
-                                  selectedCategory.name;
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
+                    // AnimationAllDirection(
+                    //   direction: Direction.down,
+                    //   child: Padding(
+                    //     padding: const EdgeInsets.all(8.0).r,
+                    //     child: Row(
+                    //       mainAxisAlignment: MainAxisAlignment.center,
+                    //       children: [
+                    //         placeHolderText(
+                    //             text: 'حدد وزن',
+                    //             fontSize: 20.sp,
+                    //             fontFamily: FontsFamilyAssetsConstants.extraBold)
+                    //       ],
+                    //     ),
+                    //   ),
+                    // ),
+                    // AnimationAllDirection(
+                    //   direction: Direction.down,
+                    //   child: Row(
+                    //     mainAxisAlignment: MainAxisAlignment.center,
+                    //     children: [
+                    //       CustomDropdown<CategoryModel>(
+                    //         unClickable: truckController.onLoadingcategories.value,
+                    //         dropdownKey: "category",
+                    //         hintText: "Select Category",
+                    //         items:
+                    //             truckController.fetchedCategoryList.value?.data ?? [],
+                    //         getName: (category) => category.name,
+                    //         getId: (category) => category.id,
+                    //         onChanged: (selectedCategory) {
+                    //           truckController.categoryId.value = selectedCategory.id;
+                    //           truckController.chosenCategoryName.value =
+                    //               selectedCategory.name;
+                    //         },
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
                     SizedBox(
                       height: 20.h,
                     ),
-                    AnimationAllDirection(
-                      direction: Direction.down,
-                      delay: 450,
-                      child: Divider(
-                        color: MainColors.blackColor.withOpacity(0.4),
-                        endIndent: 50.w,
-                        indent: 50.w,
-                      ),
-                    ),
+                    // AnimationAllDirection(
+                    //   direction: Direction.down,
+                    //   delay: 450,
+                    //   child: Divider(
+                    //     color: MainColors.blackColor.withOpacity(0.4),
+                    //     endIndent: 50.w,
+                    //     indent: 50.w,
+                    //   ),
+                    // ),
+                    // SizedBox(
+                    //   height: 30.h,
+                    // ),
+                    // AnimationAllDirection(
+                    //   direction: Direction.down,
+                    //   delay: 500,
+                    //   child: Row(
+                    //     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    //     children: [
+                    //       Column(
+                    //         mainAxisAlignment: MainAxisAlignment.start,
+                    //         children: [
+                    //           placeHolderText(
+                    //               text: StringAssetsConstants.tripDate,
+                    //               fontSize: 20.sp,
+                    //               fontFamily: FontsFamilyAssetsConstants.bold),
+                    //           SizedBox(
+                    //             height: 10.h,
+                    //           ),
+                    //           DatePickerWidget(),
+                    //           SizedBox(
+                    //             height: 20.h,
+                    //           ),
+                    //         ],
+                    //       ),
+                    //       Column(
+                    //         mainAxisAlignment: MainAxisAlignment.start,
+                    //         children: [
+                    //           placeHolderText(
+                    //               text: StringAssetsConstants.tripTime,
+                    //               fontSize: 20.sp,
+                    //               fontFamily: FontsFamilyAssetsConstants.bold),
+                    //           SizedBox(
+                    //             height: 10.h,
+                    //           ),
+                    //           CustomTimePicker(
+                    //             onTimeSelected: (time) {},
+                    //           ),
+                    //           SizedBox(
+                    //             height: 20.h,
+                    //           ),
+                    //         ],
+                    //       )
+                    //     ],
+                    //   ),
+                    // ),
                     SizedBox(
-                      height: 30.h,
-                    ),
-                    AnimationAllDirection(
-                      direction: Direction.down,
-                      delay: 500,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              placeHolderText(
-                                  text: StringAssetsConstants.tripDate,
-                                  fontSize: 20.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold),
-                              SizedBox(
-                                height: 10.h,
-                              ),
-                              DatePickerWidget(),
-                              SizedBox(
-                                height: 20.h,
-                              ),
-                            ],
-                          ),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              placeHolderText(
-                                  text: StringAssetsConstants.tripTime,
-                                  fontSize: 20.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold),
-                              SizedBox(
-                                height: 10.h,
-                              ),
-                              CustomTimePicker(
-                                onTimeSelected: (time) {},
-                              ),
-                              SizedBox(
-                                height: 20.h,
-                              ),
-                            ],
-                          )
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      height: 180.h,
+                      height: 260.h,
                     ),
               
                     PrimaryButton(

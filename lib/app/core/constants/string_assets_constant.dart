@@ -1,6 +1,21 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+
+static String get thisOrderAlreadyCreated => "thisOrderAlreadyCreated".tr;
+static String get accountState => "accountState".tr;
+static String get inActive => "inActive".tr;
+static String get active => "active".tr;
+static String get pending => "pending".tr;
+static String get NoRatings => "NoRatings".tr;
+static String get paid => "paid".tr;
+static String get unpayable => "unpayable".tr;
+static String get notPaid => "notPaid".tr;
+static String get youHaveToWriteANote => "youHaveToWriteANote".tr;
+static String get youHaveToAddRating => "youHaveToAddRating".tr;
+static String get thisFeatureDoesNotWorkForNow => "thisFeatureDoesNotWorkForNow".tr;
+
+  ////////////
   static String get shipmentUpdatedSuccessfully =>
       "shipmentUpdatedSuccessfully".tr;
   static String get sendMoneyAmountToThisAccount =>

@@ -515,30 +515,33 @@ class TripDetailView extends StatelessWidget {
                                   fontSize: 20.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold),
                               Container(
-                                height: 40.h,
-                                width: 100.w,
                                 decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(18.r),
                                     color: MainColors.primaryColor),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Container(
-                                      child: Icon(
-                                        Icons.star,
-                                        color: Colors.white,
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 8.w, vertical: 4.h),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        child: Icon(
+                                          Icons.star,
+                                          color: Colors.white,
+                                        ),
                                       ),
-                                    ),
-                                    Container(
-                                      child: placeHolderText(
+                                      Container(
+                                        child: placeHolderText(
                                           color: Colors.white,
                                           text:
-                                              '${tripController.currentTripDetail.value!.driver!.rating}',
+                                              '${tripController.currentTripDetail.value!.driver!.rating?.toStringAsFixed(2) ?? StringAssetsConstants.NoRatings}',
                                           fontSize: 28.sp,
                                           fontFamily: FontsFamilyAssetsConstants
-                                              .extraBold),
-                                    ),
-                                  ],
+                                              .extraBold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               )
                             ],

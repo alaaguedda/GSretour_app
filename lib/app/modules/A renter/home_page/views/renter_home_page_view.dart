@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
 import 'package:raynaa_app/app/core/components/items/reminder_box.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -71,36 +72,53 @@ class RenterHomePageView extends StatelessWidget {
                   SizedBox(
                     width: 20.w,
                   ),
-                  Stack(
-                    children: [
-                      Container(
+                   Stack(
+              children: [
+                Obx(() {
+                  if (userController.currentUser.value?.image != null) {
+                    return ClipOval(
+                      child: Container(
                         height: 60.r,
                         width: 60.r,
-                        child: Image.asset(
+                        child: Image.network(
                           height: 60.h,
-                          ImagesConstants.driverFace,
+                          userController.currentUser.value!.image!,
                           fit: BoxFit
                               .cover, // Ensure the image fits well within the CircleAvatar
                         ),
                       ),
-                      Positioned(
-                        bottom: 2.h,
-                        right: 2.w,
-                        child: Container(
-                          width: 15.0.w,
-                          height: 15.0.h,
-                          decoration: BoxDecoration(
-                            color: Colors.green,
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: Colors.white,
-                              width: 2.0.w,
-                            ),
-                          ),
-                        ),
+                    );
+                  } else {
+                    return Container(
+                      height: 60.r,
+                      width: 60.r,
+                      child: Image.asset(
+                        height: 60.h,
+                        ImagesConstants.driverFace,
+                        fit: BoxFit
+                            .cover, // Ensure the image fits well within the CircleAvatar
                       ),
-                    ],
+                    );
+                  }
+                }),
+                Positioned(
+                  bottom: 2.h,
+                  right: 2.w,
+                  child: Container(
+                    width: 15.0.w,
+                    height: 15.0.h,
+                    decoration: BoxDecoration(
+                      color: Colors.green,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.white,
+                        width: 2.0.w,
+                      ),
+                    ),
                   ),
+                ),
+              ],
+            ),
                   SizedBox(width: 10.w),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -178,7 +196,8 @@ class RenterHomePageView extends StatelessWidget {
                               svgPath: IconsConstatns.earth,
                               indicatorText: StringAssetsConstants.followTrip,
                               onTap: () {
-                                Get.to(RenterFolowTripView());
+                                SnackBarCustom(title: StringAssetsConstants.error, message: StringAssetsConstants.thisFeatureDoesNotWorkForNow).show();
+                                // Get.to(RenterFolowTripView());
                               }),
                         ),
                         AnimationAllDirection(
@@ -197,20 +216,20 @@ class RenterHomePageView extends StatelessWidget {
                         ),
                       ],
                     ),
-                    AnimationAllDirection(
-                      delay: 450,
-                      direction: Direction.right,
-                      child: NavigatorButton(
-                          height: 176.h,
-                          width: 380.w,
-                          svgPath: IconsConstatns.seekHelp,
-                          indicatorText: StringAssetsConstants.seekHelp,
-                          onTap: () {
-                            firebaseRealTimeService.getCurrentLocation();
-                            firebaseRealTimeService.listenToLocation(16);
-                            // Get.to(RenterSeekHelpView());
-                          }),
-                    ),
+                    // AnimationAllDirection(
+                    //   delay: 450,
+                    //   direction: Direction.right,
+                    //   child: NavigatorButton(
+                    //       height: 176.h,
+                    //       width: 380.w,
+                    //       svgPath: IconsConstatns.seekHelp,
+                    //       indicatorText: StringAssetsConstants.seekHelp,
+                    //       onTap: () {
+                    //         firebaseRealTimeService.getCurrentLocation();
+                    //         firebaseRealTimeService.listenToLocation(16);
+                    //         // Get.to(RenterSeekHelpView());
+                    //       }),
+                    // ),
                   ],
                 ),
               ),

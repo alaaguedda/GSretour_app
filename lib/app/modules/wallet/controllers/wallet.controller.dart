@@ -15,6 +15,7 @@ import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_mod
 
 class WalletController extends GetxController {
   var wantToDeposit = RxnBool();
+  var invoiceId = RxnInt();
   var wantToPayInvoice = RxnBool();
 
   Future<void> removeBaridiMobReceipt() async {
@@ -167,6 +168,61 @@ class WalletController extends GetxController {
     });
   }
 
+
+
+///////////////////////////// FETCH INVOICE TRANSACTION ////////////////////////////////////
+
+var currentPageInvoiceTransaction = 1;
+RxBool onLoadingInvoiceTransaction = false.obs;
+ScrollController invoiceTransactionScrollController = ScrollController();
+
+void invoiceTransactionScroll() {
+  invoiceTransactionScrollController.addListener(() {
+    double maxScroll = invoiceTransactionScrollController.position.maxScrollExtent;
+    if (invoiceTransactionScrollController.offset > maxScroll * 0.99) {
+      if (!onLoadingInvoiceTransaction()) {
+        if (currentPageInvoiceTransaction <
+            (fetchedInvoiceTransactionList()?.meta?.lastPage ?? 0)) {
+          print('this is current page: $currentPageInvoiceTransaction');
+          print(
+              'this is meta lastPage: ${fetchedInvoiceTransactionList()?.meta?.lastPage}');
+          currentPageInvoiceTransaction++;
+          fetchInvoiceTransactions(invoiceId.value!);
+        }
+      }
+    }
+  });
+}
+
+Rx<PaginationModel<WalletTransactionModel>?> fetchedInvoiceTransactionList =
+    PaginationModel<WalletTransactionModel>().obs;
+
+Future<void> fetchInvoiceTransactions(int invoiceId) async {
+  print(
+      'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading InvoiceTransactions :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+  await WalletProvider()
+      .fetchInvoiceTransactionList(
+        invoiceId: invoiceId,
+    page: currentPageInvoiceTransaction,
+    onLoading: () => onLoadingInvoiceTransaction(true),
+    onFinal: () => onLoadingInvoiceTransaction(false),
+  )
+      .then((invoiceTransaction) {
+    if (invoiceTransaction != null) {
+      if (currentPageInvoiceTransaction == 1) {
+        fetchedInvoiceTransactionList(invoiceTransaction);
+        print('api InvoiceTransactions are fetched');
+      } else {
+        fetchedInvoiceTransactionList()?.data?.addAll(invoiceTransaction.data ?? []);
+        fetchedInvoiceTransactionList.refresh();
+      }
+    } else {
+      print('api no InvoiceTransactions found');
+    }
+  });
+}
+///
 ////////////////////////////  WALLET DEPOSIT ///////////////////////////////////
   var paymentMethod = RxnString();
   var RechargeAmount = RxnString();
@@ -191,7 +247,10 @@ class WalletController extends GetxController {
         RechargeAmount.value = null;
         paymentMethod.value = null;
         AmountFromAccount.value = null;
-        
+        Future.delayed(Duration(milliseconds: 1600), () {
+        Get.back(); // Closes the bottom sheet
+      });
+        // here we close the
       } else {
         Get.back();
       }

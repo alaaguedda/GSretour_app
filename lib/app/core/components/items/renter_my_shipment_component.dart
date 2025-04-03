@@ -27,13 +27,13 @@ class RenterShipmentComponent extends StatelessWidget {
       case "delivered":
         return MainColors.green; // Started
       case "pending":
-        return MainColors.primaryColor;  
+        return MainColors.primaryColor;
       case "canceled":
         return MainColors.red; // Completed
       case "shipped":
         return MainColors.blue; // Planned
-      case "":
-        return MainColors.grey; // Pending
+      case "onwaiting":
+        return const Color.fromARGB(255, 191, 191, 191); // Pending
 
       default:
         return Colors.grey; // Default state
@@ -49,8 +49,8 @@ class RenterShipmentComponent extends StatelessWidget {
         return IconsConstatns.clock; // Ongoing
       case "cancled":
         return IconsConstatns.cancelSign; // Completed
-      case "":
-        return IconsConstatns.doubleAccepted; // Planned
+      case "onwaiting":
+        return IconsConstatns.truck; // Planned
       case "shipped":
         return IconsConstatns.onDoing; // Pending
 
@@ -65,11 +65,11 @@ class RenterShipmentComponent extends StatelessWidget {
       case "delivered":
         return StringAssetsConstants.completed; // Started
       case "pending":
-        return StringAssetsConstants.onWaiting; // Ongoing
+        return StringAssetsConstants.pending; // Ongoing
       case "canceled":
         return StringAssetsConstants.cancelled; // Completed
-      case "":
-        return StringAssetsConstants.accepted; // Planned
+      case "onwaiting":
+        return StringAssetsConstants.onWaiting; // Planned
       case "shipped":
         return StringAssetsConstants.onDoing; // Pending
 
@@ -81,9 +81,16 @@ class RenterShipmentComponent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Get color, icon, and text based on state
-    final Color stateColor = _getStateColor(state);
-    final String stateIcon = _getStateIcon(state);
-    final String stateText = _getStateText(state);
+    String status = state; // Default status
+
+    if (shipmentData.trip?.status != null) {
+      status = (shipmentData.trip!.status == "ongoing" && state == "pending") ? "onwaiting" : state;
+    }
+
+// Now status is always accessible
+    final Color stateColor = _getStateColor(status);
+    final String stateIcon = _getStateIcon(status);
+    final String stateText = _getStateText(status);
 
     return Padding(
       padding: const EdgeInsets.all(8.0),
@@ -452,11 +459,29 @@ class RenterShipmentComponent extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                   fontFamily:
                                       FontsFamilyAssetsConstants.extraBold)),
-                          Text(shipmentData.price.toString(),
-                              style: TextStyle(
-                                  color: MainColors.primaryColor,
-                                  fontSize: 19.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold)),
+                          Container(
+                            width: 120.w,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Text(shipmentData.price.toString(),
+                                    style: TextStyle(
+                                        color: MainColors.primaryColor,
+                                        fontSize: 19.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold)),
+                                SizedBox(
+                                  width: 4.w,
+                                ),
+                                Text(StringAssetsConstants.DA,
+                                    style: TextStyle(
+                                        color: MainColors.primaryColor,
+                                        fontSize: 19.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold)),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ],

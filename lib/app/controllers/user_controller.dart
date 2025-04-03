@@ -266,6 +266,7 @@ class UserController extends GetxController {
         // ✅ Ensure role updates before navigation logic
         currentUser.value = fetchedUser;
         LocalStorageService.saveData(key: StorageKeysConstants.userId, value: fetchedUser.id, type: DataTypes.int);
+        LocalStorageService.saveData(key: StorageKeysConstants.userRole, value: fetchedUser.role, type: DataTypes.string);
         userId.value = fetchedUser.id;
 
         userName.value = fetchedUser.name;

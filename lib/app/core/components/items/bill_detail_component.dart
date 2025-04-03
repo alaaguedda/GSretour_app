@@ -5,11 +5,14 @@ import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
 
 class BillDetailComponent extends StatelessWidget {
-  const BillDetailComponent({super.key});
+  final WalletTransactionModel transactionData;
+  BillDetailComponent({super.key, required this.transactionData});
 
   @override
   Widget build(BuildContext context) {
@@ -26,11 +29,11 @@ class BillDetailComponent extends StatelessWidget {
                   child: Row(
                     children: [
                       placeHolderText(
-                          text: '  تاريخ الرحلة ',
+                          text: StringAssetsConstants.tripDate,
                           fontSize: 20.sp,
                           fontFamily: FontsFamilyAssetsConstants.extraBold),
                       placeHolderText(
-                          text: '  2024/25/25  ',
+                          text: transactionData.trip.startAtDate,
                           fontSize: 20.sp,
                           fontFamily: FontsFamilyAssetsConstants.bold),
                     ],
@@ -40,11 +43,11 @@ class BillDetailComponent extends StatelessWidget {
                   child: Row(
                     children: [
                       placeHolderText(
-                          text: '  وقت الرحلة ',
+                          text: StringAssetsConstants.DepartureTime,
                           fontSize: 20.sp,
                           fontFamily: FontsFamilyAssetsConstants.extraBold),
                       placeHolderText(
-                          text: ' 3 ايام',
+                          text: transactionData.trip.startAtTime,
                           fontSize: 20.sp,
                           fontFamily: FontsFamilyAssetsConstants.bold),
                     ],
@@ -70,7 +73,7 @@ class BillDetailComponent extends StatelessWidget {
                                 shape: BoxShape.circle, color: Colors.black),
                           ),
                           SizedBox(width: 8.w),
-                          Text('نيويورك سيتي',
+                          Text(transactionData.trip.startingWilaya,
                               style: TextStyle(
                                   color: MainColors.blackColor,
                                   fontSize: 17.sp,
@@ -99,7 +102,7 @@ class BillDetailComponent extends StatelessWidget {
                                 shape: BoxShape.circle, color: Colors.black),
                           ),
                           SizedBox(width: 8.w),
-                          Text('البياضة ، الوادي',
+                          Text(transactionData.trip.arrivalWilaya,
                               style: TextStyle(
                                   color: MainColors.blackColor,
                                   fontSize: 17.sp,
@@ -111,76 +114,81 @@ class BillDetailComponent extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 10.h,),
+            SizedBox(
+              height: 10.h,
+            ),
             Row(
               children: [
                 placeHolderText(
-                    text: 'المركبة ',
+                    text: StringAssetsConstants.vehicalType,
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.extraBold),
-                    SizedBox(width: 20.w,),
-                    placeHolderText(
-                                    text: 'المركبة ',
-                                    fontSize: 20.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold),
+                SizedBox(
+                  width: 20.w,
+                ),
+                placeHolderText(
+                    text: transactionData.trip.TruckTypeName,
+                    fontSize: 20.sp,
+                    fontFamily: FontsFamilyAssetsConstants.bold),
               ],
             ),
-            SizedBox(height: 10.h,),
-             Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text('المؤشر 4:',
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
-                            Text('25000دج',
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
-                          ],
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text('المؤشر 4:',
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
-                            Text('2000دج',
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
-                          ],
-                        ),
-                      ),
-          
-                      // Fifth indicator row
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text('المؤشر 5:',
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontWeight: FontWeight.bold,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.extraBold)),
-                            Text('27000دج',
-                                style: TextStyle(
-                                    color: MainColors.primaryColor,
-                                    fontSize: 19.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
-                          ],
-                        ),
-                      ),
+            SizedBox(
+              height: 10.h,
+            ),
+            // Padding(
+            //   padding: const EdgeInsets.all(8.0),
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //     children: [
+            //       Text('المؤشر 4:',
+            //           style: TextStyle(
+            //               fontSize: 17.sp,
+            //               fontWeight: FontWeight.bold,
+            //               fontFamily: FontsFamilyAssetsConstants.bold)),
+            //       Text('25000دج',
+            //           style: TextStyle(
+            //               fontSize: 17.sp,
+            //               fontFamily: FontsFamilyAssetsConstants.bold)),
+            //     ],
+            //   ),
+            // ),
+            // Padding(
+            //   padding: const EdgeInsets.all(8.0),
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //     children: [
+            //       Text('المؤشر 4:',
+            //           style: TextStyle(
+            //               fontSize: 17.sp,
+            //               fontWeight: FontWeight.bold,
+            //               fontFamily: FontsFamilyAssetsConstants.bold)),
+            //       Text('2000دج',
+            //           style: TextStyle(
+            //               fontSize: 17.sp,
+            //               fontFamily: FontsFamilyAssetsConstants.bold)),
+            //     ],
+            //   ),
+            // ),
+
+            // // Fifth indicator row
+            // Padding(
+            //   padding: const EdgeInsets.all(8.0),
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //     children: [
+            //       Text('المؤشر 5:',
+            //           style: TextStyle(
+            //               fontSize: 17.sp,
+            //               fontWeight: FontWeight.bold,
+            //               fontFamily: FontsFamilyAssetsConstants.extraBold)),
+            //       Text('27000دج',
+            //           style: TextStyle(
+            //               color: MainColors.primaryColor,
+            //               fontSize: 19.sp,
+            //               fontFamily: FontsFamilyAssetsConstants.bold)),
+            //     ],
+            //   ),
+            // ),
           ],
         ),
       ),

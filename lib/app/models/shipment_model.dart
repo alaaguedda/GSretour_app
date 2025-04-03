@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:raynaa_app/app/models/trip_model.dart';
 
 class ShipmentModel {
   final int shipmentId;
@@ -23,9 +24,11 @@ class ShipmentModel {
   final String shippingDateOnly;
   final String shippingTimeOnly;
   final bool? bookmarked;
+  final bool? isOrdered;
   final int truckTypeId;
   final int shipmentTypeId;
   final String status;
+  final TripModel? trip;
   final DateTime createdAt; // New field
 
   ShipmentModel({
@@ -42,7 +45,8 @@ class ShipmentModel {
     required this.startingPointLatitude,
     required this.arrivalPointLongitude,
     required this.arrivalPointLatitude,
-     this.bookmarked,
+    this.bookmarked,
+    this.isOrdered,
     required this.price,
     required this.distance,
     required this.weight,
@@ -52,6 +56,7 @@ class ShipmentModel {
     required this.truckTypeId,
     required this.shipmentTypeId,
     required this.status,
+    required this.trip,
     required this.createdAt, // New field
   })  : shippingDateOnly = DateFormat('yyyy-MM-dd').format(shippingDate),
         shippingTimeOnly = DateFormat('HH:mm:ss').format(shippingDate);
@@ -89,6 +94,7 @@ class ShipmentModel {
       startingWilayaId: json['starting_wilaya_id'] ?? 0,
       arrivalWilayaId: json['arrival_wilaya_id'] ?? 0,
       bookmarked: json['is_favored'] ?? false,
+      isOrdered: json['is_ordered'] ?? false,
       startingPointLongitude: parseDouble(json['starting_point_longitude']),
       startingPointLatitude: parseDouble(json['starting_point_latitude']),
       arrivalPointLongitude: parseDouble(json['arrival_point_longitude']),
@@ -102,6 +108,8 @@ class ShipmentModel {
       truckTypeId: json['truck_type_id'] ?? 0,
       shipmentTypeId: json['shipment_type_id'] ?? 0,
       status: json['status'] ?? '',
+      trip: json['trip'] != null ? TripModel.fromJson(json['trip']) : null,
+
       createdAt: parseDate(json['created_at']), // New field
     );
   }
@@ -138,7 +146,6 @@ class ShipmentModel {
   String get formattedDate => DateFormat('yyyy-MM-dd').format(shippingDate);
   String get formattedTime => DateFormat('HH:mm:ss').format(shippingDate);
 }
-
 
 class ShipmentTypeModel {
   final int id;

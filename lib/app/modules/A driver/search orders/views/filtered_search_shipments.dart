@@ -151,7 +151,7 @@ class FilteredSearchShipments extends StatelessWidget {
                                     onPressedSendOrder: () {
                                       orderController.shipmentId.value =
                                           shipmentData.shipmentId;
-                                      Get.to(TripToLinkWithOrderView());
+                                      Get.to(TripToLinkWithOrderView(shipmentId: shipmentData.shipmentId,));
                                     },
                                   ),
                                 ),

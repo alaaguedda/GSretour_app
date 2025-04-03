@@ -38,7 +38,6 @@ class BaridyMobSheet extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Title
             SizedBox(
@@ -170,6 +169,7 @@ class BaridyMobSheet extends StatelessWidget {
                 ),
               ),
             ),
+            SizedBox(height: 22.h,),
             // Text Below Numeric Field
             Text(
               StringAssetsConstants.uploadPostalRecieptPhotHere,

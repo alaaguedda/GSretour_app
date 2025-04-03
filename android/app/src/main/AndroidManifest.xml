@@ -11,7 +11,11 @@
     <application
         android:label="GSretour"
         android:name="${applicationName}"
-        android:icon="@mipmap/launcher_icon">
+        android:icon="@mipmap/launcher_icon"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        >
+        
         <meta-data 
             android:name="com.google.android.geo.API_KEY" 
             android:value="AIzaSyBfT1FUTh4v_yChat60dqwfm5cUK_65DSs"/>
