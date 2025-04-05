@@ -15,6 +15,7 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/services/url_launching_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
@@ -25,7 +26,7 @@ import 'package:raynaa_app/app/modules/A%20renter/trips/controllers/review_contr
 
 class RenterTripDetailView extends StatelessWidget {
   final int tripId;
-  final TripController tripController = Get.find<TripController>();
+  final TripController tripController = Get.put(TripController());
   final ReviewController reviewController = Get.put(ReviewController());
 
   RenterTripDetailView({
@@ -42,11 +43,13 @@ class RenterTripDetailView extends StatelessWidget {
     reviewController.fetchedReviewList(PaginationModel<ReviewModel>(data: []));
     // tripController.tripId.value = tripId;
     reviewController.fetchReviews();
+    print('this is the iiiiiiiiiiiiiiiiiiiiiiiid $tripId');
+
     tripController.fetchTripDetail(tripId);
 
     return RefreshIndicator(
       onRefresh: () async {
-            reviewController.currentPageReview = 1;
+        reviewController.currentPageReview = 1;
 
         reviewController.selectedStarIndex.value = null;
         reviewController.note.value = null;
@@ -68,7 +71,6 @@ class RenterTripDetailView extends StatelessWidget {
           if (tripController.currentTripDetail.value == null) {
             return Center(child: Text("No trip details available"));
           }
-          final trip = tripController.currentTripDetail.value!;
           final String TripState =
               tripController.currentTripDetail.value?.status ?? "unknown";
 
@@ -116,6 +118,109 @@ class RenterTripDetailView extends StatelessWidget {
                         SizedBox(
                           height: 20.h,
                         ),
+                        TripState != null
+                            ? Padding(
+                                padding: const EdgeInsets.all(12.0).r,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    AnimationAllDirection(
+                                      direction: Direction.right,
+                                      delay: 450,
+                                      child: TripStateComponent(
+                                        state: TripState,
+                                        showAnimation: TripState == "pending",
+                                        stateActivatable: false,
+                                        height: TripState == "pending"
+                                            ? 66.h
+                                            : 50.h,
+                                        width: TripState == "pending"
+                                            ? 66.w
+                                            : 50.w,
+                                        text: StringAssetsConstants.onWaiting,
+                                        icon: IconsConstatns.clock,
+                                        circleColor: TripState == "pending"
+                                            ? MainColors.primaryColor
+                                            : MainColors.grey,
+                                      ),
+                                    ),
+                                    AnimationAllDirection(
+                                      direction: Direction.right,
+                                      delay: 350,
+                                      child: TripStateComponent(
+                                        state: TripState,
+                                        showAnimation: TripState == "ongoing",
+                                        stateActivatable: false,
+                                        height: TripState == "ongoing"
+                                            ? 66.h
+                                            : 50.h,
+                                        width: TripState == "ongoing"
+                                            ? 66.w
+                                            : 50.w,
+                                        text: StringAssetsConstants.onDoing,
+                                        icon: IconsConstatns.onDoing,
+                                        circleColor: TripState == "ongoing"
+                                            ? MainColors.blue
+                                            : MainColors.grey,
+                                      ),
+                                    ),
+                                    AnimationAllDirection(
+                                      direction: Direction.right,
+                                      delay: 300,
+                                      child: TripStateComponent(
+                                        state: TripState,
+                                        showAnimation: TripState == "completed",
+                                        stateActivatable: false,
+                                        height: TripState == "completed"
+                                            ? 66.h
+                                            : 50.h,
+                                        width: TripState == "completed"
+                                            ? 66.w
+                                            : 50.w,
+                                        text: StringAssetsConstants.completed,
+                                        icon: IconsConstatns.tickSquar,
+                                        circleColor: TripState == "completed"
+                                            ? MainColors.green
+                                            : MainColors.grey,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                            : SizedBox(),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              child: Column(
+                                children: [
+                                  if (tripController.currentTripDetail.value!
+                                          .driver!.phone !=
+                                      null)
+                                    NormalButton(
+                                      iconHeight: 26.h,
+                                      icon: IconsConstatns.phoneCalling,
+                                      width: 200.w,
+                                      text: StringAssetsConstants.call,
+                                      onPressed: () {
+                                        launchPhoneApp(tripController
+                                            .currentTripDetail
+                                            .value!
+                                            .driver!
+                                            .phone);
+                                      },
+                                      color1: Color.fromARGB(210, 73, 106, 177),
+                                      color2: Color.fromARGB(255, 23, 68, 141),
+                                      shadowColor:
+                                          Color.fromARGB(255, 16, 39, 87),
+                                    )
+                                  else
+                                    Container(),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                         Row(
                           children: [
                             SizedBox(
@@ -125,9 +230,10 @@ class RenterTripDetailView extends StatelessWidget {
                                 text: StringAssetsConstants.theWay,
                                 fontSize: 20.sp,
                                 fontFamily:
-                                    FontsFamilyAssetsConstants.extraBold)
+                                    FontsFamilyAssetsConstants.extraBold),
                           ],
                         ),
+
                         Padding(
                           padding: EdgeInsets.all(18.0).r,
                           child: Container(
@@ -147,7 +253,9 @@ class RenterTripDetailView extends StatelessWidget {
                                             color: Colors.black),
                                       ),
                                       SizedBox(width: 8.w),
-                                      Text(trip.startingWilaya!,
+                                      Text(
+                                          tripController.currentTripDetail
+                                              .value!.startingWilaya!,
                                           style: TextStyle(
                                               color: MainColors.blackColor,
                                               fontSize: 17.sp,
@@ -337,39 +445,48 @@ class RenterTripDetailView extends StatelessWidget {
                                   text: StringAssetsConstants.rateTheDriver,
                                   fontSize: 20.sp,
                                   fontFamily: FontsFamilyAssetsConstants.bold),
-                              Container(
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(18.r),
-                                    color: MainColors.primaryColor),
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 8.w, vertical: 4.h),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        child: Icon(
-                                          Icons.star,
-                                          color: Colors.white,
+                              GestureDetector(
+                                onTap: () {
+                                  print(
+                                      'this is the trip status ${tripController.currentTripDetail.value!.status}');
+                                },
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(18.r),
+                                      color: MainColors.primaryColor),
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 8.w, vertical: 4.h),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Container(
+                                          child: Icon(
+                                            Icons.star,
+                                            color: Colors.white,
+                                          ),
                                         ),
-                                      ),
-                                      Container(
-                                        child: placeHolderText(
-                                          color: Colors.white,
-                                          text:
-                                              '${tripController.currentTripDetail.value!.driver!.rating?.toStringAsFixed(2) ?? StringAssetsConstants.NoRatings}',
-                                          fontSize: 28.sp,
-                                          fontFamily: FontsFamilyAssetsConstants
-                                              .extraBold,
+                                        Container(
+                                          child: placeHolderText(
+                                            color: Colors.white,
+                                            text:
+                                                '${tripController.currentTripDetail.value!.driver!.rating?.toStringAsFixed(2) ?? StringAssetsConstants.NoRatings}',
+                                            fontSize: 28.sp,
+                                            fontFamily:
+                                                FontsFamilyAssetsConstants
+                                                    .extraBold,
+                                          ),
                                         ),
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 ),
                               )
                             ],
                           ),
                         ),
+
                         SizedBox(
                           height: 50.h,
                         ),
@@ -383,12 +500,10 @@ class RenterTripDetailView extends StatelessWidget {
                           print(
                               'Fetched Review Dataaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa: ${reviewController.fetchedReviewList()?.data}');
                           if ((reviewController
-                                      ?.fetchedReviewList()
-                                      ?.data
-                                      ?.isNotEmpty ??
-                                  true) &&
-                              (tripController.currentTripDetail.value?.status ==
-                                  "completed")) {
+                                  ?.fetchedReviewList()
+                                  ?.data
+                                  ?.isNotEmpty ??
+                              true)) {
                             return SingleChildScrollView(
                               controller:
                                   reviewController.reviewScrollController,
@@ -421,17 +536,18 @@ class RenterTripDetailView extends StatelessWidget {
                                             .onLoadingReview.value) {
                                       return Column(
                                         children: [
-                                          Container(
-                                            height: 600.h,
-                                            width: 320.w,
-                                            child: Center(
-                                              child: RobotLottieCompoenet(
-                                                text: StringAssetsConstants
-                                                    .notAvailable,
-                                                fontsize: 21.sp,
-                                              ),
-                                            ),
-                                          ),
+                                          Container(),
+                                          // Container(
+                                          //   height: 600.h,
+                                          //   width: 320.w,
+                                          //   child: Center(
+                                          //     child: RobotLottieCompoenet(
+                                          //       text: StringAssetsConstants
+                                          //           .notAvailable,
+                                          //       fontsize: 21.sp,
+                                          //     ),
+                                          //   ),
+                                          // ),
                                         ],
                                       );
                                     }
@@ -482,7 +598,9 @@ class RenterTripDetailView extends StatelessWidget {
                                 ],
                               ),
                             );
-                          } else {
+                          } else if (tripController
+                                  .currentTripDetail.value!.status ==
+                              "completed") {
                             return Column(
                               children: [
                                 Row(
@@ -583,6 +701,8 @@ class RenterTripDetailView extends StatelessWidget {
                                 }),
                               ],
                             );
+                          } else {
+                            return Container();
                           }
                         }),
                         SizedBox(

@@ -6,7 +6,7 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/payment_method_view.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/invoice_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/invoice_model.dart';
 
 class BillComponent extends StatelessWidget {
   final InvoiceModel invoiceData;
@@ -147,9 +147,9 @@ class BillComponent extends StatelessWidget {
               )
             else if (!isPayed && invoiceData.invoiceStatus != "unpayable")
               GestureDetector(
-                onTap: () {
-                  onPressedPay;
-                },
+                onTap: 
+                  onPressedPay
+                ,
                 child: Center(
                   child: Container(
                     height: 50.h,

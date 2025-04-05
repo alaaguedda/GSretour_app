@@ -16,9 +16,9 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/bill_details_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/payment_method_view.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/invoice_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/invoice_model.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/wallet_transaction_model.dart';
 
 class MyWalletView extends StatelessWidget {
   final WalletController walletController = Get.put(WalletController());

@@ -136,7 +136,7 @@ void main() async {
     ),
   );
 
-   Get.put(GoogleSignInService());
+  //  Get.put(GoogleSignInService());
    Get.put(TripController());
    Get.put(RenterShipmentController());
   // Get.put(LocationTracker());

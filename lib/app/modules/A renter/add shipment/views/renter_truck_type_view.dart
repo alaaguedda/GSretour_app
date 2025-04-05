@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:raynaa_app/app/core/components/items/shipment_pending_incoming_order_component.dart';
 import 'package:raynaa_app/app/core/components/items/driver_search_shipment_component.dart';
 import 'package:raynaa_app/app/core/components/items/renter_search_vehical_component.dart';
@@ -23,6 +24,8 @@ import 'package:raynaa_app/app/models/order_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/models/truck_model.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/views/google_map_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/add%20shipment/views/renter_add_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/add%20shipment/views/renter_truck_type_view.dart';
@@ -34,8 +37,10 @@ import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart
 
 class RenterTruckTypeView extends GetView<RenterHomePageController> {
   final TruckController truckController = Get.put(TruckController());
+  final GoogleMapViewController googleMapViewController = Get.put(GoogleMapViewController());
   final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
+
   final int subCategoryId;
 
   RenterTruckTypeView({
@@ -149,6 +154,8 @@ class RenterTruckTypeView extends GetView<RenterHomePageController> {
                               renterShipmentController.truckTypeId.value = TruckType.id;
                               renterShipmentController.fetchShipmentTypes();
                               Get.to(RenterAddShipmentView());
+                              googleMapViewController.locationType.value = 0;
+                              Get.to(GoogleMapView());
                             },
                             child: TruckTypeComponent(
                               truckType: TruckType,

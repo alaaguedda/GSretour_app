@@ -3,7 +3,6 @@ import 'package:raynaa_app/app/models/trip_model.dart';
 
 class ShipmentModel {
   final int shipmentId;
-  final int tripId;
   final int renterId;
   final String truckType;
   final String shipmentType;
@@ -33,7 +32,6 @@ class ShipmentModel {
 
   ShipmentModel({
     required this.shipmentId,
-    required this.tripId,
     required this.renterId,
     required this.truckType,
     required this.shipmentType,
@@ -85,7 +83,6 @@ class ShipmentModel {
 
     return ShipmentModel(
       shipmentId: json['id'] ?? -1,
-      tripId: json['trip_id'] ?? -1,
       renterId: json['renter_id'] ?? -1,
       truckType: json['truck_type'] ?? '',
       shipmentType: json['shipment_type'] ?? '',
@@ -117,7 +114,6 @@ class ShipmentModel {
   Map<String, dynamic> toJson() {
     return {
       'id': shipmentId,
-      'trip_id': tripId,
       'renter_id': renterId,
       'truck_type': truckType,
       'shipment_type': shipmentType,

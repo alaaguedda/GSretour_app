@@ -77,77 +77,75 @@ class RenterShipmentController extends GetxController {
         googleMapViewController.startWilayaCode.value; // Set the initial value
   }
 
-
 ////////////////// UPDATE SHIPMENT  ////////////////////
   RxBool onLoadingUpdateShipment = false.obs;
 
-Future<void> updateShipment(int shipmentId, String newStatus) async {
-  onLoadingUpdateShipment(true);
+  Future<void> updateShipment(int shipmentId, String newStatus) async {
+    onLoadingUpdateShipment(true);
 
-  RenterShipmentProvider()
-      .driverUpdateShipment(
-    shipmentId: shipmentId,
-    newStatus: newStatus,
-    onLoading: () => onLoadingUpdateShipment(true),
-    onFinal: () => onLoadingUpdateShipment(false),
-  )
-      .then((value) {
-    if (value) {
-      print('shipment updated Successfully');
-      currentPageShipment = 1;
+    RenterShipmentProvider()
+        .driverUpdateShipment(
+      shipmentId: shipmentId,
+      newStatus: newStatus,
+      onLoading: () => onLoadingUpdateShipment(true),
+      onFinal: () => onLoadingUpdateShipment(false),
+    )
+        .then((value) {
+      if (value) {
+        print('shipment updated Successfully');
+        currentPageShipment = 1;
 
-      Get.dialog(
-        SubmitSuccessDialog(
-          successText: StringAssetsConstants.shipmentUpdatedSuccessfully,
-        ),
-        barrierDismissible: false,
-      ).then((_) {
-        fetchShipmentDetail(shipmentId);
-        
-      });
-    }
-  });
-}
+        Get.dialog(
+          SubmitSuccessDialog(
+            successText: StringAssetsConstants.shipmentUpdatedSuccessfully,
+          ),
+          barrierDismissible: false,
+        ).then((_) {
+          fetchShipmentDetail(shipmentId);
+        });
+      }
+    });
+  }
 
 //////////////////// FETCH SHIPMENT DETAIL /////////////////
-RxBool onLoadingShipmentDetail = false.obs;
-Rx<ShipmentModel?> currentShipmentDetail = Rx<ShipmentModel?>(null);
+  RxBool onLoadingShipmentDetail = false.obs;
+  Rx<ShipmentModel?> currentShipmentDetail = Rx<ShipmentModel?>(null);
 
-Future<void> fetchShipmentDetail(int shipmentId) async {
-  try {
-    onLoadingShipmentDetail.value = true; // Start loading
-    print('Fetching shipment Detail data...');
+  Future<void> fetchShipmentDetail(int shipmentId) async {
+    try {
+      onLoadingShipmentDetail.value = true; // Start loading
+      print('Fetching shipment Detail data...');
 
-    final fetchedShipmentDetails = await RenterShipmentProvider().fetchShipmentDetails(
-      shipmentId: shipmentId,
-      onLoading: () {
-        onLoadingShipmentDetail(true);
-        print('shipment detail fetch in progress...');
-      },
-      onFinal: () {
-        onLoadingShipmentDetail(false);
-        print('shipment detail fetch process completed.');
-      },
-    );
+      final fetchedShipmentDetails =
+          await RenterShipmentProvider().fetchShipmentDetails(
+        shipmentId: shipmentId,
+        onLoading: () {
+          onLoadingShipmentDetail(true);
+          print('shipment detail fetch in progress...');
+        },
+        onFinal: () {
+          onLoadingShipmentDetail(false);
+          print('shipment detail fetch process completed.');
+        },
+      );
 
-    if (fetchedShipmentDetails != null) {
-      print('✅ shipment Detail fetched successfully: $fetchedShipmentDetails');
+      if (fetchedShipmentDetails != null) {
+        print(
+            '✅ shipment Detail fetched successfully: $fetchedShipmentDetails');
 
-     
-
-      currentShipmentDetail.value = fetchedShipmentDetails;
-      print('✅ Updated currentShipmentDetail: ${currentShipmentDetail.value}');
-    } else {
-      print('⚠️ No shipment data received from API.');
+        currentShipmentDetail.value = fetchedShipmentDetails;
+        print(
+            '✅ Updated currentShipmentDetail: ${currentShipmentDetail.value}');
+      } else {
+        print('⚠️ No shipment data received from API.');
+      }
+    } catch (error, stackTrace) {
+      print('❌ Error fetching shipment: $error');
+      print('📌 Stack trace: $stackTrace');
+    } finally {
+      onLoadingShipmentDetail.value = false; // End loading
     }
-  } catch (error, stackTrace) {
-    print('❌ Error fetching shipment: $error');
-    print('📌 Stack trace: $stackTrace');
-  } finally {
-    onLoadingShipmentDetail.value = false; // End loading
   }
-}
-
 
 /////////////////////////////////////////////////////
 
@@ -449,7 +447,8 @@ Future<void> fetchShipmentDetail(int shipmentId) async {
       }
     });
   }
-var tripIdToLinkWith = RxnInt();
+
+  var tripIdToLinkWith = RxnInt();
   Rx<PaginationModel<ShipmentModel>?> fetchedMyShipmentNoTripList =
       PaginationModel<ShipmentModel>().obs;
 
@@ -459,7 +458,7 @@ var tripIdToLinkWith = RxnInt();
 
     await RenterShipmentProvider()
         .fetchMyShipmentNoTripListRenter(
-          tripIdToLinkWith: tripIdToLinkWith.value,
+      tripIdToLinkWith: tripIdToLinkWith.value,
       page: currentPageMyShipmentNoTrip,
       onLoading: () => onLoadingMyShipmentNoTrip(true),
       onFinal: () => onLoadingMyShipmentNoTrip(false),
@@ -484,6 +483,61 @@ var tripIdToLinkWith = RxnInt();
       }
     });
   }
+  ///////////////////////// FETCH SHIPPED SHIPMENTS ///////////////////
+
+var currentPageShippedShipments = 1;
+RxBool onLoadingShippedShipments = false.obs;
+ScrollController shippedShipmentsScrollController = ScrollController();
+
+void shippedShipmentsScroll() {
+  shippedShipmentsScrollController.addListener(() {
+    double maxScroll = shippedShipmentsScrollController.position.maxScrollExtent;
+    if (shippedShipmentsScrollController.offset > maxScroll * 0.99) {
+      if (!onLoadingShippedShipments()) {
+        if (currentPageShippedShipments <
+            (fetchedShippedShipmentsList()?.meta?.lastPage ?? 0)) {
+          print('this is current page: $currentPageShippedShipments');
+          print('this is meta lastPage: ${fetchedShippedShipmentsList()?.meta?.lastPage}');
+          currentPageShippedShipments++;
+          fetchShippedShipments();
+        }
+      }
+    }
+  });
+}
+
+Rx<PaginationModel<ShipmentModel>?> fetchedShippedShipmentsList =
+    PaginationModel<ShipmentModel>().obs;
+
+Future<void> fetchShippedShipments() async {
+  print(
+      'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading ShippedShipments :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+  await RenterShipmentProvider()
+      .fetchShippedShipments(
+    page: currentPageShippedShipments,
+    onLoading: () => onLoadingShippedShipments(true),
+    onFinal: () => onLoadingShippedShipments(false),
+  )
+      .then((shippedShipments) {
+    if (shippedShipments != null) {
+      print("Fetched Shipped Shipments: ${fetchedShippedShipmentsList()?.data?.length}");
+      if (currentPageShippedShipments == 1) {
+        fetchedShippedShipmentsList(shippedShipments);
+        print(
+            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+      } else {
+        fetchedShippedShipmentsList()
+            ?.data
+            ?.addAll(shippedShipments.data ?? []);
+        fetchedShippedShipmentsList.refresh();
+      }
+    } else {
+      print(
+          'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+    }
+  });
+}
 
   //////////////////  FETCH SHIPMENT TYPE ///////////////////
   ///

@@ -359,6 +359,12 @@ class TripToLinkWithOrderComponent extends StatelessWidget {
                           children: [
                             if (isSelected && isLoading)
                               WaitAnimation()
+                            else if (tripData.status == 'completed')
+                              placeHolderText(
+                                  text: StringAssetsConstants
+                                      .CanNotChooseACompletedTrip,
+                                  fontSize: 20.sp,
+                                  fontFamily: FontsFamilyAssetsConstants.bold)
                             else if (tripData.isOrdered!)
                               placeHolderText(
                                   text: StringAssetsConstants

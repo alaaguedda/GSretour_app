@@ -8,7 +8,7 @@ import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/wallet_transaction_model.dart';
 
 class BillDetailComponent extends StatelessWidget {
   final WalletTransactionModel transactionData;

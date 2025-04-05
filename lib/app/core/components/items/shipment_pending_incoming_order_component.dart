@@ -61,39 +61,48 @@ class ShipmentPendingIncomingOrderComponent extends StatelessWidget {
                     BorderRadius.vertical(top: Radius.circular(16.0.r)),
               ),
               child: Padding(
-                padding: EdgeInsets.all(18.0).r,
+                padding: EdgeInsets.all(12.0).r,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
                       child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Container(
+                            padding: const EdgeInsets.all(0.0),
+                            child: ClipOval(
                               child: Container(
-                                height: 60.r,
-                                width: 60.r,
-                                child: orderData.trip!.driver!.image != null
-                                    ? Image.network(
-                                        height: 60.h,
-                                        orderData.trip!.driver!.image!,
-                                        fit: BoxFit
-                                            .cover, // Ensure the image fits well within the CircleAvatar
-                                      )
-                                    : Icon(
-                                        size: 58.h,
-                                        Icons.person_outline_outlined),
+                                child: Container(
+                                  height: 60.r,
+                                  width: 60.r,
+                                  child: orderData.trip!.driver!.image != null
+                                      ? Image.network(
+                                          height: 60.h,
+                                          orderData.trip!.driver!.image!,
+                                          fit: BoxFit
+                                              .cover, // Ensure the image fits well within the CircleAvatar
+                                        )
+                                      : Icon(
+                                          size: 58.h,
+                                          Icons.person_outline_outlined),
+                                ),
                               ),
                             ),
                           ),
                           Container(
-                            child: placeHolderText(
-                                text: orderData.trip!.driver!.name != null
-                                    ? orderData.trip!.driver!.name
-                                    : StringAssetsConstants.unknown,
-                                fontSize: 21.sp,
-                                fontFamily: FontsFamilyAssetsConstants.bold),
+                            width: 100.w,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                placeHolderText(
+                                    text: orderData.trip!.driver!.name != null
+                                        ? orderData.trip!.driver!.name
+                                        : StringAssetsConstants.unknown,
+                                    fontSize: 21.sp,
+                                    fontFamily: FontsFamilyAssetsConstants.bold),
+                              ],
+                            ),
                           )
                         ],
                       ),

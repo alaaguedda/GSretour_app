@@ -27,7 +27,7 @@ class SeekHelpComponent extends StatelessWidget {
     // Get color, icon, and text based on state
 
     return Padding(
-      padding:  EdgeInsets.all(16.0).r,
+      padding: EdgeInsets.all(16.0).r,
       child: Container(
         width: 386.w,
         height: 380.h,
@@ -58,7 +58,8 @@ class SeekHelpComponent extends StatelessWidget {
                     Color.fromARGB(255, 239, 239, 239), // Ending color
                   ],
                 ),
-                borderRadius: BorderRadius.vertical(top: Radius.circular(16.0.r)),
+                borderRadius:
+                    BorderRadius.vertical(top: Radius.circular(16.0.r)),
               ),
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 22.r, vertical: 6.r),
@@ -67,19 +68,21 @@ class SeekHelpComponent extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: Container(
+                      child: ClipOval(
                         child: Container(
-                          height: 60.r,
-                          width: 60.r,
-                          child: tripData.driver!.image != null
-                              ? Image.network(
-                                  height: 60.h,
-                                  tripData.driver!.image!,
-                                  fit: BoxFit
-                                      .cover, // Ensure the image fits well within the CircleAvatar
-                                )
-                              : Icon(size: 58.h,
-                                Icons.person_outline_outlined),
+                          child: Container(
+                            height: 60.r,
+                            width: 60.r,
+                            child: tripData.driver!.image != null
+                                ? Image.network(
+                                    height: 60.h,
+                                    tripData.driver!.image!,
+                                    fit: BoxFit
+                                        .cover, // Ensure the image fits well within the CircleAvatar
+                                  )
+                                : Icon(
+                                    size: 58.h, Icons.person_outline_outlined),
+                          ),
                         ),
                       ),
                     ),
@@ -151,13 +154,15 @@ class SeekHelpComponent extends StatelessWidget {
                                             color: MainColors.blackColor,
                                             fontSize: 17.sp,
                                             fontFamily:
-                                                FontsFamilyAssetsConstants.bold)),
+                                                FontsFamilyAssetsConstants
+                                                    .bold)),
                                   ],
                                 ),
                               ),
                               // Line
                               Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 2.5.w),
+                                padding:
+                                    EdgeInsets.symmetric(horizontal: 2.5.w),
                                 child: Container(
                                   width: 2.w,
                                   height: 15.h,
@@ -182,7 +187,8 @@ class SeekHelpComponent extends StatelessWidget {
                                             color: MainColors.blackColor,
                                             fontSize: 17.sp,
                                             fontFamily:
-                                                FontsFamilyAssetsConstants.bold)),
+                                                FontsFamilyAssetsConstants
+                                                    .bold)),
                                   ],
                                 ),
                               ),
@@ -213,14 +219,16 @@ class SeekHelpComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(tripData!.TruckTypeName!,
                                 style: TextStyle(
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
@@ -247,19 +255,22 @@ class SeekHelpComponent extends StatelessWidget {
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text('لم تحدد بعد ',
+                            child: Text(
+                                '${tripData.driver!.distance!.toString() + StringAssetsConstants.km}',
                                 style: TextStyle(
                                     color: MainColors.primaryColor,
                                     fontSize: 17.sp,
-                                    fontFamily: FontsFamilyAssetsConstants.bold)),
+                                    fontFamily:
+                                        FontsFamilyAssetsConstants.bold)),
                           ),
                         ],
                       ),
-      
+
                       Padding(
                         padding: EdgeInsets.all(16.0).r,
                         child: FadedDivider(

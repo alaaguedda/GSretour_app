@@ -8,10 +8,11 @@ import 'package:raynaa_app/app/core/components/others/success_sheet.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/user_model.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/invoice_model.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/wallet_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/finencial_activity_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/invoice_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/wallet_model.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/wallet_provider.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/wallet_transaction_model.dart';
 
 class WalletController extends GetxController {
   var wantToDeposit = RxnBool();
@@ -101,7 +102,6 @@ class WalletController extends GetxController {
   Rx<WalletModel> walletData = WalletModel().obs;
   RxBool onLoadingWalletBalance = false.obs;
   Future<void> fetchWalletBalance() async {
-    print("getAllWalletTransaction");
     WalletProvider()
         .getWalletBalance(
       onLoading: () => onLoadingWalletBalance(true),
@@ -168,6 +168,57 @@ class WalletController extends GetxController {
     });
   }
 
+/////////////////////////// FETCH FINANCIAL ACTIVITIES ///////////////////////
+
+var currentPageFinancialActivities = 1;
+RxBool onLoadingFinancialActivities = false.obs;
+ScrollController financialActivitiesScrollController = ScrollController();
+
+void financialActivitiesScroll() {
+  financialActivitiesScrollController.addListener(() {
+    double maxScroll = financialActivitiesScrollController.position.maxScrollExtent;
+    if (financialActivitiesScrollController.offset > maxScroll * 0.99) {
+      if (!onLoadingFinancialActivities()) {
+        if (currentPageFinancialActivities <
+            (fetchedFinancialActivitiesList()?.meta?.lastPage ?? 0)) {
+          print('this is current page: $currentPageFinancialActivities');
+          print(
+              'this is meta lastPage: ${fetchedFinancialActivitiesList()?.meta?.lastPage}');
+          currentPageFinancialActivities++;
+          fetchFinancialActivities();
+        }
+      }
+    }
+  });
+}
+
+Rx<PaginationModel<FinancialActivityModel >?> fetchedFinancialActivitiesList =
+    PaginationModel<FinancialActivityModel>().obs;
+
+Future<void> fetchFinancialActivities() async {
+  print(
+      'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading Financial Activities :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+  await WalletProvider()
+      .fetchFinancialActivities(
+    page: currentPageFinancialActivities,
+    onLoading: () => onLoadingFinancialActivities(true),
+    onFinal: () => onLoadingFinancialActivities(false),
+  )
+      .then((financialActivities) {
+    if (financialActivities != null) {
+      if (currentPageFinancialActivities == 1) {
+        fetchedFinancialActivitiesList(financialActivities);
+        print('api Financial Activities are fetched');
+      } else {
+        fetchedFinancialActivitiesList()?.data?.addAll(financialActivities.data ?? []);
+        fetchedFinancialActivitiesList.refresh();
+      }
+    } else {
+      print('api no Financial Activities found');
+    }
+  });
+}
 
 
 ///////////////////////////// FETCH INVOICE TRANSACTION ////////////////////////////////////

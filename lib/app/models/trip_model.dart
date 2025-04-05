@@ -4,6 +4,7 @@ import 'package:raynaa_app/app/models/truck_model.dart';
 
 class TripModel {
   final int tripId;
+  final int? driverId;
   final String TruckTypeName;
   final String SubcategoryName;
   final String startingWilaya;
@@ -43,6 +44,7 @@ class TripModel {
     required this.arrivalPointLatitude,
     required this.isBookmarked,
     this.isOrdered,
+    this.driverId,
     this.truck,
     this.ordersCount,
     required this.status,
@@ -83,6 +85,7 @@ class TripModel {
       distance: parseDouble(json['distance']),
       startsAt: json['starts_at'] ?? '',
       createdAt: json['created_at'] ?? '',
+      driverId: json['driver_id'] ?? -1,
       driver:
           json['driver'] != null ? DriverModel.fromJson(json['driver']) : null,
       history: (json['history'] as List?)
@@ -138,6 +141,7 @@ class DriverModel {
   final String name;
   final String phone;
   final String? image;
+  final String? distance;
 
   DriverModel({
     required this.id,
@@ -145,15 +149,17 @@ class DriverModel {
     required this.phone,
     this.rating,
     this.image,
+    this.distance,
   });
 
   factory DriverModel.fromJson(Map<String, dynamic> json) {
     return DriverModel(
       id: json['id'] ?? -1,
-      rating: json['rating'],
+      rating: (json['rating'] as num?)?.toDouble(),
       name: json['name'] ?? '',
       phone: json['phone'] ?? '',
       image: json['image'],
+      distance: json['distance'],
     );
   }
 

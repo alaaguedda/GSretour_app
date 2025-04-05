@@ -26,7 +26,7 @@ class TransportationTypeComponent extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // Background Image (Use default if null)
+              
               Image.network(
                 categoryData.image ??
                     "https://images.unsplash.com/photo-1502877338535-766e1452684a", // Placeholder image

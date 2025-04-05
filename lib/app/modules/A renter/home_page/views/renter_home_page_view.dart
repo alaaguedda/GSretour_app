@@ -16,6 +16,7 @@ import 'package:raynaa_app/app/modules/A%20renter/add%20shipment/views/renter_ad
 import 'package:raynaa_app/app/modules/A%20renter/add%20shipment/views/renter_category_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/controllers/renter_google_map_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/views/renter_follow_trip_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/home_page/views/renter_shipments_to_follow.dart';
 import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_my_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/seek%20help/renter_search_vehical_view.dart.dart';
@@ -33,14 +34,14 @@ import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/controllers/user_controller.dart';
 
 class RenterHomePageView extends StatelessWidget {
-    final UserController userController =
-      Get.find<UserController>();
-    final TripController tripController = Get.put(TripController());
-    final RenterShipmentController renterShipmentController =
+  final UserController userController = Get.find<UserController>();
+  final TripController tripController = Get.put(TripController());
+  final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
-  // final GoogleMapViewController googleMapViewController =
-  //     Get.put(GoogleMapViewController());
-  final FirebaseRealTimeService firebaseRealTimeService = FirebaseRealTimeService();
+   final GoogleMapViewController googleMapViewController =
+    Get.put(GoogleMapViewController());
+  final FirebaseRealTimeService firebaseRealTimeService =
+      FirebaseRealTimeService();
   RenterHomePageView({
     Key? key,
   }) : super(key: key);
@@ -72,53 +73,53 @@ class RenterHomePageView extends StatelessWidget {
                   SizedBox(
                     width: 20.w,
                   ),
-                   Stack(
-              children: [
-                Obx(() {
-                  if (userController.currentUser.value?.image != null) {
-                    return ClipOval(
-                      child: Container(
-                        height: 60.r,
-                        width: 60.r,
-                        child: Image.network(
-                          height: 60.h,
-                          userController.currentUser.value!.image!,
-                          fit: BoxFit
-                              .cover, // Ensure the image fits well within the CircleAvatar
+                  Stack(
+                    children: [
+                      Obx(() {
+                        if (userController.currentUser.value?.image != null) {
+                          return ClipOval(
+                            child: Container(
+                              height: 60.r,
+                              width: 60.r,
+                              child: Image.network(
+                                height: 60.h,
+                                userController.currentUser.value!.image!,
+                                fit: BoxFit
+                                    .cover, // Ensure the image fits well within the CircleAvatar
+                              ),
+                            ),
+                          );
+                        } else {
+                          return Container(
+                            height: 60.r,
+                            width: 60.r,
+                            child: Image.asset(
+                              height: 60.h,
+                              ImagesConstants.driverFace,
+                              fit: BoxFit
+                                  .cover, // Ensure the image fits well within the CircleAvatar
+                            ),
+                          );
+                        }
+                      }),
+                      Positioned(
+                        bottom: 2.h,
+                        right: 2.w,
+                        child: Container(
+                          width: 15.0.w,
+                          height: 15.0.h,
+                          decoration: BoxDecoration(
+                            color: Colors.green,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Colors.white,
+                              width: 2.0.w,
+                            ),
+                          ),
                         ),
                       ),
-                    );
-                  } else {
-                    return Container(
-                      height: 60.r,
-                      width: 60.r,
-                      child: Image.asset(
-                        height: 60.h,
-                        ImagesConstants.driverFace,
-                        fit: BoxFit
-                            .cover, // Ensure the image fits well within the CircleAvatar
-                      ),
-                    );
-                  }
-                }),
-                Positioned(
-                  bottom: 2.h,
-                  right: 2.w,
-                  child: Container(
-                    width: 15.0.w,
-                    height: 15.0.h,
-                    decoration: BoxDecoration(
-                      color: Colors.green,
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.white,
-                        width: 2.0.w,
-                      ),
-                    ),
+                    ],
                   ),
-                ),
-              ],
-            ),
                   SizedBox(width: 10.w),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -165,8 +166,9 @@ class RenterHomePageView extends StatelessWidget {
                               width: 180.w,
                               svgPath: IconsConstatns.MyTrip,
                               indicatorText: StringAssetsConstants.Myshipments,
-                              onTap: () async{
-                                 renterShipmentController.currentPageShipment == 1;
+                              onTap: () async {
+                                renterShipmentController.currentPageShipment ==
+                                    1;
                                 Get.to(RenterMyShipmentView());
                               }),
                         ),
@@ -177,8 +179,10 @@ class RenterHomePageView extends StatelessWidget {
                               height: 176.h,
                               width: 180.w,
                               svgPath: IconsConstatns.addTrip,
-                              indicatorText: StringAssetsConstants.addingShipment,
+                              indicatorText:
+                                  StringAssetsConstants.addingShipment,
                               onTap: () {
+                                googleMapViewController.setAccountType();
                                 Get.to(RenterCategoryView());
                               }),
                         ),
@@ -196,7 +200,8 @@ class RenterHomePageView extends StatelessWidget {
                               svgPath: IconsConstatns.earth,
                               indicatorText: StringAssetsConstants.followTrip,
                               onTap: () {
-                                SnackBarCustom(title: StringAssetsConstants.error, message: StringAssetsConstants.thisFeatureDoesNotWorkForNow).show();
+                                Get.to(RenterShipmentsToFollow());
+                                // SnackBarCustom(title: StringAssetsConstants.error, message: StringAssetsConstants.thisFeatureDoesNotWorkForNow).show();
                                 // Get.to(RenterFolowTripView());
                               }),
                         ),
@@ -210,7 +215,8 @@ class RenterHomePageView extends StatelessWidget {
                               indicatorText:
                                   StringAssetsConstants.searchForVehical,
                               onTap: () {
-                               renterShipmentController.currentPageShipment = 1;
+                                renterShipmentController.currentPageShipment =
+                                    1;
                                 Get.to(RenterSearchVehicalView());
                               }),
                         ),

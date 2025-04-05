@@ -34,6 +34,10 @@ class RenterShipmentPendingOrderView extends StatelessWidget {
     orderController.fetchedShipmentPendingIncomingOrderList(
         PaginationModel<OrderModel>(data: []));
     orderController.fetchShipmentPendingIncomingOrder(shipmentId);
+    orderController.currentPageShipmentPendingOutgoingOrder = 1;
+            orderController.fetchedShipmentPendingOutgoingOrderList(
+                PaginationModel<OrderModel>(data: []));
+            orderController.fetchShipmentPendingOutgoingOrder(shipmentId);
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       body: RefreshIndicator(
@@ -354,7 +358,12 @@ class RenterShipmentPendingOrderView extends StatelessWidget {
                           onPressedcancel: () {
                             orderController.selectedOrderId.value =
                                 shipmentOrderData.orderId;
-                                orderController.deleteOrder(context, shipmentOrderData.orderId);
+                            orderController.deleteOrder(
+                                context, shipmentOrderData.orderId);
+                            Future.delayed(Duration(milliseconds: 1600), () {
+                              orderController.fetchShipmentPendingOutgoingOrder(
+                                  shipmentId);
+                            });
                           },
                         ),
                       );

@@ -8,49 +8,50 @@ import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/styles/http_client_service.dart';
 import 'package:raynaa_app/app/models/api_respoces.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/invoice_model.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/wallet_model.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/deposit_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/finencial_activity_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/invoice_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/wallet_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/deposit_model.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/payment_account_info_response.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/wallet_transaction_model.dart';
 
 class WalletProvider {
   Future<bool> walletDeposit({
-  String? amount,
-  String? paymentMethod,
-  File? receipt,
-  String? account,
-  required Function onLoading,
-  required Function onFinal,
-}) async {
-  // Prepare MultipartFile if receipt is present
-  MultipartFile? imageFile;
-  if (receipt != null) {
-    imageFile = await MultipartFile.fromFile(
-      receipt.path,
-      filename: receipt.path.split('/').last,
+    String? amount,
+    String? paymentMethod,
+    File? receipt,
+    String? account,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    // Prepare MultipartFile if receipt is present
+    MultipartFile? imageFile;
+    if (receipt != null) {
+      imageFile = await MultipartFile.fromFile(
+        receipt.path,
+        filename: receipt.path.split('/').last,
+      );
+    }
+
+    // Send the request using HttpClientService with conditional map
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/wallet/charge',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        if (amount != null && amount.isNotEmpty) "amount": amount,
+        if (paymentMethod != null && paymentMethod.isNotEmpty)
+          "payment_method": paymentMethod,
+        if (account != null && account.isNotEmpty) "account": account,
+        if (imageFile != null) "receipt": imageFile,
+      }),
     );
+
+    print('Wallet deposit response::: ${response?.body}');
+
+    return response?.statusCode == 200 || response?.statusCode == 201;
   }
-
-  // Send the request using HttpClientService with conditional map
-  ApiResponse? response = await HttpClientService.sendRequest(
-    endPoint: '/wallet/charge',
-    requestType: HttpRequestTypes.post,
-    onLoading: () => onLoading(),
-    onFinal: () => onFinal(),
-    data: dio.FormData.fromMap({
-      if (amount != null && amount.isNotEmpty) "amount": amount,
-      if (paymentMethod != null && paymentMethod.isNotEmpty) "payment_method": paymentMethod,
-      if (account != null && account.isNotEmpty) "account": account,
-      if (imageFile != null) "receipt": imageFile,
-    }),
-  );
-
-  print('Wallet deposit response::: ${response?.body}');
-
-  return response?.statusCode == 200 || response?.statusCode == 201;
-}
-
 
 /////////////////////////// PAY INVOICE //////////////////////
 
@@ -122,34 +123,26 @@ class WalletProvider {
   }
 
 ///////////////////////////////// FETCH WALLET TRANSACTIONS ////////////////
-  Future<WalletTransactionModel?> getAllWalletTransactions({
+  Future<PaginationModel<FinancialActivityModel>?> fetchFinancialActivities({
+    int? page,
     required Function onLoading,
     required Function onFinal,
   }) async {
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '',
+      endPoint: '/payment/get?page=$page',
       requestType: HttpRequestTypes.post,
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
     );
 
-    // Print the response for debugging
-    print('Wallet transactions response::: ${response?.body}');
+    print('API Response: ${response?.body}');
 
-    // Handle the response
-    if (response?.statusCode == 200 || response?.statusCode == 201) {
-      return WalletTransactionModel.fromJson(response?.body);
+    if (response != null && response.body['data'] != null) {
+      print('Fetching trip list...');
+      return PaginationModel.fromJson(
+          response.body['data'], FinancialActivityModel.fromJson);
     } else {
-      // Handle error cases
-      String errorMessage = response?.message ?? 'An unexpected error occurred';
-
-      // Show an error message using a custom SnackBar
-      SnackBarCustom(
-        title: 'Transactions Error',
-        message: errorMessage,
-      ).show();
-
-      // Return null to indicate failure
+      print('API Response Message ::::::::::: ${response?.body['message']}');
       return null;
     }
   }
@@ -187,21 +180,18 @@ class WalletProvider {
 
   ///////////////////////////// FETCH INVOICE TRANSACTION LIST ///////////////////////////////
 
-Future<PaginationModel<WalletTransactionModel>?> fetchInvoiceTransactionList({
+  Future<PaginationModel<WalletTransactionModel>?> fetchInvoiceTransactionList({
     int? page,
     required invoiceId,
     required Function onLoading,
     required Function onFinal,
   }) async {
     ApiResponse? response = await HttpClientService.sendRequest(
-      endPoint: '/transaction/get?page=$page',
-      requestType: HttpRequestTypes.post,
-      onLoading: () => onLoading(),
-      onFinal: () => onFinal(),
-      data: dio.FormData.fromMap({
-        'invoice_id':invoiceId
-      })
-    );
+        endPoint: '/transaction/get?page=$page',
+        requestType: HttpRequestTypes.post,
+        onLoading: () => onLoading(),
+        onFinal: () => onFinal(),
+        data: dio.FormData.fromMap({'invoice_id': invoiceId}));
 
     print('API Response printed: ${response?.body}');
 

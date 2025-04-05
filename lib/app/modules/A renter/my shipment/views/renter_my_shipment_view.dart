@@ -256,7 +256,7 @@ class RenterMyShipmentView extends StatelessWidget {
                           child: GestureDetector(
                             onTap: () {
                               Get.to(RenterTripDetailView(
-                                  tripId: shipmentData.tripId));
+                                  tripId: shipmentData.trip!.tripId));
                             },
                             child: RenterShipmentComponent(
                               shipmentData: shipmentData,

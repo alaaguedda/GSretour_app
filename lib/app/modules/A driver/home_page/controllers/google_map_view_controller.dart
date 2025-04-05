@@ -9,7 +9,9 @@ import 'package:geocoding/geocoding.dart';
 import 'package:http/http.dart' as http;
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 
 class GoogleMapViewController extends GetxController {
@@ -43,6 +45,13 @@ class GoogleMapViewController extends GetxController {
     isPopupVisible.value = false;
   }
 
+  var isRenter = RxnBool();
+  Future<void> setAccountType() async {
+    isRenter.value = await LocalStorageService.loadData(
+            key: StorageKeysConstants.userRole, type: DataTypes.string) ==
+        "renter";
+  }
+
   Future<void> loadCustomMarker() async {
     customIcon = await BitmapDescriptor.fromAssetImage(
       ImageConfiguration(),
@@ -51,31 +60,66 @@ class GoogleMapViewController extends GetxController {
     update(); // This is GetX's equivalent of setState()
   }
 
-  var price = RxnDouble();
-  void updatePrice(double distanceKm) {
-    price.value = calculateTripPrice(distanceKm);
+  var price = RxnDouble(); // RxnDouble to hold nullable price
+
+  void updatePrice(double distanceKm) async {
+    double? result = await calculateTripPrice(distanceKm);
+
+    if (result == null) {
+      print("Price fetching failed, cannot proceed.");
+      // Prevent user from proceeding or show a message
+      // You can show an alert dialog or a snackbar to notify the user.
+    } else {
+      price.value = result;
+      print('Updated trip price: ${price.value}');
+      // Proceed with further actions as the price is valid
+    }
   }
 
-  double calculateTripPrice(double distanceKm) {
-    if (distanceKm <= 0) return 0.0;
+// Replace this with your actual backend URL
+  final String _backendUrl = 'https://dev.gsretour.net/api/v1/price/get';
 
-    const double baseRate = 200; // Initial price per km
-    const double minRate = 20; // Minimum price per km for long distances
-    const double lambda = 0.01; // Controls how fast the price decreases
+  Future<double?> calculateTripPrice(double distanceKm) async {
+    if (distanceKm <= 0) return 0.0; // Or you can return null if you prefer
 
-    // Exponential decay formula
-    double pricePerKm = baseRate * exp(-lambda * distanceKm);
+    // Prepare the data to send
+    final Map<String, dynamic> requestData = {
+      'distance': distanceKm * 1000,
+    };
 
-    // Ensure price per km does not go below minRate
-    if (pricePerKm < minRate) {
-      pricePerKm = minRate;
+    try {
+      // Send the HTTP POST request with the distance
+      final response = await http.post(
+        Uri.parse(_backendUrl),
+        headers: {'Content-Type': 'application/json'},
+        body: json.encode(requestData),
+      );
+
+      // Check if the response is successful
+      if (response.statusCode == 200) {
+        var data = json.decode(response.body);
+
+        // Retrieve the price from the response (assuming it's in 'data' field)
+        var price = data['data'];
+
+        // Ensure the price is always treated as a double, regardless of type
+        if (price is int) {
+          price = price.toDouble(); // Convert to double if it's an integer
+        }
+
+        // Ensure the price isn't too low (e.g., minimum price is 100)
+        return price < 100 ? 100.0 : price;
+      } else {
+        SnackBarCustom(
+                title: StringAssetsConstants.serverError,
+                message: StringAssetsConstants.couldNotcalculatePriceTryAgain)
+            .show();
+        return null; // Return null if the request failed
+      }
+    } catch (e) {
+      print('Error: $e');
+      return null; // Return null if there's an exception
     }
-
-    // Calculate total trip price
-    double totalPrice = distanceKm * pricePerKm;
-
-    // Ensure a minimum total fare (e.g., 500 DZD)
-    return totalPrice < 200 ? 200 : totalPrice;
   }
 
   @override
@@ -84,7 +128,6 @@ class GoogleMapViewController extends GetxController {
     loadCustomMarker();
     determinePosition();
   }
-
 
 ////////////////////// DETEMINE POSITION /////////////////
   Future<void> determinePosition() async {
@@ -109,24 +152,20 @@ class GoogleMapViewController extends GetxController {
     }
   }
 
-
-
 ////////////////////// RAW  CURRENT POSITION /////////////////
 
   Future<LatLng?> RawGetCurrentPosition() async {
-  onFetchingRawCurrentPositon.value = true;
-  try {
-    Position position = await Geolocator.getCurrentPosition();
-    return LatLng(position.latitude, position.longitude);
-  } catch (e) {
-    print('Failed to fetch location: $e');
-    return null;
-  } finally {
-    onFetchingRawCurrentPositon.value = false;
+    onFetchingRawCurrentPositon.value = true;
+    try {
+      Position position = await Geolocator.getCurrentPosition();
+      return LatLng(position.latitude, position.longitude);
+    } catch (e) {
+      print('Failed to fetch location: $e');
+      return null;
+    } finally {
+      onFetchingRawCurrentPositon.value = false;
+    }
   }
-}
-
-
 
   var startCodePostal = RxnString();
   var endCodePostal = RxnString();
@@ -348,7 +387,7 @@ class GoogleMapViewController extends GetxController {
 
             final String encodedPolyline = routes[0]['geometry'];
             final List<LatLng> routePoints = decodePolyline(encodedPolyline);
-            price.value = calculateTripPrice(distance.value);
+            price.value = await calculateTripPrice(distance.value);
             // Directly set the polylines in one shot without animation
             polylines.add(
               Polyline(
@@ -468,16 +507,15 @@ class GoogleMapViewController extends GetxController {
   }
 
   Future<bool> checkLocationPermission() async {
-  LocationPermission permission = await Geolocator.checkPermission();
-  if (permission == LocationPermission.denied || 
-      permission == LocationPermission.deniedForever) {
-    permission = await Geolocator.requestPermission();
+    LocationPermission permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied ||
         permission == LocationPermission.deniedForever) {
-      return false;
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        return false;
+      }
     }
+    return true;
   }
-  return true;
-}
-
 }

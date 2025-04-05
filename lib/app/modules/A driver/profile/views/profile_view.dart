@@ -46,6 +46,8 @@ class ProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isActive = userController.currentUser.value!.status! == "active";
+    bool isInActive = userController.currentUser.value!.status! == "inactive";
     return RefreshIndicator(
         color: MainColors.primaryColor,
         backgroundColor: MainColors.whiteColor,
@@ -172,6 +174,28 @@ class ProfileView extends StatelessWidget {
                         ),
                       ],
                     ),
+                    AnimationAllDirection(
+                      direction: Direction.up,
+                      delay: 300,
+                      child: Container(
+                        child: Column(
+                          children: [
+                            placeHolderText(
+                                color: Colors.black.withOpacity(0.5),
+                                text: StringAssetsConstants.accountState,
+                                fontSize: 19.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold),
+                            placeHolderText(
+                                color: Colors.black.withOpacity(0.5),
+                                text: isActive
+                                    ? StringAssetsConstants.active
+                                    : StringAssetsConstants.inActive,
+                                fontSize: 24.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold),
+                          ],
+                        ),
+                      ),
+                    ),
                     SizedBox(
                       height: 40.h,
                     ),
@@ -207,6 +231,7 @@ class ProfileView extends StatelessWidget {
                             iconColor: MainColors.primaryColor);
                       }),
                     ),
+                    
                     SizedBox(
                       height: 150.h,
                     ),

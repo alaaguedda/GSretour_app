@@ -180,38 +180,38 @@ class TripDetailView extends StatelessWidget {
                         SizedBox(
                           height: 10.h,
                         ),
-                        if (TripState == "pending" || TripState == "paused")
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              NormalButton(
-                                height: 50.h,
-                                width: 150.w,
-                                text: StringAssetsConstants.cancelTrip,
-                                onPressed: () {},
-                                color1: Color.fromARGB(197, 244, 67, 54),
-                                color2: const Color.fromARGB(255, 156, 38, 30),
-                                shadowColor:
-                                    const Color.fromARGB(255, 109, 23, 16),
-                              ),
-                            ],
-                          ),
-                        if (TripState == "ongoing")
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              NormalButton(
-                                height: 50.h,
-                                width: 150.w,
-                                text: StringAssetsConstants.pause,
-                                onPressed: () {},
-                                color1: Color.fromARGB(197, 244, 67, 54),
-                                color2: const Color.fromARGB(255, 156, 38, 30),
-                                shadowColor:
-                                    const Color.fromARGB(255, 109, 23, 16),
-                              ),
-                            ],
-                          ),
+                        // if (TripState == "pending" || TripState == "paused")
+                        //   Row(
+                        //     mainAxisAlignment: MainAxisAlignment.center,
+                        //     children: [
+                        //       NormalButton(
+                        //         height: 50.h,
+                        //         width: 150.w,
+                        //         text: StringAssetsConstants.cancelTrip,
+                        //         onPressed: () {},
+                        //         color1: Color.fromARGB(197, 244, 67, 54),
+                        //         color2: const Color.fromARGB(255, 156, 38, 30),
+                        //         shadowColor:
+                        //             const Color.fromARGB(255, 109, 23, 16),
+                        //       ),
+                        //     ],
+                        //   ),
+                        // if (TripState == "ongoing")
+                        //   Row(
+                        //     mainAxisAlignment: MainAxisAlignment.center,
+                        //     children: [
+                        //       NormalButton(
+                        //         height: 50.h,
+                        //         width: 150.w,
+                        //         text: StringAssetsConstants.pause,
+                        //         onPressed: () {},
+                        //         color1: Color.fromARGB(197, 244, 67, 54),
+                        //         color2: const Color.fromARGB(255, 156, 38, 30),
+                        //         shadowColor:
+                        //             const Color.fromARGB(255, 109, 23, 16),
+                        //       ),
+                        //     ],
+                        //   ),
 
                         SizedBox(
                           height: 10.h,

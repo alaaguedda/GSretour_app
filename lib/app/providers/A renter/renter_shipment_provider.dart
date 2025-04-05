@@ -336,6 +336,36 @@ class RenterShipmentProvider {
     }
   }
 
+
+
+
+////////////////////// FETCH SHIPPED SHIPMENTS //////////////////
+ Future<PaginationModel<ShipmentModel>?> fetchShippedShipments({
+    int? page,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/shipment/get?page=$page',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        'renter_id': await LocalStorageService.loadData(
+            key: StorageKeysConstants.userId, type: DataTypes.int),
+        'status': "shipped",
+      }),
+    );
+    print('API Response: ${response?.body}');
+    if (response != null && response.body['data'] != null) {
+      print('Fetching shipped shipments list...');
+      return PaginationModel.fromJson(
+          response.body['data'], ShipmentModel.fromJson);
+    } else {
+      print('API Response Message ::::::::::: ${response?.body['message']}');
+      return null;
+    }
+  }
   ////////////////// fetch shipment Type ///////////////////////
 
   Future<PaginationModel<ShipmentTypeModel>?> fetchShipmentType({

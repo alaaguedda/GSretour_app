@@ -3,6 +3,20 @@ import 'package:get/get.dart';
 class StringAssetsConstants {
 
 static String get thisOrderAlreadyCreated => "thisOrderAlreadyCreated".tr;
+static String get areYouSureYouWantToSignOut => "areYouSureYouWantToSignOut".tr;
+static String get CanNotChooseACompletedTrip => "CanNotChooseACompletedTrip".tr;
+static String get couldNotcalculatePriceTryAgain => "couldNotcalculatePriceTryAgain".tr;
+static String get priceNotValid => "priceNotValid".tr;
+static String get privacyPolicy => "privacyPolicy".tr;
+static String get follow => "follow".tr;
+static String get moneyAmount => "moneyAmount".tr;
+static String get kg => "kg".tr;
+static String get km => "km".tr;
+static String get account => "account".tr;
+static String get failed => "failed".tr;
+static String get Activities => "Activities".tr;
+static String get FinancialActivity => "FinancialActivity".tr;
+static String get AllTransactions => "AllTransactions".tr;
 static String get accountState => "accountState".tr;
 static String get inActive => "inActive".tr;
 static String get active => "active".tr;

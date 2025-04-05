@@ -72,7 +72,7 @@ class RenterMainPage extends StatelessWidget {
                       _buildNavBarItem(0, IconsConstatns.homeOrange,
                           IconsConstatns.home, StringAssetsConstants.main),
                       _buildNavBarItem(1, IconsConstatns.orderOrange,
-                          IconsConstatns.orders, StringAssetsConstants.orders),
+                          IconsConstatns.orders, StringAssetsConstants.shipments),
                       _buildNavBarItem(
                           2,
                           IconsConstatns.heartOrange,

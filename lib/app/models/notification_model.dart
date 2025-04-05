@@ -30,7 +30,7 @@ class NotificationModel {
       title: json['title'],
       content: json['content'],
       priority: json['priority'],
-      metadata: json['meteadata'] as Map<String, dynamic>? ?? {}, // Ensuring safe conversion
+      metadata: json['metadata'] as Map<String, dynamic>? ?? {}, // Ensuring safe conversion
       isRead: json['is_read'] ?? false,
       readAt: json['read_at'],
       createdAt: json['created_at'],

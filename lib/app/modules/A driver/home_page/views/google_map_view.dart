@@ -11,7 +11,9 @@ import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/components/others/waring_component.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
+import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
@@ -21,6 +23,8 @@ class GoogleMapView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    controller.setAccountType();
+
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Stack(
@@ -278,163 +282,223 @@ class GoogleMapView extends StatelessWidget {
               ),
             ),
           ),
+          if (controller.isRenter.value != null && controller.isRenter.value!)
+            Obx(() {
+              return Positioned(
+                  bottom: 90.h,
+                  right: 80.w,
+                  left: 80.w,
+                  child: Container(
+                    width: 100.w,
+                    height: 100.h,
+                    decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                              color: MainColors.blackColor.withOpacity(0.3),
+                              blurRadius: 8,
+                              spreadRadius: 1,
+                              offset: Offset(1, 2)),
+                        ],
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20)),
+                    child: Padding(
+                      padding: EdgeInsets.all(4.0).r,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 2)
+                                .r,
+                            child: Container(
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  placeHolderText(
+                                    text: StringAssetsConstants.distance,
+                                    fontSize: 26.sp,
+                                    fontFamily: FontsFamilyAssetsConstants.bold,
+                                  ),
+                                  controller.onFetchingDistance.value
+                                      ? CalculateAnimation(
+                                          type: StringAssetsConstants.km,
+                                        )
+                                      : Row(
+                                          children: [
+                                            placeHolderText(
+                                              text: controller.distance.value
+                                                  .toString(),
+                                              fontSize: 26.sp,
+                                              fontFamily:
+                                                  FontsFamilyAssetsConstants
+                                                      .bold,
+                                              color: MainColors.primaryColor,
+                                            ),
+                                            SizedBox(
+                                              width: 4.w,
+                                            ),
+                                            placeHolderText(
+                                              text: StringAssetsConstants.km,
+                                              fontSize: 26.sp,
+                                              fontFamily:
+                                                  FontsFamilyAssetsConstants
+                                                      .bold,
+                                              color: MainColors.primaryColor,
+                                            ),
+                                          ],
+                                        ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 2)
+                                .r,
+                            child: Container(
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  placeHolderText(
+                                      text: StringAssetsConstants.price,
+                                      fontSize: 26.sp,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold),
+                                  controller.onFetchingDistance.value
+                                      ? CalculateAnimation(
+                                          type: StringAssetsConstants.DA,
+                                        )
+                                      : Row(
+                                          children: [
+                                            controller.price.value == null
+                                                ? placeHolderText(
+                                                    text: "//",
+                                                    fontSize: 26.sp,
+                                                    fontFamily:
+                                                        FontsFamilyAssetsConstants
+                                                            .bold,
+                                                    color:
+                                                        MainColors.primaryColor,
+                                                  )
+                                                : placeHolderText(
+                                                    text: controller.price.value
+                                                        .toString(),
+                                                    fontSize: 26.sp,
+                                                    fontFamily:
+                                                        FontsFamilyAssetsConstants
+                                                            .bold,
+                                                    color:
+                                                        MainColors.primaryColor,
+                                                  ),
+                                            SizedBox(
+                                              width: 4.w,
+                                            ),
+                                            placeHolderText(
+                                              text: StringAssetsConstants.DA,
+                                              fontSize: 26.sp,
+                                              fontFamily:
+                                                  FontsFamilyAssetsConstants
+                                                      .bold,
+                                              color: MainColors.primaryColor,
+                                            ),
+                                          ],
+                                        )
+                                ],
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ));
+            })
+          else
+            Container(),
+          // Floating Button
           Obx(() {
             return Positioned(
-                bottom: 90.h,
-                right: 80.w,
-                left: 80.w,
-                child: Container(
-                  width: 100.w,
-                  height: 100.h,
-                  decoration: BoxDecoration(
-                      boxShadow: [
-                        BoxShadow(
-                            color: MainColors.blackColor.withOpacity(0.3),
-                            blurRadius: 8,
-                            spreadRadius: 1,
-                            offset: Offset(1, 2)),
-                      ],
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20)),
-                  child: Padding(
-                    padding: EdgeInsets.all(4.0).r,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Padding(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 12, vertical: 2)
-                                  .r,
-                          child: Container(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                placeHolderText(
-                                  text: StringAssetsConstants.distance,
-                                  fontSize: 26.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold,
-                                ),
-                                controller.onFetchingDistance.value
-                                    ? CalculateAnimation(
-                                        type: " كم",
-                                      )
-                                    : Row(
-                                        children: [
-                                          placeHolderText(
-                                            text: controller.distance.value
-                                                .toString(),
-                                            fontSize: 26.sp,
-                                            fontFamily:
-                                                FontsFamilyAssetsConstants.bold,
-                                            color: MainColors.primaryColor,
-                                          ),
-                                          placeHolderText(
-                                            text: " كم",
-                                            fontSize: 26.sp,
-                                            fontFamily:
-                                                FontsFamilyAssetsConstants.bold,
-                                            color: MainColors.primaryColor,
-                                          ),
-                                        ],
-                                      ),
-                              ],
-                            ),
+              bottom: 20.h,
+              right: 20.w,
+              left: 20.w,
+              child: PrimaryButton(
+                text: controller.locationType.value == 0
+                    ? StringAssetsConstants.startLocation
+                    : StringAssetsConstants.endLocation,
+                onPressed: () {
+                  if (controller.locationType.value == 0) {
+                    if (controller.selectedAddress.value.isNotEmpty &&
+                        controller.startCodePostal.value != null &&
+                        !controller.isFetchingLocation.value &&
+                        !controller.isLoadingStartAdress.value) {
+                      controller.locationType.value = 1;
+                      Get.to(
+                        () =>
+                            GoogleMapView(), // Replace with your destination widget
+                      );
+                      // Once the GoogleMapView has been navigated, perform the camera animation check
+                      if (controller.endSelectedLocation.value != null) {
+                        // Animate camera to endSelectedLocation
+                        controller.mapController?.animateCamera(
+                          CameraUpdate.newLatLng(LatLng(
+                            controller.endSelectedLocation.value!.latitude,
+                            controller.endSelectedLocation.value!.longitude,
+                          )),
+                        );
+                      } else {
+                        // Zoom out the camera a bit
+                        controller.mapController?.animateCamera(
+                          CameraUpdate.newLatLngZoom(
+                            LatLng(controller.selectedLocation.value!.latitude,
+                                controller.selectedLocation.value!.longitude),
+                            8.0, // You can adjust the zoom level here to zoom out as much as you like
                           ),
-                        ),
-                        Padding(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 12, vertical: 2)
-                                  .r,
-                          child: Container(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                placeHolderText(
-                                    text: StringAssetsConstants.price,
-                                    fontSize: 26.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold),
-                                controller.onFetchingDistance.value
-                                    ? CalculateAnimation(
-                                        type: " دج",
-                                      )
-                                    : Row(
-                                        children: [
-                                          placeHolderText(
-                                            text: controller
-                                                .calculateTripPrice(
-                                                    controller.distance.value)
-                                                .toStringAsFixed(2),
-                                            fontSize: 26.sp,
-                                            fontFamily:
-                                                FontsFamilyAssetsConstants.bold,
-                                            color: MainColors.primaryColor,
-                                          ),
-                                          placeHolderText(
-                                            text: " دج",
-                                            fontSize: 26.sp,
-                                            fontFamily:
-                                                FontsFamilyAssetsConstants.bold,
-                                            color: MainColors.primaryColor,
-                                          ),
-                                        ],
-                                      )
-                              ],
-                            ),
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
-                ));
+                        );
+                      }
+                    } else if (controller.price.value == null) {
+                      SnackBarCustom(
+                              title: StringAssetsConstants.error,
+                              message: StringAssetsConstants.priceNotValid)
+                          .show();
+                    } else {
+                      SnackBarCustom(
+                              title: StringAssetsConstants.error,
+                              message:
+                                  StringAssetsConstants.pleaseSelectLocation)
+                          .show();
+                    }
+                  } else if (controller.locationType.value == 1) {
+                    if (controller.selectedAddress.value.isNotEmpty &&
+                        controller.endCodePostal.value != null &&
+                        !controller.isFetchingLocation.value &&
+                        !controller.isLoadingEndAdress.value) {
+                      Get.back(result: {
+                        'location': controller.selectedLocation.value,
+                        'address': controller.selectedAddress.value,
+                      });
+                    } else if (controller.price.value == null) {
+                      SnackBarCustom(
+                              title: StringAssetsConstants.error,
+                              message: StringAssetsConstants.priceNotValid)
+                          .show();
+                    } else {
+                      SnackBarCustom(
+                              title: StringAssetsConstants.error,
+                              message:
+                                  StringAssetsConstants.pleaseSelectLocation)
+                          .show();
+                    }
+                  } else {
+                    SnackBarCustom(
+                            title: StringAssetsConstants.error,
+                            message: StringAssetsConstants.pleaseSelectLocation)
+                        .show();
+                  }
+                },
+              ),
+            );
           }),
-          // Floating Button
-          Positioned(
-            bottom: 20.h,
-            right: 20.w,
-            left: 20.w,
-            child: PrimaryButton(
-              text: 'تاكيد الموقع',
-              onPressed: () {
-                if (controller.locationType.value == 0) {
-                  if (controller.selectedAddress.value.isNotEmpty &&
-                      controller.startCodePostal.value != null &&
-                      !controller.isFetchingLocation.value &&
-                      !controller.isLoadingStartAdress.value) {
-                    Get.back(result: {
-                      'location': controller.selectedLocation.value,
-                      'address': controller.selectedAddress.value,
-                    });
-                  } else {
-                    SnackBarCustom(
-                            title: 'error',
-                            message: StringAssetsConstants.pleaseSelectLocation)
-                        .show();
-                  }
-                } else if (controller.locationType.value == 1) {
-                  if (controller.selectedAddress.value.isNotEmpty &&
-                      controller.endCodePostal.value != null &&
-                      !controller.isFetchingLocation.value &&
-                      !controller.isLoadingEndAdress.value) {
-                    Get.back(result: {
-                      'location': controller.selectedLocation.value,
-                      'address': controller.selectedAddress.value,
-                    });
-                  } else {
-                    SnackBarCustom(
-                            title: 'error',
-                            message: StringAssetsConstants.pleaseSelectLocation)
-                        .show();
-                  }
-                } else {
-                  SnackBarCustom(
-                          title: 'error',
-                          message: StringAssetsConstants.pleaseSelectLocation)
-                      .show();
-                }
-              },
-            ),
-          ),
         ],
       ),
     );

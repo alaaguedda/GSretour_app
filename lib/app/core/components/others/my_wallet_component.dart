@@ -10,6 +10,7 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/finencial_activities_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/payment_method_view.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
 
@@ -36,7 +37,7 @@ class MyWalletComponent extends StatelessWidget {
     return Container(
       height: 190.h,
       width: 400.w,
-      padding: EdgeInsets.all(32.r),
+      padding: EdgeInsets.symmetric(vertical: 32.h,horizontal: 22.w),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [MainColors.primaryColor, Color.fromARGB(255, 255, 197, 71)],
@@ -155,8 +156,31 @@ class MyWalletComponent extends StatelessWidget {
           ),
           SizedBox(height: 16.h),
           Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
+              GestureDetector(
+                onTap: () {
+                  Get.to(FinencialActivitiesView());
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(26.r),
+                    color: MainColors.whiteColor,
+                  ),
+                  height: 50.h,
+                  width: 130.w,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.history,size: 22.h,),
+                      placeHolderText(
+                          text: StringAssetsConstants.Activities,
+                          fontSize: 20.sp,
+                          fontFamily: FontsFamilyAssetsConstants.bold)
+                    ],
+                  ),
+                ),
+              ),
               GestureDetector(
                 onTap: () {
                   walletController.wantToDeposit.value = true;
@@ -168,7 +192,7 @@ class MyWalletComponent extends StatelessWidget {
                     color: MainColors.whiteColor,
                   ),
                   height: 50.h,
-                  width: 190.w,
+                  width: 210.w,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/components/others/dialog_component.dart';
 import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +21,9 @@ import 'package:raynaa_app/app/modules/A%20driver/profile/views/language_selecto
 
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/profile_view.dart';
+import 'package:raynaa_app/app/modules/policy/views/about_app_view.dart';
+import 'package:raynaa_app/app/modules/policy/views/privacy_policy_view.dart';
+import 'package:raynaa_app/app/modules/policy/views/terms_of_use_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
@@ -114,7 +118,8 @@ class OverlayDrawer extends StatelessWidget {
                                       width: 100.r,
                                       child: Image.network(
                                         height: 100.h,
-                                        userController.currentUser.value!.image!,
+                                        userController
+                                            .currentUser.value!.image!,
                                         fit: BoxFit
                                             .cover, // Ensure the image fits well within the CircleAvatar
                                       ),
@@ -216,23 +221,29 @@ class OverlayDrawer extends StatelessWidget {
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.conditions,
                                 text: StringAssetsConstants.termsOfCondition,
-                                onPressed: () {},
+                                onPressed: () {
+                                  Get.to(TermsOfUseView());
+                                },
                               ),
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.about,
                                 text: StringAssetsConstants.aboutApp,
-                                onPressed: () {},
+                                onPressed: () {
+                                  Get.to(AboutAppView());
+                                },
                               ),
                               _DrawerRowBuilder(
-                                svgIconPath: IconsConstatns.share,
-                                text: StringAssetsConstants.shareApp,
-                                onPressed: () {},
+                                svgIconPath: IconsConstatns.list,
+                                text: StringAssetsConstants.privacyPolicy,
+                                onPressed: () {
+                                  Get.to(PrivacyPolicyHtmlView());
+                                },
                               ),
-                              _DrawerRowBuilder(
-                                svgIconPath: IconsConstatns.about,
-                                text: StringAssetsConstants.FAQ,
-                                onPressed: () {},
-                              ),
+                              // _DrawerRowBuilder(
+                              //   svgIconPath: IconsConstatns.about,
+                              //   text: StringAssetsConstants.FAQ,
+                              //   onPressed: () {},
+                              // ),
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.language,
                                 text: StringAssetsConstants.changeLanguage,
@@ -255,13 +266,29 @@ class OverlayDrawer extends StatelessWidget {
                               svgIconPath: IconsConstatns.signOut,
                               text: StringAssetsConstants.signout,
                               onPressed: () async {
-                                try {
-                                  await googleSignInService.signOut();
-                                  await userController.logoutUser();
-                                  Get.offAll(SplashView());
-                                } catch (e) {
-                                  print('Error during login');
-                                }
+                                showCustomDialog(context,
+                                    dialogText: StringAssetsConstants
+                                        .areYouSureYouWantToSignOut,
+                                    dialogTextColor: Colors.black,
+                                    dialogBackgroundColor: Colors.white,
+                                    dialogBorderColor: Colors.black,
+                                    buttonText1: StringAssetsConstants.confirm,
+                                    buttonTextColor1: Colors.white,
+                                    buttonBackgroundColor1:
+                                        MainColors.primaryColor,
+                                    buttonText2: StringAssetsConstants.cancel,
+                                    buttonTextColor2: Colors.black,
+                                    onPressedButton1: () async {
+                                  try {
+                                    await googleSignInService.signOut();
+                                    await userController.logoutUser();
+                                    Get.offAll(SplashView());
+                                  } catch (e) {
+                                    print('Error during login');
+                                  }
+                                }, onPressedButton2: () {
+                                  Get.back();
+                                });
                               }),
                         )
                       ],

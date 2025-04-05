@@ -18,7 +18,7 @@ import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_accepted
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/trip_pending_order_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/trip_detail_view.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
-import 'package:raynaa_app/app/modules/wallet/controllers/wallet_transaction_model.dart';
+import 'package:raynaa_app/app/modules/wallet/models/wallet_transaction_model.dart';
 
 class BillDetailsView extends StatelessWidget {
   final WalletController walletController = Get.put(WalletController());

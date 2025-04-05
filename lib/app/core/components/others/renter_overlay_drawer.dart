@@ -26,6 +26,9 @@ import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/profile_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_my_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/profile/views/renter_profile_view.dart';
+import 'package:raynaa_app/app/modules/policy/views/about_app_view.dart';
+import 'package:raynaa_app/app/modules/policy/views/privacy_policy_view.dart';
+import 'package:raynaa_app/app/modules/policy/views/terms_of_use_view.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/views/sign_in_as_driver_view.dart';
 import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
@@ -34,10 +37,9 @@ import 'package:raynaa_app/app/controllers/user_controller.dart';
 class RenterOverlayDrawer extends StatelessWidget {
   final GoogleSignInService googleSignInService = GoogleSignInService();
   final TruckController truckController = Get.find<TruckController>();
-  final UserController userController =
-      Get.find<UserController>();
+  final UserController userController = Get.find<UserController>();
   final String avatarUrl = IconsConstatns.list; // Example Avatar URL
-   // Example User Name
+  // Example User Name
   final String userType = StringAssetsConstants.renter;
 
   RenterOverlayDrawer({Key? key}) : super(key: key);
@@ -77,7 +79,8 @@ class RenterOverlayDrawer extends StatelessWidget {
                       begin: Alignment.centerRight,
                       end: Alignment.centerLeft,
                       colors: [
-                        const Color.fromARGB(255, 148, 148, 148), // Starting color
+                        const Color.fromARGB(
+                            255, 148, 148, 148), // Starting color
                         Color.fromARGB(245, 197, 197, 197), // Ending color
                       ],
                     ),
@@ -124,7 +127,8 @@ class RenterOverlayDrawer extends StatelessWidget {
                                       width: 100.r,
                                       child: Image.network(
                                         height: 100.h,
-                                        userController.currentUser.value!.image!,
+                                        userController
+                                            .currentUser.value!.image!,
                                         fit: BoxFit
                                             .cover, // Ensure the image fits well within the CircleAvatar
                                       ),
@@ -182,42 +186,43 @@ class RenterOverlayDrawer extends StatelessWidget {
                         Expanded(
                           child: ListView(
                             children: [
-
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.profile,
                                 text: StringAssetsConstants.profile,
                                 onPressed: () {
                                   userController.fetchUser();
-                                  Get.to(RenterProfileView());},
+                                  Get.to(RenterProfileView());
+                                },
                               ),
-                              
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.map,
                                 text: StringAssetsConstants.Myshipments,
                                 onPressed: () {
-                                  Get.to(RenterMyShipmentView());
+                                  Get.back(); // Close the drawer
+                                  Future.delayed(Duration(milliseconds: 50),
+                                      () {
+                                    Get.to(RenterMyShipmentView());
+                                  });
                                 },
                               ),
-                             
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.conditions,
                                 text: StringAssetsConstants.termsOfCondition,
-                                onPressed: () {},
+                                onPressed: () {Get.to(TermsOfUseView());},
                               ),
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.about,
                                 text: StringAssetsConstants.aboutApp,
-                                onPressed: () {},
+                                onPressed: () {
+                                  Get.to(AboutAppView());
+                                },
                               ),
                               _DrawerRowBuilder(
-                                svgIconPath: IconsConstatns.share,
-                                text: StringAssetsConstants.shareApp,
-                                onPressed: () {},
-                              ),
-                              _DrawerRowBuilder(
-                                svgIconPath: IconsConstatns.about,
-                                text: StringAssetsConstants.FAQ,
-                                onPressed: () {},
+                                svgIconPath: IconsConstatns.list,
+                                text: StringAssetsConstants.privacyPolicy,
+                                onPressed: () {
+                                  Get.to(PrivacyPolicyHtmlView());
+                                },
                               ),
                               _DrawerRowBuilder(
                                 svgIconPath: IconsConstatns.language,

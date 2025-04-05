@@ -253,7 +253,7 @@ class driverSearchShipmentComponent extends StatelessWidget {
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
                             child: Text(
-                                shipmentData.shippingTimeOnly.toString(),
+                                shipmentData.waitingDuration.toString(),
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontFamily:

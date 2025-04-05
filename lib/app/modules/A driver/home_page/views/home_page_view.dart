@@ -45,8 +45,6 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isActive = userController.currentUser.value!.status! == "active";
-    bool isInActive = userController.currentUser.value!.status! == "inactive";
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       appBar: AppBar(
@@ -143,24 +141,6 @@ class HomeView extends StatelessWidget {
                 SizedBox(
                   width: 100.w,
                 ),
-                Container(
-                  child: Column(
-                    children: [
-                      placeHolderText(
-                        color: Colors.black.withOpacity(0.5),
-                          text: StringAssetsConstants.accountState,
-                          fontSize: 19.sp,
-                          fontFamily: FontsFamilyAssetsConstants.bold),
-                      placeHolderText(
-                        color: Colors.black.withOpacity(0.5),
-                          text: isActive
-                              ? StringAssetsConstants.active
-                              : StringAssetsConstants.inActive,
-                          fontSize: 24.sp,
-                          fontFamily: FontsFamilyAssetsConstants.bold),
-                    ],
-                  ),
-                ),
               ],
             )
           ],
@@ -215,27 +195,37 @@ class HomeView extends StatelessWidget {
                               svgPath: IconsConstatns.addTrip,
                               indicatorText: StringAssetsConstants.addTrip,
                               onTap: () {
-                                userController.currentUser.value!.truck != null
-                                    ? Get.to(AddTripView())
-                                    : showCustomDialog(context,
-                                        dialogText: "need truck",
-                                        dialogTextColor: Colors.black,
-                                        dialogBackgroundColor: Colors.white,
-                                        dialogBorderColor: Colors.black,
-                                        buttonText1: "yes",
-                                        buttonTextColor1: Colors.white,
-                                        buttonBackgroundColor1:
-                                            MainColors.primaryColor,
-                                        buttonText2: "cancel",
-                                        buttonTextColor2: Colors.black,
-                                        onPressedButton1: () {
-                                        truckController.fetchcategories();
-                                        userController.createTruckState.value =
-                                            true;
-                                        Get.offAll(SignInAsDriverView());
-                                      }, onPressedButton2: () {
-                                        Get.back();
-                                      });
+                                if (userController.currentUser.value!.truck !=
+                                    null) {
+                                  googleMapViewController.locationType.value =
+                                      0;
+                                  googleMapViewController.initialPosition =
+                                      googleMapViewController
+                                          .startSelectedLocation.value;
+                                  // Set type to start location
+                                  Get.to(AddTripView());
+                                  Get.to(() => GoogleMapView());
+                                } else {
+                                  showCustomDialog(context,
+                                      dialogText: "need truck",
+                                      dialogTextColor: Colors.black,
+                                      dialogBackgroundColor: Colors.white,
+                                      dialogBorderColor: Colors.black,
+                                      buttonText1: "yes",
+                                      buttonTextColor1: Colors.white,
+                                      buttonBackgroundColor1:
+                                          MainColors.primaryColor,
+                                      buttonText2: "cancel",
+                                      buttonTextColor2: Colors.black,
+                                      onPressedButton1: () {
+                                    truckController.fetchcategories();
+                                    userController.createTruckState.value =
+                                        true;
+                                    Get.offAll(SignInAsDriverView());
+                                  }, onPressedButton2: () {
+                                    Get.back();
+                                  });
+                                }
                               }),
                         ),
                       ],
