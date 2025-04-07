@@ -33,7 +33,12 @@ late final FirebaseMessaging _messaging;
 Future _firebaseMessagingBackgroundHandler(RemoteMessage message) async {}
 
 Future<void> requestAndRegisterNotification() async {
-  await Firebase.initializeApp();
+  await Firebase.initializeApp(options: const FirebaseOptions(
+      apiKey: "AIzaSyCH9Cd6BQcOCfVEJEjMpaHi14MvMl0jytM", // Your API Key
+      appId: "1:66146581814:android:6fcd4d033a7f55aa598797", // Your App ID
+      messagingSenderId: "66146581814", // Your Messaging Sender ID
+      projectId: "gs-retour", // Your Project ID
+    ),);
 
   FirebaseMessaging messaging = FirebaseMessaging.instance;
   messaging.getToken().then((token) async {

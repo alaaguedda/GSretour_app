@@ -22,10 +22,9 @@ import 'package:raynaa_app/app/modules/A%20driver/main_page_controller.dart';
 
 class MainPage extends StatelessWidget {
   final BottomNavController _controller = Get.put(BottomNavController());
-  final UserController userController =
-      Get.find<UserController>();
-      final TripController tripController =
-      Get.put(TripController());
+  final UserController userController = Get.find<UserController>();
+  final TripController tripController = Get.put(TripController());
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   final List<Widget> _pages = [
     HomeView(),
@@ -33,12 +32,16 @@ class MainPage extends StatelessWidget {
     BookmarkView(),
     NotificationView(),
     CustomDrawer(),
+    SizedBox(), 
   ];
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
       return Scaffold(
+
+         key: _scaffoldKey,
+        drawer: OverlayDrawer(), 
         resizeToAvoidBottomInset:
             false, // Prevent the bottom nav from moving up when the keyboard appears
         body: _pages[_controller
@@ -82,7 +85,7 @@ class MainPage extends StatelessWidget {
                                     : IconsConstatns.home // Notification icon
 
                                 ),
-                             SizedBox(height: 1.8.h),
+                            SizedBox(height: 1.8.h),
                             _controller.currentIndex.value == 0
                                 ? Container(
                                     height: 18.h,
@@ -119,7 +122,7 @@ class MainPage extends StatelessWidget {
                                     height: 18.h,
                                     child: placeHolderText(
                                         color: MainColors.primaryColor,
-                                        text: StringAssetsConstants.orders,
+                                        text: StringAssetsConstants.myTrips,
                                         fontSize: 16.sp,
                                         fontFamily: FontsFamilyAssetsConstants
                                             .extraBold),
@@ -141,7 +144,8 @@ class MainPage extends StatelessWidget {
                                     : 9.h),
                             SvgPicture.asset(_controller.currentIndex.value == 2
                                     ? IconsConstatns.heartOrange
-                                    : IconsConstatns.favorite // Notification icon
+                                    : IconsConstatns
+                                        .favorite // Notification icon
 
                                 ),
                             SizedBox(height: 1.8.h),
@@ -194,9 +198,7 @@ class MainPage extends StatelessWidget {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () {
-                          
-                        },
+                        onTap: () {},
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -233,7 +235,6 @@ class MainPage extends StatelessWidget {
                           child: GestureDetector(
                             onTap: () {
                               _controller.changePage(0);
-
                             },
                             child: Container(
                               color: Colors.transparent, // Transparent tap area
@@ -243,7 +244,6 @@ class MainPage extends StatelessWidget {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
-                              
                               _controller.changePage(1);
                             },
                             child: Container(
@@ -275,14 +275,7 @@ class MainPage extends StatelessWidget {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
-                              showDialog(
-                                context: context,
-                                barrierColor: Colors.black
-                                    .withOpacity(0.5), // Dimming effect
-                                barrierDismissible:
-                                    true, // Close on background tap
-                                builder: (context) => OverlayDrawer(),
-                              );
+                              _scaffoldKey.currentState?.openDrawer();
                             },
                             child: Container(
                               color: Colors.transparent, // Transparent tap area

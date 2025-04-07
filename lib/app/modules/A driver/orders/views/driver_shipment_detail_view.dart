@@ -12,6 +12,7 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/services/url_launching_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
@@ -101,6 +102,125 @@ class DriverShipmentDetailView extends StatelessWidget {
                         SizedBox(
                           height: 6.sp,
                         ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.all(10.0),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Obx(() {
+                                    if (shipmentController.currentShipmentDetail.value!
+                                            .renter!.image !=
+                                        null) {
+                                      return ClipOval(
+                                        child: Container(
+                                          height: 60.r,
+                                          width: 60.r,
+                                          child: Image.network(
+                                            height: 60.h,
+                                            shipmentController.currentShipmentDetail.value!
+                                            .renter!.image!,
+                                            fit: BoxFit
+                                                .cover, // Ensure the image fits well within the CircleAvatar
+                                          ),
+                                        ),
+                                      );
+                                    } else {
+                                      return Container(
+                                        height: 60.r,
+                                        width: 60.r,
+                                        child: Image.asset(
+                                          height: 60.h,
+                                          ImagesConstants.driverFace,
+                                          fit: BoxFit
+                                              .cover, // Ensure the image fits well within the CircleAvatar
+                                        ),
+                                      );
+                                    }
+                                  }),
+                                  SizedBox(width: 12.w),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        width: 160.w,
+                                        child: Text(
+                                          shipmentController.currentShipmentDetail.value!
+                                            .renter!.name!,
+                                          style: TextStyle(
+                                            overflow: TextOverflow.ellipsis,
+                                            fontFamily:
+                                                FontsFamilyAssetsConstants
+                                                    .extraBold,
+                                            color: Colors.black,
+                                            fontSize: 20.sp,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ),
+                                      Row(
+                                        children: [
+                                          Text(
+                                            StringAssetsConstants.renterAccount,
+                                            style: TextStyle(
+                                              fontFamily:
+                                                  FontsFamilyAssetsConstants
+                                                      .bold,
+                                              color:
+                                                  Colors.black.withOpacity(0.7),
+                                              fontSize: 16.sp,
+                                            ),
+                                          ),
+
+                                        ],
+                                      ),
+                                     
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              child: Column(
+                                children: [
+                                  if (shipmentController.currentShipmentDetail.value!
+                                            .renter!.phone !=
+                                      null)
+                                    NormalButton(
+                                      iconHeight: 20.h,
+                                      icon: IconsConstatns.phoneCalling,
+                                      width: 118.w,
+                                      text: StringAssetsConstants.call,
+                                      onPressed: () {
+                                        launchPhoneApp(shipmentController.currentShipmentDetail.value!
+                                            .renter!.phone);
+                                      },
+                                      color1: Color.fromARGB(210, 73, 106, 177),
+                                      color2: Color.fromARGB(255, 23, 68, 141),
+                                      shadowColor:
+                                          Color.fromARGB(255, 16, 39, 87),
+                                    )
+                                  else
+                                    Container(),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 16.sp,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: FadedDivider(color: Colors.grey,),
+                        ),
+                        SizedBox(
+                          height: 16.sp,
+                        ),
                         ShipmentState != null
                             ? Padding(
                                 padding: const EdgeInsets.all(12.0).r,
@@ -117,8 +237,11 @@ class DriverShipmentDetailView extends StatelessWidget {
                                         onPressedNextStage: () {
                                           shipmentController.updateShipment(
                                               shipmentId, "shipped");
-                                          shipmentController
-                                              .fetchTripShipments(tripId);
+                                          Future.delayed(
+                                              Duration(milliseconds: 1600), () {
+                                            shipmentController
+                                                .fetchTripShipments(tripId);
+                                          });
                                         },
                                         stateActivatable:
                                             ShipmentState == "pending",
@@ -143,10 +266,9 @@ class DriverShipmentDetailView extends StatelessWidget {
                                         showAnimation:
                                             ShipmentState == "shipped",
                                         onPressedNextStage: () {
-                                          
                                           shipmentController.updateShipment(
                                               shipmentId, "delivered");
-                                              shipmentController
+                                          shipmentController
                                               .fetchTripShipments(tripId);
                                         },
                                         stateActivatable:
@@ -171,8 +293,7 @@ class DriverShipmentDetailView extends StatelessWidget {
                                         state: ShipmentState,
                                         showAnimation:
                                             ShipmentState == "delivered",
-                                        stateActivatable:
-                                            false,
+                                        stateActivatable: false,
                                         height: ShipmentState == "delivered"
                                             ? 66.h
                                             : 50.h,
@@ -195,7 +316,6 @@ class DriverShipmentDetailView extends StatelessWidget {
                         SizedBox(
                           height: 10.h,
                         ),
-                        
                       ],
                     ),
                   ),

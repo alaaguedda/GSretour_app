@@ -35,9 +35,9 @@ class RenterShipmentPendingOrderView extends StatelessWidget {
         PaginationModel<OrderModel>(data: []));
     orderController.fetchShipmentPendingIncomingOrder(shipmentId);
     orderController.currentPageShipmentPendingOutgoingOrder = 1;
-            orderController.fetchedShipmentPendingOutgoingOrderList(
-                PaginationModel<OrderModel>(data: []));
-            orderController.fetchShipmentPendingOutgoingOrder(shipmentId);
+    orderController.fetchedShipmentPendingOutgoingOrderList(
+        PaginationModel<OrderModel>(data: []));
+    orderController.fetchShipmentPendingOutgoingOrder(shipmentId);
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       body: RefreshIndicator(
@@ -258,12 +258,22 @@ class RenterShipmentPendingOrderView extends StatelessWidget {
                                 shipmentOrderData.orderId;
                             orderController.updateOrder(
                                 context, shipmentOrderData.orderId, "accepted");
+
+                                Future.delayed(Duration(milliseconds: 1600), () {
+                              orderController
+                                .fetchShipmentPendingIncomingOrder(shipmentId);
+                            });
+                            
                           },
                           onPressedReject: () {
                             orderController.selectedOrderId.value =
                                 shipmentOrderData.orderId;
                             orderController.updateOrder(
                                 context, shipmentOrderData.orderId, "rejected");
+                                Future.delayed(Duration(milliseconds: 1600), () {
+                              orderController
+                                .fetchShipmentPendingIncomingOrder(shipmentId);
+                            });
                           },
                         ),
                       );

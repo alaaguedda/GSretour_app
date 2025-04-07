@@ -118,6 +118,158 @@ class RenterTripDetailView extends StatelessWidget {
                         SizedBox(
                           height: 20.h,
                         ),
+                        Row(
+                          children: [
+                            placeHolderText(
+                                text: StringAssetsConstants.driverInformation,
+                                fontSize: 22.sp,
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold)
+                          ],
+                        ),
+                        SizedBox(
+                          height: 20.h,
+                        ),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.all(10.0),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Obx(() {
+                                    if (tripController.currentTripDetail.value!
+                                            .driver!.image !=
+                                        null) {
+                                      return ClipOval(
+                                        child: Container(
+                                          height: 60.r,
+                                          width: 60.r,
+                                          child: Image.network(
+                                            height: 60.h,
+                                            tripController.currentTripDetail
+                                                .value!.driver!.image!,
+                                            fit: BoxFit
+                                                .cover, // Ensure the image fits well within the CircleAvatar
+                                          ),
+                                        ),
+                                      );
+                                    } else {
+                                      return Container(
+                                        height: 60.r,
+                                        width: 60.r,
+                                        child: Image.asset(
+                                          height: 60.h,
+                                          ImagesConstants.driverFace,
+                                          fit: BoxFit
+                                              .cover, // Ensure the image fits well within the CircleAvatar
+                                        ),
+                                      );
+                                    }
+                                  }),
+                                  SizedBox(width: 12.w),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        width: 160.w,
+                                        child: Text(
+                                          tripController.currentTripDetail
+                                              .value!.driver!.name,
+                                          style: TextStyle(
+                                            overflow: TextOverflow.ellipsis,
+                                            fontFamily:
+                                                FontsFamilyAssetsConstants
+                                                    .extraBold,
+                                            color: Colors.black,
+                                            fontSize: 20.sp,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ),
+                                      // Row(
+                                      //   children: [
+                                      //     Text(
+                                      //       StringAssetsConstants.driverAccount,
+                                      //       style: TextStyle(
+                                      //         fontFamily:
+                                      //             FontsFamilyAssetsConstants
+                                      //                 .bold,
+                                      //         color:
+                                      //             Colors.black.withOpacity(0.7),
+                                      //         fontSize: 16.sp,
+                                      //       ),
+                                      //     ),
+
+                                      //   ],
+                                      // ),
+                                      Row(
+                                        children: List.generate(5, (index) {
+                                          double rating = tripController
+                                                  .currentTripDetail
+                                                  .value
+                                                  ?.driver
+                                                  ?.rating ??
+                                              0;
+                                          bool isFilled = rating >= index + 1;
+                                          return Icon(
+                                            isFilled
+                                                ? Icons.star
+                                                : Icons.star_border,
+                                            color: MainColors.primaryColor,
+                                            size: 32.sp,
+                                          );
+                                        }),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              child: Column(
+                                children: [
+                                  if (tripController.currentTripDetail.value!
+                                          .driver!.phone !=
+                                      null)
+                                    NormalButton(
+                                      iconHeight: 20.h,
+                                      icon: IconsConstatns.phoneCalling,
+                                      width: 118.w,
+                                      text: StringAssetsConstants.call,
+                                      onPressed: () {
+                                        launchPhoneApp(tripController
+                                            .currentTripDetail
+                                            .value!
+                                            .driver!
+                                            .phone);
+                                      },
+                                      color1: Color.fromARGB(210, 73, 106, 177),
+                                      color2: Color.fromARGB(255, 23, 68, 141),
+                                      shadowColor:
+                                          Color.fromARGB(255, 16, 39, 87),
+                                    )
+                                  else
+                                    Container(),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 12.h,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.all(12.0).r,
+                          child: FadedDivider(
+                            color: MainColors.dividerGrey,
+                            thickness: 1.2,
+                            width: 350.w,
+                          ),
+                        ),
                         TripState != null
                             ? Padding(
                                 padding: const EdgeInsets.all(12.0).r,
@@ -188,39 +340,7 @@ class RenterTripDetailView extends StatelessWidget {
                                 ),
                               )
                             : SizedBox(),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              child: Column(
-                                children: [
-                                  if (tripController.currentTripDetail.value!
-                                          .driver!.phone !=
-                                      null)
-                                    NormalButton(
-                                      iconHeight: 26.h,
-                                      icon: IconsConstatns.phoneCalling,
-                                      width: 200.w,
-                                      text: StringAssetsConstants.call,
-                                      onPressed: () {
-                                        launchPhoneApp(tripController
-                                            .currentTripDetail
-                                            .value!
-                                            .driver!
-                                            .phone);
-                                      },
-                                      color1: Color.fromARGB(210, 73, 106, 177),
-                                      color2: Color.fromARGB(255, 23, 68, 141),
-                                      shadowColor:
-                                          Color.fromARGB(255, 16, 39, 87),
-                                    )
-                                  else
-                                    Container(),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+
                         Row(
                           children: [
                             SizedBox(
@@ -426,64 +546,6 @@ class RenterTripDetailView extends StatelessWidget {
                                             FontsFamilyAssetsConstants.bold))
                               ],
                             ),
-                          ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.all(12.0).r,
-                          child: FadedDivider(
-                            color: MainColors.dividerGrey,
-                            thickness: 1.2,
-                            width: 350.w,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              placeHolderText(
-                                  text: StringAssetsConstants.rateTheDriver,
-                                  fontSize: 20.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold),
-                              GestureDetector(
-                                onTap: () {
-                                  print(
-                                      'this is the trip status ${tripController.currentTripDetail.value!.status}');
-                                },
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(18.r),
-                                      color: MainColors.primaryColor),
-                                  child: Padding(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 8.w, vertical: 4.h),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          child: Icon(
-                                            Icons.star,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                        Container(
-                                          child: placeHolderText(
-                                            color: Colors.white,
-                                            text:
-                                                '${tripController.currentTripDetail.value!.driver!.rating?.toStringAsFixed(2) ?? StringAssetsConstants.NoRatings}',
-                                            fontSize: 28.sp,
-                                            fontFamily:
-                                                FontsFamilyAssetsConstants
-                                                    .extraBold,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              )
-                            ],
                           ),
                         ),
 

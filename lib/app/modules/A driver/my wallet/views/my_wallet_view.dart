@@ -84,7 +84,8 @@ class MyWalletView extends StatelessWidget {
             child: Obx(() {
               return MyWalletComponent(
                 title1: StringAssetsConstants.yourCurrentBalance,
-                price1: '${walletController.walletData.value.balance ?? 0}',
+                price1: '${(walletController.walletData.value.balance ?? 0).toInt()}'
+,
                 title2: StringAssetsConstants.adminstrationTax,
                 price2: '\$20.00', // You can also make this dynamic later
                 buttonText: StringAssetsConstants.addFunds,
@@ -275,7 +276,10 @@ class MyWalletView extends StatelessWidget {
                             child: BillComponent(
                               invoiceData: invoicesData,
                               onPressedPay: () {
+                                walletController.amountToPay.value = invoicesData.taxAmount;
+                                walletController.invoiceId.value = invoicesData.id;
                                 walletController.wantToPayInvoice.value = true;
+                                walletController.wantToDeposit.value = false;
                                 Get.to(PaymentMethodsView());
                               },
                             ),

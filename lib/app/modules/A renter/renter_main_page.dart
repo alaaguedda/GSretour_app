@@ -27,20 +27,23 @@ import 'package:raynaa_app/app/modules/A%20driver/main_page_controller.dart';
 
 class RenterMainPage extends StatelessWidget {
   final BottomNavController _controller = Get.put(BottomNavController());
-  final UserController userController =
-      Get.find<UserController>();
+  final UserController userController = Get.find<UserController>();
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   final List<Widget> _pages = [
     RenterHomePageView(),
     RenterPendingShipmentView(),
     RenterBookmarkView(),
     RenterNotificationView(),
+    SizedBox(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
       return Scaffold(
+        key: _scaffoldKey,
+        drawer: RenterOverlayDrawer(), 
         resizeToAvoidBottomInset:
             false, // Prevent the bottom nav from moving up when the keyboard appears
         body: _pages[_controller
@@ -66,13 +69,15 @@ class RenterMainPage extends StatelessWidget {
               child: Stack(
                 children: [
                   Row(
-                    
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: <Widget>[
                       _buildNavBarItem(0, IconsConstatns.homeOrange,
                           IconsConstatns.home, StringAssetsConstants.main),
-                      _buildNavBarItem(1, IconsConstatns.orderOrange,
-                          IconsConstatns.orders, StringAssetsConstants.shipments),
+                      _buildNavBarItem(
+                          1,
+                          IconsConstatns.orderOrange,
+                          IconsConstatns.orders,
+                          StringAssetsConstants.shipments),
                       _buildNavBarItem(
                           2,
                           IconsConstatns.heartOrange,
@@ -135,14 +140,8 @@ class RenterMainPage extends StatelessWidget {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
-                              showDialog(
-                                context: context,
-                                barrierColor: Colors.black
-                                    .withOpacity(0.5), // Dimming effect
-                                barrierDismissible:
-                                    true, // Close on background tap
-                                builder: (context) => RenterOverlayDrawer(),
-                              );
+                                                           _scaffoldKey.currentState?.openDrawer();
+
                             },
                             child: Container(
                               color: Colors.transparent, // Transparent tap area
@@ -177,16 +176,19 @@ class RenterMainPage extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(height: 4.h), // Fixed spacing above icons
-            SvgPicture.asset(isActive ? activeIcon : inactiveIcon,),
+            SvgPicture.asset(
+              isActive ? activeIcon : inactiveIcon,
+            ),
             SizedBox(height: 1.8.h),
             if (label.isNotEmpty)
-            isActive ?
-              placeHolderText(
-                color:  MainColors.primaryColor,
-                text: label,
-                fontSize: 14.sp,
-                fontFamily: FontsFamilyAssetsConstants.extraBold,
-              ):Container(),
+              isActive
+                  ? placeHolderText(
+                      color: MainColors.primaryColor,
+                      text: label,
+                      fontSize: 14.sp,
+                      fontFamily: FontsFamilyAssetsConstants.extraBold,
+                    )
+                  : Container(),
           ],
         ),
       ),

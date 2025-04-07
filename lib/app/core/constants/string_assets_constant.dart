@@ -2,32 +2,52 @@ import 'package:get/get.dart';
 
 class StringAssetsConstants {
 
-static String get thisOrderAlreadyCreated => "thisOrderAlreadyCreated".tr;
-static String get areYouSureYouWantToSignOut => "areYouSureYouWantToSignOut".tr;
-static String get CanNotChooseACompletedTrip => "CanNotChooseACompletedTrip".tr;
-static String get couldNotcalculatePriceTryAgain => "couldNotcalculatePriceTryAgain".tr;
-static String get priceNotValid => "priceNotValid".tr;
-static String get privacyPolicy => "privacyPolicy".tr;
-static String get follow => "follow".tr;
-static String get moneyAmount => "moneyAmount".tr;
-static String get kg => "kg".tr;
-static String get km => "km".tr;
-static String get account => "account".tr;
-static String get failed => "failed".tr;
-static String get Activities => "Activities".tr;
-static String get FinancialActivity => "FinancialActivity".tr;
-static String get AllTransactions => "AllTransactions".tr;
-static String get accountState => "accountState".tr;
-static String get inActive => "inActive".tr;
-static String get active => "active".tr;
-static String get pending => "pending".tr;
-static String get NoRatings => "NoRatings".tr;
-static String get paid => "paid".tr;
-static String get unpayable => "unpayable".tr;
-static String get notPaid => "notPaid".tr;
-static String get youHaveToWriteANote => "youHaveToWriteANote".tr;
-static String get youHaveToAddRating => "youHaveToAddRating".tr;
-static String get thisFeatureDoesNotWorkForNow => "thisFeatureDoesNotWorkForNow".tr;
+  
+  static String get thisOrderAlreadyCreated => "thisOrderAlreadyCreated".tr;
+  static String get areYouSureYouWantToSignOut =>
+      "areYouSureYouWantToSignOut".tr;
+  static String get CanNotChooseACompletedTrip =>
+      "CanNotChooseACompletedTrip".tr;
+  static String get couldNotcalculatePriceTryAgain =>
+      "couldNotcalculatePriceTryAgain".tr;
+  static String get walletBalanceNotEnough => "walletBalanceNotEnough".tr;
+  static String get walletDataNotAvailable => "walletDataNotAvailable".tr;
+  static String get confirmStartLocation => "confirmStartLocation".tr;
+  static String get confirmEndLocation => "confirmEndLocation".tr;
+  static String get chooseVehicalType => "chooseVehicalType".tr;
+  static String get chooseVehicalModel => "chooseVehicalModel".tr;
+  static String get tripShipments => "tripShipments".tr;
+  static String get driverInformation => "driverInformation".tr;
+  static String get pleaseSelectEndLocation => "pleaseSelectEndLocation".tr;
+  static String get pleaseSelectStartLocation => "pleaseSelectStartLocation".tr;
+  static String get renterAccount => "renterAccount".tr;
+  static String get driverAccount => "driverAccount".tr;
+  static String get priceNotValid => "priceNotValid".tr;
+  static String get privacyPolicy => "privacyPolicy".tr;
+  static String get follow => "follow".tr;
+  static String get moneyAmount => "moneyAmount".tr;
+  static String get kg => "kg".tr;
+  static String get km => "km".tr;
+  static String get version => "version".tr;
+  static String get account => "account".tr;
+  static String get failed => "failed".tr;
+  static String get Activities => "Activities".tr;
+  static String get FinancialActivity => "FinancialActivity".tr;
+  static String get AllTransactions => "AllTransactions".tr;
+  static String get accountState => "accountState".tr;
+  static String get inActive => "inActive".tr;
+  static String get active => "active".tr;
+  static String get pending => "pending".tr;
+  static String get NoRatings => "NoRatings".tr;
+  static String get paid => "paid".tr;
+  static String get unpayable => "unpayable".tr;
+  static String get notPaid => "notPaid".tr;
+  static String get youHaveToWriteANote => "youHaveToWriteANote".tr;
+  static String get youHaveToAddRating => "youHaveToAddRating".tr;
+  static String get thisFeatureDoesNotWorkForNow =>
+      "thisFeatureDoesNotWorkForNow".tr;
+
+
 
   ////////////
   static String get shipmentUpdatedSuccessfully =>
@@ -41,7 +61,8 @@ static String get thisFeatureDoesNotWorkForNow => "thisFeatureDoesNotWorkForNow"
       "noInvoicesWerePublishedYet".tr;
   static String get LocationPermissionIsRequiredOpenSettings =>
       "LocationPermissionIsRequiredOpenSettings".tr;
-  static String get YouCanPayByTheEndOfTheMonth => "YouCanPayByTheEndOfTheMonth".tr;
+  static String get YouCanPayByTheEndOfTheMonth =>
+      "YouCanPayByTheEndOfTheMonth".tr;
   static String get settings => "settings".tr;
   static String get serverError => "serverError".tr;
   static String get internetError => "internetError".tr;

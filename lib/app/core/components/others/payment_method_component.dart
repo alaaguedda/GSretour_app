@@ -7,9 +7,12 @@ import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/baridy_mob_sheet.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/ccp_sheet.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/golden_card_sheet.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/wallet_amount_sheet.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
 
 class PaymentMethodController extends GetxController {
+  
+  final WalletController walletController = Get.put(WalletController());
   var selectedIndex = (-1).obs;
 
   void selectMethod(int index) {
@@ -18,6 +21,7 @@ class PaymentMethodController extends GetxController {
 }
 
 class PaymentMethodComponent extends StatelessWidget {
+
   final WalletController walletController = Get.put(WalletController());
 
   final int index;
@@ -66,26 +70,46 @@ class PaymentMethodComponent extends StatelessWidget {
     );
   }
 
+  void showWalletAmountSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) {
+        return WalletAmountSheet();
+      },
+    );
+  }
+
   Widget build(BuildContext context) {
     return Obx(() {
       final isSelected = controller.selectedIndex.value == index;
 
       return GestureDetector(
         onTap: () {
+          walletController.AmountFromAccount.value = null;
+          walletController.RechargeAmount.value = null;
+          walletController.baridiMobReceipt.value = null;
+          walletController.CIBreceipt.value = null;
+
           controller.selectMethod(index);
 
           if (index == 0) {
             walletController.paymentMethod.value = "baridi";
             showBaridyMobsheet(context);
           } else if (index == 1) {
-            walletController.paymentMethod.value = "chargily";
+            walletController.paymentMethod.value = "golden_card";
 
             showGolderCardSheet(context);
           } else if (index == 2) {
             walletController.paymentMethod.value = "ccp";
 
             // Do something else for index 2
-           showCcpSheet(context);
+            showCcpSheet(context);
+          } else if (index == 3 &&
+              (walletController.wantToPayInvoice.value ?? false)) {
+            walletController.paymentMethod.value = "wallet";
+            showWalletAmountSheet(context);
           }
         },
         child: Container(

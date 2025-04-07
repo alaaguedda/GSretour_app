@@ -511,42 +511,30 @@ class TripDetailView extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               placeHolderText(
-                                  text: StringAssetsConstants.rateTheDriver,
-                                  fontSize: 20.sp,
-                                  fontFamily: FontsFamilyAssetsConstants.bold),
-                              Container(
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(18.r),
-                                    color: MainColors.primaryColor),
-                                child: Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 8.w, vertical: 4.h),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        child: Icon(
-                                          Icons.star,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                      Container(
-                                        child: placeHolderText(
-                                          color: Colors.white,
-                                          text:
-                                              '${tripController.currentTripDetail.value!.driver!.rating?.toStringAsFixed(2) ?? StringAssetsConstants.NoRatings}',
-                                          fontSize: 28.sp,
-                                          fontFamily: FontsFamilyAssetsConstants
-                                              .extraBold,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              )
+                                text: StringAssetsConstants.rateTheDriver,
+                                fontSize: 20.sp,
+                                fontFamily: FontsFamilyAssetsConstants.bold,
+                              ),
+                              Row(
+                                children: List.generate(5, (index) {
+                                  double rating = tripController
+                                          .currentTripDetail
+                                          .value
+                                          ?.driver
+                                          ?.rating ??
+                                      0;
+                                  bool isFilled = rating >= index + 1;
+                                  return Icon(
+                                    isFilled ? Icons.star : Icons.star_border,
+                                    color: MainColors.primaryColor,
+                                    size: 32.sp,
+                                  );
+                                }),
+                              ),
                             ],
                           ),
                         ),
+
                         SizedBox(
                           height: 50.h,
                         )

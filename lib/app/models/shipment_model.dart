@@ -28,6 +28,7 @@ class ShipmentModel {
   final int shipmentTypeId;
   final String status;
   final TripModel? trip;
+  final RenterModel? renter;
   final DateTime createdAt; // New field
 
   ShipmentModel({
@@ -55,6 +56,7 @@ class ShipmentModel {
     required this.shipmentTypeId,
     required this.status,
     required this.trip,
+    this.renter,
     required this.createdAt, // New field
   })  : shippingDateOnly = DateFormat('yyyy-MM-dd').format(shippingDate),
         shippingTimeOnly = DateFormat('HH:mm:ss').format(shippingDate);
@@ -106,6 +108,7 @@ class ShipmentModel {
       shipmentTypeId: json['shipment_type_id'] ?? 0,
       status: json['status'] ?? '',
       trip: json['trip'] != null ? TripModel.fromJson(json['trip']) : null,
+      renter: json['renter'] != null ? RenterModel.fromJson(json['renter']) : null,
 
       createdAt: parseDate(json['created_at']), // New field
     );
@@ -142,6 +145,43 @@ class ShipmentModel {
   String get formattedDate => DateFormat('yyyy-MM-dd').format(shippingDate);
   String get formattedTime => DateFormat('HH:mm:ss').format(shippingDate);
 }
+
+
+
+class RenterModel {
+  final int id;
+  final String? name;
+  final String? phone;
+  final String? image;
+
+  RenterModel({
+    required this.id,
+    this.name,
+    this.phone,
+    this.image,
+  });
+
+  // Factory constructor to create a Renter from JSON
+  factory RenterModel.fromJson(Map<String, dynamic> json) {
+    return RenterModel(
+      id: json['id'] ?? -1, // Default to 0 if 'id' is null
+      name: json['name'] ?? null, // 'name' can be null
+      phone: json['phone'] ?? null, // 'phone' can be null
+      image: json['image'] ?? null, // 'image' can be null
+    );
+  }
+
+  // Method to convert Renter to JSON
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'phone': phone,
+      'image': image,
+    };
+  }
+}
+
 
 class ShipmentTypeModel {
   final int id;

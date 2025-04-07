@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
@@ -13,12 +14,13 @@ import 'package:raynaa_app/app/models/shipment_model.dart';
 
 class TripShipmentComponent extends StatelessWidget {
   final ShipmentModel shipmentData;
-  
+  final VoidCallback onPressedDetail;
 
   // Constructor with named parameters and default values
-   TripShipmentComponent({
+  TripShipmentComponent({
     Key? key,
     required this.shipmentData,
+    required this.onPressedDetail,
   }) : super(key: key);
 
   // Method to get state color
@@ -89,7 +91,7 @@ class TripShipmentComponent extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: Container(
         width: 380.w,
-        height: 390.h,
+        height: 460.h,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(32.0.r),
           color: Color.fromARGB(255, 255, 255, 255),
@@ -157,7 +159,9 @@ class TripShipmentComponent extends StatelessWidget {
                           child: Container(
                             width: 2.w,
                             height: 15.h,
-                            color: shipmentData.status == 5 ? Colors.black : Colors.white,
+                            color: shipmentData.status == 5
+                                ? Colors.black
+                                : Colors.white,
                           ),
                         ),
                         // End Location
@@ -459,6 +463,18 @@ class TripShipmentComponent extends StatelessWidget {
                                   fontFamily: FontsFamilyAssetsConstants.bold)),
                         ],
                       ),
+                      SizedBox(
+                        height: 8.h,
+                      ),
+                      NormalButton(
+                        height: 66.h,
+                         color1: Color.fromARGB(255, 222, 222, 222),
+                                color2:
+                                    const Color.fromARGB(255, 192, 192, 192),
+                                shadowColor: Color.fromARGB(255, 148, 148, 148),
+                        width: 200.w,
+                          text: StringAssetsConstants.shipmentDetails,
+                          onPressed: onPressedDetail)
                     ],
                   ),
                 ),

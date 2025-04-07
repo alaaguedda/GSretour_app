@@ -43,12 +43,19 @@ class SubcategoryComponent extends StatelessWidget {
                 flex: 7, // 70% of the container's height
                 child: BoomAnimation(
                   child: subCategory.image != null
-                      ? Image.network(
-                          subCategory.image!,
-                          width: 160.h,
-                          height: 160.h,
-                          fit: BoxFit.cover,
-                        )
+    ? subCategory.image!.toLowerCase().endsWith('.svg')
+        ? SvgPicture.network(
+            subCategory.image!,
+            width: 160.h,
+            height: 160.h,
+            fit: BoxFit.cover,
+          )
+        : Image.network(
+            subCategory.image!,
+            width: 160.h,
+            height: 160.h,
+            fit: BoxFit.cover,
+          )
                       : Container(
                           height: 150.h,
                           width: 150.w,

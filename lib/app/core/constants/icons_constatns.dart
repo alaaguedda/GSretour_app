@@ -1,5 +1,6 @@
 class IconsConstatns {
   
+  static String privacyPolicy= 'assets/icons/stickynote.svg';
   static String home = 'assets/icons/home.svg';
   static String about = 'assets/icons/about.svg';
   static String addFilled = 'assets/icons/add_fill.svg';

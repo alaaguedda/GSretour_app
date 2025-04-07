@@ -88,7 +88,7 @@ class RenterTruckTypeView extends GetView<RenterHomePageController> {
                         icon: Icon(Icons.arrow_back_ios)),
                   ),
                   placeHolderText(
-                      text: StringAssetsConstants.chooseTransportationType,
+                      text: StringAssetsConstants.chooseVehicalModel,
                       fontSize: 32.sp,
                       fontFamily: FontsFamilyAssetsConstants.extraBold),
                   SizedBox(

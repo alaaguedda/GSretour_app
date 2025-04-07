@@ -66,8 +66,7 @@ class NotificationCompoenent extends StatelessWidget {
         case 4:
           if (notificationData.metadata.containsKey('trip_id')) {
             tripId =
-                int.tryParse(notificationData.metadata['trip_id'].toString()) ??
-                    0;
+                notificationData.metadata['trip_id'];
             if (notificationData.metadata['status'] == "rejected") {
               Get.to(() => TripPendingOrderView(tripId: tripId!));
             } else if (notificationData.metadata['status'] == "accepted") {

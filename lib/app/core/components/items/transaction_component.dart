@@ -25,7 +25,7 @@ class TransactionComponent extends StatelessWidget {
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
           border: Border.all(width: 0.5.w, color: MainColors.blackColor),
-          color: Color.fromRGBO(242, 242, 242, 1),
+          color: const Color(0xFFF6F6F6),
           borderRadius: BorderRadius.circular(30.r),
           boxShadow: [
             BoxShadow(
@@ -135,7 +135,7 @@ class TransactionComponent extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  transactionData.taxAmount.toString(),
+                  '${transactionData.taxAmount.toString() + ' '+ StringAssetsConstants.DA + ' - '}',
                   style: TextStyle(
                     color: Color(0xFFD70B0B),
                     fontSize: 22.sp,
@@ -159,7 +159,7 @@ class TransactionComponent extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  transactionData.totalAmount.toString(),
+                 '${transactionData.totalAmount.toString() + ' '+ StringAssetsConstants.DA + '    '}',
                   style: TextStyle(
                     color: Colors.green,
                     fontSize: 20.sp,

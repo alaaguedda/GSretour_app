@@ -25,6 +25,8 @@ class BaridyMobSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool wantToPayInvoice = walletController.wantToPayInvoice.value ?? false ;
+    bool wantToDeposit= walletController.wantToDeposit.value ?? false ;
     return Container(
       height: 680.h,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -124,6 +126,7 @@ class BaridyMobSheet extends StatelessWidget {
             SizedBox(height: 8.h),
 
             // Numeric Text Field
+            
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w),
               decoration: BoxDecoration(
@@ -142,16 +145,18 @@ class BaridyMobSheet extends StatelessWidget {
               ),
             ),
             SizedBox(height: 32.h),
+            wantToDeposit ?
             Text(
               StringAssetsConstants.enterMoneyAmount,
               style: TextStyle(
                   fontSize: 16.sp,
                   color: Colors.black,
                   fontFamily: FontsFamilyAssetsConstants.bold),
-            ),
+            ): SizedBox(),
             SizedBox(height: 8.h),
 
             // Numeric Text Field
+            wantToDeposit ?
             Container(
               padding: EdgeInsets.symmetric(horizontal: 12.w),
               decoration: BoxDecoration(
@@ -168,7 +173,7 @@ class BaridyMobSheet extends StatelessWidget {
                   border: InputBorder.none,
                 ),
               ),
-            ),
+            ):SizedBox(),
             SizedBox(height: 22.h,),
             // Text Below Numeric Field
             Text(
@@ -192,7 +197,7 @@ class BaridyMobSheet extends StatelessWidget {
               height: 80.h,
             ),
             Obx(() {
-              if (walletController.onLoadingWalletdeposit.value || walletController.onLoadingWalletPayInvoice.value) {
+              if (walletController.onLoadingWalletdeposit.value || walletController.onLoadingPayInvoice.value) {
                 return WaitAnimation();
               } else {
                 return PrimaryButton(

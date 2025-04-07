@@ -407,7 +407,8 @@ class ShipmentNoTripComponent extends StatelessWidget {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(shipmentData.weight.toString(),
+                            child: Text(
+                                '${shipmentData.weight.toString() + ' ' + StringAssetsConstants.kg}',
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontFamily:
@@ -458,7 +459,9 @@ class ShipmentNoTripComponent extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: 16.h,),
+                      SizedBox(
+                        height: 16.h,
+                      ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [

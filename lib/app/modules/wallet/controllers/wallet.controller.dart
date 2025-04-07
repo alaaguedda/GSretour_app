@@ -16,7 +16,6 @@ import 'package:raynaa_app/app/modules/wallet/models/wallet_transaction_model.da
 
 class WalletController extends GetxController {
   var wantToDeposit = RxnBool();
-  var invoiceId = RxnInt();
   var wantToPayInvoice = RxnBool();
 
   Future<void> removeBaridiMobReceipt() async {
@@ -170,110 +169,116 @@ class WalletController extends GetxController {
 
 /////////////////////////// FETCH FINANCIAL ACTIVITIES ///////////////////////
 
-var currentPageFinancialActivities = 1;
-RxBool onLoadingFinancialActivities = false.obs;
-ScrollController financialActivitiesScrollController = ScrollController();
+  var currentPageFinancialActivities = 1;
+  RxBool onLoadingFinancialActivities = false.obs;
+  ScrollController financialActivitiesScrollController = ScrollController();
 
-void financialActivitiesScroll() {
-  financialActivitiesScrollController.addListener(() {
-    double maxScroll = financialActivitiesScrollController.position.maxScrollExtent;
-    if (financialActivitiesScrollController.offset > maxScroll * 0.99) {
-      if (!onLoadingFinancialActivities()) {
-        if (currentPageFinancialActivities <
-            (fetchedFinancialActivitiesList()?.meta?.lastPage ?? 0)) {
-          print('this is current page: $currentPageFinancialActivities');
-          print(
-              'this is meta lastPage: ${fetchedFinancialActivitiesList()?.meta?.lastPage}');
-          currentPageFinancialActivities++;
-          fetchFinancialActivities();
+  void financialActivitiesScroll() {
+    financialActivitiesScrollController.addListener(() {
+      double maxScroll =
+          financialActivitiesScrollController.position.maxScrollExtent;
+      if (financialActivitiesScrollController.offset > maxScroll * 0.95) {
+        if (!onLoadingFinancialActivities()) {
+          if (currentPageFinancialActivities <
+              (fetchedFinancialActivitiesList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageFinancialActivities');
+            print(
+                'this is meta lastPage: ${fetchedFinancialActivitiesList()?.meta?.lastPage}');
+            currentPageFinancialActivities++;
+            fetchFinancialActivities();
+          }
         }
       }
-    }
-  });
-}
+    });
+  }
 
-Rx<PaginationModel<FinancialActivityModel >?> fetchedFinancialActivitiesList =
-    PaginationModel<FinancialActivityModel>().obs;
+  Rx<PaginationModel<FinancialActivityModel>?> fetchedFinancialActivitiesList =
+      PaginationModel<FinancialActivityModel>().obs;
 
-Future<void> fetchFinancialActivities() async {
-  print(
-      'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading Financial Activities :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+  Future<void> fetchFinancialActivities() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading Financial Activities :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
 
-  await WalletProvider()
-      .fetchFinancialActivities(
-    page: currentPageFinancialActivities,
-    onLoading: () => onLoadingFinancialActivities(true),
-    onFinal: () => onLoadingFinancialActivities(false),
-  )
-      .then((financialActivities) {
-    if (financialActivities != null) {
-      if (currentPageFinancialActivities == 1) {
-        fetchedFinancialActivitiesList(financialActivities);
-        print('api Financial Activities are fetched');
+    await WalletProvider()
+        .fetchFinancialActivities(
+      page: currentPageFinancialActivities,
+      onLoading: () => onLoadingFinancialActivities(true),
+      onFinal: () => onLoadingFinancialActivities(false),
+    )
+        .then((financialActivities) {
+      if (financialActivities != null) {
+        if (currentPageFinancialActivities == 1) {
+          fetchedFinancialActivitiesList(financialActivities);
+          print('api Financial Activities are fetched');
+        } else {
+          fetchedFinancialActivitiesList()
+              ?.data
+              ?.addAll(financialActivities.data ?? []);
+          fetchedFinancialActivitiesList.refresh();
+        }
       } else {
-        fetchedFinancialActivitiesList()?.data?.addAll(financialActivities.data ?? []);
-        fetchedFinancialActivitiesList.refresh();
+        print('api no Financial Activities found');
       }
-    } else {
-      print('api no Financial Activities found');
-    }
-  });
-}
-
+    });
+  }
 
 ///////////////////////////// FETCH INVOICE TRANSACTION ////////////////////////////////////
 
-var currentPageInvoiceTransaction = 1;
-RxBool onLoadingInvoiceTransaction = false.obs;
-ScrollController invoiceTransactionScrollController = ScrollController();
+  var currentPageInvoiceTransaction = 1;
+  RxBool onLoadingInvoiceTransaction = false.obs;
+  ScrollController invoiceTransactionScrollController = ScrollController();
 
-void invoiceTransactionScroll() {
-  invoiceTransactionScrollController.addListener(() {
-    double maxScroll = invoiceTransactionScrollController.position.maxScrollExtent;
-    if (invoiceTransactionScrollController.offset > maxScroll * 0.99) {
-      if (!onLoadingInvoiceTransaction()) {
-        if (currentPageInvoiceTransaction <
-            (fetchedInvoiceTransactionList()?.meta?.lastPage ?? 0)) {
-          print('this is current page: $currentPageInvoiceTransaction');
-          print(
-              'this is meta lastPage: ${fetchedInvoiceTransactionList()?.meta?.lastPage}');
-          currentPageInvoiceTransaction++;
-          fetchInvoiceTransactions(invoiceId.value!);
+  void invoiceTransactionScroll() {
+    invoiceTransactionScrollController.addListener(() {
+      double maxScroll =
+          invoiceTransactionScrollController.position.maxScrollExtent;
+      if (invoiceTransactionScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingInvoiceTransaction()) {
+          if (currentPageInvoiceTransaction <
+              (fetchedInvoiceTransactionList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageInvoiceTransaction');
+            print(
+                'this is meta lastPage: ${fetchedInvoiceTransactionList()?.meta?.lastPage}');
+            currentPageInvoiceTransaction++;
+            fetchInvoiceTransactions(invoiceId.value!);
+          }
         }
       }
-    }
-  });
-}
+    });
+  }
 
-Rx<PaginationModel<WalletTransactionModel>?> fetchedInvoiceTransactionList =
-    PaginationModel<WalletTransactionModel>().obs;
+  Rx<PaginationModel<WalletTransactionModel>?> fetchedInvoiceTransactionList =
+      PaginationModel<WalletTransactionModel>().obs;
 
-Future<void> fetchInvoiceTransactions(int invoiceId) async {
-  print(
-      'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading InvoiceTransactions :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+  Future<void> fetchInvoiceTransactions(int invoiceId) async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading InvoiceTransactions :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
 
-  await WalletProvider()
-      .fetchInvoiceTransactionList(
-        invoiceId: invoiceId,
-    page: currentPageInvoiceTransaction,
-    onLoading: () => onLoadingInvoiceTransaction(true),
-    onFinal: () => onLoadingInvoiceTransaction(false),
-  )
-      .then((invoiceTransaction) {
-    if (invoiceTransaction != null) {
-      if (currentPageInvoiceTransaction == 1) {
-        fetchedInvoiceTransactionList(invoiceTransaction);
-        print('api InvoiceTransactions are fetched');
+    await WalletProvider()
+        .fetchInvoiceTransactionList(
+      invoiceId: invoiceId,
+      page: currentPageInvoiceTransaction,
+      onLoading: () => onLoadingInvoiceTransaction(true),
+      onFinal: () => onLoadingInvoiceTransaction(false),
+    )
+        .then((invoiceTransaction) {
+      if (invoiceTransaction != null) {
+        if (currentPageInvoiceTransaction == 1) {
+          fetchedInvoiceTransactionList(invoiceTransaction);
+          print('api InvoiceTransactions are fetched');
+        } else {
+          fetchedInvoiceTransactionList()
+              ?.data
+              ?.addAll(invoiceTransaction.data ?? []);
+          fetchedInvoiceTransactionList.refresh();
+        }
       } else {
-        fetchedInvoiceTransactionList()?.data?.addAll(invoiceTransaction.data ?? []);
-        fetchedInvoiceTransactionList.refresh();
+        print('api no InvoiceTransactions found');
       }
-    } else {
-      print('api no InvoiceTransactions found');
-    }
-  });
-}
-///
+    });
+  }
+
+  ///
 ////////////////////////////  WALLET DEPOSIT ///////////////////////////////////
   var paymentMethod = RxnString();
   var RechargeAmount = RxnString();
@@ -287,7 +292,7 @@ Future<void> fetchInvoiceTransactions(int invoiceId) async {
         .walletDeposit(
       amount: RechargeAmount.value,
       paymentMethod: paymentMethod.value,
-      receipt: baridiMobReceipt.value,
+      receipt: (paymentMethod.value == "ccp" || paymentMethod.value == "golden_card") ?CIBreceipt.value : baridiMobReceipt.value,
       account: AmountFromAccount.value,
       onLoading: () => onLoadingWalletdeposit(true),
       onFinal: () => onLoadingWalletdeposit(false),
@@ -299,8 +304,8 @@ Future<void> fetchInvoiceTransactions(int invoiceId) async {
         paymentMethod.value = null;
         AmountFromAccount.value = null;
         Future.delayed(Duration(milliseconds: 1600), () {
-        Get.back(); // Closes the bottom sheet
-      });
+          Get.back(); // Closes the bottom sheet
+        });
         // here we close the
       } else {
         Get.back();
@@ -309,22 +314,55 @@ Future<void> fetchInvoiceTransactions(int invoiceId) async {
   }
 
 ////////////////////////////// PAY INVOICE /////////////////////////
-
-  RxBool onLoadingWalletPayInvoice = false.obs;
+  var amountToPay = RxnDouble();
+  RxBool onLoadingPayInvoice = false.obs;
+  var invoiceId = RxnInt();
   Future<void> payInvoice(BuildContext context) async {
     payFromBaridiMobState(RxStatus.loading());
     await WalletProvider()
         .payInvoice(
-      amount: RechargeAmount.value!,
+      invoiceId: invoiceId.value,
       paymentMethod: paymentMethod.value!,
       receipt: baridiMobReceipt.value!,
       account: AmountFromAccount.value!,
-      onLoading: () => onLoadingWalletdeposit(true),
-      onFinal: () => onLoadingWalletdeposit(false),
+      onLoading: () => onLoadingPayInvoice(true),
+      onFinal: () => onLoadingPayInvoice(false),
     )
         .then((value) {
       if (value) {
         SuccessSheet.show(context);
+         Future.delayed(Duration(milliseconds: 1600), () {
+          fetchInvoices();
+          Get.back();
+        });
+        RechargeAmount.value = null;
+        paymentMethod.value = null;
+        AmountFromAccount.value = null;
+      } else {
+        Get.back();
+      }
+    });
+  }
+
+  ///////////////// PAY INVOICE FROM WALLET /////////////////
+
+  Future<void> payInvoiceFromWallet(BuildContext context) async {
+    payFromBaridiMobState(RxStatus.loading());
+    await WalletProvider()
+        .payInvoiceFromWallet(
+      invoiceId: invoiceId.value,
+      paymentMethod: paymentMethod.value!,
+      onLoading: () => onLoadingPayInvoice(true),
+      onFinal: () => onLoadingPayInvoice(false),
+    )
+        .then((value) {
+      if (value) {
+        SuccessSheet.show(context);
+        Future.delayed(Duration(milliseconds: 1600), () {
+          fetchInvoices();
+          Get.back();
+        });
+
         RechargeAmount.value = null;
         paymentMethod.value = null;
         AmountFromAccount.value = null;
@@ -356,6 +394,8 @@ Future<void> fetchInvoiceTransactions(int invoiceId) async {
 
   @override
   void onInit() {
+    financialActivitiesScroll();
+    transactionScroll();
     // getAllWalletTransaction();
     // fetchWalletBalance();
     // getAccountNumber();
@@ -397,6 +437,13 @@ Future<void> fetchInvoiceTransactions(int invoiceId) async {
           .show();
       return;
     }
+     if ((paymentMethod.value == "ccp" || paymentMethod.value == "golden_card" ) && CIBreceipt.value == null) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.pleaseSelectAReciept)
+          .show();
+      return;
+    }
     if ((RechargeAmount.value == null || RechargeAmount.value!.isEmpty)) {
       SnackBarCustom(
               title: StringAssetsConstants.inputError,
@@ -411,10 +458,75 @@ Future<void> fetchInvoiceTransactions(int invoiceId) async {
           .show();
       return;
     }
-    if (wantToDeposit.value!) {
-      walletDeposit(context);
-    } else if (wantToPayInvoice.value!) {
-      payInvoice(context);
+    walletDeposit(context);
+  }
+
+  void payInvoiceCheck(BuildContext context) {
+    if (paymentMethod.value == "wallet") {
+      // Check if walletData.value and balance are not null
+      if (walletData.value != null &&
+          walletData.value.balance != null &&
+          amountToPay.value != null) {
+        // If the balance is less than the amount to pay, show error
+        if (amountToPay.value! >= walletData.value.balance!.toDouble()) {
+          SnackBarCustom(
+            title: StringAssetsConstants.error,
+            message: StringAssetsConstants.walletBalanceNotEnough,
+          ).show();
+          return;
+        }
+        // Proceed with payment if conditions are met
+        payInvoiceFromWallet(context);
+        return;
+      } else {
+        // Handle the case where walletData or balance is null
+        SnackBarCustom(
+          title: StringAssetsConstants.error,
+          message: StringAssetsConstants.walletDataNotAvailable,
+        ).show();
+        return;
+      }
     }
+
+    // Validate each field and return early if any are null or empty
+    if (paymentMethod.value == null || paymentMethod.value!.isEmpty) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.pleaseSelectAPaymentMethod)
+          .show();
+      return;
+    }
+
+    if ((AmountFromAccount.value == null || AmountFromAccount.value!.isEmpty)) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.pleaseEnterAccount)
+          .show();
+      return;
+    }
+    if (paymentMethod.value == "baridi" && baridiMobReceipt.value == null) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.pleaseSelectAReciept)
+          .show();
+      return;
+    }
+    if ((paymentMethod.value == "ccp" || paymentMethod.value == "golden_card" ) && CIBreceipt.value == null) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.pleaseSelectAReciept)
+          .show();
+      return;
+    }
+
+    if (paymentMethod.value == "chargily" && CIBreceipt.value == null) {
+      SnackBarCustom(
+              title: StringAssetsConstants.inputError,
+              message: StringAssetsConstants.pleaseSelectAReciept)
+          .show();
+      return;
+    }
+
+    payInvoice(context);
   }
 }

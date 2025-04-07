@@ -27,11 +27,11 @@ class BillComponent extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(12.0).r,
       child: Container(
-        height: isPayed ? 230.h : 270.h,
+        height: isPayed ? 200.h : 270.h,
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
           border: Border.all(width: 0.5.w, color: MainColors.blackColor),
-          color: isPayed ? const Color(0xFFEBEBEB) : const Color(0xFFFFE8D0),
+          color: isPayed ? const Color(0xFFF6F6F6) : const Color(0xFFFFE8D0),
           borderRadius: BorderRadius.circular(30.r),
           boxShadow: [
             BoxShadow(
@@ -60,7 +60,7 @@ class BillComponent extends StatelessWidget {
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Divider(
-                    color: Colors.white.withOpacity(0.6),
+                    color: const Color.fromARGB(255, 0, 0, 0).withOpacity(0.2),
                     thickness: 1.h,
                   ),
                 ),
@@ -91,7 +91,7 @@ class BillComponent extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  invoiceData.totalAmount.toString(),
+                  invoiceData.taxAmount.toStringAsFixed(2).toString(),
                   style: TextStyle(
                     color: isPayed ? Colors.green : const Color(0xFFD70B0B),
                     fontSize: 22.sp,
@@ -115,7 +115,13 @@ class BillComponent extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  isPayed ? StringAssetsConstants.paid : isUnpayable ? StringAssetsConstants.unpayable : isNotPayed ?StringAssetsConstants.notPaid : StringAssetsConstants.unknown, 
+                  isPayed
+                      ? StringAssetsConstants.paid
+                      : isUnpayable
+                          ? StringAssetsConstants.unpayable
+                          : isNotPayed
+                              ? StringAssetsConstants.notPaid
+                              : StringAssetsConstants.unknown,
                   style: TextStyle(
                     color: isPayed ? Colors.green : const Color(0xFFD70B0B),
                     fontSize: 20.sp,
@@ -139,17 +145,14 @@ class BillComponent extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   placeHolderText(
-                      text: StringAssetsConstants
-                          .YouCanPayByTheEndOfTheMonth,
+                      text: StringAssetsConstants.YouCanPayByTheEndOfTheMonth,
                       fontSize: 18.sp,
                       fontFamily: FontsFamilyAssetsConstants.bold)
                 ],
               )
             else if (!isPayed && invoiceData.invoiceStatus != "unpayable")
               GestureDetector(
-                onTap: 
-                  onPressedPay
-                ,
+                onTap: onPressedPay,
                 child: Center(
                   child: Container(
                     height: 50.h,

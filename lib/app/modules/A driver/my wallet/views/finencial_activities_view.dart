@@ -22,7 +22,8 @@ class FinencialActivitiesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    walletController.fetchedFinancialActivitiesList(PaginationModel<FinancialActivityModel>(data: []));
+    walletController.fetchedFinancialActivitiesList(
+        PaginationModel<FinancialActivityModel>(data: []));
     walletController.currentPageFinancialActivities = 1;
     walletController.fetchFinancialActivities();
     return Scaffold(
@@ -31,58 +32,59 @@ class FinencialActivitiesView extends StatelessWidget {
         color: MainColors.primaryColor,
         backgroundColor: MainColors.whiteColor,
         onRefresh: () async {
-         walletController.fetchedFinancialActivitiesList(PaginationModel<FinancialActivityModel>(data: []));
-    walletController.currentPageFinancialActivities = 1;
-    walletController.fetchFinancialActivities();
+          walletController.fetchedFinancialActivitiesList(
+              PaginationModel<FinancialActivityModel>(data: []));
+          walletController.currentPageFinancialActivities = 1;
+          walletController.fetchFinancialActivities();
         },
         child: Column(
           children: [
-           
             // Fixed Row acting as an AppBar
             SizedBox(
-                height: 40.h,
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
-                width: double.infinity,
-                color: MainColors.whiteColor,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Container(
-                      child: IconButton(
-                          onPressed: () {
-                            Get.back();
-                          },
-                          icon: Icon(Icons.arrow_back_ios)),
+              height: 40.h,
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+              width: double.infinity,
+              color: MainColors.whiteColor,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Container(
+                    child: IconButton(
+                        onPressed: () {
+                          Get.back();
+                        },
+                        icon: Icon(Icons.arrow_back_ios)),
+                  ),
+                  Container(
+                    width: 250.w,
+                    child: Center(
+                      child: placeHolderText(
+                          text: StringAssetsConstants.FinancialActivity,
+                          fontSize: 32.sp,
+                          fontFamily: FontsFamilyAssetsConstants.extraBold),
                     ),
-                    Container(
-                      width: 250.w,
-                      child: Center(
-                        child: placeHolderText(
-                            text: StringAssetsConstants.FinancialActivity,
-                            fontSize: 32.sp,
-                            fontFamily: FontsFamilyAssetsConstants.extraBold),
-                      ),
-                    ),
-                    SizedBox(
-                      width: 55.w,
-                    )
-                  ],
-                ),
+                  ),
+                  SizedBox(
+                    width: 55.w,
+                  )
+                ],
               ),
+            ),
 
             // Main Content
             Expanded(
               child: SingleChildScrollView(
-                controller: walletController.financialActivitiesScrollController,
+                controller:
+                    walletController.financialActivitiesScrollController,
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Obx(() {
                       // Show shimmer list while loading (only on initial load)
                       if (walletController.onLoadingFinancialActivities.value &&
-                          walletController.currentPageFinancialActivities == 1) {
+                          walletController.currentPageFinancialActivities ==
+                              1) {
                         return Column(
                           children: [
                             SizedBox(
@@ -95,8 +97,12 @@ class FinencialActivitiesView extends StatelessWidget {
                         );
                       }
 
-                      if (walletController.fetchedFinancialActivitiesList()!.data!.isEmpty &&
-                          !walletController.onLoadingFinancialActivities.value) {
+                      if (walletController
+                              .fetchedFinancialActivitiesList()!
+                              .data!
+                              .isEmpty &&
+                          !walletController
+                              .onLoadingFinancialActivities.value) {
                         return Column(
                           children: [
                             SizedBox(height: 200.h),
@@ -135,7 +141,7 @@ class FinencialActivitiesView extends StatelessWidget {
                                 child: AnimationAllDirection(
                                   delay: index * 20 + 200,
                                   child: FinancialActivityComponent(
-                                   activityData: ActivityData,
+                                    activityData: ActivityData,
                                   ),
                                 ),
                               );
@@ -143,8 +149,10 @@ class FinencialActivitiesView extends StatelessWidget {
                           ),
 
                           // Show loading spinner at the bottom when fetching more data
-                          if (walletController.onLoadingFinancialActivities.value &&
-                              walletController.currentPageFinancialActivities > 1)
+                          if (walletController
+                                  .onLoadingFinancialActivities.value &&
+                              walletController.currentPageFinancialActivities >
+                                  1)
                             Padding(
                               padding: EdgeInsets.only(top: 16.h),
                               child: Center(child: WaitAnimation()),

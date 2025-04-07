@@ -71,7 +71,7 @@ class TripAcceptedOrderView extends StatelessWidget {
                         icon: Icon(Icons.arrow_back_ios)),
                   ),
                   placeHolderText(
-                      text: StringAssetsConstants.AcceptedOrders,
+                      text: StringAssetsConstants.tripShipments,
                       fontSize: 32.sp,
                       fontFamily: FontsFamilyAssetsConstants.extraBold),
                   SizedBox(
@@ -154,16 +154,14 @@ class TripAcceptedOrderView extends StatelessWidget {
                                 padding: EdgeInsets.only(bottom: 10.h),
                                 child: AnimationAllDirection(
                                   delay: index * 20 + 200,
-                                  child: GestureDetector(
-                                    onTap: () {
+                                  child: TripShipmentComponent(
+                                    shipmentData: tripAcceptedShipmentData,
+                                    onPressedDetail: () {
                                       Get.to(DriverShipmentDetailView(
-                                        tripId: tripId,
+                                          tripId: tripId,
                                           shipmentId: tripAcceptedShipmentData
                                               .shipmentId));
                                     },
-                                    child: TripShipmentComponent(
-                                      shipmentData: tripAcceptedShipmentData,
-                                    ),
                                   ),
                                 ),
                               );

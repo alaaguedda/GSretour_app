@@ -173,6 +173,7 @@ class MyWalletComponent extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.history,size: 22.h,),
+                      SizedBox(width: 2.w,),
                       placeHolderText(
                           text: StringAssetsConstants.Activities,
                           fontSize: 20.sp,
@@ -184,6 +185,7 @@ class MyWalletComponent extends StatelessWidget {
               GestureDetector(
                 onTap: () {
                   walletController.wantToDeposit.value = true;
+                  walletController.wantToPayInvoice.value = false;
                   Get.to(PaymentMethodsView());
                 },
                 child: Container(

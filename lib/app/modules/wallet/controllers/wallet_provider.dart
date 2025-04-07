@@ -56,6 +56,7 @@ class WalletProvider {
 /////////////////////////// PAY INVOICE //////////////////////
 
   Future<bool> payInvoice({
+    int? invoiceId,
     String? amount,
     String? paymentMethod,
     File? receipt,
@@ -64,7 +65,7 @@ class WalletProvider {
     required Function onFinal,
   }) async {
     // Print the receipt path for debugging
-    print('Receipt path: ${receipt!.path}');
+    // print('Receipt path: ${receipt!.path}');
 
     // Convert the receipt file to a MultipartFile
     MultipartFile imageFile = await MultipartFile.fromFile(
@@ -81,6 +82,7 @@ class WalletProvider {
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
       data: dio.FormData.fromMap({
+        "id":invoiceId,
         "amount": amount,
         "payment_method": paymentMethod,
         "receipt": imageFile,
@@ -97,6 +99,43 @@ class WalletProvider {
     }
   }
 
+
+////////////////////// PAY INVOICE FROM WALLET ///////////////////////
+Future<bool> payInvoiceFromWallet({
+    int? invoiceId,
+    String? paymentMethod,
+    
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    // Print the receipt path for debugging
+    // print('Receipt path: ${receipt!.path}');
+
+    // Convert the receipt file to a MultipartFile
+   
+
+    // Prepare the form data
+
+    // Send the request using HttpClientService
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/invoice/pay',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        "id":invoiceId,
+        "payment_method": paymentMethod,
+      }),
+    );
+
+    print('pay invoice response::: ${response?.body}');
+
+    if (response?.statusCode == 200 || response?.statusCode == 201) {
+      return true;
+    } else {
+      return false;
+    }
+  }
   ///////////////////////////////////////////////////////////
   Future<PaginationModel<InvoiceModel>?> fetchInvoices({
     int? page,

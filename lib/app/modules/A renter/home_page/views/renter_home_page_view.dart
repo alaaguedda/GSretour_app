@@ -38,8 +38,8 @@ class RenterHomePageView extends StatelessWidget {
   final TripController tripController = Get.put(TripController());
   final RenterShipmentController renterShipmentController =
       Get.put(RenterShipmentController());
-   final GoogleMapViewController googleMapViewController =
-    Get.put(GoogleMapViewController());
+  final GoogleMapViewController googleMapViewController =
+      Get.put(GoogleMapViewController());
   final FirebaseRealTimeService firebaseRealTimeService =
       FirebaseRealTimeService();
   RenterHomePageView({
@@ -50,107 +50,133 @@ class RenterHomePageView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-      body: Padding(
-        padding: EdgeInsets.all(0.0.r),
-        child: Column(
+      appBar: AppBar(
+        flexibleSpace: Stack(
           children: [
+            // Gradient background
             Container(
-              height: 140.h,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Color.fromARGB(255, 161, 161, 161), // Orange color
-                    Color.fromARGB(255, 246, 246, 246), // Light orange color
+                    Color(0xFFDADADA), // Light gray color
+                    Color(0xFFF8F2EC), // Darker gray color
                   ],
                   begin: Alignment.centerRight,
                   end: Alignment.centerLeft,
                 ),
               ),
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  SizedBox(
-                    width: 20.w,
-                  ),
-                  Stack(
-                    children: [
-                      Obx(() {
-                        if (userController.currentUser.value?.image != null) {
-                          return ClipOval(
-                            child: Container(
-                              height: 60.r,
-                              width: 60.r,
-                              child: Image.network(
-                                height: 60.h,
-                                userController.currentUser.value!.image!,
-                                fit: BoxFit
-                                    .cover, // Ensure the image fits well within the CircleAvatar
-                              ),
-                            ),
-                          );
-                        } else {
-                          return Container(
-                            height: 60.r,
-                            width: 60.r,
-                            child: Image.asset(
-                              height: 60.h,
-                              ImagesConstants.driverFace,
-                              fit: BoxFit
-                                  .cover, // Ensure the image fits well within the CircleAvatar
-                            ),
-                          );
-                        }
-                      }),
-                      Positioned(
-                        bottom: 2.h,
-                        right: 2.w,
-                        child: Container(
-                          width: 15.0.w,
-                          height: 15.0.h,
-                          decoration: BoxDecoration(
-                            color: Colors.green,
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: Colors.white,
-                              width: 2.0.w,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(width: 10.w),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Text(
-                        userController.currentUser.value!.name,
-                        style: TextStyle(
-                          fontFamily: FontsFamilyAssetsConstants.extraBold,
-                          fontSize: 20.sp,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                      Text(
-                        StringAssetsConstants.renter,
-                        style: TextStyle(
-                          fontFamily: FontsFamilyAssetsConstants.bold,
-                          fontSize: 16.sp,
-                          color: Colors.white70,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+            ),
+
+            // Giant "G" letter
+            Positioned(
+              right: Get.locale?.languageCode == 'ar' ? 260.w : 0.w,
+              bottom: -104.h, // adjust to position vertically
+              child: Text(
+                'G',
+                style: TextStyle(
+                  fontFamily: FontsFamilyAssetsConstants.bold,
+                  fontSize: 250.sp, // oversized
+                  fontWeight: FontWeight.bold,
+                  color: Color.fromRGBO(200, 200, 200, 1)
+                      .withOpacity(0.4), // subtle overlay
+                ),
               ),
             ),
+          ],
+        ),
+        elevation: 0,
+        toolbarHeight: 120.0.h,
+        title: Row(
+          children: [
+            Stack(
+              children: [
+                Obx(() {
+                  if (userController.currentUser.value?.image != null) {
+                    return ClipOval(
+                      child: Container(
+                        height: 60.r,
+                        width: 60.r,
+                        child: Image.network(
+                          height: 60.h,
+                          userController.currentUser.value!.image!,
+                          fit: BoxFit
+                              .cover, // Ensure the image fits well within the CircleAvatar
+                        ),
+                      ),
+                    );
+                  } else {
+                    return Container(
+                      height: 60.r,
+                      width: 60.r,
+                      child: Image.asset(
+                        height: 60.h,
+                        ImagesConstants.driverFace,
+                        fit: BoxFit
+                            .cover, // Ensure the image fits well within the CircleAvatar
+                      ),
+                    );
+                  }
+                }),
+                Positioned(
+                  bottom: 2.h,
+                  right: 2.w,
+                  child: Container(
+                    width: 15.0.w,
+                    height: 15.0.h,
+                    decoration: BoxDecoration(
+                      color: Colors.green,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: Colors.white,
+                        width: 2.0.w,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(width: 10.w),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  userController.currentUser.value!.name,
+                  style: TextStyle(
+                    fontFamily: FontsFamilyAssetsConstants.extraBold,
+                    fontSize: 20.sp,
+                    fontWeight: FontWeight.bold,
+                    color: const Color.fromARGB(255, 0, 0, 0),
+                  ),
+                ),
+                Text(
+                  StringAssetsConstants.renterAccount,
+                  style: TextStyle(
+                    fontFamily: FontsFamilyAssetsConstants.bold,
+                    fontSize: 16.sp,
+                    color: const Color.fromARGB(179, 0, 0, 0),
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                SizedBox(
+                  width: 100.w,
+                ),
+              ],
+            )
+          ],
+        ),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(0.0.r),
+        child: Column(
+          children: [
             SizedBox(
               height: 50.h,
             ),
-            SizedBox(height: 16.h),
             Expanded(
               child: SingleChildScrollView(
                 child: Column(

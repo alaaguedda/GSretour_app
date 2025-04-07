@@ -1,7 +1,7 @@
 import 'package:raynaa_app/app/models/api_respoces.dart';
 
 class WalletModel extends ApiResponse {
-  final int? balance;
+  final double? balance;
 
   WalletModel({
     super.statusCode,
@@ -14,7 +14,7 @@ class WalletModel extends ApiResponse {
     return WalletModel(
       statusCode: json['status'],
       message: json['message'],
-      balance: json['data'] != null ? json['data']['balance'] ?? 0 : 0,
+      balance: json['data'] != null ? json['data']['balance'] ?? 0.0 : 0.0,
     );
   }
 

@@ -1,4 +1,5 @@
 class ImagesConstants{
+  static String truckCategoryPlaceHolder = 'assets/images/truck_category_image.jpg';
   static String splash = 'assets/images/splash.svg';
   static String bottomTruck = 'assets/images/bottom_truck.svg';
   static String driver = 'assets/images/driver.svg';

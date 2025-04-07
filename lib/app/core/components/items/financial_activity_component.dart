@@ -30,7 +30,7 @@ class FinancialActivityComponent extends StatelessWidget {
         padding: EdgeInsets.all(16.w),
         decoration: BoxDecoration(
           border: Border.all(width: 0.5.w, color: MainColors.blackColor),
-          color: isPayed ? const Color(0xFFEBEBEB) : const Color(0xFFFFE8D0),
+          color: isPayed ? const Color(0xFFF6F6F6) : const Color(0xFFFFE8D0),
           borderRadius: BorderRadius.circular(30.r),
           boxShadow: [
             BoxShadow(
@@ -68,7 +68,7 @@ class FinancialActivityComponent extends StatelessWidget {
             SizedBox(height: 12.h),
             // Main title
             Text(
-             activityData.paymentMethod,
+              activityData.paymentMethod,
               style: TextStyle(
                 color: isPayed ? Colors.black : MainColors.primaryColor,
                 fontSize: 18.sp,
@@ -88,17 +88,29 @@ class FinancialActivityComponent extends StatelessWidget {
                     fontFamily: FontsFamilyAssetsConstants.bold,
                   ),
                 ),
-                Text(
-                  activityData.account,
-                  style: TextStyle(
-                    color:Colors.black,
-                    fontSize: 22.sp,
-                    fontWeight: FontWeight.bold,
-                    fontFamily: FontsFamilyAssetsConstants.extraBold,
+                Flexible(
+                  child: Container(
+                    width: 200.w, // Ensure the container uses available width
+                    child: Text(
+                      activityData.account,
+                      overflow: TextOverflow
+                          .ellipsis, // Adds ellipsis when text overflows
+                      maxLines: 1, // Ensures the text stays in a single line
+                      textAlign: Get.locale?.languageCode == 'ar' // Check if the locale is Arabic
+              ? TextAlign.left // For Arabic, align to the left
+              : TextAlign.right, // Align the text to the right
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 22.sp,
+                        fontWeight: FontWeight.bold,
+                        fontFamily: FontsFamilyAssetsConstants.extraBold,
+                      ),
+                    ),
                   ),
                 ),
               ],
             ),
+
             SizedBox(height: 8.h),
             // First description and price row
             Row(
@@ -123,7 +135,7 @@ class FinancialActivityComponent extends StatelessWidget {
                 ),
               ],
             ),
-            
+
             SizedBox(height: 8.h),
             // Second description and status row
             Row(
@@ -155,7 +167,7 @@ class FinancialActivityComponent extends StatelessWidget {
               ],
             ),
             // Divider
-           
+
             SizedBox(height: 12.h),
             // Payment button
           ],

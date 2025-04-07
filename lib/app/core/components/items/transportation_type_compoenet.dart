@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/models/truck_model.dart';
 
 class TransportationTypeComponent extends StatelessWidget {
@@ -26,11 +27,10 @@ class TransportationTypeComponent extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              
+              categoryData.image == null ?
+              Image.asset(ImagesConstants.truckCategoryPlaceHolder):
               Image.network(
-                categoryData.image ??
-                    "https://images.unsplash.com/photo-1502877338535-766e1452684a", // Placeholder image
-                fit: BoxFit.cover,
+                categoryData.image!
               ),
               // Gradient Overlay
               Positioned.fill(

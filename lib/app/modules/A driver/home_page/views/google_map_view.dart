@@ -82,7 +82,18 @@ class GoogleMapView extends StatelessWidget {
             right: 0,
             child: Container(
               height: MediaQuery.of(context).size.height * 0.25,
-              color: Colors.white,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(
+                        0.2), // Shadow color (black with some opacity)
+                    blurRadius: 8.0, // Blur radius
+                    offset:
+                        Offset(0, 4), // Horizontal and vertical offset (X, Y)
+                  ),
+                ],
+              ),
               child: Column(
                 children: [
                   AppBar(
@@ -236,32 +247,32 @@ class GoogleMapView extends StatelessWidget {
               ),
             ),
           ),
-          Obx(() {
-            // Check if the popup should be visible
-            if (controller.isPopupVisible.value) {
-              return Positioned(
-                top: 240.0.h, // Replace with your responsive height
-                left: 20,
-                right: 20,
-                child: AnimationAllDirection(
-                  direction: Direction.left,
-                  child: WarningPopup(
-                    componentColor: MainColors.primaryColor.withOpacity(0.9),
-                    height: 120.0.h, // Replace with responsive height
-                    width: 390.0.w, // Replace with responsive width
-                    title: StringAssetsConstants.warning,
-                    text: StringAssetsConstants.pleaseSelectLocation,
-                    svgPath: IconsConstatns.warningSign,
-                    onClose: controller.closePopup, // Close action
-                  ),
-                ),
-              );
-            } else {
-              return Positioned(
-                  child:
-                      Container()); // Return an empty widget if popup is not visible
-            }
-          }),
+          // Obx(() {
+          //   // Check if the popup should be visible
+          //   if (controller.isPopupVisible.value) {
+          //     return Positioned(
+          //       top: 240.0.h, // Replace with your responsive height
+          //       left: 20,
+          //       right: 20,
+          //       child: AnimationAllDirection(
+          //         direction: Direction.left,
+          //         child: WarningPopup(
+          //           componentColor: MainColors.primaryColor.withOpacity(0.9),
+          //           height: 120.0.h, // Replace with responsive height
+          //           width: 390.0.w, // Replace with responsive width
+          //           title: StringAssetsConstants.warning,
+          //           text: StringAssetsConstants.pleaseSelectLocation,
+          //           svgPath: IconsConstatns.warningSign,
+          //           onClose: controller.closePopup, // Close action
+          //         ),
+          //       ),
+          //     );
+          //   } else {
+          //     return Positioned(
+          //         child:
+          //             Container()); // Return an empty widget if popup is not visible
+          //   }
+          // }),
           Positioned(
             bottom: 90.h,
             left: 20.w,
@@ -383,7 +394,9 @@ class GoogleMapView extends StatelessWidget {
                                                         MainColors.primaryColor,
                                                   )
                                                 : placeHolderText(
-                                                    text: controller.price.value
+                                                    text: controller
+                                                        .price.value!
+                                                        .toStringAsFixed(2)
                                                         .toString(),
                                                     fontSize: 26.sp,
                                                     fontFamily:
@@ -424,8 +437,8 @@ class GoogleMapView extends StatelessWidget {
               left: 20.w,
               child: PrimaryButton(
                 text: controller.locationType.value == 0
-                    ? StringAssetsConstants.startLocation
-                    : StringAssetsConstants.endLocation,
+                    ? StringAssetsConstants.confirmStartLocation
+                    : StringAssetsConstants.confirmEndLocation,
                 onPressed: () {
                   if (controller.locationType.value == 0) {
                     if (controller.selectedAddress.value.isNotEmpty &&
@@ -450,13 +463,26 @@ class GoogleMapView extends StatelessWidget {
                         // Zoom out the camera a bit
                         controller.mapController?.animateCamera(
                           CameraUpdate.newLatLngZoom(
-                            LatLng(controller.selectedLocation.value!.latitude,
-                                controller.selectedLocation.value!.longitude),
+                            LatLng(
+                                controller
+                                    .startSelectedLocation.value!.latitude,
+                                controller
+                                    .startSelectedLocation.value!.longitude),
                             8.0, // You can adjust the zoom level here to zoom out as much as you like
                           ),
                         );
                       }
-                    } else if (controller.price.value == null) {
+                    } else if (controller.selectedAddress.value.isEmpty ||
+                        controller.startCodePostal.value == null ||
+                        controller.isFetchingLocation.value ||
+                        controller.isLoadingStartAdress.value) {
+                      SnackBarCustom(
+                              title: StringAssetsConstants.error,
+                              message: StringAssetsConstants
+                                  .pleaseSelectStartLocation)
+                          .show();
+                    } else if (controller.price.value == null &&
+                        (controller.isRenter.value ?? false)) {
                       SnackBarCustom(
                               title: StringAssetsConstants.error,
                               message: StringAssetsConstants.priceNotValid)
@@ -469,6 +495,7 @@ class GoogleMapView extends StatelessWidget {
                           .show();
                     }
                   } else if (controller.locationType.value == 1) {
+                    // Check if location is selected first (priority condition)
                     if (controller.selectedAddress.value.isNotEmpty &&
                         controller.endCodePostal.value != null &&
                         !controller.isFetchingLocation.value &&
@@ -477,19 +504,24 @@ class GoogleMapView extends StatelessWidget {
                         'location': controller.selectedLocation.value,
                         'address': controller.selectedAddress.value,
                       });
-                    } else if (controller.price.value == null) {
-                      SnackBarCustom(
-                              title: StringAssetsConstants.error,
-                              message: StringAssetsConstants.priceNotValid)
-                          .show();
-                    } else {
+                    }
+                    // If the location is not selected, show the "Please select location" message
+                    else {
                       SnackBarCustom(
                               title: StringAssetsConstants.error,
                               message:
-                                  StringAssetsConstants.pleaseSelectLocation)
+                                  StringAssetsConstants.pleaseSelectEndLocation)
                           .show();
                     }
+                  } else if (controller.price.value == null &&
+                      (controller.isRenter.value ?? false)) {
+                    // If the price is not valid and it's a renter, show the "Price not valid" message
+                    SnackBarCustom(
+                            title: StringAssetsConstants.error,
+                            message: StringAssetsConstants.priceNotValid)
+                        .show();
                   } else {
+                    // Default case: show the "Please select location" message if no other conditions are met
                     SnackBarCustom(
                             title: StringAssetsConstants.error,
                             message: StringAssetsConstants.pleaseSelectLocation)

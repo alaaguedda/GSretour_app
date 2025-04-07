@@ -31,68 +31,117 @@ class EditVehicalInformationView extends StatelessWidget {
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       body: Obx(() {
-        if (truckController.currentTruck.value == null ||
-            userController.currentUser.value == null) {
+        if (truckController.onLoadingtruck.value ||
+            (truckController.currentTruck.value == null ||
+                userController.currentUser.value == null)) {
           return Center(child: WaitAnimation());
         } else {
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 0.h),
             child: Column(
               children: [
-                 SizedBox(
-                          height: 40.h,
+                SizedBox(
+                  height: 40.h,
+                ),
+                Container(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+                  width: double.infinity,
+                  color: MainColors.whiteColor,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      Container(
+                        child: IconButton(
+                            onPressed: () {
+                              Get.back();
+                            },
+                            icon: Icon(Icons.arrow_back_ios)),
+                      ),
+                      Container(
+                        width: 280.w,
+                        child: Center(
+                          child: placeHolderText(
+                              text:
+                                  StringAssetsConstants.editVehicalInformation,
+                              fontSize: 30.sp,
+                              fontFamily: FontsFamilyAssetsConstants.extraBold),
                         ),
-                        Container(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
-                          width: double.infinity,
-                          color: MainColors.whiteColor,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [
-                              Container(
-                                child: IconButton(
-                                    onPressed: () {
-                                      Get.back();
-                                    },
-                                    icon: Icon(Icons.arrow_back_ios)),
-                              ),
-                              Container(
-                                width: 280.w,
-                                child: Center(
-                                  child: placeHolderText(
-                                      text: StringAssetsConstants.editVehicalInformation,
-                                      fontSize: 30.sp,
-                                      fontFamily:
-                                          FontsFamilyAssetsConstants.extraBold),
-                                ),
-                              ),
-                              SizedBox(
-                                width: 55.w,
-                              )
-                            ],
-                          ),
-                        ),
+                      ),
+                      SizedBox(
+                        width: 55.w,
+                      )
+                    ],
+                  ),
+                ),
                 Expanded(
                   child: SingleChildScrollView(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                       
-                  
-                        // Big PNG Image
-                        BoomAnimation(
-                          child: Center(
-                            child: Image.asset(
-                              ImagesConstants.carryingGmc,
-                              height: 200.h,
-                              width: 380.w,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
+                        truckController.currentTruck.value!.images != null &&
+                                truckController
+                                    .currentTruck.value!.images!.isNotEmpty
+                            ?SizedBox(
+  height: 150.h,
+  child: truckController.currentTruck.value!.images!.length == 1
+      ? Center(
+          child: ClipOval(
+            child: Image.network(
+              truckController.currentTruck.value!.images![0],
+              width: 150.w,
+              height: 150.h,
+              fit: BoxFit.cover,
+              loadingBuilder: (BuildContext context, Widget child,
+                  ImageChunkEvent? loadingProgress) {
+                if (loadingProgress == null) {
+                  return child; // Once the image is loaded, return the image itself
+                } else {
+                  return Center(child: WaitAnimation()); // Show loading indicator while the image is loading
+                }
+              },
+            ),
+          ),
+        )
+      : ListView.separated(
+          scrollDirection: Axis.horizontal,
+          itemCount: truckController.currentTruck.value!.images!.length,
+          separatorBuilder: (_, __) => SizedBox(width: 10.w),
+          itemBuilder: (context, index) {
+            final imageUrl =
+                truckController.currentTruck.value!.images![index];
+            return ClipOval(
+              child: Image.network(
+                imageUrl,
+                width: 150.w,
+                height: 150.h,
+                fit: BoxFit.cover,
+                loadingBuilder: (BuildContext context, Widget child,
+                    ImageChunkEvent? loadingProgress) {
+                  if (loadingProgress == null) {
+                    return child; // Once the image is loaded, return the image itself
+                  } else {
+                    return Center(child: WaitAnimation()); // Show loading indicator while the image is loading
+                  }
+                },
+              ),
+            );
+          },
+        ),
+)
+
+                            : BoomAnimation(
+                                child: Center(
+                                  child: Image.asset(
+                                    ImagesConstants.carryingGmc,
+                                    height: 200.h,
+                                    width: 380.w,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
                         SizedBox(height: 26.h),
-                  
+
                         // Orange Divider
                         FadedDivider(
                           color: MainColors.primaryColor,
@@ -100,7 +149,7 @@ class EditVehicalInformationView extends StatelessWidget {
                           width: 390.w,
                         ),
                         SizedBox(height: 16.h),
-                  
+
                         // First Row with Text
                         Row(
                           children: [
@@ -109,13 +158,14 @@ class EditVehicalInformationView extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 20.sp,
                                 fontWeight: FontWeight.w600,
-                                fontFamily: FontsFamilyAssetsConstants.extraBold,
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold,
                               ),
                             ),
                           ],
                         ),
                         SizedBox(height: 16.h),
-                  
+
                         // First Row with Two Texts
                         Row(
                           mainAxisAlignment: MainAxisAlignment.start,
@@ -139,7 +189,7 @@ class EditVehicalInformationView extends StatelessWidget {
                           ],
                         ),
                         SizedBox(height: 4.h),
-                  
+
                         // Similar Rows
                         _buildDetailRow(StringAssetsConstants.vehicalModel,
                             truckController.currentTruck.value!.truckType!),
@@ -147,7 +197,7 @@ class EditVehicalInformationView extends StatelessWidget {
                         _buildDetailRow(StringAssetsConstants.vehicalNumber,
                             truckController.currentTruck.value!.serialNumber!),
                         SizedBox(height: 16.h),
-                  
+
                         // Section Header
                         Row(
                           children: [
@@ -156,16 +206,22 @@ class EditVehicalInformationView extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 20.sp,
                                 fontWeight: FontWeight.w600,
-                                fontFamily: FontsFamilyAssetsConstants.extraBold,
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold,
                               ),
                             ),
                           ],
                         ),
                         SizedBox(height: 16.h),
-                  
+
                         // Feature Rows with Checkboxes
-                        _buildFeatureRow(0, StringAssetsConstants.vehicalPhotos,
-                            userController.currentUser.value!.truck!.images != null),
+                        _buildFeatureRow(
+                            0,
+                            StringAssetsConstants.vehicalPhotos,
+                            (userController.currentUser.value!.truck!.images !=
+                                    null &&
+                                userController.currentUser.value!.truck!.images!
+                                    .isNotEmpty)),
                         _buildFeatureRow(
                             1,
                             StringAssetsConstants.greyCard,
@@ -174,13 +230,14 @@ class EditVehicalInformationView extends StatelessWidget {
                         _buildFeatureRow(
                             2,
                             StringAssetsConstants.drivingLicense,
-                            userController.currentUser.value!.truck!.drivingLicense !=
+                            userController
+                                    .currentUser.value!.truck!.drivingLicense !=
                                 null),
                         _buildFeatureRow(
                             3,
                             StringAssetsConstants.insuranceCertificate,
-                            userController
-                                    .currentUser.value!.truck!.insuranceCertificate !=
+                            userController.currentUser.value!.truck!
+                                    .insuranceCertificate !=
                                 null),
                         _buildFeatureRow(
                             4,
@@ -191,10 +248,11 @@ class EditVehicalInformationView extends StatelessWidget {
                         _buildFeatureRow(
                             5,
                             StringAssetsConstants.agencyDocuments,
-                            userController.currentUser.value!.truck!.agencyDocument !=
+                            userController
+                                    .currentUser.value!.truck!.agencyDocument !=
                                 null),
                         SizedBox(height: 36.h),
-                  
+
                         // Empty Container
                         PrimaryButton(
                             text: StringAssetsConstants.EDIT,

@@ -46,22 +46,34 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MainColors.whiteColor,
+      backgroundColor: const Color.fromRGBO(255, 255, 255, 1),
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                MainColors.primaryColor, // Orange color
-                MainColors.shadeColor, // Light orange color
-              ],
-              begin: Alignment.centerRight,
-              end: Alignment.centerLeft,
+        flexibleSpace: Stack(
+          children: [
+            // Gradient background
+            Container(
+              decoration: const BoxDecoration(color: MainColors.primaryColor),
             ),
-          ),
+
+            // Giant "G" letter
+            Positioned(
+              right: Get.locale?.languageCode == 'ar' ? 270.w : 0.w,
+              bottom: -104.h, // adjust to position vertically
+              child: Text(
+                'G',
+                style: TextStyle(
+                  fontFamily: FontsFamilyAssetsConstants.bold,
+                  fontSize: 250.sp, // oversized
+                  fontWeight: FontWeight.bold,
+                  color: const Color.fromARGB(255, 255, 178, 101)
+                      .withOpacity(0.4), // subtle overlay
+                ),
+              ),
+            ),
+          ],
         ),
         elevation: 0,
-        toolbarHeight: 100.0.h,
+        toolbarHeight: 120.0.h,
         title: Row(
           children: [
             Stack(
@@ -126,7 +138,7 @@ class HomeView extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  StringAssetsConstants.driver,
+                  StringAssetsConstants.driverAccount,
                   style: TextStyle(
                     fontFamily: FontsFamilyAssetsConstants.bold,
                     fontSize: 16.sp,
@@ -278,31 +290,33 @@ class HomeView extends StatelessWidget {
                                       }
                                     } else {
                                       // Show dialog to remind user to enable location permission
-                                      showCustomDialog(
-                                        context,
-                                        dialogText: StringAssetsConstants
-                                            .LocationPermissionIsRequiredOpenSettings,
-                                        dialogTextColor: Colors.black,
-                                        dialogBackgroundColor: Colors.white,
-                                        dialogBorderColor: Colors.black,
-                                        buttonText1:
-                                            StringAssetsConstants.settings,
-                                        buttonTextColor1: Colors.white,
-                                        buttonBackgroundColor1:
-                                            MainColors.primaryColor,
-                                        buttonText2:
-                                            StringAssetsConstants.cancel,
-                                        buttonTextColor2: Colors.black,
-                                        onPressedButton1: () async {
-                                          Get.back();
-                                          await Geolocator.openAppSettings();
-                                        },
-                                        onPressedButton2: () {
-                                          Get.back();
-                                        },
-                                      );
+                                      // showCustomDialog(
+                                      //   context,
+                                      //   dialogText: StringAssetsConstants
+                                      //       .LocationPermissionIsRequiredOpenSettings,
+                                      //   dialogTextColor: Colors.black,
+                                      //   dialogBackgroundColor: Colors.white,
+                                      //   dialogBorderColor: Colors.black,
+                                      //   buttonText1:
+                                      //       StringAssetsConstants.settings,
+                                      //   buttonTextColor1: Colors.white,
+                                      //   buttonBackgroundColor1:
+                                      //       MainColors.primaryColor,
+                                      //   buttonText2:
+                                      //       StringAssetsConstants.cancel,
+                                      //   buttonTextColor2: Colors.black,
+                                      //   onPressedButton1: () async {
+                                      //     Get.back();
+                                      //     await Geolocator.openAppSettings();
+                                      //   },
+                                      //   onPressedButton2: () {
+                                      //     Get.back();
+                                      //   },
+                                      // );
+                                      print('hi');
                                     }
-                                  });
+                                  }
+                                  );
                             }
                           }),
                         ),

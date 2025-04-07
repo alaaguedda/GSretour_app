@@ -10,14 +10,18 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/wallet/controllers/wallet.controller.dart';
 
 class PaymentMethodsView extends StatelessWidget {
+  final int? AmountToCut;
   final WalletController walletController = Get.put(WalletController());
 
   final PaymentMethodController controller = Get.put(PaymentMethodController());
 
-  PaymentMethodsView({Key? key}) : super(key: key);
+  PaymentMethodsView({Key? key,
+   this.AmountToCut}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    bool wantToPayInvoice = walletController.wantToPayInvoice.value ?? false;
+    bool wantToDeposit = walletController.wantToDeposit.value ?? false;
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
       body: Column(
@@ -59,6 +63,7 @@ class PaymentMethodsView extends StatelessWidget {
               child: Column(
                 children: [
                   PaymentMethodComponent(
+                   
                     index: 0,
                     text: StringAssetsConstants.baridymob,
                     svgPath: IconsConstatns.baridymob,
@@ -78,6 +83,14 @@ class PaymentMethodsView extends StatelessWidget {
                     svgPath: IconsConstatns.postAlgeria,
                     controller: controller,
                   ),
+                  const SizedBox(height: 16),
+                  wantToPayInvoice ? 
+                  PaymentMethodComponent(
+                    index: 3,
+                    text: StringAssetsConstants.wallet,
+                    svgPath: IconsConstatns.postAlgeria,
+                    controller: controller,
+                  ): SizedBox(),
                 ],
               ),
             ),
