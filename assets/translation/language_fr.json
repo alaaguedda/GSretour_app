@@ -307,6 +307,11 @@
   "notPaid": "Non payé",
   "youHaveToWriteANote": "Vous devez écrire une note",
   "youHaveToAddRating": "Vous devez ajouter une évaluation",
-  "thisFeatureDoesNotWorkForNow": "Cette fonctionnalité ne fonctionne pas pour le moment"
+  "thisFeatureDoesNotWorkForNow": "Cette fonctionnalité ne fonctionne pas pour le moment",
+  "email": "Email",
+  "saveEdits": "Sauvegarder les modifications",
+  "theAccountIsActivated": "Le compte est activé",
+  "theAccountIsInActivated": "Le compte est inactif",
+  "youAreAboutToLogoutFromYourAccountDoYouWantToContinueTheProccess": "Vous êtes sur le point de vous déconnecter de votre compte. Voulez-vous continuer le processus ?"
 
 }

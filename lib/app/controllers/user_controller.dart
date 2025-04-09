@@ -23,6 +23,7 @@ class UserController extends GetxController {
 
   var selectedGender = ''.obs;
   var userName = RxnString();
+  var Email = RxnString();
   var chosenRole = RxnString();
   var role = RxnString();
   var mobile = RxnString();
@@ -69,7 +70,7 @@ class UserController extends GetxController {
   Future<bool> updateUserProfile() async {
     return UserProvider()
         .updateUser(
-      fullName: userName.value,
+      fullName: fullName.value,
       phoneNumber: phoneNumber.value,
      image: pickedUserImage.value,
       onLoading: () => onLoadingUpdateUserProfile(true),
@@ -86,9 +87,9 @@ class UserController extends GetxController {
           ),
           barrierDismissible: false,
         ).then((_) {
-          
+          fetchUser();
         });
-        fetchUser();
+        
         return true;
       } else {
         SnackBarCustom(

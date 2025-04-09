@@ -247,9 +247,8 @@ class RenterAddShipmentView extends StatelessWidget {
                           Obx(() {
                             return placeHolderText(
                                 color: MainColors.primaryColor,
-                                text: renterShipmentController.distance.value
-                                        ?.toString() ??
-                                    '0.0',
+                                text:
+                                    '${(renterShipmentController.distance.value?.toString() ?? '0.0')}${' ' + StringAssetsConstants.km}',
                                 fontSize: 20.sp,
                                 fontFamily:
                                     FontsFamilyAssetsConstants.extraBold);
@@ -376,7 +375,7 @@ class RenterAddShipmentView extends StatelessWidget {
                               dropdownKey: "shipmentType",
                               hintText: StringAssetsConstants.shipmentType,
                               items: renterShipmentController
-                                      .fetchedShipmentTypeList.value?.data ??
+                                      .fetchedShipmentTypeList.value ??
                                   [],
                               getName: (shipmentType) => shipmentType.name,
                               getId: (shipmentType) => shipmentType.id,
@@ -401,7 +400,8 @@ class RenterAddShipmentView extends StatelessWidget {
                           renterShipmentController.weight.value =
                               int.tryParse(weight);
                         },
-                        labelText: '${StringAssetsConstants.shipmentWeight}  ${StringAssetsConstants.kg}',
+                        labelText:
+                            '${StringAssetsConstants.shipmentWeight}  ${StringAssetsConstants.kg}',
                       ),
                     ),
 
@@ -511,13 +511,6 @@ class RenterAddShipmentView extends StatelessWidget {
                                 title: StringAssetsConstants.inputError,
                                 message: StringAssetsConstants
                                     .pleaseSelectShipmentType,
-                              ).show();
-                            } else if (renterShipmentController.weight.value ==
-                                null) {
-                              SnackBarCustom(
-                                title: StringAssetsConstants.inputError,
-                                message: StringAssetsConstants
-                                    .shipmentWeightIsNotSet,
                               ).show();
                             } else {
                               // Check if the shipping date is after the current date

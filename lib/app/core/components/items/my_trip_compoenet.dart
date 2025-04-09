@@ -97,7 +97,7 @@ class MyTripComponent extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: Container(
         width: 390.w,
-        height: 340.h,
+        height: 330.h,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(32.0.r),
           color: Color.fromARGB(255, 255, 255, 255),
@@ -324,7 +324,7 @@ class MyTripComponent extends StatelessWidget {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(StringAssetsConstants.waitTime,
+                            child: Text(StringAssetsConstants.DepartureTime,
                                 style: TextStyle(
                                     fontSize: 17.sp,
                                     fontWeight: FontWeight.bold,
@@ -351,14 +351,14 @@ class MyTripComponent extends StatelessWidget {
                             clipBehavior: Clip.none,
                             children: [
                               NormalButton(
-                                height: 66.h,
+                                onPressed: onPressedOrders,
                                 width: 120.w,
                                 text: StringAssetsConstants.orders,
-                                onPressed: onPressedOrders,
-                                color1: Color.fromARGB(255, 222, 222, 222),
-                                color2:
-                                    const Color.fromARGB(255, 192, 192, 192),
-                                shadowColor: Color.fromARGB(255, 148, 148, 148),
+                                height: 60.h,
+                                color1: stateColor,
+                                color2:stateColor
+                                    ,
+                                shadowColor: stateColor.withOpacity(0.7),
                               ),
                               if (tripData.ordersCount != null &&
                                   tripData.ordersCount! > 0)
@@ -368,7 +368,7 @@ class MyTripComponent extends StatelessWidget {
                                   child: Container(
                                     padding: EdgeInsets.all(9.w),
                                     decoration: BoxDecoration(
-                                      color: MainColors.primaryColor,
+                                      color: MainColors.red,
                                       shape: BoxShape.circle,
                                     ),
                                     child: Center(
@@ -387,24 +387,24 @@ class MyTripComponent extends StatelessWidget {
                             ],
                           ),
                           NormalButton(
-                            height: 66.h,
                             width: 120.w,
                             text: StringAssetsConstants.shipments,
                             onPressed: onPressedShipments,
-                            color1: Color.fromARGB(255, 222, 222, 222),
-                            color2: const Color.fromARGB(255, 192, 192, 192),
-                            shadowColor: Color.fromARGB(255, 148, 148,
-                                148), // Directly pass the function reference
+                           height: 60.h,
+                                color1: stateColor,
+                                color2:stateColor
+                                    ,
+                                shadowColor: stateColor.withOpacity(0.7), // Directly pass the function reference
                           ),
                           NormalButton(
-                            height: 66.h,
                             width: 120.w,
                             text: StringAssetsConstants.details,
                             onPressed: onPressedDetails,
-                            color1: Color.fromARGB(255, 222, 222, 222),
-                            color2: const Color.fromARGB(255, 192, 192, 192),
-                            shadowColor: Color.fromARGB(255, 148, 148,
-                                148), // Directly pass the function reference
+                           height: 60.h,
+                                color1: stateColor,
+                                color2:stateColor
+                                    ,
+                                shadowColor: stateColor.withOpacity(0.7), // Directly pass the function reference
                           ),
                         ],
                       )

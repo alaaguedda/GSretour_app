@@ -16,32 +16,30 @@ import 'package:raynaa_app/app/models/shipment_model.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 
 class RenterShipmentProvider {
-
   ///////////////// FETCH SHIPMENT DETAILS /////////////////
   Future<ShipmentModel?> fetchShipmentDetails({
-  required int shipmentId,
-  required Function onLoading,
-  required Function onFinal,
-}) async {
-  ApiResponse? response = await HttpClientService.sendRequest(
-    endPoint: '/shipment/get',
-    requestType: HttpRequestTypes.post,
-    onLoading: onLoading,
-    onFinal: onFinal,
-    data: dio.FormData.fromMap({'id': shipmentId}),
-  );
+    required int shipmentId,
+    required Function onLoading,
+    required Function onFinal,
+  }) async {
+    ApiResponse? response = await HttpClientService.sendRequest(
+      endPoint: '/shipment/get',
+      requestType: HttpRequestTypes.post,
+      onLoading: onLoading,
+      onFinal: onFinal,
+      data: dio.FormData.fromMap({'id': shipmentId}),
+    );
 
-  if (response != null && response.body['status'] == 1) {
-    var responseData = response.body['data']; // Extract the main data object
-    if (responseData != null) {
-      print('🛠 Extracting shipment data: $responseData'); // Debugging
-      return ShipmentModel.fromJson(
-          responseData); // Parse the shipment object directly
+    if (response != null && response.body['status'] == 1) {
+      var responseData = response.body['data']; // Extract the main data object
+      if (responseData != null) {
+        print('🛠 Extracting shipment data: $responseData'); // Debugging
+        return ShipmentModel.fromJson(
+            responseData); // Parse the shipment object directly
+      }
     }
+    return null;
   }
-  return null;
-}
-
 
   Future<bool> submitShipmentRenter({
     int? startingWilayaId,
@@ -75,19 +73,24 @@ class RenterShipmentProvider {
       onLoading: () => onLoading(),
       onFinal: () => onFinal(),
       data: dio.FormData.fromMap({
-        'starting_wilaya_id': startingWilayaId,
-        'arrival_wilaya_id': arrivalWilayaId,
-        'starting_point_longitude': startingPointLongitude,
-        'starting_point_latitude': startingPointLatitude,
-        'arrival_point_longitude': arrivalPointLongitude,
-        'arrival_point_latitude': arrivalPointLatitude,
-        'distance': distance,
-        'shipping_date': shippingDate,
-        'truck_type_id': truckTypeId,
-        'shipment_type_id': shipmentTypeId,
-        'waiting_hours': waitingHours, // Added
-        'price': price, // Added
-        'weight': weight, // Added
+        if (startingWilayaId != null) 'starting_wilaya_id': startingWilayaId,
+        if (arrivalWilayaId != null) 'arrival_wilaya_id': arrivalWilayaId,
+        if (startingPointLongitude != null)
+          'starting_point_longitude': startingPointLongitude,
+        if (startingPointLatitude != null)
+          'starting_point_latitude': startingPointLatitude,
+        if (arrivalPointLongitude != null)
+          'arrival_point_longitude': arrivalPointLongitude,
+        if (arrivalPointLatitude != null)
+          'arrival_point_latitude': arrivalPointLatitude,
+        if (distance != null) 'distance': distance,
+        if (shippingDate != null && shippingDate!.isNotEmpty)
+          'shipping_date': shippingDate,
+        if (truckTypeId != null) 'truck_type_id': truckTypeId,
+        if (shipmentTypeId != null) 'shipment_type_id': shipmentTypeId,
+        if (waitingHours != null) 'waiting_hours': waitingHours,
+        if (price != null) 'price': price,
+        if (weight != null) 'weight': weight,
       }),
     );
 
@@ -207,11 +210,9 @@ class RenterShipmentProvider {
     );
 
     print('Shipment response::: ${response?.body}');
-     if (response?.statusCode == 200 || response?.statusCode == 201) {
+    if (response?.statusCode == 200 || response?.statusCode == 201) {
       return true;
     } else {
-      
-
       SnackBarCustom(
         title: StringAssetsConstants.inputError,
         message: response?.message,
@@ -322,7 +323,7 @@ class RenterShipmentProvider {
         'renter_id': await LocalStorageService.loadData(
             key: StorageKeysConstants.userId, type: DataTypes.int),
         'has_trip': "no",
-       if(tripIdToLinkWith != null) 'trip_id':tripIdToLinkWith,
+        if (tripIdToLinkWith != null) 'trip_id': tripIdToLinkWith,
       }),
     );
     print('API Response: ${response?.body}');
@@ -336,11 +337,8 @@ class RenterShipmentProvider {
     }
   }
 
-
-
-
 ////////////////////// FETCH SHIPPED SHIPMENTS //////////////////
- Future<PaginationModel<ShipmentModel>?> fetchShippedShipments({
+  Future<PaginationModel<ShipmentModel>?> fetchShippedShipments({
     int? page,
     required Function onLoading,
     required Function onFinal,
@@ -368,25 +366,30 @@ class RenterShipmentProvider {
   }
   ////////////////// fetch shipment Type ///////////////////////
 
-  Future<PaginationModel<ShipmentTypeModel>?> fetchShipmentType({
+  Future<List<ShipmentTypeModel>?> fetchShipmentType({
     int? page,
     int? subCategory,
     required Function onLoading,
     required Function onFinal,
   }) async {
     ApiResponse? response = await HttpClientService.sendRequest(
-        endPoint: '/shipment/type/get?page=$page',
-        requestType: HttpRequestTypes.post,
-        onLoading: () => onLoading(),
-        onFinal: () => onFinal(),
-        data: dio.FormData.fromMap({}));
+      endPoint: '/shipment/type/get',
+      requestType: HttpRequestTypes.post,
+      onLoading: () => onLoading(),
+      onFinal: () => onFinal(),
+      data: dio.FormData.fromMap({
+        'all': 1,
+      }),
+    );
+
     print('API Response: ${response?.body}');
+
     if (response != null && response.body['data'] != null) {
-      return PaginationModel.fromJson(
-          response.body['data'], ShipmentTypeModel.fromJson);
+      List data = response.body['data'];
+      return data.map((item) => ShipmentTypeModel.fromJson(item)).toList();
     } else {
       print(
-          ' SHIPMENT TYPE API Response Message ::::::::::: ${response?.body['message']}');
+          'SHIPMENT TYPE API Response Message ::::::::::: ${response?.body['message']}');
       return null;
     }
   }

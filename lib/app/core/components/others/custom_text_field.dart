@@ -3,41 +3,64 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/services.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 
-class CustomTextField extends StatelessWidget {
+class CustomTextField extends StatefulWidget {
   final String labelText;
   final TextInputType keyboardType;
   final bool obscureText;
   final TextInputAction textInputAction;
   final Function(String)? onChanged;
   final int? maxLength;
+  final String? initialValue;
 
-  CustomTextField({
+  const CustomTextField({
+    Key? key,
     required this.labelText,
     this.keyboardType = TextInputType.text,
     this.obscureText = false,
     this.textInputAction = TextInputAction.done,
     this.onChanged,
-    this.maxLength, // Default is null (infinite characters)
-  });
+    this.maxLength,
+    this.initialValue,
+  }) : super(key: key);
+
+  @override
+  _CustomTextFieldState createState() => _CustomTextFieldState();
+}
+
+class _CustomTextFieldState extends State<CustomTextField> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialValue);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose(); // Clean up when the widget is removed
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return TextField(
+      controller: _controller,
       style: TextStyle(
         fontFamily: FontsFamilyAssetsConstants.bold,
         fontSize: 18.sp,
         color: Colors.black,
       ),
-      keyboardType: keyboardType,
-      obscureText: obscureText,
-      textInputAction: textInputAction,
-      onChanged: onChanged,
-      maxLength: maxLength, // Limits max characters
-      inputFormatters: keyboardType == TextInputType.number
-          ? [FilteringTextInputFormatter.digitsOnly] // Only allows digits
+      keyboardType: widget.keyboardType,
+      obscureText: widget.obscureText,
+      textInputAction: widget.textInputAction,
+      onChanged: widget.onChanged,
+      maxLength: widget.maxLength,
+      inputFormatters: widget.keyboardType == TextInputType.number
+          ? [FilteringTextInputFormatter.digitsOnly]
           : null,
       decoration: InputDecoration(
-        labelText: labelText,
+        labelText: widget.labelText,
         labelStyle: TextStyle(
           fontFamily: FontsFamilyAssetsConstants.bold,
           color: Colors.grey,
@@ -55,8 +78,9 @@ class CustomTextField extends StatelessWidget {
           borderSide: BorderSide(color: Colors.grey),
         ),
         contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 20.h),
-        counterText: "", // Hides default character counter
+        counterText: "",
       ),
     );
   }
 }
+

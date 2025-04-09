@@ -86,7 +86,7 @@
   "followTrip": "متابعة الرحلة",
   "searchForVehical": "البحث عن مركبة",
   "myOrders": "طلباتي",
-  "renter": "المستأجر",
+  "renter": "مستأجر",
   "profile": "الملف الشخصي",
   "wallet": "المحفظة",
   "sendOrder": "إرسال الطلب",
@@ -122,7 +122,7 @@
   "myTrips": "رحلاتي",
   "completeFiles": "اكتمال الملفات",
   "youHaveToAddYourPaper": "يجب عليك إضافة مستنداتك",
-  "driver": "السائق",
+  "driver": "سائق",
   "vehicalWeight": "وزن المركبة",
   "vehicalType": "نوع المركبة",
   "numberOfRiders": "عدد الركاب",
@@ -299,7 +299,7 @@
   "pleaseSelectEndLocation": "يرجى اختيار موقع النهاية",
   "pleaseSelectStartLocation": "يرجى اختيار موقع البداية",
   "renterAccount": "حساب مستأجر",
-  "driverAccount": "حساب السائق",
+  "driverAccount": "حساب سائق",
   "priceNotValid": "السعر غير صالح",
   "privacyPolicy": "سياسة الخصوصية",
   "follow": "اتبع",
@@ -322,7 +322,12 @@
   "notPaid": "غير مدفوع",
   "youHaveToWriteANote": "يجب عليك كتابة ملاحظة",
   "youHaveToAddRating": "يجب عليك إضافة تقييم",
-  "thisFeatureDoesNotWorkForNow": "هذه الميزة لا تعمل حالياً"
+  "thisFeatureDoesNotWorkForNow": "هذه الميزة لا تعمل حالياً",
+  "email": "البريد الإلكتروني",
+  "saveEdits": "حفظ التعديلات",
+  "theAccountIsActivated": "تم تفعيل الحساب",
+  "theAccountIsInActivated": "الحساب غير مفعل",
+  "youAreAboutToLogoutFromYourAccountDoYouWantToContinueTheProccess": "أنت على وشك تسجيل الخروج من حسابك. هل ترغب في متابعة العملية؟"
 
   
   

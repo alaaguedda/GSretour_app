@@ -288,10 +288,10 @@ class OrderController extends GetxController {
         .then((value) {
       if (value) {
         print('Order Updated Successfully');
-        Get.back();
 
         SuccessSheet.show(context);
-        Future.delayed(const Duration(milliseconds: 1500), () {
+         
+        Future.delayed(const Duration(milliseconds: 1600), () {
           tripController
               .fetchedMyTripList(PaginationModel<TripModel>(data: []));
           tripController.currentPageMyTrip = 1;

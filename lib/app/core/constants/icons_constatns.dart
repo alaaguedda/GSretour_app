@@ -108,5 +108,6 @@ class IconsConstatns {
   static String invoicePaid = 'assets/icons/invoice_paid.svg';
   static String review = 'assets/icons/feedback-review.svg';
   static String userActivate = 'assets/icons/user_activate.svg';
+  static String backDoor = 'assets/icons/majesticons_door-exit-line.svg';
   
 }

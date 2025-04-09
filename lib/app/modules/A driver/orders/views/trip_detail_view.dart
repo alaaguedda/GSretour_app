@@ -27,6 +27,8 @@ class TripDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+        bool isArabic = Get.locale?.languageCode == 'ar'; // Check if the language is Arabic
+
     // tripController.tripId.value = tripId;
     tripController.fetchTripDetail(tripId);
     return RefreshIndicator(
@@ -96,7 +98,7 @@ class TripDetailView extends StatelessWidget {
                         ),
                         TripState != null
                             ? Padding(
-                                padding: const EdgeInsets.all(12.0).r,
+                                padding: const EdgeInsets.all(0.0).r,
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
@@ -126,6 +128,16 @@ class TripDetailView extends StatelessWidget {
                                             : MainColors.grey,
                                       ),
                                     ),
+                                    Icon(
+                                      isArabic
+                                          ? Icons.arrow_forward
+                                          : Icons
+                                              .arrow_forward, // Left for Arabic, Right for English
+                                      color: MainColors
+                                          .primaryColor, // Set the arrow color to orange (or main color)
+                                      size: 40
+                                          .sp, // Control the size of the arrow icon
+                                    ),
                                     AnimationAllDirection(
                                       direction: Direction.right,
                                       delay: 350,
@@ -151,6 +163,16 @@ class TripDetailView extends StatelessWidget {
                                             ? MainColors.blue
                                             : MainColors.grey,
                                       ),
+                                    ),
+                                    Icon(
+                                      isArabic
+                                          ? Icons.arrow_forward
+                                          : Icons
+                                              .arrow_forward, // Left for Arabic, Right for English
+                                      color: MainColors
+                                          .primaryColor, // Set the arrow color to orange (or main color)
+                                      size: 40
+                                          .sp, // Control the size of the arrow icon
                                     ),
                                     AnimationAllDirection(
                                       direction: Direction.right,

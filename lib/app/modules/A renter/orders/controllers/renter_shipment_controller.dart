@@ -170,10 +170,10 @@ class RenterShipmentController extends GetxController {
   Future<void> submitshipment() async {
     RenterShipmentProvider()
         .submitShipmentRenter(
-      shipmentTypeId: shipmentTypeId.value, //
-      truckTypeId: truckTypeId.value, //
-      startingWilayaId: startingWilayaId.value, //
-      arrivalWilayaId: arrivalWilayaId.value, //
+      shipmentTypeId: shipmentTypeId.value,
+      truckTypeId: truckTypeId.value,
+      startingWilayaId: startingWilayaId.value,
+      arrivalWilayaId: arrivalWilayaId.value,
       startingPointLongitude: startingPointLongitude.value,
       startingPointLatitude: startingPointLatitude.value,
       arrivalPointLongitude: arrivalPointLongitude.value,
@@ -191,11 +191,29 @@ class RenterShipmentController extends GetxController {
         print('shipment Created Successfully');
         Get.dialog(
           SubmitSuccessDialog(
-            successText: 'shipment created successfully',
+            successText: StringAssetsConstants.shipmentCreatedSeccessfully,
           ),
           barrierDismissible: false,
         ).then((_) {
-          // This will execute after the dialog is dismissed
+          // Reset all fields
+          selectedDuration.value = null;
+          selectedDate.value = null;
+          shipmentId.value = null;
+          shipmentTypeId.value = null;
+          truckTypeId.value = null;
+          startingWilayaId.value = null;
+          arrivalWilayaId.value = null;
+          startingPointLongitude.value = null;
+          startingPointLatitude.value = null;
+          arrivalPointLongitude.value = null;
+          arrivalPointLatitude.value = null;
+          distance.value = null;
+          shippingDate.value = null;
+          price.value = null;
+          waitingHours.value = null;
+          weight.value = null;
+
+          // Navigate after reset
           Get.offAll(RenterMainPage());
         });
       }
@@ -485,87 +503,83 @@ class RenterShipmentController extends GetxController {
   }
   ///////////////////////// FETCH SHIPPED SHIPMENTS ///////////////////
 
-var currentPageShippedShipments = 1;
-RxBool onLoadingShippedShipments = false.obs;
-ScrollController shippedShipmentsScrollController = ScrollController();
+  var currentPageShippedShipments = 1;
+  RxBool onLoadingShippedShipments = false.obs;
+  ScrollController shippedShipmentsScrollController = ScrollController();
 
-void shippedShipmentsScroll() {
-  shippedShipmentsScrollController.addListener(() {
-    double maxScroll = shippedShipmentsScrollController.position.maxScrollExtent;
-    if (shippedShipmentsScrollController.offset > maxScroll * 0.99) {
-      if (!onLoadingShippedShipments()) {
-        if (currentPageShippedShipments <
-            (fetchedShippedShipmentsList()?.meta?.lastPage ?? 0)) {
-          print('this is current page: $currentPageShippedShipments');
-          print('this is meta lastPage: ${fetchedShippedShipmentsList()?.meta?.lastPage}');
-          currentPageShippedShipments++;
-          fetchShippedShipments();
-        }
-      }
-    }
-  });
-}
-
-Rx<PaginationModel<ShipmentModel>?> fetchedShippedShipmentsList =
-    PaginationModel<ShipmentModel>().obs;
-
-Future<void> fetchShippedShipments() async {
-  print(
-      'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading ShippedShipments :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
-
-  await RenterShipmentProvider()
-      .fetchShippedShipments(
-    page: currentPageShippedShipments,
-    onLoading: () => onLoadingShippedShipments(true),
-    onFinal: () => onLoadingShippedShipments(false),
-  )
-      .then((shippedShipments) {
-    if (shippedShipments != null) {
-      print("Fetched Shipped Shipments: ${fetchedShippedShipmentsList()?.data?.length}");
-      if (currentPageShippedShipments == 1) {
-        fetchedShippedShipmentsList(shippedShipments);
-        print(
-            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
-      } else {
-        fetchedShippedShipmentsList()
-            ?.data
-            ?.addAll(shippedShipments.data ?? []);
-        fetchedShippedShipmentsList.refresh();
-      }
-    } else {
-      print(
-          'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
-    }
-  });
-}
-
-  //////////////////  FETCH SHIPMENT TYPE ///////////////////
-  ///
-  var currentPageShipmentType = 1;
-  RxBool onLoadingShipmentType = false.obs;
-  ScrollController ShipmentTypeScrollController = ScrollController();
-
-  void ShipmentTypeScroll() {
-    ShipmentTypeScrollController.addListener(() {
-      double maxScroll = ShipmentTypeScrollController.position.maxScrollExtent;
-      if (ShipmentTypeScrollController.offset > maxScroll * 0.99) {
-        if (!onLoadingShipmentType()) {
-          if (currentPageShipmentType <
-              (fetchedShipmentTypeList()?.meta?.lastPage ?? 0)) {
-            print('this is current page: $currentPageShipmentType');
+  void shippedShipmentsScroll() {
+    shippedShipmentsScrollController.addListener(() {
+      double maxScroll =
+          shippedShipmentsScrollController.position.maxScrollExtent;
+      if (shippedShipmentsScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingShippedShipments()) {
+          if (currentPageShippedShipments <
+              (fetchedShippedShipmentsList()?.meta?.lastPage ?? 0)) {
+            print('this is current page: $currentPageShippedShipments');
             print(
-                'this is meta lastPage: ${fetchedShipmentTypeList()?.meta?.lastPage}');
-            currentPageShipmentType++;
-            fetchShipmentTypes();
+                'this is meta lastPage: ${fetchedShippedShipmentsList()?.meta?.lastPage}');
+            currentPageShippedShipments++;
+            fetchShippedShipments();
           }
         }
       }
     });
   }
 
+  Rx<PaginationModel<ShipmentModel>?> fetchedShippedShipmentsList =
+      PaginationModel<ShipmentModel>().obs;
+
+  Future<void> fetchShippedShipments() async {
+    print(
+        'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: on loading ShippedShipments :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+
+    await RenterShipmentProvider()
+        .fetchShippedShipments(
+      page: currentPageShippedShipments,
+      onLoading: () => onLoadingShippedShipments(true),
+      onFinal: () => onLoadingShippedShipments(false),
+    )
+        .then((shippedShipments) {
+      if (shippedShipments != null) {
+        print(
+            "Fetched Shipped Shipments: ${fetchedShippedShipmentsList()?.data?.length}");
+        if (currentPageShippedShipments == 1) {
+          fetchedShippedShipmentsList(shippedShipments);
+          print(
+              'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+        } else {
+          fetchedShippedShipmentsList()
+              ?.data
+              ?.addAll(shippedShipments.data ?? []);
+          fetchedShippedShipmentsList.refresh();
+        }
+      } else {
+        print(
+            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+      }
+    });
+  }
+
+  //////////////////  FETCH SHIPMENT TYPE ///////////////////
+  ///
+  var currentPageShipmentType = 1;
+  RxBool onLoadingShipmentType = false.obs;
+  ScrollController shipmentTypeScrollController = ScrollController();
+
+  void shipmentTypeScroll() {
+    shipmentTypeScrollController.addListener(() {
+      double maxScroll = shipmentTypeScrollController.position.maxScrollExtent;
+      if (shipmentTypeScrollController.offset > maxScroll * 0.99) {
+        if (!onLoadingShipmentType()) {
+          currentPageShipmentType++;
+          fetchShipmentTypes();
+        }
+      }
+    });
+  }
+
   var chosenShipmentTypeName = RxnString();
-  Rx<PaginationModel<ShipmentTypeModel>?> fetchedShipmentTypeList =
-      PaginationModel<ShipmentTypeModel>().obs;
+  RxList<ShipmentTypeModel> fetchedShipmentTypeList = <ShipmentTypeModel>[].obs;
 
   Future<void> fetchShipmentTypes() async {
     print(
@@ -577,18 +591,17 @@ Future<void> fetchShippedShipments() async {
       onLoading: () => onLoadingShipmentType(true),
       onFinal: () => onLoadingShipmentType(false),
     )
-        .then((shipmentType) {
-      if (shipmentType != null) {
+        .then((shipmentTypes) {
+      if (shipmentTypes != null) {
         if (currentPageShipmentType == 1) {
-          // Reset the list when refreshing (only the first time)
-          fetchedShipmentTypeList(shipmentType);
-          print(
-              'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes  :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
+          // Reset the list on the first page
+          fetchedShipmentTypeList.value = shipmentTypes;
         } else {
-          // Append the new data for pagination
-          fetchedShipmentTypeList()?.data?.addAll(shipmentType.data ?? []);
-          fetchedShipmentTypeList.refresh();
+          // Append for pagination
+          fetchedShipmentTypeList.addAll(shipmentTypes);
         }
+        print(
+            'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data Yes :::::::::::::::::::::::::::::::::::::::::::::::::::::::');
       } else {
         print(
             'api ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::: data No :::::::::::::::::::::::::::::::::::::::::::::::::::::::');

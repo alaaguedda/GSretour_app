@@ -267,7 +267,11 @@ class TripPendingOrderView extends StatelessWidget {
                                   context,
                                   tripPendingIncomingOrderData.orderId,
                                   "accepted");
-                              
+                              Future.delayed(const Duration(milliseconds: 1600),
+                                  () {
+                                tripOrderController
+                                    .fetchTripPendingOutgoingOrder(tripId);
+                              });
                             },
                             onPressedReject: () {
                               tripOrderController.selectedOrderId.value =
@@ -276,6 +280,10 @@ class TripPendingOrderView extends StatelessWidget {
                                   context,
                                   tripPendingIncomingOrderData.orderId,
                                   "rejected");
+                              Future.delayed(Duration(milliseconds: 1600), () {
+                                tripOrderController
+                                    .fetchTripPendingOutgoingOrder(tripId);
+                              });
                             },
                           ),
                         ),

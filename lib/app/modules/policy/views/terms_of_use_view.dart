@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20renter/profile/controllers/privace_policy_controller.dart';
 import 'package:raynaa_app/app/modules/policy/controllers/privacy_controller.dart';
 
@@ -22,45 +24,38 @@ class TermsOfUseView extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          SizedBox(height: 70.h),
-          Container(
-            height: 62.h,
-            color: Colors
-                .transparent, // You can add a background color if needed
-            child: Padding(
-              padding: const EdgeInsets.all(8.0).r,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                      width: 35.w,
+         SizedBox(
+                height: 40.h,
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+                width: double.infinity,
+                color: MainColors.whiteColor,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Container(
                       child: IconButton(
-                        onPressed: () {
-                          Get.back();
-                        },
-                        icon: Icon(
-                          Icons.arrow_back,
-                          size: 40.h,
-                        ),
-                      )),
-                  Container(
-                    width: 200.w,
-                    child: Text(
-                      StringAssetsConstants.termsOfCondition, // Changed 'call us' to 'Privacy Policy'
-                      style: TextStyle(
-                        fontSize: 25.sp,
-                        fontFamily: FontsFamilyAssetsConstants.extraBold,
-                        color: Colors.black,
+                          onPressed: () {
+                            Get.back();
+                          },
+                          icon: Icon(Icons.arrow_back_ios)),
+                    ),
+                    Container(
+                      width: 250.w,
+                      child: Center(
+                        child: placeHolderText(
+                            text: StringAssetsConstants.privacyPolicy,
+                            fontSize: 32.sp,
+                            fontFamily: FontsFamilyAssetsConstants.extraBold),
                       ),
                     ),
-                  ),
-                  Container(
-                    width: 0.w,
-                  ),
-                ],
+                    SizedBox(
+                      width: 55.w,
+                    )
+                  ],
+                ),
               ),
-            ),
-          ),
           Expanded(
             child: SingleChildScrollView(
               child: Padding(

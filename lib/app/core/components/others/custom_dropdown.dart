@@ -74,7 +74,9 @@ class CustomDropdown<T> extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                controller.selectedValue.value.isEmpty ? hintText : controller.selectedValue.value,
+                controller.selectedValue.value.isEmpty
+                    ? hintText
+                    : controller.selectedValue.value,
                 style: TextStyle(
                   color: Colors.black,
                   fontFamily: FontsFamilyAssetsConstants.extraBold,
@@ -129,7 +131,8 @@ class CustomDropdownController<T> extends GetxController {
     }
   }
 
-  void openDropdown(GlobalKey buttonKey, BuildContext context, String Function(T) getName, String? resetKey) {
+  void openDropdown(GlobalKey buttonKey, BuildContext context,
+      String Function(T) getName, String? resetKey) {
     if (isDropdownOpen.value) return;
 
     closeDropdown();
@@ -157,17 +160,23 @@ class CustomDropdownController<T> extends GetxController {
                 child: Obx(() {
                   return AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
-                    transform: Matrix4.translationValues(0, isDropdownOpen.value ? 0 : -10, 0),
+                    transform: Matrix4.translationValues(
+                        0, isDropdownOpen.value ? 0 : -10, 0),
                     child: AnimatedOpacity(
                       opacity: isDropdownOpen.value ? 1 : 0,
                       duration: const Duration(milliseconds: 200),
                       child: Container(
-                        height: dropdownItems.length < 8 ? 55.h * dropdownItems.length : 500.h,
+                        height: dropdownItems.length < 5
+                            ? 55.h * dropdownItems.length
+                            : 250.h,
                         decoration: BoxDecoration(
                           color: Colors.grey[200],
                           borderRadius: BorderRadius.circular(8),
                           boxShadow: const [
-                            BoxShadow(color: Colors.black26, blurRadius: 4, spreadRadius: 1),
+                            BoxShadow(
+                                color: Colors.black26,
+                                blurRadius: 4,
+                                spreadRadius: 1),
                           ],
                         ),
                         child: Scrollbar(
@@ -180,24 +189,29 @@ class CustomDropdownController<T> extends GetxController {
                               final item = dropdownItems[index];
                               return Obx(() {
                                 return GestureDetector(
-                                  onTap: () => selectValue(item, getName, resetKey), // Pass resetKey here
+                                  onTap: () => selectValue(item, getName,
+                                      resetKey), // Pass resetKey here
                                   child: Container(
                                     decoration: BoxDecoration(
                                       border: Border.all(
-                                        color: selectedValue.value == getName(item)
-                                            ? Colors.orange.withOpacity(0.9)
-                                            : Colors.transparent,
+                                        color:
+                                            selectedValue.value == getName(item)
+                                                ? Colors.orange.withOpacity(0.9)
+                                                : Colors.transparent,
                                       ),
-                                      color: selectedValue.value == getName(item)
-                                          ? Colors.orange.withOpacity(0.2)
-                                          : Colors.transparent,
+                                      color:
+                                          selectedValue.value == getName(item)
+                                              ? Colors.orange.withOpacity(0.2)
+                                              : Colors.transparent,
                                     ),
-                                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 10, horizontal: 16),
                                     child: Center(
                                       child: Text(
                                         getName(item),
                                         style: TextStyle(
-                                          fontFamily: FontsFamilyAssetsConstants.bold,
+                                          fontFamily:
+                                              FontsFamilyAssetsConstants.bold,
                                           color: Colors.black,
                                         ),
                                       ),

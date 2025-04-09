@@ -80,9 +80,10 @@ class TripStateComponent extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 120.w,
+            width: 90.w,
             child: Center(
               child: Text(
+                overflow: TextOverflow.ellipsis,
                 text,
                 style: TextStyle(
                   fontFamily: FontsFamilyAssetsConstants.bold,

@@ -54,7 +54,7 @@ class SubcategoryComponent extends StatelessWidget {
             subCategory.image!,
             width: 160.h,
             height: 160.h,
-            fit: BoxFit.cover,
+            fit: BoxFit.fitWidth,
           )
                       : Container(
                           height: 150.h,

@@ -468,10 +468,10 @@ class TripShipmentComponent extends StatelessWidget {
                       ),
                       NormalButton(
                         height: 66.h,
-                         color1: Color.fromARGB(255, 222, 222, 222),
+                         color1: stateColor,
                                 color2:
-                                    const Color.fromARGB(255, 192, 192, 192),
-                                shadowColor: Color.fromARGB(255, 148, 148, 148),
+                                    stateColor,
+                                shadowColor: stateColor.withOpacity(0.7),
                         width: 200.w,
                           text: StringAssetsConstants.shipmentDetails,
                           onPressed: onPressedDetail)

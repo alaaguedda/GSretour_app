@@ -177,7 +177,7 @@ class NotificationCompoenent extends StatelessWidget {
                       alignment: Alignment.center, // Center the icon
                       child: SvgPicture.asset(
                         iconPath, // Static icon path for this type
-                        color: Colors.white,
+                        
                         height: 50.h, // Set a fixed size for the icon
                         width: 50.w, // Adjust width if necessary
                         fit: BoxFit

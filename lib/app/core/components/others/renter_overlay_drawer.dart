@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:raynaa_app/app/core/components/others/bottom_sheet_component.dart';
+import 'package:raynaa_app/app/core/components/others/logout_sheet_component.dart';
 import 'package:raynaa_app/app/core/components/others/dialog_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
@@ -192,19 +192,9 @@ class RenterOverlayDrawer extends StatelessWidget {
                   svgIconPath: IconsConstatns.signOut,
                   text: StringAssetsConstants.signout,
                   onPressed: () async {
-                    showCustomBottomSheet(
+                    showLogoutBottomSheet(
                       context,
-                      svgIconPath: IconsConstatns.MyTrip,
-                      bottomSheetText:
-                          StringAssetsConstants.areYouSureYouWantToSignOut,
-                      bottomSheetTextColor: Colors.black,
-                      bottomSheetBackgroundColor: Colors.white,
-                      buttonText1: StringAssetsConstants.confirm,
-                      buttonTextColor1: Colors.white,
-                      buttonBackgroundColor1: MainColors.primaryColor,
-                      buttonText2: StringAssetsConstants.cancel,
-                      buttonTextColor2: MainColors.blackColor,
-                      onPressedButton1: () async {
+                      onPressedConfirm: () async {
                         try {
                           await googleSignInService.signOut();
                           await userController.logoutUser();
@@ -213,7 +203,7 @@ class RenterOverlayDrawer extends StatelessWidget {
                           print('Error during login');
                         }
                       },
-                      onPressedButton2: () {
+                      onPressedCancel: () {
                         Get.back(); // Close bottom sheet
                       },
                     );

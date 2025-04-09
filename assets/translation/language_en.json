@@ -309,7 +309,12 @@
   "notPaid": "Not paid",
   "youHaveToWriteANote": "You have to write a note",
   "youHaveToAddRating": "You have to add a rating",
-  "thisFeatureDoesNotWorkForNow": "This feature does not work for now"
+  "thisFeatureDoesNotWorkForNow": "This feature does not work for now",
+  "email": "Email",
+  "saveEdits": "Save Edits",
+  "theAccountIsActivated": "The account is activated",
+  "theAccountIsInActivated": "The account is inactive",
+  "youAreAboutToLogoutFromYourAccountDoYouWantToContinueTheProccess": "You are about to log out from your account. Do you want to continue the process?"
   
   
 }

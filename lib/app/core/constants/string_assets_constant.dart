@@ -2,6 +2,12 @@ import 'package:get/get.dart';
 
 class StringAssetsConstants {
 
+static String get email => "email".tr;
+static String get saveEdits => "saveEdits".tr;
+static String get theAccountIsActivated => "theAccountIsActivated".tr;
+static String get theAccountIsInActivated => "theAccountIsInActivated".tr;
+static String get youAreAboutToLogoutFromYourAccountDoYouWantToContinueTheProccess => "youAreAboutToLogoutFromYourAccountDoYouWantToContinueTheProccess".tr;
+///////////////////////////////////
   
   static String get thisOrderAlreadyCreated => "thisOrderAlreadyCreated".tr;
   static String get areYouSureYouWantToSignOut =>

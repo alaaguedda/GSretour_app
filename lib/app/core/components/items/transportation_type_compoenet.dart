@@ -27,11 +27,10 @@ class TransportationTypeComponent extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              categoryData.image == null ?
-              Image.asset(ImagesConstants.truckCategoryPlaceHolder):
-              Image.network(
-                categoryData.image!
-              ),
+              categoryData.image == null
+                  ? Image.asset(ImagesConstants.truckCategoryPlaceHolder)
+                  : Image.network(categoryData.image!,
+                  fit: BoxFit.fitWidth,),
               // Gradient Overlay
               Positioned.fill(
                 child: Container(
@@ -58,11 +57,10 @@ class TransportationTypeComponent extends StatelessWidget {
                     Text(
                       categoryData.name,
                       style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.bold,
-                        fontFamily: FontsFamilyAssetsConstants.bold
-                      ),
+                          color: Colors.white,
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: FontsFamilyAssetsConstants.bold),
                     ),
                   ],
                 ),
