@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/views/end_marker_widget.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/views/start_marker_widget.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/others/calculate_animation.dart';
@@ -32,47 +34,96 @@ class GoogleMapView extends StatelessWidget {
           // Map (Bottom 70%)
           Positioned.fill(
             top: MediaQuery.of(context).size.height * 0.25,
-            child: Obx(() {
-              return GoogleMap(
-                initialCameraPosition: CameraPosition(
-                  target: controller.initialPosition ?? LatLng(36.7372, 3.0866),
-                  zoom: 11,
-                ),
-                onMapCreated: (mapController) =>
-                    controller.mapController = mapController,
-                onTap: (location) {
-                  controller.locationType == 0
-                      ? controller.startSelectedLocation.value = location
-                      : controller.endSelectedLocation.value = location;
-                  controller.fetchAddress(location);
-                },
-                markers: {
-                  if (controller.startSelectedLocation.value != null &&
-                      controller.startCodePostal.value != null &&
-                      !controller.isLoadingStartAdress.value)
-                    Marker(
-                      markerId: MarkerId('start-location'),
-                      position: controller.startSelectedLocation.value!,
-                      infoWindow: InfoWindow(
-                        title: 'Start Location',
+            child: Stack(
+              children: [
+                Obx(() => GoogleMap(
+                      initialCameraPosition: CameraPosition(
+                        target: controller.initialPosition ??
+                            LatLng(36.7372, 3.0866),
+                        zoom: 11,
                       ),
-                      // icon: controller.customIcon ??
-                      //     BitmapDescriptor.defaultMarker,
-                    ),
-                  if (controller.endSelectedLocation.value != null &&
-                      controller.endCodePostal.value != null &&
-                      !controller.isLoadingEndAdress.value)
-                    Marker(
-                      markerId: MarkerId('end-location'),
-                      position: controller.endSelectedLocation.value!,
-                      infoWindow: InfoWindow(
-                        title: 'End Location',
+                      onMapCreated: (mapController) {
+                        controller.mapController = mapController;
+                      },
+                      onCameraMove: (CameraPosition position) {
+                        controller.currentCameraPosition.value =
+                            position.target;
+                      },
+                      onCameraIdle: () {
+                        final location = controller.currentCameraPosition.value;
+                        if (controller.locationType == 0) {
+                          controller.startSelectedLocation.value = location;
+                        } else {
+                          controller.endSelectedLocation.value = location;
+                        }
+                        controller.fetchAddress(location);
+                      },
+                      polylines: controller.polylines.toSet(),
+
+                      /// ✨ MARKERS DEFINED HERE
+                      markers: {
+                        if (controller.locationType.value == 1 &&
+                            controller.startSelectedLocation.value != null)
+                          Marker(
+                            markerId: const MarkerId('start-location'),
+                            position: controller.startSelectedLocation.value!,
+                            icon: controller.startMarkerIcon.value == null
+                                ? BitmapDescriptor.defaultMarker
+                                : controller.startMarkerIcon.value!,
+                            infoWindow:
+                                const InfoWindow(title: 'Start Location'),
+                          ),
+                        if (controller.locationType.value == 0 &&
+                            controller.endSelectedLocation.value != null)
+                          Marker(
+                            markerId: const MarkerId('end-location'),
+                            position: controller.endSelectedLocation.value!,
+                            icon: controller.endMarkerIcon.value == null
+                                ? BitmapDescriptor.defaultMarker
+                                : controller.endMarkerIcon.value!,
+                            infoWindow: const InfoWindow(title: 'End Location'),
+                          ),
+                      },
+                    )),
+
+                // Grey marker at end location (shown when selecting start location)
+
+                // Moving center marker (changes color based on locationType)
+                Obx(() {
+                  if (controller.locationType.value == 0) {
+                    return Align(
+                      alignment: Alignment.center,
+                      child: Container(
+                        height: 180,
+                        child: Column(
+                          children: [
+                            StartMarkerWidget(),
+                            SizedBox(
+                              height: 80,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                },
-                polylines: controller.polylines.toSet(),
-              );
-            }),
+                    );
+                  } else {
+                    return Align(
+                      alignment: Alignment.center,
+                      child: Container(
+                        height: 180,
+                        child: Column(
+                          children: [
+                            EndMarkerWidget(),
+                            SizedBox(
+                              height: 80,
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
+                }),
+              ],
+            ),
           ),
 
           // Top 30% - AppBar and Search Row
@@ -431,105 +482,117 @@ class GoogleMapView extends StatelessWidget {
             Container(),
           // Floating Button
           Obx(() {
-            return Positioned(
-              bottom: 20.h,
-              right: 20.w,
-              left: 20.w,
-              child: PrimaryButton(
-                text: controller.locationType.value == 0
-                    ? StringAssetsConstants.confirmStartLocation
-                    : StringAssetsConstants.confirmEndLocation,
-                onPressed: () {
-                  if (controller.locationType.value == 0) {
-                    if (controller.selectedAddress.value.isNotEmpty &&
-                        controller.startCodePostal.value != null &&
-                        !controller.isFetchingLocation.value &&
-                        !controller.isLoadingStartAdress.value) {
-                      controller.locationType.value = 1;
-                      Get.to(
-                        () =>
-                            GoogleMapView(), // Replace with your destination widget
-                      );
-                      // Once the GoogleMapView has been navigated, perform the camera animation check
-                      if (controller.endSelectedLocation.value != null) {
-                        // Animate camera to endSelectedLocation
-                        controller.mapController?.animateCamera(
-                          CameraUpdate.newLatLng(LatLng(
-                            controller.endSelectedLocation.value!.latitude,
-                            controller.endSelectedLocation.value!.longitude,
-                          )),
+            if (controller.isFetchingLocation.value ||
+                controller.onFetchingDistance.value ||
+                controller.isLoadingStartAdress.value ||
+                controller.isLoadingEndAdress.value) {
+              return Positioned(
+                  bottom: 20.h,
+                  right: 20.w,
+                  left: 20.w,
+                  child: WaitAnimation());
+            } else {
+              return Positioned(
+                bottom: 20.h,
+                right: 20.w,
+                left: 20.w,
+                child: PrimaryButton(
+                  text: controller.locationType.value == 0
+                      ? StringAssetsConstants.confirmStartLocation
+                      : StringAssetsConstants.confirmEndLocation,
+                  onPressed: () {
+                    if (controller.locationType.value == 0) {
+                      if (controller.selectedAddress.value.isNotEmpty &&
+                          controller.startCodePostal.value != null &&
+                          !controller.isFetchingLocation.value &&
+                          !controller.isLoadingStartAdress.value) {
+                        controller.locationType.value = 1;
+                        Get.to(
+                          () =>
+                              GoogleMapView(), // Replace with your destination widget
                         );
+                        // Once the GoogleMapView has been navigated, perform the camera animation check
+                        if (controller.endSelectedLocation.value != null) {
+                          // Animate camera to endSelectedLocation
+                          controller.mapController?.animateCamera(
+                            CameraUpdate.newLatLng(LatLng(
+                              controller.endSelectedLocation.value!.latitude,
+                              controller.endSelectedLocation.value!.longitude,
+                            )),
+                          );
+                        } else {
+                          // Zoom out the camera a bit
+                          controller.mapController?.animateCamera(
+                            CameraUpdate.newLatLngZoom(
+                              LatLng(
+                                  controller
+                                      .startSelectedLocation.value!.latitude,
+                                  controller
+                                      .startSelectedLocation.value!.longitude),
+                              11, // You can adjust the zoom level here to zoom out as much as you like
+                            ),
+                          );
+                        }
+                      } else if (controller.selectedAddress.value.isEmpty ||
+                          controller.startCodePostal.value == null ||
+                          controller.isFetchingLocation.value ||
+                          controller.isLoadingStartAdress.value) {
+                        SnackBarCustom(
+                                title: StringAssetsConstants.error,
+                                message: StringAssetsConstants
+                                    .pleaseSelectStartLocation)
+                            .show();
+                      } else if (controller.price.value == null &&
+                          (controller.isRenter.value ?? false)) {
+                        SnackBarCustom(
+                                title: StringAssetsConstants.error,
+                                message: StringAssetsConstants.priceNotValid)
+                            .show();
                       } else {
-                        // Zoom out the camera a bit
-                        controller.mapController?.animateCamera(
-                          CameraUpdate.newLatLngZoom(
-                            LatLng(
-                                controller
-                                    .startSelectedLocation.value!.latitude,
-                                controller
-                                    .startSelectedLocation.value!.longitude),
-                            8.0, // You can adjust the zoom level here to zoom out as much as you like
-                          ),
-                        );
+                        SnackBarCustom(
+                                title: StringAssetsConstants.error,
+                                message:
+                                    StringAssetsConstants.pleaseSelectLocation)
+                            .show();
                       }
-                    } else if (controller.selectedAddress.value.isEmpty ||
-                        controller.startCodePostal.value == null ||
-                        controller.isFetchingLocation.value ||
-                        controller.isLoadingStartAdress.value) {
-                      SnackBarCustom(
-                              title: StringAssetsConstants.error,
-                              message: StringAssetsConstants
-                                  .pleaseSelectStartLocation)
-                          .show();
+                    } else if (controller.locationType.value == 1) {
+                      // Check if location is selected first (priority condition)
+                      if (controller.selectedAddress.value.isNotEmpty &&
+                          controller.endCodePostal.value != null &&
+                          !controller.isFetchingLocation.value &&
+                          !controller.isLoadingEndAdress.value) {
+                        Get.back(result: {
+                          'location': controller.selectedLocation.value,
+                          'address': controller.selectedAddress.value,
+                        });
+                      }
+                      // If the location is not selected, show the "Please select location" message
+                      else {
+                        SnackBarCustom(
+                                title: StringAssetsConstants.error,
+                                message: StringAssetsConstants
+                                    .pleaseSelectEndLocation)
+                            .show();
+                      }
                     } else if (controller.price.value == null &&
                         (controller.isRenter.value ?? false)) {
+                      // If the price is not valid and it's a renter, show the "Price not valid" message
                       SnackBarCustom(
                               title: StringAssetsConstants.error,
                               message: StringAssetsConstants.priceNotValid)
                           .show();
                     } else {
+                      // Default case: show the "Please select location" message if no other conditions are met
                       SnackBarCustom(
                               title: StringAssetsConstants.error,
                               message:
                                   StringAssetsConstants.pleaseSelectLocation)
                           .show();
                     }
-                  } else if (controller.locationType.value == 1) {
-                    // Check if location is selected first (priority condition)
-                    if (controller.selectedAddress.value.isNotEmpty &&
-                        controller.endCodePostal.value != null &&
-                        !controller.isFetchingLocation.value &&
-                        !controller.isLoadingEndAdress.value) {
-                      Get.back(result: {
-                        'location': controller.selectedLocation.value,
-                        'address': controller.selectedAddress.value,
-                      });
-                    }
-                    // If the location is not selected, show the "Please select location" message
-                    else {
-                      SnackBarCustom(
-                              title: StringAssetsConstants.error,
-                              message:
-                                  StringAssetsConstants.pleaseSelectEndLocation)
-                          .show();
-                    }
-                  } else if (controller.price.value == null &&
-                      (controller.isRenter.value ?? false)) {
-                    // If the price is not valid and it's a renter, show the "Price not valid" message
-                    SnackBarCustom(
-                            title: StringAssetsConstants.error,
-                            message: StringAssetsConstants.priceNotValid)
-                        .show();
-                  } else {
-                    // Default case: show the "Please select location" message if no other conditions are met
-                    SnackBarCustom(
-                            title: StringAssetsConstants.error,
-                            message: StringAssetsConstants.pleaseSelectLocation)
-                        .show();
-                  }
-                },
-              ),
-            );
+                  },
+                ),
+              );
+            }
           }),
         ],
       ),

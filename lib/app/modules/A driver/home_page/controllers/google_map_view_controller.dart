@@ -1,6 +1,9 @@
 import 'dart:convert';
 import 'dart:math';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/map_marker_converter_funtion.dart';
+
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -13,8 +16,13 @@ import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/views/end_marker_widget.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/views/start_marker_widget.dart';
 
 class GoogleMapViewController extends GetxController {
+  final startMarkerIcon = Rxn<BitmapDescriptor>();
+  final endMarkerIcon = Rxn<BitmapDescriptor>();
+
   GoogleMapController? mapController;
   RxInt locationType = 0.obs; //0  for the start location and 1 for the end
   RxDouble distance = 0.0.obs;
@@ -38,7 +46,9 @@ class GoogleMapViewController extends GetxController {
   var startWilayaCode = RxnInt();
   var endWilayaCode = RxnInt();
 
-  BitmapDescriptor? customIcon;
+
+final Rx<LatLng> currentCameraPosition = Rx<LatLng>(LatLng(36.7372, 3.0866));
+
 
   // Function to close the popup
   void closePopup() {
@@ -52,13 +62,27 @@ class GoogleMapViewController extends GetxController {
         "renter";
   }
 
-  Future<void> loadCustomMarker() async {
-    customIcon = await BitmapDescriptor.fromAssetImage(
-      ImageConfiguration(),
-      IconsConstatns.usaCircle,
-    );
-    update(); // This is GetX's equivalent of setState()
-  }
+  void createStartMarker() async {
+  final markerGenerator = MarkerGenerator();
+  startMarkerIcon.value = await markerGenerator.widgetToIcon(
+    const StartMarkerWidget(),
+  );
+  
+  
+}
+  void createEndMarker() async {
+  final markerGenerator = MarkerGenerator();
+  endMarkerIcon.value = await markerGenerator.widgetToIcon(
+    const EndMarkerWidget(),
+  );
+  
+  
+}
+
+
+
+
+
 
   var price = RxnDouble(); // RxnDouble to hold nullable price
 
@@ -125,7 +149,8 @@ class GoogleMapViewController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadCustomMarker();
+    createStartMarker();
+    createEndMarker();
     determinePosition();
   }
 
@@ -362,58 +387,53 @@ class GoogleMapViewController extends GetxController {
   RxSet<Marker> markers = <Marker>{}.obs;
   RxSet<Polyline> polylines = <Polyline>{}.obs;
 
-  Future<void> fetchRoutePoints(LatLng start, LatLng end) async {
-    // Clear previous polylines immediately
-    polylines.clear();
+ Future<void> fetchRoutePoints(LatLng start, LatLng end) async {
+  polylines.clear();
+  onFetchingDistance.value = true;
 
-    onFetchingDistance.value = true;
+  try {
+    if (startSelectedLocation.value != null &&
+        endSelectedLocation.value != null) {
+      final String url =
+          'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?overview=full';
 
-    try {
-      if (startSelectedLocation.value != null &&
-          endSelectedLocation.value != null) {
-        final String url =
-            'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?overview=full';
+      final response = await http.get(Uri.parse(url));
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        final routes = data['routes'];
 
-        print("Fetching route from: $start to $end");
-        final response = await http.get(Uri.parse(url));
+        if (routes.isNotEmpty) {
+          distance.value =
+              double.parse((routes[0]['distance'] / 1000).toStringAsFixed(1));
 
-        if (response.statusCode == 200) {
-          final Map<String, dynamic> data = json.decode(response.body);
-          final List<dynamic> routes = data['routes'];
+          final encodedPolyline = routes[0]['geometry'];
+          final List<LatLng> routePoints = decodePolyline(encodedPolyline);
+          price.value = await calculateTripPrice(distance.value);
 
-          if (routes.isNotEmpty) {
-            distance.value =
-                double.parse((routes[0]['distance'] / 1000).toStringAsFixed(1));
-
-            final String encodedPolyline = routes[0]['geometry'];
-            final List<LatLng> routePoints = decodePolyline(encodedPolyline);
-            price.value = await calculateTripPrice(distance.value);
-            // Directly set the polylines in one shot without animation
-            polylines.add(
-              Polyline(
-                polylineId: PolylineId('route'),
-                points: routePoints,
-                color: MainColors.primaryColor,
-                width: 4,
-                patterns: [PatternItem.dash(20), PatternItem.gap(10)],
-                geodesic: true,
-                zIndex: 1,
-                visible: true,
-              ),
-            );
-
-            print("Route drawn with ${routePoints.length} points.");
-          }
-        } else {
-          throw Exception('Failed to load route');
+          // 🔥 Fast draw - one step
+          polylines.add(
+            Polyline(
+              polylineId: PolylineId('route'),
+              points: routePoints,
+              color: MainColors.primaryColor,
+              width: 4,
+              geodesic: true,
+              zIndex: 1,
+              visible: true,
+            ),
+          );
         }
+      } else {
+        throw Exception('Failed to load route');
       }
-    } catch (e) {
-      print("Error fetching route points: $e");
-    } finally {
-      onFetchingDistance.value = false;
     }
+  } catch (e) {
+    print("Error fetching route points: $e");
+  } finally {
+    onFetchingDistance.value = false;
   }
+}
+
 
 // Function to animate the polyline drawing
   void animatePolylineDrawing(List<LatLng> routePoints) async {
