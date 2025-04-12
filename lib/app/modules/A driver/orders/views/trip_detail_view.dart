@@ -5,7 +5,9 @@ import 'package:raynaa_app/app/core/components/buttons/normal_button_component.d
 import 'package:raynaa_app/app/core/components/items/trip_state_component.dart';
 import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
+import 'package:raynaa_app/app/core/components/others/ongoing_trip_sheet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/shipment_to_deliver_sheet.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
@@ -15,6 +17,7 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/providers/A%20driver/trip_provider.dart';
 
 class TripDetailView extends StatelessWidget {
   final int tripId;
@@ -27,7 +30,8 @@ class TripDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-        bool isArabic = Get.locale?.languageCode == 'ar'; // Check if the language is Arabic
+    bool isArabic =
+        Get.locale?.languageCode == 'ar'; // Check if the language is Arabic
 
     // tripController.tripId.value = tripId;
     tripController.fetchTripDetail(tripId);
@@ -144,9 +148,15 @@ class TripDetailView extends StatelessWidget {
                                       child: TripStateComponent(
                                         state: TripState,
                                         showAnimation: TripState == "ongoing",
-                                        onPressedNextStage: () {
-                                          tripController.updateTrip(
-                                              tripId, "completed");
+                                        onPressedNextStage: () async {
+                                          final result = await tripController
+                                              .updateTrip(tripId, "completed");
+                                          if (result ==
+                                              TriptUpdateResult
+                                                  .stillShipmentsToDeliver) {
+                                            showShipmentToDeliverSheet(
+                                                context, trip.tripId);
+                                          }
                                           tripController.fetchMyTrips();
                                         },
                                         stateActivatable:

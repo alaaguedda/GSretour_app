@@ -208,6 +208,7 @@ class RenterHomePageView extends StatelessWidget {
                               indicatorText:
                                   StringAssetsConstants.addingShipment,
                               onTap: () {
+                                googleMapViewController.resetLocationData();
                                 googleMapViewController.setAccountType();
                                 Get.to(RenterCategoryView());
                               }),

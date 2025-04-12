@@ -2,6 +2,11 @@ import 'package:get/get.dart';
 
 class StringAssetsConstants {
 
+static String get CanNotChangeShipmentStateBeforeTripDeparturePleaseConfirmTripDeparture => "CanNotChangeShipmentStateBeforeTripDeparturePleaseConfirmTripDeparture".tr;
+static String get shipmentsToDeliver => "shipmentsToDeliver".tr;
+static String get Departure => "Departure".tr;
+static String get changeShipmentState => "changeShipmentState".tr;
+//////////////////////////////// 
 static String get email => "email".tr;
 static String get saveEdits => "saveEdits".tr;
 static String get theAccountIsActivated => "theAccountIsActivated".tr;

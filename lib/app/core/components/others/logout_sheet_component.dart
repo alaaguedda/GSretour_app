@@ -50,6 +50,7 @@ class LogoutSheetComponent extends StatelessWidget {
             StringAssetsConstants.youAreAboutToLogoutFromYourAccountDoYouWantToContinueTheProccess,
             textAlign: TextAlign.center,
             style: TextStyle(
+              fontFamily: FontsFamilyAssetsConstants.light,
               color: Colors.white,
               fontSize: 18.sp,
               fontWeight: FontWeight.bold,

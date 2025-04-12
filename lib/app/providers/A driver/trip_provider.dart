@@ -160,7 +160,7 @@ class TripProvider {
   }
 
   //////////////////////// Update Trip Status /////////////////////
-  Future<bool> updateTrip({
+  Future<TriptUpdateResult> updateTrip({
     int? tripId,
     String? newStatus,
     required Function onLoading,
@@ -175,14 +175,16 @@ class TripProvider {
     );
 
     if (response?.statusCode == 200 || response?.statusCode == 201) {
-      return true;
+      return TriptUpdateResult.success;
+    } else if (response?.message == "The trip has pending shipments.") {
+      print('here the driver have a trip on going ');
+      return TriptUpdateResult.stillShipmentsToDeliver;
     } else {
       SnackBarCustom(
         title: StringAssetsConstants.inputError,
         message: response?.message,
       ).show();
-
-      return false;
+      return TriptUpdateResult.failure;
     }
   }
 
@@ -290,4 +292,10 @@ class TripProvider {
       return null;
     }
   }
+}
+
+enum TriptUpdateResult {
+  success,
+  stillShipmentsToDeliver,
+  failure,
 }

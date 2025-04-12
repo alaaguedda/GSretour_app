@@ -40,16 +40,20 @@ class GoogleMapView extends StatelessWidget {
                       initialCameraPosition: CameraPosition(
                         target: controller.initialPosition ??
                             LatLng(36.7372, 3.0866),
-                        zoom: 11,
+                        zoom: 10,
                       ),
                       onMapCreated: (mapController) {
                         controller.mapController = mapController;
+                      },
+                      onCameraMoveStarted: () {
+                        controller.isMapMoving.value = true;
                       },
                       onCameraMove: (CameraPosition position) {
                         controller.currentCameraPosition.value =
                             position.target;
                       },
                       onCameraIdle: () {
+                        controller.isMapMoving.value = false;
                         final location = controller.currentCameraPosition.value;
                         if (controller.locationType == 0) {
                           controller.startSelectedLocation.value = location;
@@ -90,37 +94,27 @@ class GoogleMapView extends StatelessWidget {
 
                 // Moving center marker (changes color based on locationType)
                 Obx(() {
-                  if (controller.locationType.value == 0) {
-                    return Align(
-                      alignment: Alignment.center,
-                      child: Container(
-                        height: 180,
+                  final isMoving = controller.isMapMoving.value;
+                  final scale = isMoving ? 1.4 : 1.0;
+
+                  return Align(
+                    alignment: Alignment.center,
+                    child: AnimatedScale(
+                      duration: Duration(milliseconds: 200),
+                      scale: scale,
+                      child: SizedBox(
+                        height: 180.h,
                         child: Column(
                           children: [
-                            StartMarkerWidget(),
-                            SizedBox(
-                              height: 80,
-                            ),
+                            controller.locationType.value == 0
+                                ? StartMarkerWidget()
+                                : EndMarkerWidget(),
+                            SizedBox(height: 78.h),
                           ],
                         ),
                       ),
-                    );
-                  } else {
-                    return Align(
-                      alignment: Alignment.center,
-                      child: Container(
-                        height: 180,
-                        child: Column(
-                          children: [
-                            EndMarkerWidget(),
-                            SizedBox(
-                              height: 80,
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  }
+                    ),
+                  );
                 }),
               ],
             ),
@@ -527,9 +521,10 @@ class GoogleMapView extends StatelessWidget {
                               LatLng(
                                   controller
                                       .startSelectedLocation.value!.latitude,
-                                  controller
-                                      .startSelectedLocation.value!.longitude),
-                              11, // You can adjust the zoom level here to zoom out as much as you like
+                                  controller.startSelectedLocation.value!
+                                          .longitude +
+                                      0.16),
+                              10, // You can adjust the zoom level here to zoom out as much as you like
                             ),
                           );
                         }

@@ -53,8 +53,8 @@ class RenterOverlayDrawer extends StatelessWidget {
             begin: Alignment.centerRight,
             end: Alignment.centerLeft,
             colors: [
-              const Color.fromARGB(255, 160, 160, 160), // Starting color
-              Color.fromARGB(213, 200, 200, 200), // Ending color
+              Color(0xFFDEDEDE), // Starting color
+              Color(0xFFF8F2EC), // Ending color
             ],
           ),
         ),
@@ -102,7 +102,7 @@ class RenterOverlayDrawer extends StatelessWidget {
                         userController.currentUser.value!.name,
                         style: TextStyle(
                           fontFamily: FontsFamilyAssetsConstants.extraBold,
-                          color: Colors.white,
+                          color: const Color.fromARGB(255, 0, 0, 0),
                           fontSize: 22.sp,
                           fontWeight: FontWeight.bold,
                         ),
@@ -111,7 +111,7 @@ class RenterOverlayDrawer extends StatelessWidget {
                         StringAssetsConstants.renterAccount,
                         style: TextStyle(
                           fontFamily: FontsFamilyAssetsConstants.bold,
-                          color: Colors.white.withOpacity(0.7),
+                          color: const Color.fromARGB(255, 0, 0, 0).withOpacity(0.7),
                           fontSize: 16.sp,
                         ),
                       ),
@@ -122,9 +122,9 @@ class RenterOverlayDrawer extends StatelessWidget {
             ),
             SizedBox(height: 20.h),
             FadedDivider(
-              color: Color.fromARGB(255, 255, 255, 255),
-              thickness: 2.3,
-              width: 350.w,
+              color: Color.fromARGB(255, 0, 0, 0),
+              thickness: 1.4,
+              width: 320.w,
             ),
 
             // Individually Added Rows
@@ -181,9 +181,9 @@ class RenterOverlayDrawer extends StatelessWidget {
               ),
             ),
             FadedDivider(
-              color: Color.fromARGB(255, 255, 255, 255),
-              thickness: 2.3,
-              width: 350.w,
+              color: Color.fromARGB(255, 0, 0, 0),
+              thickness: 1.4,
+              width: 320.w,
             ),
             Container(
               height: 90.h,
@@ -242,14 +242,14 @@ class _DrawerRowBuilder extends StatelessWidget {
                   svgIconPath, // Dynamic SVG path for each row
                   width: 24.w,
                   height: 24.h,
-                  color: Colors.white,
+                  color: const Color.fromARGB(255, 0, 0, 0),
                 ),
                 SizedBox(width: 16.w),
                 Text(
                   text, // Dynamic text for each row
                   style: TextStyle(
                     fontFamily: FontsFamilyAssetsConstants.bold,
-                    color: Colors.white,
+                    color: const Color.fromARGB(255, 0, 0, 0),
                     fontSize: 18.sp,
                   ),
                 ),
@@ -257,7 +257,7 @@ class _DrawerRowBuilder extends StatelessWidget {
             ),
             Icon(
               Icons.arrow_forward_ios,
-              color: Colors.white,
+              color: const Color.fromARGB(255, 0, 0, 0),
               size: 20.sp,
             ),
           ],

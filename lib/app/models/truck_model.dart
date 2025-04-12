@@ -142,6 +142,7 @@ class TruckTypeModel {
   final String name;
   final String? weight;
   final String? capacity;
+  final String? image;
 
   TruckTypeModel({
     required this.id,
@@ -150,6 +151,7 @@ class TruckTypeModel {
     required this.name,
     this.weight,
     this.capacity,
+    this.image,
   });
 
   factory TruckTypeModel.fromJson(Map<String, dynamic> json) {
@@ -160,6 +162,7 @@ class TruckTypeModel {
       name: json['name'],
       weight: json['weight'],
       capacity: json['capacity'],
+      image: json['image'],
     );
   }
 

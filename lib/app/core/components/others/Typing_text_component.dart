@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-
 class TypingText extends StatelessWidget {
   final String text;
   final TextStyle style;
@@ -24,6 +23,9 @@ class TypingText extends StatelessWidget {
 
     return Obx(() {
       return Text(
+        textAlign: TextAlign.center, // Center text horizontally
+
+        maxLines: 2,
         controller.visibleText.value,
         style: style,
       );
@@ -31,7 +33,8 @@ class TypingText extends StatelessWidget {
   }
 }
 
-class TypingTextController extends GetxController with SingleGetTickerProviderMixin {
+class TypingTextController extends GetxController
+    with SingleGetTickerProviderMixin {
   late AnimationController animationController;
   late Animation<int> typingAnimation;
   var visibleText = ''.obs;
@@ -53,7 +56,8 @@ class TypingTextController extends GetxController with SingleGetTickerProviderMi
     typingAnimation = StepTween(
       begin: 0,
       end: text.length,
-    ).animate(CurvedAnimation(parent: animationController, curve: Curves.linear))
+    ).animate(
+        CurvedAnimation(parent: animationController, curve: Curves.linear))
       ..addListener(() {
         visibleText.value = text.substring(0, typingAnimation.value);
       });

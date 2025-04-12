@@ -7,6 +7,7 @@ import 'package:raynaa_app/app/core/components/items/trip_state_component.dart';
 import 'package:raynaa_app/app/core/components/others/Typing_text_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
@@ -18,12 +19,15 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
+import 'package:raynaa_app/app/core/components/others/ongoing_trip_sheet.dart';
+import 'package:raynaa_app/app/providers/A%20renter/renter_shipment_provider.dart';
 
 class DriverShipmentDetailView extends StatelessWidget {
   final int shipmentId;
   final int tripId;
   final RenterShipmentController shipmentController =
       Get.put(RenterShipmentController());
+  final TripController tripController = Get.find<TripController>();
 
   DriverShipmentDetailView({
     super.key,
@@ -112,8 +116,8 @@ class DriverShipmentDetailView extends StatelessWidget {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   Obx(() {
-                                    if (shipmentController.currentShipmentDetail.value!
-                                            .renter!.image !=
+                                    if (shipmentController.currentShipmentDetail
+                                            .value!.renter!.image !=
                                         null) {
                                       return ClipOval(
                                         child: Container(
@@ -121,8 +125,11 @@ class DriverShipmentDetailView extends StatelessWidget {
                                           width: 60.r,
                                           child: Image.network(
                                             height: 60.h,
-                                            shipmentController.currentShipmentDetail.value!
-                                            .renter!.image!,
+                                            shipmentController
+                                                .currentShipmentDetail
+                                                .value!
+                                                .renter!
+                                                .image!,
                                             fit: BoxFit
                                                 .cover, // Ensure the image fits well within the CircleAvatar
                                           ),
@@ -149,8 +156,11 @@ class DriverShipmentDetailView extends StatelessWidget {
                                       Container(
                                         width: 160.w,
                                         child: Text(
-                                          shipmentController.currentShipmentDetail.value!
-                                            .renter!.name!,
+                                          shipmentController
+                                              .currentShipmentDetail
+                                              .value!
+                                              .renter!
+                                              .name!,
                                           style: TextStyle(
                                             overflow: TextOverflow.ellipsis,
                                             fontFamily:
@@ -175,10 +185,8 @@ class DriverShipmentDetailView extends StatelessWidget {
                                               fontSize: 16.sp,
                                             ),
                                           ),
-
                                         ],
                                       ),
-                                     
                                     ],
                                   ),
                                 ],
@@ -187,8 +195,8 @@ class DriverShipmentDetailView extends StatelessWidget {
                             Container(
                               child: Column(
                                 children: [
-                                  if (shipmentController.currentShipmentDetail.value!
-                                            .renter!.phone !=
+                                  if (shipmentController.currentShipmentDetail
+                                          .value!.renter!.phone !=
                                       null)
                                     NormalButton(
                                       iconHeight: 20.h,
@@ -196,8 +204,11 @@ class DriverShipmentDetailView extends StatelessWidget {
                                       width: 118.w,
                                       text: StringAssetsConstants.call,
                                       onPressed: () {
-                                        launchPhoneApp(shipmentController.currentShipmentDetail.value!
-                                            .renter!.phone);
+                                        launchPhoneApp(shipmentController
+                                            .currentShipmentDetail
+                                            .value!
+                                            .renter!
+                                            .phone);
                                       },
                                       color1: Color.fromARGB(210, 73, 106, 177),
                                       color2: Color.fromARGB(255, 23, 68, 141),
@@ -216,7 +227,9 @@ class DriverShipmentDetailView extends StatelessWidget {
                         ),
                         Padding(
                           padding: const EdgeInsets.all(8.0),
-                          child: FadedDivider(color: Colors.grey,),
+                          child: FadedDivider(
+                            color: Colors.grey,
+                          ),
                         ),
                         SizedBox(
                           height: 16.sp,
@@ -234,14 +247,45 @@ class DriverShipmentDetailView extends StatelessWidget {
                                         state: ShipmentState,
                                         showAnimation:
                                             ShipmentState == "pending",
-                                        onPressedNextStage: () {
-                                          shipmentController.updateShipment(
-                                              shipmentId, "shipped");
-                                          Future.delayed(
-                                              Duration(milliseconds: 1600), () {
+                                        onPressedNextStage: () async {
+                                          final result =
+                                              await shipmentController
+                                                  .updateShipment(
+                                                      shipmentId, "shipped");
+
+                                          if (result ==
+                                              ShipmentUpdateResult
+                                                  .tripNotOngoing) {
+                                            showOnGoingTripSheet(
+                                              context,
+                                              onPressedConfirm: () {
+                                                if (shipment.trip?.tripId !=
+                                                    null) {
+                                                  tripController.updateTrip(
+                                                    shipment.trip!.tripId,
+                                                    "ongoing",
+                                                    onFinish: () {
+                                                      Get.back(); // This will run AFTER updateTrip finishes
+                                                    },
+                                                  );
+                                                }
+                                              },
+                                            );
+                                          } else if (result ==
+                                              ShipmentUpdateResult.failure) {
+                                            SnackBarCustom(
+                                              title: StringAssetsConstants
+                                                  .inputError,
+                                              message:
+                                                  "Something went wrong. Please try again.",
+                                            ).show();
+                                          } else {
+                                            // Optionally handle success here too if needed in view
+                                            await Future.delayed(const Duration(
+                                                milliseconds: 1600));
                                             shipmentController
                                                 .fetchTripShipments(tripId);
-                                          });
+                                          }
                                         },
                                         stateActivatable:
                                             ShipmentState == "pending",

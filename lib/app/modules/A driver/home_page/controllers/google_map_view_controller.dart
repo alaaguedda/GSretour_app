@@ -20,6 +20,16 @@ import 'package:raynaa_app/app/modules/A%20driver/home_page/views/end_marker_wid
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/start_marker_widget.dart';
 
 class GoogleMapViewController extends GetxController {
+
+  @override
+  void onInit() {
+    super.onInit();
+    createStartMarker();
+    createEndMarker();
+    determinePosition();
+     
+  }
+RxBool isMapMoving = false.obs;
   final startMarkerIcon = Rxn<BitmapDescriptor>();
   final endMarkerIcon = Rxn<BitmapDescriptor>();
 
@@ -146,14 +156,7 @@ final Rx<LatLng> currentCameraPosition = Rx<LatLng>(LatLng(36.7372, 3.0866));
     }
   }
 
-  @override
-  void onInit() {
-    super.onInit();
-    createStartMarker();
-    createEndMarker();
-    determinePosition();
-  }
-
+  
 ////////////////////// DETEMINE POSITION /////////////////
   Future<void> determinePosition() async {
     isFetchingLocation.value = true;

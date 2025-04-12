@@ -42,22 +42,22 @@ class TruckTypeComponent extends StatelessWidget {
               Expanded(
                 flex: 7, // 70% of the container's height
                 child: BoomAnimation(
-                  // child: truckType.image != null
-                  //     ? Image.network(
-                  //         truckType.image!,
-                  //         width: 160.h,
-                  //         height: 160.h,
-                  //         fit: BoxFit.cover,
-                  //       )
-                  //     :
-                  child : Container(
-                          height: 150.h,
-                          width: 150.w,
-                          child: Image.asset(
-                            ImagesConstants.carryingGmc,
-                            fit: BoxFit.fitWidth,
-                          ),
-                        ),
+                  child: truckType.image != null
+                      ? Image.network(
+                          truckType.image!,
+                          width: 160.h,
+                          height: 160.h,
+                          fit: BoxFit.fitWidth,
+                        )
+                      :
+                  Container(
+                    height: 150.h,
+                    width: 150.w,
+                    child: Image.asset(
+                      ImagesConstants.carryingGmc,
+                      fit: BoxFit.fitWidth,
+                    ),
+                  ),
                 ),
               ),
               // Bottom 30%: Gradient and text
@@ -75,15 +75,20 @@ class TruckTypeComponent extends StatelessWidget {
                       ],
                     ),
                   ),
-                  child: Center(
-                    child: TypingText(
-                      text: truckType.name,
-                      style: TextStyle(
-                          color: Colors.black,
-                          fontSize:
-                              19.sp, // Use ScreenUtil for responsive font size
-                          fontWeight: FontWeight.bold,
-                          fontFamily: FontsFamilyAssetsConstants.bold),
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0).r,
+                    child: Center(
+                      child: TypingText(
+                        duration: Duration(milliseconds: 20),
+                        text: truckType.name,
+                        style: TextStyle(
+                            overflow: TextOverflow.ellipsis,
+                            color: Colors.black,
+                            fontSize: 19
+                                .sp, // Use ScreenUtil for responsive font size
+                            fontWeight: FontWeight.bold,
+                            fontFamily: FontsFamilyAssetsConstants.bold),
+                      ),
                     ),
                   ),
                 ),

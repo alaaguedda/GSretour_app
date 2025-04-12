@@ -22,6 +22,7 @@ class TermsOfUseView extends StatelessWidget {
     
 
     return Scaffold(
+      backgroundColor: Colors.white,
       body: Column(
         children: [
          SizedBox(
@@ -45,7 +46,7 @@ class TermsOfUseView extends StatelessWidget {
                       width: 250.w,
                       child: Center(
                         child: placeHolderText(
-                            text: StringAssetsConstants.privacyPolicy,
+                            text: StringAssetsConstants.termsOfCondition,
                             fontSize: 32.sp,
                             fontFamily: FontsFamilyAssetsConstants.extraBold),
                       ),

@@ -271,7 +271,7 @@ class TripController extends GetxController {
     });
   }
 
-var shipmentIdToOrder = RxnInt();
+  var shipmentIdToOrder = RxnInt();
   Rx<PaginationModel<TripModel>?> fetchedMyTripList =
       PaginationModel<TripModel>().obs;
 
@@ -281,7 +281,7 @@ var shipmentIdToOrder = RxnInt();
 
     await TripProvider()
         .fetchMyTripList(
-          shipmentId: shipmentIdToOrder.value,
+      shipmentId: shipmentIdToOrder.value,
       page: currentPageMyTrip,
       onLoading: () => onLoadingMyTrip(true),
       onFinal: () => onLoadingMyTrip(false),
@@ -436,36 +436,54 @@ var shipmentIdToOrder = RxnInt();
 
   RxBool onLoadingUpdateTrip = false.obs;
 
-  Future<void> updateTrip(int tripId, String newStatus) async {
-    onLoadingUpdateTrip(true);
+  Future<TriptUpdateResult> updateTrip(
+  int tripId,
+  String newStatus, {
+  VoidCallback? onFinish,
+}) async {
+  onLoadingUpdateTrip(true);
 
-    TripProvider()
-        .updateTrip(
+  try {
+    TriptUpdateResult result = await TripProvider().updateTrip(
       tripId: tripId,
       newStatus: newStatus,
       onLoading: () => onLoadingUpdateTrip(true),
       onFinal: () => onLoadingUpdateTrip(false),
-    )
-        .then((value) {
-      if (value) {
-        print('trip updated Successfully');
-        currentPagetrip = 1;
+    );
 
-        Get.dialog(
-          SubmitSuccessDialog(
-            successText: StringAssetsConstants.tripUpdatedSeccessfully,
-          ),
-          barrierDismissible: false,
-        ).then((_) {
-          fetchTripDetail(tripId);
+    if (result == TriptUpdateResult.success) {
+      print('Trip updated successfully');
+      currentPagetrip = 1;
 
-          fetchedMyTripList(PaginationModel<TripModel>(data: []));
-          currentPageMyTrip = 1;
-          fetchMyTrips();
-        });
-      }
-    });
+      await Get.dialog(
+        SubmitSuccessDialog(
+          successText: StringAssetsConstants.tripUpdatedSeccessfully,
+        ),
+        barrierDismissible: false,
+      );
+
+      // ✅ Call onFinish if provided
+      onFinish?.call();
+
+      fetchTripDetail(tripId);
+      fetchedMyTripList(PaginationModel<TripModel>(data: []));
+      currentPageMyTrip = 1;
+      fetchMyTrips();
+
+      return TriptUpdateResult.success;
+    } else if (result == TriptUpdateResult.stillShipmentsToDeliver) {
+      return TriptUpdateResult.stillShipmentsToDeliver;
+    } else {
+      return TriptUpdateResult.failure;
+    }
+  } catch (e) {
+    print('Error updating trip: $e');
+    return TriptUpdateResult.failure;
+  } finally {
+    onLoadingUpdateTrip(false);
   }
+}
+
 
   ////////////////////// FETCH BOOKMARKED TRIPS /////////////////////
   var currentPageBookmarkedTrip = 1;
@@ -519,11 +537,11 @@ var shipmentIdToOrder = RxnInt();
     });
   }
 
-
- @override
+  @override
   void onClose() {
     shipmentIdToOrder.value = null; // Reset value when closing
     super.onClose();
   }
+
   ///
 }

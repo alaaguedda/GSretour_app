@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart';
+import 'package:raynaa_app/app/core/components/others/ongoing_trip_sheet.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -192,7 +193,7 @@ class RenterShipmentProvider {
 
   /////////////////////////////////////
 
-  Future<bool> driverUpdateShipment({
+ Future<ShipmentUpdateResult> driverUpdateShipment({
     int? shipmentId,
     String? newStatus,
     required Function onLoading,
@@ -210,15 +211,13 @@ class RenterShipmentProvider {
     );
 
     print('Shipment response::: ${response?.body}');
-    if (response?.statusCode == 200 || response?.statusCode == 201) {
-      return true;
-    } else {
-      SnackBarCustom(
-        title: StringAssetsConstants.inputError,
-        message: response?.message,
-      ).show();
 
-      return false;
+    if (response?.statusCode == 200 || response?.statusCode == 201) {
+      return ShipmentUpdateResult.success;
+    } else if (response?.message == "The trip status is not ongoing.") {
+      return ShipmentUpdateResult.tripNotOngoing;
+    } else {
+      return ShipmentUpdateResult.failure;
     }
   }
 
@@ -393,4 +392,9 @@ class RenterShipmentProvider {
       return null;
     }
   }
+}
+enum ShipmentUpdateResult {
+  success,
+  tripNotOngoing,
+  failure,
 }

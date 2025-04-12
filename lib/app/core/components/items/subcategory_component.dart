@@ -81,15 +81,20 @@ class SubcategoryComponent extends StatelessWidget {
                       ],
                     ),
                   ),
-                  child: Center(
-                    child: TypingText(
-                      text: subCategory.name,
-                      style: TextStyle(
-                          color: Colors.black,
-                          fontSize:
-                              19.sp, // Use ScreenUtil for responsive font size
-                          fontWeight: FontWeight.bold,
-                          fontFamily: FontsFamilyAssetsConstants.bold),
+                  child: Padding(
+                    padding:  EdgeInsets.all(8.0).r,
+                    child: Center(
+                      child: TypingText(
+                        duration: Duration(milliseconds: 20),
+                        text: subCategory.name,
+                        style: TextStyle(
+                          overflow: TextOverflow.ellipsis,
+                            color: Colors.black,
+                            fontSize:
+                                19.sp, // Use ScreenUtil for responsive font size
+                            fontWeight: FontWeight.bold,
+                            fontFamily: FontsFamilyAssetsConstants.bold),
+                      ),
                     ),
                   ),
                 ),

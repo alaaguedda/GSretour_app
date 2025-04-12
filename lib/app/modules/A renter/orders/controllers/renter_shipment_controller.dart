@@ -80,31 +80,28 @@ class RenterShipmentController extends GetxController {
 ////////////////// UPDATE SHIPMENT  ////////////////////
   RxBool onLoadingUpdateShipment = false.obs;
 
-  Future<void> updateShipment(int shipmentId, String newStatus) async {
-    onLoadingUpdateShipment(true);
+  Future<ShipmentUpdateResult> updateShipment(int shipmentId, String newStatus) async {
+    onLoadingUpdateShipment.value = true;
 
-    RenterShipmentProvider()
-        .driverUpdateShipment(
+    final result = await RenterShipmentProvider().driverUpdateShipment(
       shipmentId: shipmentId,
       newStatus: newStatus,
-      onLoading: () => onLoadingUpdateShipment(true),
-      onFinal: () => onLoadingUpdateShipment(false),
-    )
-        .then((value) {
-      if (value) {
-        print('shipment updated Successfully');
-        currentPageShipment = 1;
+      onLoading: () => onLoadingUpdateShipment.value = true,
+      onFinal: () => onLoadingUpdateShipment.value = false,
+    );
 
-        Get.dialog(
-          SubmitSuccessDialog(
-            successText: StringAssetsConstants.shipmentUpdatedSuccessfully,
-          ),
-          barrierDismissible: false,
-        ).then((_) {
-          fetchShipmentDetail(shipmentId);
-        });
-      }
-    });
+    if (result == ShipmentUpdateResult.success) {
+      currentPageShipment = 1;
+      await Get.dialog(
+        SubmitSuccessDialog(
+          successText: StringAssetsConstants.shipmentUpdatedSuccessfully,
+        ),
+        barrierDismissible: false,
+      );
+      fetchShipmentDetail(shipmentId);
+    }
+
+    return result;
   }
 
 //////////////////// FETCH SHIPMENT DETAIL /////////////////

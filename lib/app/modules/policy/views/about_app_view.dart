@@ -46,7 +46,7 @@ class AboutAppView extends StatelessWidget {
                       width: 250.w,
                       child: Center(
                         child: placeHolderText(
-                            text: StringAssetsConstants.privacyPolicy,
+                            text: StringAssetsConstants.aboutApp,
                             fontSize: 32.sp,
                             fontFamily: FontsFamilyAssetsConstants.extraBold),
                       ),
