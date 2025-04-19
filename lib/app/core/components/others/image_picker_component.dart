@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/core/components/others/photo_or_camera_sheet.dart';
 
 class ImagePickerComponent extends StatelessWidget {
   final String initialSvg;
@@ -107,20 +108,40 @@ class ImagePickerController extends GetxController {
   ImagePickerController(this.onImagePicked); // Constructor
 
   Future<void> pickImage() async {
-  final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+  showModalBottomSheet(
+    context: Get.context!,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(25.r)),
+    ),
+    builder: (_) {
+      return PickImageSourceSheet(
+        onPickFromGallery: () async {
+          Get.back();
+          final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+          _handlePickedFile(pickedFile);
+        },
+        onTakePhoto: () async {
+          Get.back();
+          final pickedFile = await _picker.pickImage(source: ImageSource.camera);
+          _handlePickedFile(pickedFile);
+        },
+      );
+    },
+  );
+}
+
+Future<void> _handlePickedFile(XFile? pickedFile) async {
   if (pickedFile != null) {
     File originalFile = File(pickedFile.path);
-
-    // Compress the image
     File compressedFile = await _compressImage(originalFile);
-
-    // Update UI with the compressed image
     selectedImage.value = compressedFile;
     borderColor.value = Colors.orange;
-
-    onImagePicked(compressedFile); // Pass the compressed image to callback
+    onImagePicked(compressedFile);
   }
 }
+
 
 // Function to compress and resize the image
 Future<File> _compressImage(File file) async {

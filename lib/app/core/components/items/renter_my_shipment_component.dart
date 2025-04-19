@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
@@ -13,12 +14,13 @@ import 'package:raynaa_app/app/models/shipment_model.dart';
 class RenterShipmentComponent extends StatelessWidget {
   final ShipmentModel shipmentData;
   final String state;
-
+final VoidCallback onPressedTrip;
   // Constructor with named parameters and default values
   const RenterShipmentComponent({
     Key? key,
     required this.shipmentData,
     required this.state, // Default state
+    required this.onPressedTrip, // Default state
   }) : super(key: key);
 
   // Method to get state color
@@ -96,7 +98,7 @@ class RenterShipmentComponent extends StatelessWidget {
       padding: const EdgeInsets.all(8.0),
       child: Container(
         width: 380.w,
-        height: 390.h,
+        height: 460.h,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(32.0.r),
           color: Color.fromARGB(255, 255, 255, 255),
@@ -484,6 +486,10 @@ class RenterShipmentComponent extends StatelessWidget {
                           ),
                         ],
                       ),
+                      NormalButton(color1: stateColor,
+                      color2: stateColor,
+                      shadowColor: stateColor.withOpacity(0.7),
+                        text: StringAssetsConstants.theTrip, onPressed: onPressedTrip)
                     ],
                   ),
                 ),

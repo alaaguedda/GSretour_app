@@ -27,11 +27,11 @@ class EndMarkerWidget extends StatelessWidget {
               width: 20,
               height: 20,
               decoration: BoxDecoration(
-                color: MainColors.shadeColor,
+                color: const Color(0xFF1F2233),
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: MainColors.shadeColor.withOpacity(0.6),
+                    color: const Color(0xFF1F2233).withOpacity(0.6),
                     blurRadius: 5,
                     spreadRadius: 3,
                   ),

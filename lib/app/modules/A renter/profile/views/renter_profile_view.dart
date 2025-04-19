@@ -10,6 +10,8 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:raynaa_app/app/controllers/user_controller.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
+import 'package:raynaa_app/app/core/components/others/delete_acccount_sheet.dart';
 import 'package:raynaa_app/app/core/components/others/dialog_component.dart';
 import 'package:raynaa_app/app/core/components/others/iconic_text_field.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
@@ -34,6 +36,8 @@ import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class RenterProfileView extends StatelessWidget {
+  final GoogleSignInService googleSignInService = GoogleSignInService();
+
   final UserController userController = Get.find<UserController>();
   final ImagePicker _picker = ImagePicker();
   RenterProfileView({Key? key}) : super(key: key);
@@ -46,186 +50,243 @@ class RenterProfileView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RefreshIndicator(
-        color: MainColors.primaryColor,
-        backgroundColor: MainColors.whiteColor,
-        onRefresh: () async {},
-        child: Scaffold(
-          backgroundColor: Colors.white,
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(
-                height: 40.h,
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
-                width: double.infinity,
-                color: MainColors.whiteColor,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    AnimationAllDirection(
-                      direction: Direction.right,
-                      delay: 500,
-                      child: Container(
-                        child: IconButton(
-                            onPressed: () {
-                              Get.back();
-                            },
-                            icon: Icon(Icons.arrow_back_ios)),
-                      ),
-                    ),
-                    AnimationAllDirection(
-                      delay: 500,
-                      child: Container(
-                        width: 250.w,
-                        child: Center(
-                          child: placeHolderText(
-                              text: StringAssetsConstants.EditProfile,
-                              fontSize: 32.sp,
-                              fontFamily: FontsFamilyAssetsConstants.extraBold),
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      width: 55.w,
-                    )
-                  ],
+    userController.fetchUser();
+    bool isActive = userController.currentUser.value!.status! == "active";
+    bool isInActive = userController.currentUser.value!.status! == "inactive";
+
+    return Scaffold(
+      backgroundColor: Color(0xFFDEDEDE), // Orange background
+      body: Stack(
+        children: [
+          // White Container with rounded corners
+          Positioned(
+            top: MediaQuery.of(context).size.height * 0.2,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(30.r),
+                  topRight: Radius.circular(30.r),
                 ),
               ),
-              Expanded(
-                  child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      height: 40.h,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        AnimationAllDirection(
-                          direction: Direction.up,
-                          delay: 500,
-                          child: Stack(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(4.0).r,
-                                child: GestureDetector(
-                                  onTap: _pickImage,
-                                  child: Obx(() {
-                                    return CircleAvatar(
-                                      radius: 81.r,
-                                      backgroundColor: MainColors
-                                          .primaryColor, // Blue ring color
-                                      child: CircleAvatar(
-                                        radius: 78
-                                            .r, // Slightly smaller radius to show the ring
-                                        backgroundImage: userController
-                                                    .pickedUserImage.value !=
-                                                null
-                                            ? FileImage(userController
-                                                    .pickedUserImage.value!)
-                                                as ImageProvider<Object>
-                                            : (userController.currentUser.value?.image !=
-                                                    null
-                                                ? NetworkImage(userController
-                                                        .currentUser
-                                                        .value!
-                                                        .image!)
-                                                    as ImageProvider<Object>
-                                                : const NetworkImage(
-                                                    'https://via.placeholder.com/150')),
-                                      ),
-                                    );
-                                  }),
-                                ),
-                              ),
-                              Positioned(
-                                bottom: 0,
-                                right: 0,
-                                child: GestureDetector(
-                                  onTap: _pickImage,
-                                  child: Container(
-                                    width: 40.w,
-                                    height: 40.h,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: Colors.white,
-                                      border: Border.all(
-                                          color: MainColors.primaryColor,
-                                          width: 2.w),
-                                    ),
-                                    child: Icon(
-                                      Icons.camera_alt,
-                                      color: MainColors.primaryColor,
-                                      size: 24.sp,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
+              child: RefreshIndicator(
+                color: MainColors.grey,
+                backgroundColor: MainColors.whiteColor,
+                onRefresh: () async {},
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      SizedBox(height: 120.h),
+                      AnimationAllDirection(
+                        direction: Direction.up,
+                        delay: 300,
+                        child: Column(
+                          children: [
+                            placeHolderText(
+                              color: Colors.black,
+                              text:
+                                  userController.currentUser.value!.name ?? '',
+                              fontSize: 28.sp,
+                              fontFamily: FontsFamilyAssetsConstants.extraBold,
+                            ),
+                            placeHolderText(
+                              color:
+                                  isActive ? MainColors.green : MainColors.red,
+                              text: isActive
+                                  ? StringAssetsConstants.theAccountIsActivated
+                                  : StringAssetsConstants
+                                      .theAccountIsInActivated,
+                              fontSize: 22.sp,
+                              fontFamily: FontsFamilyAssetsConstants.bold,
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    SizedBox(
-                      height: 40.h,
-                    ),
-                    AnimationAllDirection(
-                      delay: 500,
-                      direction: Direction.right,
-                      child: Obx(() {
-                        return IconicTextField(
+                      ),
+                      SizedBox(
+                        height: 6.h,
+                      ),
+                      AnimationAllDirection(
+                          delay: 300,
+                          direction: Direction.up,
+                          child: placeHolderText(
+                              text: StringAssetsConstants.renter,
+                              fontSize: 16.sp,
+                              fontFamily: FontsFamilyAssetsConstants.light)),
+                      SizedBox(height: 40.h),
+                      AnimationAllDirection(
+                        delay: 500,
+                        direction: Direction.right,
+                        child: Obx(() {
+                          return CustomTextField(
+                            labelText: StringAssetsConstants.fullName,
+                            initialValue:
+                                userController.currentUser.value!.name,
                             onChanged: (value) {
-                              userController.userName.value = value;
+                              userController.fullName.value = value;
                             },
-                            icon: IconsConstatns.list,
-                            label: StringAssetsConstants.fullName,
-                            hintText: userController.currentUser.value!.name,
-                            iconColor: MainColors.primaryColor);
-                      }),
-                    ),
-                    SizedBox(
-                      height: 16.h,
-                    ),
-                    AnimationAllDirection(
-                      delay: 500,
-                      child: Obx(() {
-                        return IconicTextField(
+                          );
+                        }),
+                      ),
+                      SizedBox(height: 16.h),
+                      AnimationAllDirection(
+                        delay: 500,
+                        child: Obx(() {
+                          return CustomTextField(
+                            labelText: StringAssetsConstants.phoneNumber,
                             keyboardType: TextInputType.number,
                             maxLength: 10,
+                            initialValue:
+                                userController.currentUser.value!.phone!,
                             onChanged: (value) {
                               userController.phoneNumber.value = value;
                             },
-                            icon: IconsConstatns.phoneCall,
-                            label: StringAssetsConstants.phoneNumber,
-                            hintText: userController.currentUser.value!.phone!,
-                            iconColor: MainColors.primaryColor);
-                      }),
-                    ),
-                    SizedBox(
-                      height: 150.h,
-                    ),
-                    Obx(() {
-                      if (userController.onLoadingUpdateUserProfile.value) {
-                        return WaitAnimation();
-                      } else {
-                        return PrimaryButton(
-                            text: StringAssetsConstants.update,
+                          );
+                        }),
+                      ),
+                      SizedBox(height: 180.h),
+                      Obx(() {
+                        if (userController.onLoadingUpdateUserProfile.value) {
+                          return WaitAnimation();
+                        } else {
+                          return PrimaryButton(
+                            text: StringAssetsConstants.saveEdits,
                             onPressed: () {
                               userController.updateUserProfile();
-                            });
-                      }
-                    })
+                            },
+                          );
+                        }
+                      }),
+                      SizedBox(
+                        height: 18.h,
+                      ),
+                      Obx(() {
+                        if (userController.onLoadingDeleteAccount.value) {
+                          return WaitAnimation(
+                            color: Colors.red,
+                          );
+                        } else {
+                          return PrimaryButton(
+                            color: Colors.red,
+                            shadeColor: Colors.red.withOpacity(0.7),
+                            text: StringAssetsConstants.deleteAccount,
+                            onPressed: () {
+                              showDeleteAccountBottomSheet(context,
+                                  onPressedConfirm: () {
+                                userController.deleteAccount();
+                                googleSignInService.signOut();
+                              }, onPressedCancel: () {
+                                Get.back();
+                              });
+                            },
+                          );
+                        }
+                      }),
+                      SizedBox(height: 40.h),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // Header + Image Picker
+          Column(
+            children: [
+              SizedBox(height: 40.h),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    AnimationAllDirection(
+                      direction: Direction.right,
+                      delay: 500,
+                      child: IconButton(
+                        onPressed: () => Get.back(),
+                        icon: Icon(Icons.arrow_back_ios, color: Colors.black),
+                      ),
+                    ),
+                    AnimationAllDirection(
+                      delay: 500,
+                      child: placeHolderText(
+                        text: StringAssetsConstants.EditProfile,
+                        fontSize: 28.sp,
+                        fontFamily: FontsFamilyAssetsConstants.extraBold,
+                        color: Colors.black,
+                      ),
+                    ),
+                    SizedBox(width: 40.w),
                   ],
                 ),
-              ))
+              ),
+              SizedBox(height: 30.h),
+              // Avatar Picker on the border
+              Center(
+                child: AnimationAllDirection(
+                  direction: Direction.up,
+                  delay: 500,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      GestureDetector(
+                        onTap: _pickImage,
+                        child: Obx(() {
+                          return CircleAvatar(
+                            radius: 81.r,
+                            backgroundColor: MainColors.grey,
+                            child: CircleAvatar(
+                              radius: 78.r,
+                              backgroundImage: userController
+                                          .pickedUserImage.value !=
+                                      null
+                                  ? FileImage(
+                                      userController.pickedUserImage.value!)
+                                  : (userController.currentUser.value?.image !=
+                                              null
+                                          ? NetworkImage(userController
+                                              .currentUser.value!.image!)
+                                          : const NetworkImage(
+                                              'https://via.placeholder.com/150'))
+                                      as ImageProvider,
+                            ),
+                          );
+                        }),
+                      ),
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: GestureDetector(
+                          onTap: _pickImage,
+                          child: Container(
+                            width: 40.w,
+                            height: 40.h,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.white,
+                              border: Border.all(
+                                color: MainColors.grey,
+                                width: 2.w,
+                              ),
+                            ),
+                            child: Icon(
+                              Icons.camera_alt,
+                              color: MainColors.grey,
+                              size: 24.sp,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           ),
-        ));
+        ],
+      ),
+    );
   }
 }

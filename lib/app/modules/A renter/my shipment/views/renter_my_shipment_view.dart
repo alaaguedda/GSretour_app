@@ -261,6 +261,8 @@ class RenterMyShipmentView extends StatelessWidget {
                             child: RenterShipmentComponent(
                               shipmentData: shipmentData,
                               state: shipmentData.status,
+                              onPressedTrip: (){ Get.to(RenterTripDetailView(
+                                  tripId: shipmentData.trip!.tripId));},
                             ),
                           ),
                         );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:raynaa_app/app/core/components/buttons/normal_button_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -28,6 +29,7 @@ class RenterFolowTripView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: MainColors.whiteColor,
@@ -61,14 +63,17 @@ class RenterFolowTripView extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('Could not fetch driver location'),
+                    placeHolderText(
+                        text: StringAssetsConstants
+                            .driverIsNotAllowingLocationTracking,
+                        fontSize: 20.sp,
+                        fontFamily: FontsFamilyAssetsConstants.bold),
                     SizedBox(height: 20),
-                    ElevatedButton(
-                      onPressed: () {
-                        locationTracker.fetchDriverLocation(driverId);
-                      },
-                      child: Text('Retry'),
-                    ),
+                    NormalButton(
+                        text: StringAssetsConstants.retry,
+                        onPressed: () {
+                          locationTracker.fetchDriverLocation(driverId);
+                        }),
                   ],
                 ),
               );

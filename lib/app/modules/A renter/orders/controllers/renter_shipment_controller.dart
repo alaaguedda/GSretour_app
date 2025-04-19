@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:raynaa_app/app/core/components/others/add_shipment_success_sheet.dart';
 import 'package:raynaa_app/app/core/components/others/seccess_meassage_dialog.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -13,6 +14,7 @@ import 'package:raynaa_app/app/models/shipment_model.dart';
 
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_my_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
 import 'package:raynaa_app/app/providers/A%20driver/order_provider.dart';
 import 'package:raynaa_app/app/providers/A%20renter/renter_shipment_provider.dart';
@@ -80,7 +82,8 @@ class RenterShipmentController extends GetxController {
 ////////////////// UPDATE SHIPMENT  ////////////////////
   RxBool onLoadingUpdateShipment = false.obs;
 
-  Future<ShipmentUpdateResult> updateShipment(int shipmentId, String newStatus) async {
+  Future<ShipmentUpdateResult> updateShipment(
+      int shipmentId, String newStatus) async {
     onLoadingUpdateShipment.value = true;
 
     final result = await RenterShipmentProvider().driverUpdateShipment(
@@ -104,7 +107,32 @@ class RenterShipmentController extends GetxController {
     return result;
   }
 
+  //////////////////// UPDATE SHIPMENT FROM SHEET /////////////////
+  var shipmentToUpdateId = RxnInt();
+  RxBool onLoadingUpdateShipmentFromSheet = false.obs;
+
+  Future<ShipmentUpdateResult> updateShipmentFromSheet(
+      int shipmentId, String newStatus) async {
+    onLoadingUpdateShipmentFromSheet.value = true;
+
+    final result = await RenterShipmentProvider().driverUpdateShipment(
+      shipmentId: shipmentId,
+      newStatus: newStatus,
+      onLoading: () => onLoadingUpdateShipmentFromSheet.value = true,
+      onFinal: () => onLoadingUpdateShipmentFromSheet.value = false,
+    );
+
+    if (result == ShipmentUpdateResult.success) {
+      currentPageShipment = 1;
+
+      // fetchShipmentDetail(shipmentId);
+    }
+
+    return result;
+  }
+
 //////////////////// FETCH SHIPMENT DETAIL /////////////////
+  ///
   RxBool onLoadingShipmentDetail = false.obs;
   Rx<ShipmentModel?> currentShipmentDetail = Rx<ShipmentModel?>(null);
 
@@ -164,7 +192,7 @@ class RenterShipmentController extends GetxController {
   var weight = RxnInt();
   RxBool onLoadingSubmitshipment = false.obs;
 
-  Future<void> submitshipment() async {
+  Future<void> submitshipment(context) async {
     RenterShipmentProvider()
         .submitShipmentRenter(
       shipmentTypeId: shipmentTypeId.value,
@@ -186,33 +214,34 @@ class RenterShipmentController extends GetxController {
         .then((value) {
       if (value) {
         print('shipment Created Successfully');
-        Get.dialog(
-          SubmitSuccessDialog(
-            successText: StringAssetsConstants.shipmentCreatedSeccessfully,
-          ),
-          barrierDismissible: false,
-        ).then((_) {
-          // Reset all fields
-          selectedDuration.value = null;
-          selectedDate.value = null;
-          shipmentId.value = null;
-          shipmentTypeId.value = null;
-          truckTypeId.value = null;
-          startingWilayaId.value = null;
-          arrivalWilayaId.value = null;
-          startingPointLongitude.value = null;
-          startingPointLatitude.value = null;
-          arrivalPointLongitude.value = null;
-          arrivalPointLatitude.value = null;
-          distance.value = null;
-          shippingDate.value = null;
-          price.value = null;
-          waitingHours.value = null;
-          weight.value = null;
+        showAddShipmentSuccessSheet(
+          context,
+          onPressedConfirm: () {
+            Get.offAll(RenterMainPage());
+            Get.to(RenterMyShipmentView()); // Close the bottom sheet
+          },
+          onPressedCancel: () {
+            Get.offAll(RenterMainPage()); // Close the bottom sheet
+          },
+        );
+        selectedDuration.value = null;
+        selectedDate.value = null;
+        shipmentId.value = null;
+        shipmentTypeId.value = null;
+        truckTypeId.value = null;
+        startingWilayaId.value = null;
+        arrivalWilayaId.value = null;
+        startingPointLongitude.value = null;
+        startingPointLatitude.value = null;
+        arrivalPointLongitude.value = null;
+        arrivalPointLatitude.value = null;
+        distance.value = null;
+        shippingDate.value = null;
+        price.value = null;
+        waitingHours.value = null;
+        weight.value = null;
 
-          // Navigate after reset
-          Get.offAll(RenterMainPage());
-        });
+        // here set them to null
       }
     });
   }

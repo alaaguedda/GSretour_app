@@ -47,7 +47,7 @@ class TripSammuryView extends GetView<HomeController> {
             PrimaryButton(
                 text: StringAssetsConstants.finishOrder,
                 onPressed: () {
-                 tripController.submitTrip();
+                 tripController.submitTrip(context);
                 }),
           ],
         ),

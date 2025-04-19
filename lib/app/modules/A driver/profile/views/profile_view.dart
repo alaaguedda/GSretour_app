@@ -10,7 +10,9 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:raynaa_app/app/controllers/user_controller.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
+import 'package:raynaa_app/app/core/components/buttons/toggle_switch.dart';
 import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
+import 'package:raynaa_app/app/core/components/others/delete_acccount_sheet.dart';
 import 'package:raynaa_app/app/core/components/others/dialog_component.dart';
 import 'package:raynaa_app/app/core/components/others/iconic_text_field.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
@@ -35,6 +37,8 @@ import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class ProfileView extends StatelessWidget {
+    final GoogleSignInService googleSignInService = GoogleSignInService();
+
   final UserController userController = Get.find<UserController>();
   final ImagePicker _picker = ImagePicker();
   ProfileView({Key? key}) : super(key: key);
@@ -103,11 +107,16 @@ class ProfileView extends StatelessWidget {
                           ],
                         ),
                       ),
-                      SizedBox(height: 6.h,),
+                      SizedBox(
+                        height: 6.h,
+                      ),
                       AnimationAllDirection(
-                        delay: 300,
-                        direction: Direction.up,
-                        child: placeHolderText(text: StringAssetsConstants.driver, fontSize: 16.sp, fontFamily: FontsFamilyAssetsConstants.light)),
+                          delay: 300,
+                          direction: Direction.up,
+                          child: placeHolderText(
+                              text: StringAssetsConstants.driver,
+                              fontSize: 16.sp,
+                              fontFamily: FontsFamilyAssetsConstants.light)),
                       SizedBox(height: 40.h),
                       AnimationAllDirection(
                         delay: 500,
@@ -139,8 +148,17 @@ class ProfileView extends StatelessWidget {
                           );
                         }),
                       ),
-                      
-                      SizedBox(height: 200.h),
+Container(
+  padding: EdgeInsets.all(12),
+  child: Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      
+      ToggleSwitch(),
+    ],
+  ),
+),
+                      SizedBox(height: 100.h),
                       Obx(() {
                         if (userController.onLoadingUpdateUserProfile.value) {
                           return WaitAnimation();
@@ -149,6 +167,31 @@ class ProfileView extends StatelessWidget {
                             text: StringAssetsConstants.saveEdits,
                             onPressed: () {
                               userController.updateUserProfile();
+                            },
+                          );
+                        }
+                      }),
+                      SizedBox(
+                        height: 18.h,
+                      ),
+                      Obx(() {
+                        if (userController.onLoadingDeleteAccount.value) {
+                          return WaitAnimation(
+                            color: Colors.red,
+                          );
+                        } else {
+                          return PrimaryButton(
+                            color: Colors.red,
+                            shadeColor: Colors.red.withOpacity(0.7),
+                            text: StringAssetsConstants.deleteAccount,
+                            onPressed: () {
+                              showDeleteAccountBottomSheet(context,
+                                  onPressedConfirm: () {
+                                userController.deleteAccount();
+                                googleSignInService.signOut();
+                              }, onPressedCancel: () {
+                                Get.back();
+                              });
                             },
                           );
                         }
@@ -257,4 +300,8 @@ class ProfileView extends StatelessWidget {
       ),
     );
   }
+  
 }
+
+
+

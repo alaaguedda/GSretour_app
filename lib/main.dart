@@ -144,6 +144,8 @@ void main() async {
   //  Get.put(GoogleSignInService());
    Get.put(TripController());
    Get.put(RenterShipmentController());
+     Get.put(LocationTracker()); // Should be available app-wide
+
   // Get.put(LocationTracker());
   
   await TranslationsAssetsReader.initialize();

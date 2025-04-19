@@ -7,6 +7,8 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:raynaa_app/app/core/components/others/add_shipment_success_sheet.dart';
+import 'package:raynaa_app/app/core/components/others/add_trip_success_sheet.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -18,6 +20,7 @@ import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/models/pagination_model.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/google_map_view_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/my_trip_view.dart';
 import 'package:raynaa_app/app/providers/A%20driver/trip_provider.dart';
 import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
@@ -357,7 +360,7 @@ class TripController extends GetxController {
 
   RxBool onLoadingSubmitTrip = false.obs;
 
-  Future<void> submitTrip() async {
+  Future<void> submitTrip(context) async {
     if (startsAt.value != null) {
       DateTime startDateTime =
           DateFormat('yyyy-MM-dd HH:mm:ss').parse(startsAt.value!);
@@ -421,14 +424,16 @@ class TripController extends GetxController {
         print('trip Created Successfully');
         currentPagetrip = 1;
         fetchtrips();
-        Get.dialog(
-          SubmitSuccessDialog(
-            successText: StringAssetsConstants.tripCreatedSeccessfully,
-          ),
-          barrierDismissible: false,
-        ).then((_) {
-          Get.offAll(MainPage());
-        });
+        showAddTripSuccessSheet(
+          context,
+          onPressedConfirm: () {
+            Get.offAll(MainPage());
+            Get.to(MyTripView()); // Close the bottom sheet
+          },
+          onPressedCancel: () {
+            Get.offAll(MainPage()); // Close the bottom sheet
+          },
+        );
       }
     });
   }

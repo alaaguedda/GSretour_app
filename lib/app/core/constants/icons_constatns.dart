@@ -90,6 +90,8 @@ class IconsConstatns {
   static String algeriaCircle = 'assets/icons/algeria_circle.png';
   static String franceCircle = 'assets/icons/france_circle.png';
   static String usaCircle = 'assets/icons/usa_circle.png';
+  static String userXMark = 'assets/icons/user-xmark.svg';
+  static String user = 'assets/icons/user.svg';
   static String orderOrange = 'assets/icons/order_orange.svg';
   static String notificationOrange = 'assets/icons/notification_orange.svg';
   static String homeOrange = 'assets/icons/home_orange.svg';
@@ -109,5 +111,6 @@ class IconsConstatns {
   static String review = 'assets/icons/feedback-review.svg';
   static String userActivate = 'assets/icons/user_activate.svg';
   static String backDoor = 'assets/icons/majesticons_door-exit-line.svg';
+  static String hourGlassWait = 'assets/icons/hour_glass_wait.svg';
   
 }

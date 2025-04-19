@@ -58,7 +58,7 @@ class DriverShipmentDetailView extends StatelessWidget {
                   "unknown";
 
           return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            padding: EdgeInsets.symmetric(horizontal: 14.w),
             child: Column(
               children: [
                 SizedBox(
@@ -100,7 +100,7 @@ class DriverShipmentDetailView extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         SizedBox(
-                          height: 220.h,
+                          height: 0.h,
                         ),
 
                         SizedBox(
@@ -302,6 +302,7 @@ class DriverShipmentDetailView extends StatelessWidget {
                                             : MainColors.grey,
                                       ),
                                     ),
+                                    Icon(size: 40.h, Icons.arrow_forward,color: MainColors.primaryColor,),
                                     AnimationAllDirection(
                                       direction: Direction.right,
                                       delay: 350,
@@ -330,6 +331,8 @@ class DriverShipmentDetailView extends StatelessWidget {
                                             : MainColors.grey,
                                       ),
                                     ),
+                                                                        Icon(size: 40.h, Icons.arrow_forward,color: MainColors.primaryColor,),
+
                                     AnimationAllDirection(
                                       direction: Direction.right,
                                       delay: 300,
@@ -359,6 +362,234 @@ class DriverShipmentDetailView extends StatelessWidget {
 
                         SizedBox(
                           height: 10.h,
+                        ),
+                         SizedBox(
+                          height: 10.h,
+                        ),
+
+                        Padding(
+                          padding: EdgeInsets.all(12.0).r,
+                          child: FadedDivider(
+                            color: MainColors.dividerGrey,
+                            thickness: 1.2,
+                            width: 350.w,
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            SizedBox(
+                              width: 30.w,
+                            ),
+                            placeHolderText(
+                                text: StringAssetsConstants.theWay,
+                                fontSize: 20.sp,
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold)
+                          ],
+                        ),
+                        Padding(
+                          padding: EdgeInsets.all(18.0).r,
+                          child: Container(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Start Location
+                                Container(
+                                  padding: EdgeInsets.only(bottom: 0.0.h),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 8.w,
+                                        height: 8.w,
+                                        decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: Colors.black),
+                                      ),
+                                      SizedBox(width: 8.w),
+                                      Text(
+                                          shipmentController.currentShipmentDetail
+                                              .value!.startingWilaya!,
+                                          style: TextStyle(
+                                              color: MainColors.blackColor,
+                                              fontSize: 17.sp,
+                                              fontFamily:
+                                                  FontsFamilyAssetsConstants
+                                                      .bold)),
+                                    ],
+                                  ),
+                                ),
+                                // Line
+                                Padding(
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: 2.5.w),
+                                  child: Container(
+                                    width: 2.w,
+                                    height: 20.h,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                                // End Location
+                                Container(
+                                  padding: EdgeInsets.only(top: 0.0.h),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 8.w,
+                                        height: 8.w,
+                                        decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: Colors.black),
+                                      ),
+                                      SizedBox(width: 8.w),
+                                      Text(
+                                          shipmentController.currentShipmentDetail
+                                              .value!.arrivalWilaya!,
+                                          style: TextStyle(
+                                              color: MainColors.blackColor,
+                                              fontSize: 17.sp,
+                                              fontFamily:
+                                                  FontsFamilyAssetsConstants
+                                                      .bold)),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.all(12.0).r,
+                          child: FadedDivider(
+                            color: MainColors.dividerGrey,
+                            thickness: 1.2,
+                            width: 350.w,
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            SizedBox(
+                              width: 12.w,
+                            ),
+                            placeHolderText(
+                                text: StringAssetsConstants.theWantedVehical,
+                                fontSize: 20.sp,
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold)
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.all(12.0).r,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  placeHolderText(
+                                      text: StringAssetsConstants.shipmentType,
+                                      fontSize: 20.sp,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.extraBold),
+                                  placeHolderText(
+                                      text: StringAssetsConstants.type,
+                                      fontSize: 20.sp,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.extraBold),
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Column(
+                                children: [
+                                  placeHolderText(
+                                      text: shipmentController.currentShipmentDetail
+                                          .value!.shipmentType!,
+                                      fontSize: 20.sp,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold),
+                                  placeHolderText(
+                                      text: shipmentController.currentShipmentDetail
+                                          .value!.truckType!,
+                                      fontSize: 20.sp,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        Padding(
+                          padding: EdgeInsets.all(12.0).r,
+                          child: FadedDivider(
+                            color: MainColors.dividerGrey,
+                            thickness: 1.2,
+                            width: 350.w,
+                          ),
+                        ),
+                        Row(
+                          children: [
+                            SizedBox(
+                              width: 12.w,
+                            ),
+                            placeHolderText(
+                                text: StringAssetsConstants.tripDateAndTime,
+                                fontSize: 20.sp,
+                                fontFamily:
+                                    FontsFamilyAssetsConstants.extraBold),
+                          ],
+                        ),
+                        Padding(
+                          padding: EdgeInsets.all(8.0).r,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Container(
+                                child: Row(
+                                  children: [
+                                    placeHolderText(
+                                        text: StringAssetsConstants.theTime,
+                                        fontSize: 22.sp,
+                                        fontFamily: FontsFamilyAssetsConstants
+                                            .extraBold),
+                                    SizedBox(
+                                      width: 6.w,
+                                    ),
+                                    TypingText(
+                                        text: shipmentController.currentShipmentDetail
+                                            .value!.shippingDateOnly!,
+                                        style: TextStyle(
+                                            fontFamily:
+                                                FontsFamilyAssetsConstants
+                                                    .bold))
+                                  ],
+                                ),
+                              ),
+                              SizedBox(
+                                width: 18.w,
+                              ),
+                              Container(
+                                child: Row(
+                                  children: [
+                                    placeHolderText(
+                                        text: StringAssetsConstants.waitTime,
+                                        fontSize: 22.sp,
+                                        fontFamily: FontsFamilyAssetsConstants
+                                            .extraBold),
+                                    SizedBox(
+                                      width: 6.w,
+                                    ),
+                                    TypingText(
+                                        text: shipmentController.currentShipmentDetail
+                                            .value!.waitingDuration!.toString(),
+                                        style: TextStyle(
+                                            fontFamily:
+                                                FontsFamilyAssetsConstants
+                                                    .bold))
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),

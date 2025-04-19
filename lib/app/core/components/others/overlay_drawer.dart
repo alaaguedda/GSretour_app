@@ -17,6 +17,7 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/my_trip_view.dart';
+import 'package:raynaa_app/app/modules/A%20driver/my%20trips/views/my_trip_view_from_drawer.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20wallet/views/my_wallet_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/edit_vehical_information_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/language_selector.dart';
@@ -147,7 +148,7 @@ class OverlayDrawer extends StatelessWidget {
                     svgIconPath: IconsConstatns.map,
                     text: StringAssetsConstants.myTrips,
                     onPressed: () {
-                      Get.to(MyTripView());
+                      Get.to(MyTripViewFromDrawer());
                     },
                   ),
                   _DrawerRowBuilder(
@@ -210,8 +211,10 @@ class OverlayDrawer extends StatelessWidget {
                     text: StringAssetsConstants.version,
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.light),
-                    SizedBox(width: 4.w,),
-                    placeHolderText(
+                SizedBox(
+                  width: 4.w,
+                ),
+                placeHolderText(
                     color: Colors.white,
                     text: '1.0.0',
                     fontSize: 20.sp,
@@ -229,12 +232,14 @@ class OverlayDrawer extends StatelessWidget {
               child: _DrawerRowBuilder(
                   svgIconPath: IconsConstatns.signOut,
                   text: StringAssetsConstants.signout,
-                   onPressed: () async {
+                  onPressed: () async {
                     showLogoutBottomSheet(
                       context,
                       onPressedConfirm: () async {
                         try {
+
                           await googleSignInService.signOut();
+                          userController.currentUser.value = null;
                           await userController.logoutUser();
                           Get.offAll(SplashView());
                         } catch (e) {

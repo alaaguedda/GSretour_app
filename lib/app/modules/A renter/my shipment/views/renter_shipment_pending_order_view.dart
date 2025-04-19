@@ -120,7 +120,7 @@ class RenterShipmentPendingOrderView extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          StringAssetsConstants.rentersOrders,
+                          StringAssetsConstants.driversOrders,
                           style: TextStyle(
                             fontFamily: FontsFamilyAssetsConstants.extraBold,
                             fontSize: 18.sp,
@@ -265,7 +265,7 @@ class RenterShipmentPendingOrderView extends StatelessWidget {
                             });
                             
                           },
-                          onPressedReject: () {
+                          onPressedReject: () async  {
                             orderController.selectedOrderId.value =
                                 shipmentOrderData.orderId;
                             orderController.updateOrder(

@@ -7,6 +7,8 @@ import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/services/google_sign_in_service.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:flutter/material.dart';
+import 'package:raynaa_app/app/core/components/others/sign_in_sheet.dart';
+
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -23,6 +25,7 @@ import 'package:raynaa_app/app/modules/A%20driver/profile/views/language_selecto
 
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/modules/A%20driver/profile/views/profile_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/my_shipments_view_from_drawer.dart';
 import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_my_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/profile/views/renter_profile_view.dart';
 import 'package:raynaa_app/app/modules/policy/views/about_app_view.dart';
@@ -53,8 +56,8 @@ class RenterOverlayDrawer extends StatelessWidget {
             begin: Alignment.centerRight,
             end: Alignment.centerLeft,
             colors: [
-              Color(0xFFDEDEDE), // Starting color
-              Color(0xFFF8F2EC), // Ending color
+              const Color(0xFF1F2233), // Starting color
+              const Color(0xFF1F2233), // Ending color
             ],
           ),
         ),
@@ -82,14 +85,25 @@ class RenterOverlayDrawer extends StatelessWidget {
                         ),
                       );
                     } else {
-                      return Container(
-                        height: 100.r,
-                        width: 100.r,
-                        child: Image.asset(
-                          height: 100.h,
-                          ImagesConstants.driverFace,
-                          fit: BoxFit
-                              .cover, // Ensure the image fits well within the CircleAvatar
+                      return ClipOval(
+                        child: Container(
+                          height: 100.r,
+                          width: 100.r,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(1000),
+                              color: Color.fromARGB(255, 242, 242, 242),
+                              border:
+                                  Border.all(color: Colors.white, width: 3.w)),
+                          child: Padding(
+                            padding: EdgeInsets.all(18.0).r,
+                            child: SvgPicture.asset(
+                              color: const Color(0xFF1F2233),
+                              height: 40.h,
+                              IconsConstatns.user,
+                              fit: BoxFit
+                                  .cover, // Ensure the image fits well within the CircleAvatar
+                            ),
+                          ),
                         ),
                       );
                     }
@@ -98,23 +112,41 @@ class RenterOverlayDrawer extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        userController.currentUser.value!.name,
-                        style: TextStyle(
-                          fontFamily: FontsFamilyAssetsConstants.extraBold,
-                          color: const Color.fromARGB(255, 0, 0, 0),
-                          fontSize: 22.sp,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        StringAssetsConstants.renterAccount,
-                        style: TextStyle(
-                          fontFamily: FontsFamilyAssetsConstants.bold,
-                          color: const Color.fromARGB(255, 0, 0, 0).withOpacity(0.7),
-                          fontSize: 16.sp,
-                        ),
-                      ),
+                      Obx(() {
+                        final user = userController.currentUser.value;
+                        if (user != null && user.name.isNotEmpty) {
+                          return Text(
+                            user.name,
+                            style: TextStyle(
+                              fontFamily: FontsFamilyAssetsConstants.extraBold,
+                              fontSize: 20.sp,
+                              fontWeight: FontWeight.bold,
+                              color: Color.fromARGB(255, 255, 255, 255),
+                            ),
+                          );
+                        } else {
+                          return placeHolderText(
+                            color: Colors.white,
+                            text: StringAssetsConstants.guest,
+                            fontSize: 22.sp,
+                            fontFamily: FontsFamilyAssetsConstants.bold,
+                          );
+                        }
+                      }),
+                      Obx(() {
+                        if (userController.isGuest.value) {
+                          return SizedBox();
+                        } else {
+                          return Text(
+                            StringAssetsConstants.renterAccount,
+                            style: TextStyle(
+                              fontFamily: FontsFamilyAssetsConstants.bold,
+                              fontSize: 16.sp,
+                              color: Color.fromARGB(179, 255, 255, 255),
+                            ),
+                          );
+                        }
+                      }),
                     ],
                   ),
                 ],
@@ -122,7 +154,7 @@ class RenterOverlayDrawer extends StatelessWidget {
             ),
             SizedBox(height: 20.h),
             FadedDivider(
-              color: Color.fromARGB(255, 0, 0, 0),
+              color: Color.fromARGB(255, 255, 255, 255),
               thickness: 1.4,
               width: 320.w,
             ),
@@ -131,24 +163,37 @@ class RenterOverlayDrawer extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: [
+                  Obx(() {
+                    final isGuest =
+                        userController.isGuest.value; // Access during build
+
+                    return _DrawerRowBuilder(
+                      svgIconPath: IconsConstatns.profile,
+                      text: StringAssetsConstants.profile,
+                      onPressed: () {
+                        if (isGuest) {
+                          showsignInBottomSheet(
+                            context,
+                            onPressedConfirm: () {
+                              Get.offAll(SplashView());
+                            },
+                            onPressedCancel: () {
+                              Get.back();
+                            },
+                          );
+                        } else {
+                          userController.fetchUser();
+                          Get.to(RenterProfileView());
+                        }
+                      },
+                    );
+                  }),
                   _DrawerRowBuilder(
-                    svgIconPath: IconsConstatns.profile,
-                    text: StringAssetsConstants.profile,
-                    onPressed: () {
-                      userController.fetchUser();
-                      Get.to(RenterProfileView());
-                    },
-                  ),
-                  _DrawerRowBuilder(
-                    svgIconPath: IconsConstatns.map,
-                    text: StringAssetsConstants.Myshipments,
-                    onPressed: () {
-                       // Close the drawer
-                     
-                        Get.to(RenterMyShipmentView());
-                     
-                    },
-                  ),
+                      svgIconPath: IconsConstatns.map,
+                      text: StringAssetsConstants.Myshipments,
+                      onPressed: () {
+                       Get.to(RenterMyShipmentView());
+                      }),
                   _DrawerRowBuilder(
                     svgIconPath: IconsConstatns.conditions,
                     text: StringAssetsConstants.termsOfCondition,
@@ -181,34 +226,57 @@ class RenterOverlayDrawer extends StatelessWidget {
               ),
             ),
             FadedDivider(
-              color: Color.fromARGB(255, 0, 0, 0),
+              color: Color.fromARGB(255, 255, 255, 255),
               thickness: 1.4,
               width: 320.w,
             ),
-            Container(
-              height: 90.h,
-              color: MainColors.transparentColor,
-              child: _DrawerRowBuilder(
-                  svgIconPath: IconsConstatns.signOut,
-                  text: StringAssetsConstants.signout,
-                  onPressed: () async {
-                    showLogoutBottomSheet(
-                      context,
-                      onPressedConfirm: () async {
-                        try {
-                          await googleSignInService.signOut();
-                          await userController.logoutUser();
-                          Get.offAll(SplashView());
-                        } catch (e) {
-                          print('Error during login');
-                        }
-                      },
-                      onPressedCancel: () {
-                        Get.back(); // Close bottom sheet
-                      },
+            Obx(() {
+              return userController.currentUser.value == null
+                  ? Container(
+                      height: 90.h,
+                      color: MainColors.transparentColor,
+                      child: _DrawerRowBuilder(
+                        svgIconPath: IconsConstatns
+                            .userActivate, // Replace with your login icon
+                        text: StringAssetsConstants.signin,
+                        onPressed: () {
+                          showsignInBottomSheet(description: StringAssetsConstants.youAreAboutToGoToSignInPage ,
+                            context, onPressedConfirm: () {
+                            Get.offAll(SplashView());
+                          }, onPressedCancel: () {
+                            Get.back();
+                          },);
+                        },
+                      ),
+                    )
+                  : Container(
+                      height: 90.h,
+                      color: MainColors.transparentColor,
+                      child: _DrawerRowBuilder(
+                        svgIconPath: IconsConstatns.signOut,
+                        text: StringAssetsConstants.signout,
+                        onPressed: () async {
+                          showLogoutBottomSheet(
+                            context,
+                            onPressedConfirm: () async {
+                              try {
+                                await googleSignInService.signOut();
+                                userController.currentUser.value = null;
+
+                                await userController.logoutUser();
+                                Get.offAll(SplashView());
+                              } catch (e) {
+                                print('Error during logout');
+                              }
+                            },
+                            onPressedCancel: () {
+                              Get.back(); // Close bottom sheet
+                            },
+                          );
+                        },
+                      ),
                     );
-                  }),
-            )
+            })
           ],
         ),
       ),
@@ -242,14 +310,14 @@ class _DrawerRowBuilder extends StatelessWidget {
                   svgIconPath, // Dynamic SVG path for each row
                   width: 24.w,
                   height: 24.h,
-                  color: const Color.fromARGB(255, 0, 0, 0),
+                  color: Color.fromARGB(255, 255, 255, 255),
                 ),
                 SizedBox(width: 16.w),
                 Text(
                   text, // Dynamic text for each row
                   style: TextStyle(
                     fontFamily: FontsFamilyAssetsConstants.bold,
-                    color: const Color.fromARGB(255, 0, 0, 0),
+                    color: Color.fromARGB(255, 255, 255, 255),
                     fontSize: 18.sp,
                   ),
                 ),
@@ -257,7 +325,7 @@ class _DrawerRowBuilder extends StatelessWidget {
             ),
             Icon(
               Icons.arrow_forward_ios,
-              color: const Color.fromARGB(255, 0, 0, 0),
+              color: Color.fromARGB(255, 255, 255, 255),
               size: 20.sp,
             ),
           ],

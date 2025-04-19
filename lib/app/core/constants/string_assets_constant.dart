@@ -1,9 +1,49 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+static String get driverIsNotAllowingLocationTracking => "driverIsNotAllowingLocationTracking".tr;
+static String get youCanNotDoThisProccessNowPleaseWaitUntilYourAccountIsActivated => "youCanNotDoThisProccessNowPleaseWaitUntilYourAccountIsActivated".tr;
+static String get activateLocationTracking => "activateLocationTracking".tr;
+static String get retry => "retry".tr;
 
+///////////////////////////
+static String get iConfirmIHaveReadTheTermsOfCondition => "iConfirmIHaveReadTheTermsOfCondition".tr;
+static String get goToMyTrips => "goToMyTrips".tr;
+static String get TakeAPhotoWithCamera => "TakeAPhotoWithCamera".tr;
+static String get tripCreatedSuccessfully => "tripCreatedSuccessfully".tr;
+static String get selectImageSource => "selectImageSource".tr;
+static String get pickFromGallery => "pickFromGallery".tr;
+static String get driversOrders => "driversOrders".tr;
+static String get shipmentsOnWait => "shipmentsOnWait".tr;
+static String get goToMyShipments => "goToMyShipments".tr;
+static String get goToHomePage => "goToHomePage".tr;
+static String get shipmentCreatedSuccessfully => "shipmentCreatedSuccessfully".tr;
+static String get youAreAboutToGoToSignInPage => "youAreAboutToGoToSignInPage".tr;
+
+///////////////////////
+static String get YouHaveToAddAgencyDocuments => "YouHaveToAddAgencyDocuments".tr;
+static String get YouHaveToAddInsuranceCertificate => "YouHaveToAddInsuranceCertificate".tr;
+static String get YouHaveToAddnextInspectionDate => "YouHaveToAddnextInspectionDate".tr;
+static String get YouHaveToAddInsuranceExpiryDate => "YouHaveToAddInsuranceExpiryData".tr;
+static String get YouHaveToAddinseptionCertificate => "YouHaveToAddinseptionCertificate".tr;
+static String get youHaveToSignInToTryThisFeature => "youHaveToSignInToTryThisFeature".tr;
+static String get theTrip => "theTrip".tr;
+static String get searchForTrip => "searchForTrip".tr;
+static String get guest => "guest".tr;
+static String get theTime => "theTime".tr;
 static String get CanNotChangeShipmentStateBeforeTripDeparturePleaseConfirmTripDeparture => "CanNotChangeShipmentStateBeforeTripDeparturePleaseConfirmTripDeparture".tr;
+static String get youAreAboutToDeleteAccountFromYourAccountDoYouWantToContinueTheProccess => "youAreAboutToDeleteAccountFromYourAccountDoYouWantToContinueTheProccess".tr;
+static String get YouHaveUndeliveredShipments => "YouHaveUndeliveredShipments".tr;
+static String get youHaveAnOtherOngoingTripAlready => "youHaveAnOtherOngoingTripAlready".tr;
+static String get thisPhoneNumberIsAlreadyUsed => "thisPhoneNumberIsAlreadyUsed".tr;
+static String get YouHaveToAddGreyCard => "YouHaveToAddGreyCard".tr;
+static String get YouHaveToAddSerialNumber => "YouHaveToAddSerialNumber".tr;
+static String get YouHaveToAddDrivingLicense => "YouHaveToAddDrivingLicense".tr;
+static String get youHaveToAddAVehicalFirst => "youHaveToAddAVehicalFirst".tr;
+static String get YouDoNotHaveAVehical => "YouDoNotHaveAVehical".tr;
 static String get shipmentsToDeliver => "shipmentsToDeliver".tr;
+static String get locationMustBeInAlgeria => "locationMustBeInAlgeria".tr;
+static String get invalidLocation => "invalidLocation".tr;
 static String get Departure => "Departure".tr;
 static String get changeShipmentState => "changeShipmentState".tr;
 //////////////////////////////// 

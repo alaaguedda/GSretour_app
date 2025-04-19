@@ -28,6 +28,7 @@ import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
 import 'package:raynaa_app/app/modules/A%20driver/orders/views/driver_shipment_detail_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
+import 'package:raynaa_app/app/providers/A%20renter/renter_shipment_provider.dart';
 
 class ShipmentToDeliverSheet extends StatelessWidget {
   final int tripId;
@@ -74,24 +75,25 @@ class ShipmentToDeliverSheet extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    height: 50.h,
-                    width: 50.w,
-                    child: Icon(
-                      color: Colors.white,
-                      Icons.arrow_back_ios),
+                  GestureDetector(
+                    onTap: (){Get.back();},
+                    child: Container(
+                      height: 50.h,
+                      width: 50.w,
+                      child: Icon(color: Colors.white, Icons.arrow_back_ios),
+                    ),
                   ),
                   Expanded(
                     child: Center(
                       child: placeHolderText(
                         color: Colors.white,
-                        text: StringAssetsConstants.tripShipments,
-                        fontSize: 26.sp,
+                        text: StringAssetsConstants.YouHaveUndeliveredShipments,
+                        fontSize: 24.sp,
                         fontFamily: FontsFamilyAssetsConstants.extraBold,
                       ),
                     ),
                   ),
-                  SizedBox(width: 48.w), // To balance the back button
+                  SizedBox(width: 20.w), // To balance the back button
                 ],
               ),
             ),
@@ -145,8 +147,27 @@ class ShipmentToDeliverSheet extends StatelessWidget {
                                 padding: EdgeInsets.only(bottom: 10.h),
                                 child: ShipmentToDeliverFromSheetComponent(
                                   shipmentData: shipment,
-                                  onPressedUpdate: () {
-                                    // Your logic here
+                                  onPressedUpdate: () async {
+                                    tripShipmentsController.shipmentToUpdateId
+                                          .value = shipment.shipmentId;
+                                    // First, update the shipment with the new status
+                                    final result = await tripShipmentsController
+                                        .updateShipmentFromSheet(
+                                            shipment.shipmentId,
+                                            shipment.status == "pending"
+                                                ? "shipped"
+                                                : "delivered");
+
+                                    // Check if the update was successful
+                                    if (result ==
+                                        ShipmentUpdateResult.success) {
+                                      // Update the shipmentToUpdateId value
+                                      
+
+                                      // Fetch the trip shipments after a successful update
+                                      await tripShipmentsController
+                                          .fetchTripShipments(tripId);
+                                    }
                                   },
                                 ),
                               ),

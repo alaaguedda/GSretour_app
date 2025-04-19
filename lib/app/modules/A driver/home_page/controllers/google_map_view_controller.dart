@@ -20,16 +20,99 @@ import 'package:raynaa_app/app/modules/A%20driver/home_page/views/end_marker_wid
 import 'package:raynaa_app/app/modules/A%20driver/home_page/views/start_marker_widget.dart';
 
 class GoogleMapViewController extends GetxController {
-
   @override
   void onInit() {
     super.onInit();
     createStartMarker();
     createEndMarker();
     determinePosition();
-     
   }
-RxBool isMapMoving = false.obs;
+var isTextFieldFocused = false.obs;
+
+  var placeSuggestions = <dynamic>[].obs;
+  var isTyping = false.obs;
+  var onFetchingSeggestions = false.obs;
+
+  Future<void> fetchLocationSuggestions(String query) async {
+       onFetchingSeggestions.value = true;
+
+    if (query.isEmpty) {
+      print('🔍 [Suggestions] Empty query received. Clearing suggestions.');
+      placeSuggestions.clear();
+      return;
+    }
+
+    final languageCode = Get.locale?.languageCode ?? 'en';
+    print('🌍 [Locale] Using language code: $languageCode');
+    print('🔎 [Suggestions] Fetching suggestions for: "$query"...');
+
+    isTyping.value = true;
+    final url = Uri.parse(
+      'https://nominatim.openstreetmap.org/search?q=$query&format=json&addressdetails=1&limit=10&accept-language=$languageCode',
+    );
+
+    try {
+      final response = await http.get(
+        url,
+        headers: {'User-Agent': 'GSretour (alaarodri10@gmail.com)'},
+      );
+
+      if (response.statusCode == 200) {
+        final List<dynamic> data = json.decode(response.body);
+
+        final suggestions = data.map((item) {
+          final address = item['address'] ?? {};
+          final street = address['road'] ??
+              address['pedestrian'] ??
+              address['residential'] ??
+              address['footway'] ??
+              address['path'];
+          final city = address['city'] ??
+              address['town'] ??
+              address['village'] ??
+              address['municipality'];
+          final result = [
+            if (street != null) street,
+            if (city != null) city,
+          ].join(', ');
+
+          return result.isNotEmpty ? result : item['display_name'];
+        }).toList();
+
+        placeSuggestions.value = suggestions;
+
+        print('✅ [Suggestions] ${suggestions.length} formatted results:');
+        for (int i = 0; i < suggestions.length; i++) {
+          print('   ${i + 1}. ${suggestions[i]}');
+        }
+      } else {
+        print(
+            '⚠️ [Suggestions] Failed with status code: ${response.statusCode}');
+        placeSuggestions.clear();
+      }
+    } catch (e) {
+      print('❌ [Suggestions] Error occurred: $e');
+      placeSuggestions.clear();
+    }
+    onFetchingSeggestions.value = false;
+  }
+              bool isDragging = false; // Add this to your controller or manage locally
+
+  void selectSuggestion(context, String suggestion) {
+      FocusScope.of(context).unfocus(); // Close the keyboard
+
+    if (locationType.value == 0) {
+      startLocationController.text = suggestion;
+      searchLocation(suggestion);
+    } else {
+      endLocationController.text = suggestion;
+      searchLocation(suggestion);
+    }
+    placeSuggestions.clear();
+    isTyping.value = false;
+  }
+
+  RxBool isMapMoving = false.obs;
   final startMarkerIcon = Rxn<BitmapDescriptor>();
   final endMarkerIcon = Rxn<BitmapDescriptor>();
 
@@ -56,9 +139,7 @@ RxBool isMapMoving = false.obs;
   var startWilayaCode = RxnInt();
   var endWilayaCode = RxnInt();
 
-
-final Rx<LatLng> currentCameraPosition = Rx<LatLng>(LatLng(36.7372, 3.0866));
-
+  final Rx<LatLng> currentCameraPosition = Rx<LatLng>(LatLng(36.7372, 3.0866));
 
   // Function to close the popup
   void closePopup() {
@@ -73,26 +154,18 @@ final Rx<LatLng> currentCameraPosition = Rx<LatLng>(LatLng(36.7372, 3.0866));
   }
 
   void createStartMarker() async {
-  final markerGenerator = MarkerGenerator();
-  startMarkerIcon.value = await markerGenerator.widgetToIcon(
-    const StartMarkerWidget(),
-  );
-  
-  
-}
+    final markerGenerator = MarkerGenerator();
+    startMarkerIcon.value = await markerGenerator.widgetToIcon(
+      const StartMarkerWidget(),
+    );
+  }
+
   void createEndMarker() async {
-  final markerGenerator = MarkerGenerator();
-  endMarkerIcon.value = await markerGenerator.widgetToIcon(
-    const EndMarkerWidget(),
-  );
-  
-  
-}
-
-
-
-
-
+    final markerGenerator = MarkerGenerator();
+    endMarkerIcon.value = await markerGenerator.widgetToIcon(
+      const EndMarkerWidget(),
+    );
+  }
 
   var price = RxnDouble(); // RxnDouble to hold nullable price
 
@@ -156,7 +229,6 @@ final Rx<LatLng> currentCameraPosition = Rx<LatLng>(LatLng(36.7372, 3.0866));
     }
   }
 
-  
 ////////////////////// DETEMINE POSITION /////////////////
   Future<void> determinePosition() async {
     isFetchingLocation.value = true;
@@ -246,8 +318,8 @@ final Rx<LatLng> currentCameraPosition = Rx<LatLng>(LatLng(36.7372, 3.0866));
                     : country.toLowerCase() != "algeria"))) {
           print("Invalid location, not in Algeria.");
           SnackBarCustom(
-            title: "Invalid Location",
-            message: "Location must be in Algeria",
+            title: StringAssetsConstants.invalidLocation,
+            message: StringAssetsConstants.locationMustBeInAlgeria,
           ).show();
           isLoadingStartAdress.value = false;
           isLoadingEndAdress.value = false;
@@ -390,53 +462,52 @@ final Rx<LatLng> currentCameraPosition = Rx<LatLng>(LatLng(36.7372, 3.0866));
   RxSet<Marker> markers = <Marker>{}.obs;
   RxSet<Polyline> polylines = <Polyline>{}.obs;
 
- Future<void> fetchRoutePoints(LatLng start, LatLng end) async {
-  polylines.clear();
-  onFetchingDistance.value = true;
+  Future<void> fetchRoutePoints(LatLng start, LatLng end) async {
+    polylines.clear();
+    onFetchingDistance.value = true;
 
-  try {
-    if (startSelectedLocation.value != null &&
-        endSelectedLocation.value != null) {
-      final String url =
-          'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?overview=full';
+    try {
+      if (startSelectedLocation.value != null &&
+          endSelectedLocation.value != null) {
+        final String url =
+            'http://router.project-osrm.org/route/v1/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?overview=full';
 
-      final response = await http.get(Uri.parse(url));
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        final routes = data['routes'];
+        final response = await http.get(Uri.parse(url));
+        if (response.statusCode == 200) {
+          final data = json.decode(response.body);
+          final routes = data['routes'];
 
-        if (routes.isNotEmpty) {
-          distance.value =
-              double.parse((routes[0]['distance'] / 1000).toStringAsFixed(1));
+          if (routes.isNotEmpty) {
+            distance.value =
+                double.parse((routes[0]['distance'] / 1000).toStringAsFixed(1));
 
-          final encodedPolyline = routes[0]['geometry'];
-          final List<LatLng> routePoints = decodePolyline(encodedPolyline);
-          price.value = await calculateTripPrice(distance.value);
+            final encodedPolyline = routes[0]['geometry'];
+            final List<LatLng> routePoints = decodePolyline(encodedPolyline);
+            price.value = await calculateTripPrice(distance.value);
 
-          // 🔥 Fast draw - one step
-          polylines.add(
-            Polyline(
-              polylineId: PolylineId('route'),
-              points: routePoints,
-              color: MainColors.primaryColor,
-              width: 4,
-              geodesic: true,
-              zIndex: 1,
-              visible: true,
-            ),
-          );
+            // 🔥 Fast draw - one step
+            polylines.add(
+              Polyline(
+                polylineId: PolylineId('route'),
+                points: routePoints,
+                color: MainColors.primaryColor,
+                width: 4,
+                geodesic: true,
+                zIndex: 1,
+                visible: true,
+              ),
+            );
+          }
+        } else {
+          throw Exception('Failed to load route');
         }
-      } else {
-        throw Exception('Failed to load route');
       }
+    } catch (e) {
+      print("Error fetching route points: $e");
+    } finally {
+      onFetchingDistance.value = false;
     }
-  } catch (e) {
-    print("Error fetching route points: $e");
-  } finally {
-    onFetchingDistance.value = false;
   }
-}
-
 
 // Function to animate the polyline drawing
   void animatePolylineDrawing(List<LatLng> routePoints) async {

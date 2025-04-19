@@ -291,7 +291,7 @@ class OrderController extends GetxController {
 
         SuccessSheet.show(context);
          
-        Future.delayed(const Duration(milliseconds: 1600), () {
+        Future.delayed(const Duration(milliseconds: 2000), () {
           tripController
               .fetchedMyTripList(PaginationModel<TripModel>(data: []));
           tripController.currentPageMyTrip = 1;

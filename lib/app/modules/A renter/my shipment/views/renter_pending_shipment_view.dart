@@ -49,25 +49,37 @@ class RenterPendingShipmentView extends StatelessWidget {
         },
         child: Column(children: [
           SizedBox(
-            height: 40.h,
-          ),
-          // Fixed Row acting as an AppBar
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
-            width: double.infinity,
-            color: MainColors.whiteColor,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                
-                placeHolderText(
-                    text: StringAssetsConstants.shipments,
-                    fontSize: 32.sp,
-                    fontFamily: FontsFamilyAssetsConstants.extraBold),
-               
-              ],
+              height: 40.h,
             ),
-          ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+              width: double.infinity,
+              color: MainColors.whiteColor,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Container(
+                    child: IconButton(
+                        onPressed: () {
+                          Get.back();
+                        },
+                        icon: Icon(Icons.arrow_back_ios)),
+                  ),
+                  Container(
+                    width: 280.w,
+                    child: Center(
+                      child: placeHolderText(
+                          text: StringAssetsConstants.shipmentsOnWait,
+                          fontSize: 32.sp,
+                          fontFamily: FontsFamilyAssetsConstants.extraBold),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 55.w,
+                  )
+                ],
+              ),
+            ),
           Expanded(
             child: SingleChildScrollView(
               controller:

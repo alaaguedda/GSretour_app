@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'dart:io';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/others/custom_text_field.dart';
 import 'package:raynaa_app/app/core/components/others/image_picker_component.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
@@ -13,6 +15,7 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
+import 'package:raynaa_app/app/modules/policy/controllers/privacy_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_driver_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_renter_controller.dart';
 import 'package:raynaa_app/app/controllers/user_controller.dart';
@@ -20,6 +23,8 @@ import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class SignInAsRenterView extends StatelessWidget {
   // Instantiate the controller
+  final PrivacyController privacyController = Get.put(PrivacyController());
+
   final UserController controller = Get.put(UserController());
 
   @override
@@ -41,7 +46,7 @@ class SignInAsRenterView extends StatelessWidget {
           ),
         ),
         title: Text(
-          'خطوات التسجيل',
+          StringAssetsConstants.signInSteps,
           style: TextStyle(
             fontFamily: FontsFamilyAssetsConstants.extraBold,
             fontSize: 18.sp,
@@ -72,16 +77,16 @@ class SignInAsRenterView extends StatelessWidget {
             ),
 
             Obx(() {
-              return PrimaryButton(
-                text: controller.onLoadingUpdateUser.value
-                    ? 'updating user ...'
-                    : 'التالي',
-                width: double.infinity,
-                height: 60.h,
-                onPressed: () {
-                  controller.nextStep();
-                },
-              );
+              if (controller.onLoadingUpdateUser.value) {
+                return WaitAnimation();
+              } else {
+                return PrimaryButton(
+                  text: StringAssetsConstants.next,
+                  width: double.infinity,
+                  height: 60.h,
+                  onPressed: controller.nextStep,
+                );
+              }
             }),
           ],
         ),
@@ -157,7 +162,7 @@ class SignInAsRenterView extends StatelessWidget {
             ),
             placeHolderText(
                 color: MainColors.greyColor,
-                text: StringAssetsConstants.addIdCard,
+                text: StringAssetsConstants.selfieWithIdCard,
                 fontSize: 20.sp,
                 fontFamily: FontsFamilyAssetsConstants.bold)
           ],
@@ -178,17 +183,22 @@ class SignInAsRenterView extends StatelessWidget {
           height: 32.h,
         ),
         // Top Text
-        CustomTextField(
-          labelText: StringAssetsConstants.password,
-        ),
-        SizedBox(
-          height: 15.h,
-        ),
+        Obx(() {
+  return controller.isSignInWithPhoneNumber.value
+      ? Column(
+          children: [
+            CustomTextField(
+              labelText: StringAssetsConstants.password,
+            ),
+            SizedBox(height: 15.h),
+            CustomTextField(
+              labelText: StringAssetsConstants.confirmPassword,
+            ),
+          ],
+        )
+      : Container(); // Or use: SizedBox.shrink()
+}),
 
-        // Top Text
-        CustomTextField(
-          labelText: StringAssetsConstants.confirmPassword,
-        ),
         SizedBox(
           height: 15.h,
         ),
@@ -208,12 +218,23 @@ class SignInAsRenterView extends StatelessWidget {
           ),
           child: SingleChildScrollView(
             padding: EdgeInsets.all(16.w),
-            child: Text(
-              'علي الجانب الآخر نشجب ونستنكر هؤلاء الرجال   اللحظة الهائمون في رغباتهم فلا يدركون ما يعقبها من الألم والأسي المحتم، واللوم كذلك يشمل هؤلاء الذين أخفقوا في واجباتهم نتيجة لضعف إرادتهم فيتساوي مع هؤلاء الذين يتجنبون وينأون عن تحمل الكدح والألم . من المفترض أن نفرق بين هذه الحالات بكل سهولة ومرونة. في ذاك الوقت عندما تكون قدرتنا علي الاختيار غير مقيدة بشرط وعندما لا نجد ما يمنعنا أن نفعل الأفضل فها نحن نرحب بالسرور والسعادة ونتجنب كل ما يبعث إلينا الألم. في بعض الأحيان ونظراً للالتزامات التي يفرضها علينا الواجب والعمل سنتنازل غالباً ونرفض الشعور بالسرور ونقبل ما يجلبه إلينا الأسى. الإنسان الحكيم عليه أن يمسك زمام الأمور ويختار إما أن يرفض مصادر السعادة من أجل ما هو أكثر أهمية أو يتحمل الألم من أجل ألا يتحمل ما هو أسوأ. </p>',
-              style: TextStyle(
-                  fontSize: 18.sp, fontFamily: FontsFamilyAssetsConstants.bold),
-              textAlign: TextAlign.right,
-            ),
+            child: Obx(() {
+              if (privacyController.isLoadingtermsOfUseHtml.value) {
+                return WaitAnimation();
+              } else {
+                return Html(
+                  data: privacyController.termsOfUseHtml.value,
+                  style: {
+                    "body": Style(
+                      fontFamily: FontsFamilyAssetsConstants.bold,
+                      fontSize: FontSize(15.sp),
+                      color: Colors
+                          .black, // Ensure content is visible on the background
+                    ),
+                  },
+                );
+              }
+            }),
           ),
         ),
         SizedBox(height: 20.h),
@@ -223,7 +244,7 @@ class SignInAsRenterView extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             Text(
-              'أقر بأنني قرأت الشروط والأحكام',
+              StringAssetsConstants.iConfirmIHaveReadTheTermsOfCondition,
               style: TextStyle(
                   fontSize: 16.sp, fontFamily: FontsFamilyAssetsConstants.bold),
             ),

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raynaa_app/app/core/components/buttons/primary_button.dart';
 import 'package:raynaa_app/app/core/components/items/date_picker_widget.dart';
@@ -11,6 +12,7 @@ import 'package:raynaa_app/app/core/components/others/input_page_shimmer.dart';
 import 'package:raynaa_app/app/core/components/others/multi_image_picker.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/text_field_shimmer.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/endpoint_constants.dart';
 import 'package:raynaa_app/app/core/constants/icons_constatns.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
@@ -20,6 +22,7 @@ import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/models/truck_model.dart';
+import 'package:raynaa_app/app/modules/policy/controllers/privacy_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/signin_as_driver_controller.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
 import 'package:raynaa_app/app/settings/app_setting_controller.dart';
@@ -29,11 +32,13 @@ class SignInAsDriverView extends StatelessWidget {
   // Instantiate the controller
 
   final TruckController truckController = Get.find<TruckController>();
+  final PrivacyController privacyController = Get.put(PrivacyController());
   final UserController controller = Get.put(UserController());
   final AppSettingController appSettingController =
       Get.put(AppSettingController());
   @override
   Widget build(BuildContext context) {
+    appSettingController.fetchAppSettings();
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: MainColors.whiteColor,
@@ -148,18 +153,16 @@ class SignInAsDriverView extends StatelessWidget {
             ),
 
             Obx(() {
-              return PrimaryButton(
-                text: controller.onLoadingUpdateUser.value
-                    ? "updating user ..."
-                    : truckController.onLoadingSubmitTruck.value
-                        ? "updating Truck ..."
-                        : controller.currentStep.value == 5
-                            ? StringAssetsConstants.confirm
-                            : StringAssetsConstants.next,
-                width: double.infinity,
-                height: 60.h,
-                onPressed: controller.nextStep,
-              );
+              if (controller.onLoadingUpdateUser.value || truckController.onLoadingSubmitTruck.value || truckController.onLoadingUpdateTruck.value) {
+                return WaitAnimation();
+              } else {
+                return PrimaryButton(
+                  text: StringAssetsConstants.next,
+                  width: double.infinity,
+                  height: 60.h,
+                  onPressed: controller.nextStep,
+                );
+              }
             }),
           ],
         ),
@@ -196,22 +199,33 @@ class SignInAsDriverView extends StatelessWidget {
                       },
                       labelText: StringAssetsConstants.phoneNumber),
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12.h),
-                  child: CustomTextField(
-                      onChanged: (value) {
-                        controller.password.value = value;
-                      },
-                      labelText: StringAssetsConstants.password),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12.h),
-                  child: CustomTextField(
-                      onChanged: (value) {
-                        controller.confirmPassword.value = value;
-                      },
-                      labelText: StringAssetsConstants.confirmPassword),
-                ),
+                Obx(() {
+  return controller.isSignInWithPhoneNumber.value
+      ? Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 12.h),
+              child: CustomTextField(
+                onChanged: (value) {
+                  controller.password.value = value;
+                },
+                labelText: StringAssetsConstants.password,
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 12.h),
+              child: CustomTextField(
+                onChanged: (value) {
+                  controller.confirmPassword.value = value;
+                },
+                labelText: StringAssetsConstants.confirmPassword,
+              ),
+            ),
+          ],
+        )
+      : Container(); // Or SizedBox.shrink() for zero-size
+}),
+
               ],
             ),
             SizedBox(
@@ -398,10 +412,16 @@ class SignInAsDriverView extends StatelessWidget {
         child: Obx(() {
           return Column(
             children: [
-              SizedBox(height: 20.h,),
+              SizedBox(
+                height: 20.h,
+              ),
               appSettingController.serialNumberSettings.value !=
                       EndpointConstants.missing
                   ? CustomTextField(
+                      isRequired:
+                          appSettingController.serialNumberSettings.value ==
+                              EndpointConstants.required,
+                      keyboardType: TextInputType.number,
                       onChanged: (value) {
                         truckController.serialNumber.value = value;
                       },
@@ -417,7 +437,8 @@ class SignInAsDriverView extends StatelessWidget {
                   ),
                   placeHolderText(
                     color: MainColors.greyColor,
-                    text: StringAssetsConstants.greyCard,
+                    text: '${StringAssetsConstants.greyCard}'
+                        '${appSettingController.grayCardSettings.value == EndpointConstants.required ? ' (*)' : ''}',
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.bold,
                   )
@@ -448,7 +469,8 @@ class SignInAsDriverView extends StatelessWidget {
                   ),
                   placeHolderText(
                       color: MainColors.greyColor,
-                      text: StringAssetsConstants.drivingLicense,
+                      text: '${StringAssetsConstants.drivingLicense}'
+                          '${appSettingController.drivingLicenseSettings.value == EndpointConstants.required ? ' (*)' : ''}',
                       fontSize: 20.sp,
                       fontFamily: FontsFamilyAssetsConstants.bold)
                 ],
@@ -491,7 +513,8 @@ class SignInAsDriverView extends StatelessWidget {
                   children: [
                     placeHolderText(
                         color: MainColors.greyColor,
-                        text: StringAssetsConstants.insuranceCertificate,
+                        text: '${StringAssetsConstants.insuranceCertificate}'
+                            '${appSettingController.insuranceCertificateSettings.value == EndpointConstants.required ? ' (*)' : ''}',
                         fontSize: 20.sp,
                         fontFamily: FontsFamilyAssetsConstants.bold)
                   ],
@@ -535,7 +558,9 @@ class SignInAsDriverView extends StatelessWidget {
                 ),
                 placeHolderText(
                     color: MainColors.greyColor,
-                    text: StringAssetsConstants.PeriodicMonitoringCertificate,
+                    text:
+                        '${StringAssetsConstants.PeriodicMonitoringCertificate}'
+                        '${appSettingController.inspectionCertificateSettings.value == EndpointConstants.required ? ' (*)' : ''}',
                     fontSize: 20.sp,
                     fontFamily: FontsFamilyAssetsConstants.bold)
               ],
@@ -664,7 +689,8 @@ class SignInAsDriverView extends StatelessWidget {
                           ),
                           placeHolderText(
                               color: MainColors.greyColor,
-                              text: StringAssetsConstants.agencyDocuments,
+text: '${StringAssetsConstants.agencyDocuments}'
+    '${appSettingController.affiliatedWithAgencySettings.value == EndpointConstants.required ? ' (*)' : ''}',
                               fontSize: 20.sp,
                               fontFamily: FontsFamilyAssetsConstants.bold),
                         ],
@@ -720,12 +746,23 @@ class SignInAsDriverView extends StatelessWidget {
           ),
           child: SingleChildScrollView(
             padding: EdgeInsets.all(16.w),
-            child: Text(
-              'علي الجانب الآخر نشجب ونستنكر هؤلاء الرجال   اللحظة الهائمون في رغباتهم فلا يدركون ما يعقبها من الألم والأسي المحتم، واللوم كذلك يشمل هؤلاء الذين أخفقوا في واجباتهم نتيجة لضعف إرادتهم فيتساوي مع هؤلاء الذين يتجنبون وينأون عن تحمل الكدح والألم . من المفترض أن نفرق بين هذه الحالات بكل سهولة ومرونة. في ذاك الوقت عندما تكون قدرتنا علي الاختيار غير مقيدة بشرط وعندما لا نجد ما يمنعنا أن نفعل الأفضل فها نحن نرحب بالسرور والسعادة ونتجنب كل ما يبعث إلينا الألم. في بعض الأحيان ونظراً للالتزامات التي يفرضها علينا الواجب والعمل سنتنازل غالباً ونرفض الشعور بالسرور ونقبل ما يجلبه إلينا الأسى. الإنسان الحكيم عليه أن يمسك زمام الأمور ويختار إما أن يرفض مصادر السعادة من أجل ما هو أكثر أهمية أو يتحمل الألم من أجل ألا يتحمل ما هو أسوأ. </p>',
-              style: TextStyle(
-                  fontSize: 18.sp, fontFamily: FontsFamilyAssetsConstants.bold),
-              textAlign: TextAlign.right,
-            ),
+            child: Obx(() {
+              if (privacyController.isLoadingtermsOfUseHtml.value) {
+                return WaitAnimation();
+              } else {
+                return Html(
+                  data: privacyController.termsOfUseHtml.value,
+                  style: {
+                    "body": Style(
+                      fontFamily: FontsFamilyAssetsConstants.bold,
+                      fontSize: FontSize(18.sp),
+                      color: Colors
+                          .black, // Ensure content is visible on the background
+                    ),
+                  },
+                );
+              }
+            }),
           ),
         ),
         SizedBox(height: 20.h),

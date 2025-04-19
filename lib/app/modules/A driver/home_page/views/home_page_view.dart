@@ -3,7 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:raynaa_app/app/core/components/others/dialog_component.dart';
+import 'package:raynaa_app/app/core/components/others/need_truck_sheet.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
+import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/images_constants.dart';
 import 'package:raynaa_app/app/core/components/buttons/navigator_button.dart';
@@ -194,8 +196,17 @@ class HomeView extends StatelessWidget {
                               indicatorText: StringAssetsConstants.myTrips,
                               onTap: () {
                                 tripController.currentPageMyTrip = 1;
-
-                                Get.to(MyTripView());
+                                if (userController.currentUser.value!.status !=
+                                    "active") {
+                                  SnackBarCustom(
+                                          title: StringAssetsConstants.error,
+                                          message: StringAssetsConstants
+                                              .youCanNotDoThisProccessNowPleaseWaitUntilYourAccountIsActivated)
+                                      .show();
+                                  return;
+                                } else {
+                                  Get.to(MyTripView());
+                                }
                               }),
                         ),
                         AnimationAllDirection(
@@ -207,6 +218,15 @@ class HomeView extends StatelessWidget {
                               svgPath: IconsConstatns.addTrip,
                               indicatorText: StringAssetsConstants.addTrip,
                               onTap: () {
+                                if (userController.currentUser.value!.status !=
+                                    "active") {
+                                  SnackBarCustom(
+                                          title: StringAssetsConstants.error,
+                                          message: StringAssetsConstants
+                                              .youCanNotDoThisProccessNowPleaseWaitUntilYourAccountIsActivated)
+                                      .show();
+                                  return;
+                                }
                                 if (userController.currentUser.value!.truck !=
                                     null) {
                                   googleMapViewController.locationType.value =
@@ -218,23 +238,13 @@ class HomeView extends StatelessWidget {
                                   Get.to(AddTripView());
                                   Get.to(() => GoogleMapView());
                                 } else {
-                                  showCustomDialog(context,
-                                      dialogText: "need truck",
-                                      dialogTextColor: Colors.black,
-                                      dialogBackgroundColor: Colors.white,
-                                      dialogBorderColor: Colors.black,
-                                      buttonText1: "yes",
-                                      buttonTextColor1: Colors.white,
-                                      buttonBackgroundColor1:
-                                          MainColors.primaryColor,
-                                      buttonText2: "cancel",
-                                      buttonTextColor2: Colors.black,
-                                      onPressedButton1: () {
+                                  showneedTruckBottomSheet(context,
+                                      onPressedConfirm: () {
                                     truckController.fetchcategories();
                                     userController.createTruckState.value =
                                         true;
                                     Get.offAll(SignInAsDriverView());
-                                  }, onPressedButton2: () {
+                                  }, onPressedCancel: () {
                                     Get.back();
                                   });
                                 }
@@ -266,6 +276,17 @@ class HomeView extends StatelessWidget {
                                   svgPath: IconsConstatns.seekHelp,
                                   indicatorText: StringAssetsConstants.seekHelp,
                                   onTap: () async {
+                                    if (userController
+                                            .currentUser.value!.status !=
+                                        "active") {
+                                      SnackBarCustom(
+                                              title:
+                                                  StringAssetsConstants.error,
+                                              message: StringAssetsConstants
+                                                  .youCanNotDoThisProccessNowPleaseWaitUntilYourAccountIsActivated)
+                                          .show();
+                                      return;
+                                    }
                                     if (await googleMapViewController
                                         .checkLocationPermission()) {
                                       if (tripController
@@ -315,8 +336,7 @@ class HomeView extends StatelessWidget {
                                       // );
                                       print('hi');
                                     }
-                                  }
-                                  );
+                                  });
                             }
                           }),
                         ),
@@ -329,7 +349,16 @@ class HomeView extends StatelessWidget {
                               svgPath: IconsConstatns.search,
                               indicatorText: StringAssetsConstants.search,
                               onTap: () {
-                                Get.to(SearchView());
+                                if (userController.currentUser.value!.status !=
+                                    "active") {
+                                  SnackBarCustom(
+                                          title: StringAssetsConstants.error,
+                                          message: StringAssetsConstants
+                                              .youCanNotDoThisProccessNowPleaseWaitUntilYourAccountIsActivated)
+                                      .show();
+                                } else {
+                                  Get.to(SearchView());
+                                }
                               }),
                         ),
                       ],

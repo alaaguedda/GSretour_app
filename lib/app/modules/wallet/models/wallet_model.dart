@@ -11,12 +11,14 @@ class WalletModel extends ApiResponse {
 
   // تحويل JSON إلى WalletModel
   factory WalletModel.fromJson(Map<String, dynamic> json) {
-    return WalletModel(
-      statusCode: json['status'],
-      message: json['message'],
-      balance: json['data'] != null ? json['data']['balance'] ?? 0.0 : 0.0,
-    );
-  }
+  final balanceJson = json['data']?['balance'];
+  return WalletModel(
+    statusCode: json['status'],
+    message: json['message'],
+    balance: balanceJson != null ? (balanceJson as num).toDouble() : 0.0,
+  );
+}
+
 
   // تحويل WalletModel إلى JSON
   Map<String, dynamic> toJson() {

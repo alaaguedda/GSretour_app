@@ -179,6 +179,13 @@ class TripProvider {
     } else if (response?.message == "The trip has pending shipments.") {
       print('here the driver have a trip on going ');
       return TriptUpdateResult.stillShipmentsToDeliver;
+    } else if (response?.message ==
+        "The driver already have an ongoing trip.") {
+      SnackBarCustom(
+        title: StringAssetsConstants.inputError,
+        message: StringAssetsConstants.youHaveAnOtherOngoingTripAlready,
+      ).show();
+      return TriptUpdateResult.failure;
     } else {
       SnackBarCustom(
         title: StringAssetsConstants.inputError,

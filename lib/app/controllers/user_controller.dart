@@ -13,14 +13,19 @@ import 'package:raynaa_app/app/models/user_model.dart'; // Update the path accor
 import 'package:raynaa_app/app/modules/A%20driver/profile/controllers/date_picker_controller.dart';
 import 'package:raynaa_app/app/modules/A%20renter/renter_main_page.dart';
 import 'package:raynaa_app/app/modules/sign_in/controllers/truck_controller.dart';
+import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
 import 'package:raynaa_app/app/providers/user_provider.dart';
 import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
+import 'package:raynaa_app/app/settings/app_setting_controller.dart';
 
 class UserController extends GetxController {
+  final AppSettingController appSettingController =
+      Get.put(AppSettingController());
 
   late TruckController truckController;
 
 
+var isSignInWithPhoneNumber = false.obs;
   var selectedGender = ''.obs;
   var userName = RxnString();
   var Email = RxnString();
@@ -37,15 +42,22 @@ class UserController extends GetxController {
   var createTruckState = false.obs; // Ensure this exists in your controller
   var updateTruckState = false.obs; // Ensure this exists in your controller
 
-
-
-
-@override
+  @override
   void onReady() {
     super.onReady();
     truckController = Get.find<TruckController>(); // Safe here
     print("UserController: TruckController is initialized");
   }
+
+  var isGuest = false.obs;
+  Future<void> setAccountType() async {
+    isGuest.value = await LocalStorageService.loadData(
+            key: StorageKeysConstants.userRole, type: DataTypes.string) !=
+        "renter" && await LocalStorageService.loadData(
+            key: StorageKeysConstants.userRole, type: DataTypes.string) !=
+        "driver";
+  }
+
   @override
   void onInit() {
     super.onInit();
@@ -63,16 +75,14 @@ class UserController extends GetxController {
     });
   }
 
-
-
 /////////////////////// UPDATE USER PROFILE /////////////////////////
- RxBool onLoadingUpdateUserProfile = false.obs;
+  RxBool onLoadingUpdateUserProfile = false.obs;
   Future<bool> updateUserProfile() async {
     return UserProvider()
         .updateUser(
       fullName: fullName.value,
       phoneNumber: phoneNumber.value,
-     image: pickedUserImage.value,
+      image: pickedUserImage.value,
       onLoading: () => onLoadingUpdateUserProfile(true),
       onFinal: () => onLoadingUpdateUserProfile(false),
     )
@@ -89,7 +99,7 @@ class UserController extends GetxController {
         ).then((_) {
           fetchUser();
         });
-        
+
         return true;
       } else {
         SnackBarCustom(
@@ -102,7 +112,6 @@ class UserController extends GetxController {
   }
 
 ////////////////////////////////////////////////////
-
 
   Future<void> nextStep() async {
     if (currentStep.value == 0 || chosenRole.value == "renter") {
@@ -118,8 +127,79 @@ class UserController extends GetxController {
       } else {
         currentStep.value++; // Increment if conditions are not met
       }
-    } else if (2 <= currentStep.value && currentStep.value < 5) {
-      currentStep.value++;
+    } else if (currentStep.value == 2) {
+      if (appSettingController.serialNumberSettings.value == "required" &&
+          truckController.serialNumber.value == null) {
+        SnackBarCustom(
+                title: StringAssetsConstants.inputError,
+                message: StringAssetsConstants.YouHaveToAddSerialNumber)
+            .show();
+      } else if (appSettingController.grayCardSettings.value == "required" &&
+          truckController.grayCard.value == null) {
+        SnackBarCustom(
+                title: StringAssetsConstants.inputError,
+                message: StringAssetsConstants.YouHaveToAddGreyCard)
+            .show();
+      } else if (appSettingController.drivingLicenseSettings.value ==
+              "required" &&
+          truckController.drivingLicense.value == null) {
+        SnackBarCustom(
+                title: StringAssetsConstants.inputError,
+                message: StringAssetsConstants.YouHaveToAddDrivingLicense)
+            .show();
+      } else {
+        currentStep.value++;
+      }
+    } else if (currentStep.value == 3) {
+      if (appSettingController.insuranceCertificateSettings.value ==
+              "required" &&
+          truckController.insuranceCertificate.value == null) {
+        SnackBarCustom(
+                title: StringAssetsConstants.inputError,
+                message: StringAssetsConstants.YouHaveToAddInsuranceCertificate)
+            .show();
+      } else if (appSettingController.insuranceExpiryDateSettings.value ==
+              "required" &&
+          truckController.insuranceExpiryDate.value == null) {
+        SnackBarCustom(
+                title: StringAssetsConstants.inputError,
+                message: StringAssetsConstants.YouHaveToAddInsuranceExpiryDate)
+            .show();
+      } else if (appSettingController.inspectionCertificateSettings.value ==
+              "required" &&
+          truckController.inspectionCertificate.value == null) {
+        SnackBarCustom(
+                title: StringAssetsConstants.inputError,
+                message: StringAssetsConstants.YouHaveToAddinseptionCertificate)
+            .show();
+      } else if (appSettingController.nextInspectionDateSettings.value ==
+              "required" &&
+          truckController.nextInspectionDate.value == null) {
+        SnackBarCustom(
+                title: StringAssetsConstants.inputError,
+                message: StringAssetsConstants.YouHaveToAddnextInspectionDate)
+            .show();
+      } else {
+        currentStep.value++;
+      }
+    } else if (currentStep.value == 4) {
+      if (appSettingController.affiliatedWithAgencySettings.value ==
+              "required" &&
+          truckController.affiliatedWithAgency.value == null) {
+        SnackBarCustom(
+                title: StringAssetsConstants.inputError,
+                message: StringAssetsConstants.YouHaveToAddInsuranceCertificate)
+            .show();
+        if (truckController.affiliatedWithAgency.value == 1 &&
+            truckController.agencyDocument.value == null) {
+          SnackBarCustom(
+                  title: StringAssetsConstants.inputError,
+                  message: StringAssetsConstants.YouHaveToAddAgencyDocuments)
+              .show();
+        }
+      } else {
+        currentStep.value++;
+      }
     } else if (currentStep.value == 5 && createTruckState.value) {
       truckController.submitTruck();
       fetchUser();
@@ -165,13 +245,41 @@ class UserController extends GetxController {
         LocalStorageService.deleteData(key: StorageKeysConstants.userId);
         print(
             'request of logout sentSeccesfull **************************************************** sent success');
-        showSuccessLogoutDialog();
+        // showSuccessLogoutDialog();
       } else {
         print('request not sent');
       }
     });
   }
 
+  var onLoadingDeleteAccount = false.obs;
+/////////////////////////// DELETE ACCOUNT /////////////////////
+  Future<void> deleteAccount() async {
+    UserProvider()
+        .deleteAccount(
+      onLoading: () => onLoadingDeleteAccount(true),
+      onFinal: () => onLoadingDeleteAccount(false),
+    )
+        .then((value) {
+      if (value) {
+        logoutUser();
+        LocalStorageService.deleteData(key: StorageKeysConstants.userId);
+        print(
+            'request of delete sentSeccesfull **************************************************** sent success');
+        Get.offAll(SplashView());
+        //     Get.dialog(
+        //   SubmitSuccessDialog(
+        //     successText: StringAssetsConstants.logoutSeccesfull,
+        //   ),
+        //   barrierDismissible: false,
+        // );
+      } else {
+        print('request not sent');
+      }
+    });
+  }
+
+////////////////////////////////////////////////////////////
   void showSuccessLogoutDialog() {
     fetchUser();
     Get.dialog(
@@ -232,8 +340,6 @@ class UserController extends GetxController {
     });
   }
 
-
-
   ///
 
   Future<void> fetchUser() async {
@@ -266,8 +372,14 @@ class UserController extends GetxController {
 
         // ✅ Ensure role updates before navigation logic
         currentUser.value = fetchedUser;
-        LocalStorageService.saveData(key: StorageKeysConstants.userId, value: fetchedUser.id, type: DataTypes.int);
-        LocalStorageService.saveData(key: StorageKeysConstants.userRole, value: fetchedUser.role, type: DataTypes.string);
+        LocalStorageService.saveData(
+            key: StorageKeysConstants.userId,
+            value: fetchedUser.id,
+            type: DataTypes.int);
+        LocalStorageService.saveData(
+            key: StorageKeysConstants.userRole,
+            value: fetchedUser.role,
+            type: DataTypes.string);
         userId.value = fetchedUser.id;
 
         userName.value = fetchedUser.name;

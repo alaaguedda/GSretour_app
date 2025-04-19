@@ -9,6 +9,7 @@ import 'package:raynaa_app/app/core/components/items/duration_picker.dart';
 import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
@@ -27,42 +28,41 @@ class AddTripView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: MainColors.whiteColor,
-     
       body: SingleChildScrollView(
         child: Column(
           children: [
-             SizedBox(
-                height: 40.h,
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
-                width: double.infinity,
-                color: MainColors.whiteColor,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Container(
-                      child: IconButton(
-                          onPressed: () {
-                            Get.back();
-                          },
-                          icon: Icon(Icons.arrow_back_ios)),
+            SizedBox(
+              height: 40.h,
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+              width: double.infinity,
+              color: MainColors.whiteColor,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Container(
+                    child: IconButton(
+                        onPressed: () {
+                          Get.back();
+                        },
+                        icon: Icon(Icons.arrow_back_ios)),
+                  ),
+                  Container(
+                    width: 250.w,
+                    child: Center(
+                      child: placeHolderText(
+                          text: StringAssetsConstants.addTrip,
+                          fontSize: 32.sp,
+                          fontFamily: FontsFamilyAssetsConstants.extraBold),
                     ),
-                    Container(
-                      width: 250.w,
-                      child: Center(
-                        child: placeHolderText(
-                            text: StringAssetsConstants.addTrip,
-                            fontSize: 32.sp,
-                            fontFamily: FontsFamilyAssetsConstants.extraBold),
-                      ),
-                    ),
-                    SizedBox(
-                      width: 55.w,
-                    )
-                  ],
-                ),
+                  ),
+                  SizedBox(
+                    width: 55.w,
+                  )
+                ],
               ),
+            ),
             SizedBox(
               height: 16.h,
             ),
@@ -338,27 +338,29 @@ class AddTripView extends StatelessWidget {
               height: 180.h,
             ),
             Obx(() {
-              return PrimaryButton(
-                  text: tripController.onLoadingSubmitTrip.value
-                      ? '...'
-                      : StringAssetsConstants.next,
-                  onPressed: () {
-                    // Get.to(TripSammuryView());
-                    if (tripController.startingWilayaId.value == null) {
-                      SnackBarCustom(
-                              title: StringAssetsConstants.inputError,
-                              message:
-                                  StringAssetsConstants.pleasePickStartLocation)
-                          .show();
-                    } else if (tripController.arrivalWilayaId.value == null) {
-                      SnackBarCustom(
-                              title: StringAssetsConstants.inputError,
-                              message: StringAssetsConstants
-                                  .pleasePickArrivaltLocation)
-                          .show();
-                    }
-                    tripController.submitTrip();
-                  });
+              if (tripController.onLoadingSubmitTrip.value) {
+                return WaitAnimation();
+              } else {
+                return PrimaryButton(
+                    text: StringAssetsConstants.confirm,
+                    onPressed: () {
+                      // Get.to(TripSammuryView());
+                      if (tripController.startingWilayaId.value == null) {
+                        SnackBarCustom(
+                                title: StringAssetsConstants.inputError,
+                                message: StringAssetsConstants
+                                    .pleasePickStartLocation)
+                            .show();
+                      } else if (tripController.arrivalWilayaId.value == null) {
+                        SnackBarCustom(
+                                title: StringAssetsConstants.inputError,
+                                message: StringAssetsConstants
+                                    .pleasePickArrivaltLocation)
+                            .show();
+                      }
+                      tripController.submitTrip(context);
+                    });
+              }
             }),
           ],
         ),

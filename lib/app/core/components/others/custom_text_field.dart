@@ -11,6 +11,7 @@ class CustomTextField extends StatefulWidget {
   final Function(String)? onChanged;
   final int? maxLength;
   final String? initialValue;
+  final bool isRequired; // 👈 New parameter
 
   const CustomTextField({
     Key? key,
@@ -21,6 +22,7 @@ class CustomTextField extends StatefulWidget {
     this.onChanged,
     this.maxLength,
     this.initialValue,
+    this.isRequired = false, // 👈 Default is false
   }) : super(key: key);
 
   @override
@@ -38,12 +40,16 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   @override
   void dispose() {
-    _controller.dispose(); // Clean up when the widget is removed
+    _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final label = widget.isRequired
+        ? '${widget.labelText} (*)' // 👈 Add star if required
+        : widget.labelText;
+
     return TextField(
       controller: _controller,
       style: TextStyle(
@@ -60,7 +66,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           ? [FilteringTextInputFormatter.digitsOnly]
           : null,
       decoration: InputDecoration(
-        labelText: widget.labelText,
+        labelText: label,
         labelStyle: TextStyle(
           fontFamily: FontsFamilyAssetsConstants.bold,
           color: Colors.grey,
@@ -83,4 +89,5 @@ class _CustomTextFieldState extends State<CustomTextField> {
     );
   }
 }
+
 

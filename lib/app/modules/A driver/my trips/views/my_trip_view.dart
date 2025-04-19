@@ -43,40 +43,39 @@ class MyTripView extends StatelessWidget {
         },
         child: Column(
           children: [
-           
             // Fixed Row acting as an AppBar
             SizedBox(
-                height: 40.h,
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
-                width: double.infinity,
-                color: MainColors.whiteColor,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Container(
-                      child: IconButton(
-                          onPressed: () {
-                            Get.back();
-                          },
-                          icon: Icon(Icons.arrow_back_ios)),
+              height: 40.h,
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 14.h),
+              width: double.infinity,
+              color: MainColors.whiteColor,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Container(
+                    child: IconButton(
+                        onPressed: () {
+                          Get.back();
+                        },
+                        icon: Icon(Icons.arrow_back_ios)),
+                  ),
+                  Container(
+                    width: 250.w,
+                    child: Center(
+                      child: placeHolderText(
+                          text: StringAssetsConstants.myTrips,
+                          fontSize: 32.sp,
+                          fontFamily: FontsFamilyAssetsConstants.extraBold),
                     ),
-                    Container(
-                      width: 250.w,
-                      child: Center(
-                        child: placeHolderText(
-                            text: StringAssetsConstants.myTrips,
-                            fontSize: 32.sp,
-                            fontFamily: FontsFamilyAssetsConstants.extraBold),
-                      ),
-                    ),
-                    SizedBox(
-                      width: 55.w,
-                    )
-                  ],
-                ),
+                  ),
+                  SizedBox(
+                    width: 55.w,
+                  )
+                ],
               ),
+            ),
 
             // Main Content
             Expanded(

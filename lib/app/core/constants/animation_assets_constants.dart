@@ -9,4 +9,5 @@ class AnimationAssetsConstants{
   static String heartButton = 'assets/animations/heart_lottie.json';
   static String pop = 'assets/animations/pop.json';
   static String success = 'assets/animations/success.json';
+  static String truckEmpty = 'assets/animations/truck_empty.json';
 }

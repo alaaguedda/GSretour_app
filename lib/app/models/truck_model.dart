@@ -140,8 +140,8 @@ class TruckTypeModel {
   final int categoryId;
   final int subcategoryId;
   final String name;
-  final String? weight;
-  final String? capacity;
+  final double? weight;
+  final int? capacity;
   final String? image;
 
   TruckTypeModel({

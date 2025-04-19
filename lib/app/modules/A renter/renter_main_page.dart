@@ -13,6 +13,7 @@ import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20renter/bookmark/views/renter_bookmark_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/home_page/views/renter_home_page_view.dart';
+import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_my_shipment_view_from_bar.dart';
 import 'package:raynaa_app/app/modules/A%20renter/my%20shipment/views/renter_pending_shipment_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/notification/views/renter_notification_view.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/views/renter_orders_view.dart';
@@ -32,7 +33,7 @@ class RenterMainPage extends StatelessWidget {
 
   final List<Widget> _pages = [
     RenterHomePageView(),
-    RenterPendingShipmentView(),
+    RenterMyShipmentViewFromBar(),
     RenterBookmarkView(),
     RenterNotificationView(),
     SizedBox(),
@@ -43,7 +44,7 @@ class RenterMainPage extends StatelessWidget {
     return Obx(() {
       return Scaffold(
         key: _scaffoldKey,
-        drawer: RenterOverlayDrawer(), 
+        drawer: RenterOverlayDrawer(),
         resizeToAvoidBottomInset:
             false, // Prevent the bottom nav from moving up when the keyboard appears
         body: _pages[_controller
@@ -140,8 +141,7 @@ class RenterMainPage extends StatelessWidget {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
-                                                           _scaffoldKey.currentState?.openDrawer();
-
+                              _scaffoldKey.currentState?.openDrawer();
                             },
                             child: Container(
                               color: Colors.transparent, // Transparent tap area

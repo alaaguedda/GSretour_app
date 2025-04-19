@@ -260,27 +260,28 @@ class TripPendingOrderView extends StatelessWidget {
                           delay: index * 20 + 200,
                           child: TripPendingIncomingOrderComponent(
                             orderData: tripPendingIncomingOrderData,
-                            onPressesAccept: () {
+                            onPressesAccept: () async {
                               tripOrderController.selectedOrderId.value =
                                   tripPendingIncomingOrderData.orderId;
-                              tripOrderController.updateOrder(
+                              await tripOrderController.updateOrder(
                                   context,
                                   tripPendingIncomingOrderData.orderId,
                                   "accepted");
-                              Future.delayed(const Duration(milliseconds: 1600),
-                                  () {
+                              await Future.delayed(
+                                  const Duration(milliseconds: 1600), () {
                                 tripOrderController
                                     .fetchTripPendingOutgoingOrder(tripId);
                               });
                             },
-                            onPressedReject: () {
+                            onPressedReject: () async {
                               tripOrderController.selectedOrderId.value =
                                   tripPendingIncomingOrderData.orderId;
-                              tripOrderController.updateOrder(
+                              await tripOrderController.updateOrder(
                                   context,
                                   tripPendingIncomingOrderData.orderId,
                                   "rejected");
-                              Future.delayed(Duration(milliseconds: 1600), () {
+                              await Future.delayed(Duration(milliseconds: 1600),
+                                  () {
                                 tripOrderController
                                     .fetchTripPendingOutgoingOrder(tripId);
                               });

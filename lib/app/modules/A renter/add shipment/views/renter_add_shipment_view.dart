@@ -15,6 +15,7 @@ import 'package:raynaa_app/app/core/components/others/faded_divider.dart';
 import 'package:raynaa_app/app/core/components/others/place_holder_text.dart';
 import 'package:raynaa_app/app/core/components/others/snack_bar_custom.dart';
 import 'package:raynaa_app/app/core/components/others/text_field_shimmer.dart';
+import 'package:raynaa_app/app/core/components/others/wait_animation.dart';
 import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
@@ -465,71 +466,73 @@ class RenterAddShipmentView extends StatelessWidget {
                       height: 70.h,
                     ),
                     Obx(() {
-                      return PrimaryButton(
-                          text: renterShipmentController
-                                  .onLoadingSubmitshipment.value
-                              ? '...'
-                              : StringAssetsConstants.next,
-                          onPressed: () {
-                            // Get.to(TripSammuryView());
-                            if (renterShipmentController
-                                    .startingWilayaId.value ==
-                                null) {
-                              SnackBarCustom(
-                                title: StringAssetsConstants.inputError,
-                                message: StringAssetsConstants
-                                    .pleasePickStartLocation,
-                              ).show();
-                            } else if (renterShipmentController
-                                    .arrivalWilayaId.value ==
-                                null) {
-                              SnackBarCustom(
-                                title: StringAssetsConstants.inputError,
-                                message: StringAssetsConstants
-                                    .pleasePickArrivaltLocation,
-                              ).show();
-                            } else if (renterShipmentController
-                                    .shippingDate.value ==
-                                null) {
-                              SnackBarCustom(
-                                title: StringAssetsConstants.inputError,
-                                message:
-                                    StringAssetsConstants.shippingDateIsNotSet,
-                              ).show();
-                            } else if (renterShipmentController
-                                    .waitingHours.value ==
-                                null) {
-                              SnackBarCustom(
-                                title: StringAssetsConstants.inputError,
-                                message:
-                                    StringAssetsConstants.waithingTimeIsNotSet,
-                              ).show();
-                            } else if (renterShipmentController
-                                    .shipmentTypeId.value ==
-                                null) {
-                              SnackBarCustom(
-                                title: StringAssetsConstants.inputError,
-                                message: StringAssetsConstants
-                                    .pleaseSelectShipmentType,
-                              ).show();
-                            } else {
-                              // Check if the shipping date is after the current date
-                              DateTime startDateTime =
-                                  DateFormat('yyyy-MM-dd').parse(
-                                renterShipmentController.shippingDate.value!,
-                              );
-                              if (startDateTime.isBefore(DateTime.now())) {
+                      if (renterShipmentController
+                          .onLoadingSubmitshipment.value) {
+                        return WaitAnimation();
+                      } else {
+                        return PrimaryButton(
+                            text:  StringAssetsConstants.confirm,
+                            onPressed: () {
+                              // Get.to(TripSammuryView());
+                              if (renterShipmentController
+                                      .startingWilayaId.value ==
+                                  null) {
                                 SnackBarCustom(
                                   title: StringAssetsConstants.inputError,
                                   message: StringAssetsConstants
-                                      .shippingDateMustBeAfterTheCurrentDate,
+                                      .pleasePickStartLocation,
+                                ).show();
+                              } else if (renterShipmentController
+                                      .arrivalWilayaId.value ==
+                                  null) {
+                                SnackBarCustom(
+                                  title: StringAssetsConstants.inputError,
+                                  message: StringAssetsConstants
+                                      .pleasePickArrivaltLocation,
+                                ).show();
+                              } else if (renterShipmentController
+                                      .shippingDate.value ==
+                                  null) {
+                                SnackBarCustom(
+                                  title: StringAssetsConstants.inputError,
+                                  message: StringAssetsConstants
+                                      .shippingDateIsNotSet,
+                                ).show();
+                              } else if (renterShipmentController
+                                      .waitingHours.value ==
+                                  null) {
+                                SnackBarCustom(
+                                  title: StringAssetsConstants.inputError,
+                                  message: StringAssetsConstants
+                                      .waithingTimeIsNotSet,
+                                ).show();
+                              } else if (renterShipmentController
+                                      .shipmentTypeId.value ==
+                                  null) {
+                                SnackBarCustom(
+                                  title: StringAssetsConstants.inputError,
+                                  message: StringAssetsConstants
+                                      .pleaseSelectShipmentType,
                                 ).show();
                               } else {
-                                // If all validations pass, submit the shipment
-                                renterShipmentController.submitshipment();
+                                // Check if the shipping date is after the current date
+                                DateTime startDateTime =
+                                    DateFormat('yyyy-MM-dd').parse(
+                                  renterShipmentController.shippingDate.value!,
+                                );
+                                if (startDateTime.isBefore(DateTime.now())) {
+                                  SnackBarCustom(
+                                    title: StringAssetsConstants.inputError,
+                                    message: StringAssetsConstants
+                                        .shippingDateMustBeAfterTheCurrentDate,
+                                  ).show();
+                                } else {
+                                  // If all validations pass, submit the shipment
+                                  renterShipmentController.submitshipment(context);
+                                }
                               }
-                            }
-                          });
+                            });
+                      }
                     }),
                     SizedBox(
                       height: 20.h,

@@ -168,7 +168,7 @@ class _SplashSignInViewState extends State<SplashComponent>
     final GoogleSignInService _googleSignInService = GoogleSignInService();
     final AppSettingController appSettingController =
         Get.put(AppSettingController());
-    
+
     return Column(
       children: [
         AnimationAllDirection(
@@ -183,6 +183,8 @@ class _SplashSignInViewState extends State<SplashComponent>
               text: StringAssetsConstants.continueWithGoogle,
               borderRadius: 40.r,
               onPressed: () async {
+                userController.isGuest.value = false;
+
                 // Show progress indicator
                 showDialog(
                   context: context,
@@ -259,12 +261,19 @@ class _SplashSignInViewState extends State<SplashComponent>
             logoSize: 36.h,
             text: StringAssetsConstants.continueWithPhone,
             borderRadius: 40.r,
-            onPressed: () => Get.to(MobileSigninView()),
+            onPressed: () {
+              Get.to(MobileSigninView());
+              userController.isSignInWithPhoneNumber.value = true;
+            },
           ),
         ),
         SizedBox(height: 20.h),
         GestureDetector(
-          // onTap: () => Get.to(MainPage()),
+          onTap: () {
+            userController.isGuest.value = true;
+            // userController.setAccountType();
+            Get.offAll(RenterMainPage());
+          },
           child: AnimationAllDirection(
             delay: 900,
             direction: Direction.right,

@@ -248,33 +248,40 @@ class ShipmentNoTripComponent extends StatelessWidget {
                   child: Column(
                     children: [
                       // First indicator row
-                      Row(
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.all(0.0).r,
-                            child: SvgPicture.asset(
-                              IconsConstatns.truck,
-                              height: 24.h,
+                      Container(
+                        width : 380.w,
+                        child: Row(
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.all(0.0).r,
+                              child: SvgPicture.asset(
+                                IconsConstatns.truck,
+                                height: 24.h,
+                              ),
                             ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(StringAssetsConstants.vehicalType,
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontWeight: FontWeight.bold,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(shipmentData.truckType,
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
-                          ),
-                        ],
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 5.w),
+                              child: Text(StringAssetsConstants.vehicalType,
+                                  style: TextStyle(
+                                      fontSize: 17.sp,
+                                      fontWeight: FontWeight.bold,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold)),
+                            ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 5.w),
+                              child: Container(
+                                width: 240.w,
+                                child: Text(shipmentData.truckType,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                        fontSize: 17.sp,
+                                        fontFamily:
+                                            FontsFamilyAssetsConstants.bold)),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       Padding(
                         padding: EdgeInsets.all(10.0).r,
