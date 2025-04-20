@@ -1,6 +1,10 @@
 import 'package:get/get.dart';
 
 class StringAssetsConstants {
+static String get shipmentWay => "shipmentWay".tr;
+
+
+
 static String get driverIsNotAllowingLocationTracking => "driverIsNotAllowingLocationTracking".tr;
 static String get youCanNotDoThisProccessNowPleaseWaitUntilYourAccountIsActivated => "youCanNotDoThisProccessNowPleaseWaitUntilYourAccountIsActivated".tr;
 static String get activateLocationTracking => "activateLocationTracking".tr;

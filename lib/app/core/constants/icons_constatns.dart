@@ -112,5 +112,7 @@ class IconsConstatns {
   static String userActivate = 'assets/icons/user_activate.svg';
   static String backDoor = 'assets/icons/majesticons_door-exit-line.svg';
   static String hourGlassWait = 'assets/icons/hour_glass_wait.svg';
+  static String sendPaperPlane = 'assets/icons/paper-plane-top.svg';
+  static String marker = 'assets/icons/marker.svg';
   
 }

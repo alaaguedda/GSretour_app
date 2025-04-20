@@ -18,9 +18,21 @@ import 'package:raynaa_app/app/core/styles/animation_all_direction.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/models/trip_model.dart';
 import 'package:raynaa_app/app/modules/A%20driver/my%20trips/controller/trip_controller.dart';
+import 'package:raynaa_app/app/modules/A%20driver/orders/views/shipment_road_sheet.dart';
 import 'package:raynaa_app/app/modules/A%20renter/orders/controllers/renter_shipment_controller.dart';
 import 'package:raynaa_app/app/core/components/others/ongoing_trip_sheet.dart';
 import 'package:raynaa_app/app/providers/A%20renter/renter_shipment_provider.dart';
+import 'dart:convert';
+import 'dart:math';
+import 'dart:typed_data';
+
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:http/http.dart' as http;
+
+import 'package:raynaa_app/app/modules/A%20driver/home_page/views/end_marker_widget.dart';
+import 'package:raynaa_app/app/modules/A%20driver/home_page/views/start_marker_widget.dart';
 
 class DriverShipmentDetailView extends StatelessWidget {
   final int shipmentId;
@@ -302,7 +314,11 @@ class DriverShipmentDetailView extends StatelessWidget {
                                             : MainColors.grey,
                                       ),
                                     ),
-                                    Icon(size: 40.h, Icons.arrow_forward,color: MainColors.primaryColor,),
+                                    Icon(
+                                      size: 40.h,
+                                      Icons.arrow_forward,
+                                      color: MainColors.primaryColor,
+                                    ),
                                     AnimationAllDirection(
                                       direction: Direction.right,
                                       delay: 350,
@@ -331,8 +347,11 @@ class DriverShipmentDetailView extends StatelessWidget {
                                             : MainColors.grey,
                                       ),
                                     ),
-                                                                        Icon(size: 40.h, Icons.arrow_forward,color: MainColors.primaryColor,),
-
+                                    Icon(
+                                      size: 40.h,
+                                      Icons.arrow_forward,
+                                      color: MainColors.primaryColor,
+                                    ),
                                     AnimationAllDirection(
                                       direction: Direction.right,
                                       delay: 300,
@@ -363,7 +382,7 @@ class DriverShipmentDetailView extends StatelessWidget {
                         SizedBox(
                           height: 10.h,
                         ),
-                         SizedBox(
+                        SizedBox(
                           height: 10.h,
                         ),
 
@@ -387,75 +406,124 @@ class DriverShipmentDetailView extends StatelessWidget {
                                     FontsFamilyAssetsConstants.extraBold)
                           ],
                         ),
-                        Padding(
-                          padding: EdgeInsets.all(18.0).r,
-                          child: Container(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Start Location
-                                Container(
-                                  padding: EdgeInsets.only(bottom: 0.0.h),
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        width: 8.w,
-                                        height: 8.w,
-                                        decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: Colors.black),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.all(18.0).r,
+                              child: Container(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    // Start Location
+                                    Container(
+                                      padding: EdgeInsets.only(bottom: 0.0.h),
+                                      child: Row(
+                                        children: [
+                                          Container(
+                                            width: 8.w,
+                                            height: 8.w,
+                                            decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: Colors.black),
+                                          ),
+                                          SizedBox(width: 8.w),
+                                          Text(
+                                              shipmentController
+                                                  .currentShipmentDetail
+                                                  .value!
+                                                  .startingWilaya!,
+                                              style: TextStyle(
+                                                  color: MainColors.blackColor,
+                                                  fontSize: 17.sp,
+                                                  fontFamily:
+                                                      FontsFamilyAssetsConstants
+                                                          .bold)),
+                                        ],
                                       ),
-                                      SizedBox(width: 8.w),
-                                      Text(
-                                          shipmentController.currentShipmentDetail
-                                              .value!.startingWilaya!,
-                                          style: TextStyle(
-                                              color: MainColors.blackColor,
-                                              fontSize: 17.sp,
-                                              fontFamily:
-                                                  FontsFamilyAssetsConstants
-                                                      .bold)),
-                                    ],
-                                  ),
-                                ),
-                                // Line
-                                Padding(
-                                  padding:
-                                      EdgeInsets.symmetric(horizontal: 2.5.w),
-                                  child: Container(
-                                    width: 2.w,
-                                    height: 20.h,
-                                    color: Colors.black,
-                                  ),
-                                ),
-                                // End Location
-                                Container(
-                                  padding: EdgeInsets.only(top: 0.0.h),
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        width: 8.w,
-                                        height: 8.w,
-                                        decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            color: Colors.black),
+                                    ),
+                                    // Line
+                                    Padding(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 2.5.w),
+                                      child: Container(
+                                        width: 2.w,
+                                        height: 20.h,
+                                        color: Colors.black,
                                       ),
-                                      SizedBox(width: 8.w),
-                                      Text(
-                                          shipmentController.currentShipmentDetail
-                                              .value!.arrivalWilaya!,
-                                          style: TextStyle(
-                                              color: MainColors.blackColor,
-                                              fontSize: 17.sp,
-                                              fontFamily:
-                                                  FontsFamilyAssetsConstants
-                                                      .bold)),
-                                    ],
-                                  ),
+                                    ),
+                                    // End Location
+                                    Container(
+                                      padding: EdgeInsets.only(top: 0.0.h),
+                                      child: Row(
+                                        children: [
+                                          Container(
+                                            width: 8.w,
+                                            height: 8.w,
+                                            decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: Colors.black),
+                                          ),
+                                          SizedBox(width: 8.w),
+                                          Text(
+                                              shipmentController
+                                                  .currentShipmentDetail
+                                                  .value!
+                                                  .arrivalWilaya!,
+                                              style: TextStyle(
+                                                  color: MainColors.blackColor,
+                                                  fontSize: 17.sp,
+                                                  fontFamily:
+                                                      FontsFamilyAssetsConstants
+                                                          .bold)),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
+                              ),
                             ),
-                          ),
+                            NormalButton(
+                                text: StringAssetsConstants.theWay,
+                                onPressed: () {
+                                  showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled: true,
+                                    backgroundColor: Colors.transparent,
+                                    builder: (_) => ShipmentRoadSheet(
+                                      initialPosition: LatLng(shipmentController
+                                          .currentShipmentDetail
+                                          .value!
+                                          .startingPointLatitude!,shipmentController
+                                          .currentShipmentDetail
+                                          .value!
+                                          .startingPointLongitude!),
+                                      startWilaya: shipmentController
+                                          .currentShipmentDetail
+                                          .value!
+                                          .startingWilaya!,
+                                      arrivalWilaya: shipmentController
+                                          .currentShipmentDetail
+                                          .value!
+                                          .arrivalWilaya!,
+                                      from: LatLng(shipmentController
+                                          .currentShipmentDetail
+                                          .value!
+                                          .startingPointLatitude!,shipmentController
+                                          .currentShipmentDetail
+                                          .value!
+                                          .startingPointLongitude!),
+                                      to: LatLng(shipmentController
+                                          .currentShipmentDetail
+                                          .value!
+                                          .arrivalPointLatitude!, shipmentController
+                                          .currentShipmentDetail
+                                          .value!
+                                          .arrivalPointLongitude!),
+                                    ),
+                                  );
+                                }),
+                          ],
                         ),
                         Padding(
                           padding: EdgeInsets.all(12.0).r,
@@ -502,14 +570,18 @@ class DriverShipmentDetailView extends StatelessWidget {
                               child: Column(
                                 children: [
                                   placeHolderText(
-                                      text: shipmentController.currentShipmentDetail
-                                          .value!.shipmentType!,
+                                      text: shipmentController
+                                          .currentShipmentDetail
+                                          .value!
+                                          .shipmentType!,
                                       fontSize: 20.sp,
                                       fontFamily:
                                           FontsFamilyAssetsConstants.bold),
                                   placeHolderText(
-                                      text: shipmentController.currentShipmentDetail
-                                          .value!.truckType!,
+                                      text: shipmentController
+                                          .currentShipmentDetail
+                                          .value!
+                                          .truckType!,
                                       fontSize: 20.sp,
                                       fontFamily:
                                           FontsFamilyAssetsConstants.bold),
@@ -555,8 +627,10 @@ class DriverShipmentDetailView extends StatelessWidget {
                                       width: 6.w,
                                     ),
                                     TypingText(
-                                        text: shipmentController.currentShipmentDetail
-                                            .value!.shippingDateOnly!,
+                                        text: shipmentController
+                                            .currentShipmentDetail
+                                            .value!
+                                            .shippingDateOnly!,
                                         style: TextStyle(
                                             fontFamily:
                                                 FontsFamilyAssetsConstants
@@ -579,8 +653,11 @@ class DriverShipmentDetailView extends StatelessWidget {
                                       width: 6.w,
                                     ),
                                     TypingText(
-                                        text: shipmentController.currentShipmentDetail
-                                            .value!.waitingDuration!.toString(),
+                                        text: shipmentController
+                                            .currentShipmentDetail
+                                            .value!
+                                            .waitingDuration!
+                                            .toString(),
                                         style: TextStyle(
                                             fontFamily:
                                                 FontsFamilyAssetsConstants
