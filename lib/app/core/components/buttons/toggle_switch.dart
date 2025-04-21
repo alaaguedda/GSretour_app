@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:raynaa_app/app/core/constants/fonts_family_assets_constants.dart';
+import 'package:raynaa_app/app/core/constants/storage_key_constants.dart';
 import 'package:raynaa_app/app/core/constants/string_assets_constant.dart';
+import 'package:raynaa_app/app/core/services/local_stoage_service.dart';
 import 'package:raynaa_app/app/core/services/location_tracker_service.dart';
 
 class ToggleSwitch extends StatelessWidget {
@@ -17,6 +20,7 @@ class ToggleSwitch extends StatelessWidget {
           Text(
             StringAssetsConstants.activateLocationTracking,
             style: TextStyle(
+              fontFamily: FontsFamilyAssetsConstants.bold,
               fontSize: 16,
               fontWeight: FontWeight.bold,
             ),
@@ -32,7 +36,6 @@ class ToggleSwitch extends StatelessWidget {
                 } else {
                   toggleController.onToggleOn();
                 }
-                toggleController.isToggled.toggle();
               },
               child: AnimatedContainer(
                 duration: Duration(milliseconds: 300),
@@ -81,20 +84,58 @@ class ToggleSwitch extends StatelessWidget {
 }
 
 class ToggleController extends GetxController {
-  var isToggled = false.obs;
+  final RxBool isToggled = false.obs;
   final LocationTracker _locationTracker = Get.find<LocationTracker>();
 
-  void onToggleOn() async {
-    print("Switched ON");
+  @override
+  void onInit() {
+    super.onInit();
+    _loadToggleState();
+  }
 
+  void _loadToggleState() async {
+    final storedValue = await LocalStorageService.loadData(
+      key: StorageKeysConstants.location,
+      type: DataTypes.bool,
+    );
+
+    final bool enabled = storedValue ?? false;
+    isToggled.value = enabled;
+
+    if (enabled) {
+      print("Switched ON from storage");
+      await _locationTracker.initializeUserRoleAndDriverId();
+      _locationTracker.startTracking();
+    } else {
+      print("Switched OFF from storage");
+      _locationTracker.stopTracking();
+    }
+  }
+
+  void onToggleOn() async {
+    isToggled.value = true;
+
+    await LocalStorageService.saveData(
+      key: StorageKeysConstants.location,
+      value: true,
+      type: DataTypes.bool,
+    );
+
+    print("Switched ON");
     await _locationTracker.initializeUserRoleAndDriverId();
     _locationTracker.startTracking();
   }
 
-  void onToggleOff() {
-    print("Switched OFF");
+  void onToggleOff() async {
+    isToggled.value = false;
 
+    await LocalStorageService.saveData(
+      key: StorageKeysConstants.location,
+      value: false,
+      type: DataTypes.bool,
+    );
+
+    print("Switched OFF");
     _locationTracker.stopTracking();
   }
 }
-

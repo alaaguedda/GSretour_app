@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
+import 'package:raynaa_app/app/core/components/others/shipment_end_marker.dart';
 import 'package:raynaa_app/app/core/components/others/shipment_start_marker.dart';
 import 'package:raynaa_app/app/core/styles/colors.dart';
 import 'package:raynaa_app/app/modules/A%20driver/home_page/controllers/map_marker_converter_funtion.dart';
@@ -39,15 +40,21 @@ class shipmentRoadController extends GetxController {
     final endIcon = endMarkerIcon.value;
 
     markers.add(Marker(
+      anchor: Offset(0.5, 0.5), // <--- HERE
+
       markerId: const MarkerId('from'),
       position: from,
-      icon: startIcon ?? BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen),
+      icon: startIcon ??
+          BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen),
     ));
 
     markers.add(Marker(
+      anchor: Offset(0.5, 0.5), // <--- HERE
+
       markerId: const MarkerId('to'),
       position: to,
-      icon: endIcon ?? BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+      icon: endIcon ??
+          BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
     ));
 
     drawPolyline(from, to);
@@ -64,9 +71,8 @@ class shipmentRoadController extends GetxController {
       final data = json.decode(response.body);
       final coords = data['routes'][0]['geometry']['coordinates'] as List;
 
-      final List<LatLng> points = coords
-          .map((c) => LatLng(c[1] as double, c[0] as double))
-          .toList();
+      final List<LatLng> points =
+          coords.map((c) => LatLng(c[1] as double, c[0] as double)).toList();
 
       polylines.clear();
       polylines.add(Polyline(
@@ -92,7 +98,7 @@ class shipmentRoadController extends GetxController {
   void createEndMarker() async {
     final markerGenerator = MarkerGenerator();
     endMarkerIcon.value = await markerGenerator.widgetToIcon(
-      const EndMarkerWidget(),
+      const ShipmentEndMarker(),
     );
   }
 }

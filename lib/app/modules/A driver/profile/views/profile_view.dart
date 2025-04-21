@@ -37,7 +37,7 @@ import 'package:raynaa_app/app/modules/spalash/views/splash_view.dart';
 import 'package:raynaa_app/app/modules/A%20driver/main_page.dart';
 
 class ProfileView extends StatelessWidget {
-    final GoogleSignInService googleSignInService = GoogleSignInService();
+  final GoogleSignInService googleSignInService = GoogleSignInService();
 
   final UserController userController = Get.find<UserController>();
   final ImagePicker _picker = ImagePicker();
@@ -148,16 +148,15 @@ class ProfileView extends StatelessWidget {
                           );
                         }),
                       ),
-Container(
-  padding: EdgeInsets.all(12),
-  child: Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: [
-      
-      ToggleSwitch(),
-    ],
-  ),
-),
+                      Container(
+                        padding: EdgeInsets.all(12),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            ToggleSwitch(),
+                          ],
+                        ),
+                      ),
                       SizedBox(height: 100.h),
                       Obx(() {
                         if (userController.onLoadingUpdateUserProfile.value) {
@@ -300,8 +299,4 @@ Container(
       ),
     );
   }
-  
 }
-
-
-

@@ -484,6 +484,7 @@ class DriverShipmentDetailView extends StatelessWidget {
                               ),
                             ),
                             NormalButton(
+                              height: 50.h,
                                 text: StringAssetsConstants.theWay,
                                 onPressed: () {
                                   showModalBottomSheet(

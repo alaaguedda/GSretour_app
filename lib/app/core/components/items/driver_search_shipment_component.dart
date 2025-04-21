@@ -182,11 +182,17 @@ class driverSearchShipmentComponent extends StatelessWidget {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 5.w),
-                            child: Text(shipmentData.truckType,
-                                style: TextStyle(
-                                    fontSize: 17.sp,
-                                    fontFamily:
-                                        FontsFamilyAssetsConstants.bold)),
+                            child: Container(
+                              width: 220.w,
+                              child: Text(
+                                shipmentData.truckType,
+                                overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+
+                                      fontSize: 17.sp,
+                                      fontFamily:
+                                          FontsFamilyAssetsConstants.bold)),
+                            ),
                           ),
                         ],
                       ),
